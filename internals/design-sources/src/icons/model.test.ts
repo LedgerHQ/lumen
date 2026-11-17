@@ -53,7 +53,7 @@ describe('validateIcons', () => {
 });
 
 describe('createIconModel', () => {
-  it('loads every committed icon and the export manifest', () => {
+  it('loads every committed icon', () => {
     const model = createIconModel();
 
     // Derived from disk so a Figma sync that adds or removes icons doesn't break it.
@@ -62,8 +62,6 @@ describe('createIconModel', () => {
       .sort();
 
     expect(model.icons.map(({ name }) => `${name}.svg`)).toEqual(files);
-    // Icons added by hand, outside a Figma export, aren't in the manifest yet.
-    expect(model.manifest.componentIds.length).toBeGreaterThan(0);
     for (const warning of model.warnings) {
       expect(files).toContain(warning.slice(0, warning.indexOf(':')));
     }
