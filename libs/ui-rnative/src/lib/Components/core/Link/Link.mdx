@@ -208,6 +208,31 @@ function MyComponent() {
 }
 ```
 
+### With Expo Router
+
+Keep the router `Link` as the parent and let it pass its press handler down with its own `asChild` (that is Expo Router's API, not a Lumen one). Leave `href` off the Lumen `Link` so it does not also open the URL:
+
+```tsx
+import { Link as ExpoLink } from 'expo-router';
+import { Link } from '@ledgerhq/lumen-ui-rnative';
+
+<ExpoLink href='/dashboard' asChild>
+  <Link appearance='accent'>Dashboard</Link>
+</ExpoLink>
+```
+
+### Custom Root Element
+
+The `render` prop replaces the `Text` the link renders, while the link keeps its content, styles and press behavior. Pass an element to have the link's props merged onto it (both press handlers run, styles are combined, refs are merged), or a function `(props, state) => element` to spread them yourself; `state.pressed` tells whether the link is pressed.
+
+```tsx
+import { Text } from 'react-native';
+
+<Link render={<Text onLongPress={copyLink} />} onPress={openDashboard}>
+  Dashboard
+</Link>
+```
+
 ### Inline Within Text
 
 The Link component is built on React Native's `Text`, so it can be nested inside a sentence without breaking the line height:

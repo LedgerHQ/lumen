@@ -7,6 +7,7 @@ import {
 import { cva } from 'class-variance-authority';
 import { useMemo } from 'react';
 import { getNumberOfLinesClass } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
+import { useRender } from '../../../../utils/useRender';
 import { ChevronDown, ChevronUp } from '../../symbols';
 import type {
   CardContentAlignContextValue,
@@ -124,14 +125,19 @@ const cardVariants = cva(
  *     </CardLeading>
  *   </CardHeader>
  * </Card>
+ *
+ * // The whole card as a router link (type="interactive" only)
+ * <Card render={<RouterLink to="/assets/btc" />}>…</Card>
  */
 export function Card({
+  ref,
   className,
   type = 'interactive',
   expanded,
   outlined = false,
   disabled = false,
   onClick,
+  render,
   children,
   ...props
 }: CardProps) {
@@ -146,21 +152,20 @@ export function Card({
     [type, expanded, onClick, disabled],
   );
 
-  return (
-    <CardProvider value={innerContext}>
-      <DisabledProvider value={{ disabled }}>
-        <div
-          {...(innerContext.cardClickable &&
-            getButtonA11yProps({ onClick, disabled }))}
-          className={cn(
-            cardVariants({
-              interactive: innerContext.cardClickable,
-              disabled,
-            }),
-            className,
-          )}
-          {...props}
-        >
+  // A render element (e.g. a link) brings its own semantics, so the div
+  // button fallback only applies to the default element.
+  const interactive =
+    innerContext.cardClickable || (type === 'interactive' && !!render);
+  const card = useRender({
+    render,
+    ref,
+    props: {
+      ...(innerContext.cardClickable &&
+        (render ? { onClick } : getButtonA11yProps({ onClick, disabled }))),
+      className: cn(cardVariants({ interactive, disabled }), className),
+      ...props,
+      children: (
+        <>
           {children}
           {outlined && (
             <span
@@ -169,8 +174,14 @@ export function Card({
               aria-hidden='true'
             />
           )}
-        </div>
-      </DisabledProvider>
+        </>
+      ),
+    },
+  });
+
+  return (
+    <CardProvider value={innerContext}>
+      <DisabledProvider value={{ disabled }}>{card}</DisabledProvider>
     </CardProvider>
   );
 }

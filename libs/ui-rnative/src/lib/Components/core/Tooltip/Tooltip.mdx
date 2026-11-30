@@ -98,9 +98,7 @@ import { Button } from '@ledgerhq/lumen-ui-rnative';
 function MyComponent() {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button>Help</Button>
-      </TooltipTrigger>
+      <TooltipTrigger render={<Button>Help</Button>} />
       <TooltipContent
         title='Help Information'
         content={
@@ -114,15 +112,23 @@ function MyComponent() {
 }
 ```
 
+### Custom trigger element
+
+`TooltipTrigger` wraps its children in a `Pressable` by default. Pass `render` to use another pressable element as the trigger instead: its props are merged with the trigger's, and both press handlers run. `render` also accepts a function `(props, state) => element`, where `state.open` tells whether the tooltip is open.
+
 ### With Custom Content
 
 ```tsx
 <Tooltip>
-  <TooltipTrigger asChild>
-    <InteractiveIcon iconType='filled'>
-      <Information />
-    </InteractiveIcon>
-  </TooltipTrigger>
+  <TooltipTrigger
+    render={
+      <InteractiveIcon
+        iconType='filled'
+        icon={Information}
+        accessibilityLabel='More information'
+      />
+    }
+  />
   <TooltipContent
     title='Feature Details'
     content={
@@ -152,9 +158,7 @@ function CallbackFunctionTooltip() {
         trackService.event('tooltip_opened', { isOpen });
       }}
     >
-      <TooltipTrigger asChild>
-        <Button>Toggle Tooltip</Button>
-      </TooltipTrigger>
+      <TooltipTrigger render={<Button>Toggle Tooltip</Button>} />
       <TooltipContent
         title='Controlled'
         content={<Text typography='body2'>Content</Text>}

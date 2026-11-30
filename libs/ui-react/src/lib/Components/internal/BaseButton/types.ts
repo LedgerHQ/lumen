@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef, ComponentType } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
 
 export type BaseButtonProps = {
@@ -30,12 +31,8 @@ export type BaseButtonProps = {
    */
   loading?: boolean;
   /**
-   * Optional prop to render the button as a child element.
-   * @default false
-   */
-  asChild?: boolean;
-  /**
    * An optional icon component to render inside the button.
    */
   icon?: ComponentType<{ size?: IconSize; className?: string }>;
-} & ComponentPropsWithRef<'button'>;
+} & WithRenderProp &
+  ComponentPropsWithRef<'button'>;

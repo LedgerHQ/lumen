@@ -2,10 +2,12 @@ import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
+import type { StyledPressableProps } from '../../../../styles';
+import { useRender } from '../../../utils/useRender';
 import { Spinner } from '../../core/Spinner';
 import { Pressable } from '../../primitives';
 import type { IconSize } from '../../symbols/Icon';
-import type { BaseButtonProps } from './types';
+import type { BaseButtonProps, BaseButtonRenderState } from './types';
 
 type Appearance = NonNullable<BaseButtonProps['appearance']>;
 type Size = NonNullable<BaseButtonProps['size']>;
@@ -154,6 +156,8 @@ export function BaseButton({
   loading = false,
   icon: IconProp,
   disabled: disabledProp = false,
+  ref,
+  render,
   ...props
 }: BaseButtonProps) {
   const disabled = useDisabledContext({
@@ -162,16 +166,19 @@ export function BaseButton({
   });
   const rootStyles = useRootStyles({ isFull });
 
-  return (
-    <Pressable
-      lx={lx}
-      style={StyleSheet.flatten([style, rootStyles.root])}
-      disabled={disabled}
-      accessibilityRole='button'
-      accessibilityState={{ disabled }}
-      {...props}
-    >
-      {({ pressed }) => (
+  return useRender<BaseButtonRenderState, StyledPressableProps, View>({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    state: { disabled, loading },
+    props: {
+      lx,
+      style: StyleSheet.flatten([style, rootStyles.root]),
+      disabled,
+      accessibilityRole: 'button',
+      accessibilityState: { disabled },
+      ...props,
+      children: ({ pressed }) => (
         <BaseButtonContent
           appearance={appearance}
           size={size}
@@ -183,9 +190,9 @@ export function BaseButton({
         >
           {children}
         </BaseButtonContent>
-      )}
-    </Pressable>
-  );
+      ),
+    },
+  });
 }
 
 type BaseButtonContentProps = PropsWithChildren<{

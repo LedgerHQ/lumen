@@ -1,7 +1,7 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
-import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import { Spinner } from '../../core/Spinner';
 import type { IconSize } from '../../symbols/Icon';
 import type { BaseButtonProps } from './types';
@@ -81,16 +81,16 @@ const iconVariants = cva('shrink-0', {
 });
 
 export function BaseButton({
+  ref,
   className,
   appearance = 'base',
   size,
   isFull,
   disabled: disabledProp = false,
-  asChild = false,
+  render,
   icon: Icon,
   loading = false,
   children,
-  onClick,
   ...props
 }: BaseButtonProps) {
   const disabled = useDisabledContext({
@@ -105,39 +105,36 @@ export function BaseButton({
   };
 
   const calculatedIconSize = size ? iconSizeMap[size] : 24;
-  const Comp = asChild ? Slot : 'button';
 
-  return (
-    <Comp
-      className={cn(
+  return useButtonRender({
+    render,
+    ref,
+    disabled,
+    props: {
+      className: cn(
         baseButtonVariants({ disabled, loading, appearance, size, isFull }),
         className,
-      )}
-      data-disabled={disabled || undefined}
-      disabled={disabled}
-      onClick={onClick}
-      {...(asChild ? {} : { type: 'button' as const })}
-      {...props}
-    >
-      {loading && (
-        <Spinner
-          size={calculatedIconSize}
-          className={iconVariants({ appearance, disabled })}
-        />
-      )}
-      {!loading && Icon && (
-        <Icon
-          size={calculatedIconSize}
-          className={iconVariants({ appearance, disabled })}
-        />
-      )}
-
-      {children &&
-        (asChild ? (
-          <Slottable>{children}</Slottable>
-        ) : (
-          <span className='line-clamp-2 text-start'>{children}</span>
-        ))}
-    </Comp>
-  );
+      ),
+      ...props,
+      children: (
+        <>
+          {loading && (
+            <Spinner
+              size={calculatedIconSize}
+              className={iconVariants({ appearance, disabled })}
+            />
+          )}
+          {!loading && Icon && (
+            <Icon
+              size={calculatedIconSize}
+              className={iconVariants({ appearance, disabled })}
+            />
+          )}
+          {children && (
+            <span className='line-clamp-2 text-start'>{children}</span>
+          )}
+        </>
+      ),
+    },
+  });
 }

@@ -127,4 +127,15 @@ describe('MediaCard', () => {
 
     expect(container.firstChild).not.toHaveAttribute('role', 'button');
   });
+
+  it('should render the given element without the div button role', () => {
+    render(
+      <MediaCard imageUrl='/news.jpg' render={<a href='/news' />}>
+        <MediaCardTitle>News</MediaCardTitle>
+      </MediaCard>,
+    );
+    const link = screen.getByRole('link', { name: 'News' });
+    expect(link).toHaveAttribute('href', '/news');
+    expect(link).not.toHaveAttribute('role');
+  });
 });

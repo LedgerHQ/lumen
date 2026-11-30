@@ -703,4 +703,26 @@ describe('SideBar Component', () => {
       expect(handleActiveChange).toHaveBeenCalledWith('settings');
     });
   });
+
+  describe('Render Prop', () => {
+    it('should render an item as the given element and mark it current', () => {
+      render(
+        <SideBar active='home'>
+          <SideBarLeading>
+            <SideBarItem
+              value='home'
+              icon={Home}
+              activeIcon={HomeFill}
+              label='Home'
+              render={<a href='/' />}
+            />
+          </SideBarLeading>
+        </SideBar>,
+      );
+      const link = screen.getByRole('link', { name: 'Home' });
+      expect(link).toHaveAttribute('href', '/');
+      expect(link).toHaveAttribute('aria-current', 'page');
+      expect(link).not.toHaveAttribute('type');
+    });
+  });
 });

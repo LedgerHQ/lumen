@@ -4,6 +4,7 @@ import type {
   MouseEventHandler,
   ReactNode,
 } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 
 /**
  * Props for the ListItem root component
@@ -40,7 +41,8 @@ export type ListItemProps = {
    * Callback function when the list item is pressed.
    */
   onClick?: MouseEventHandler<HTMLDivElement>;
-} & Omit<ComponentPropsWithRef<'div'>, 'children'>;
+} & WithRenderProp &
+  Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 /**
  * Props for the ListItemLeading component

@@ -211,7 +211,7 @@ export const InteractiveLoadingStates: Story = {
   },
 };
 
-export const AsChild: Story = {
+export const RenderProp: Story = {
   render: () => {
     const Link = ({
       to,
@@ -219,7 +219,7 @@ export const AsChild: Story = {
       ...props
     }: {
       to: string;
-      children: React.ReactNode;
+      children?: React.ReactNode;
     } & React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
       <a href={to} {...props}>
         {children}
@@ -229,18 +229,22 @@ export const AsChild: Story = {
     return (
       <div className='flex flex-col gap-16 p-8'>
         <div className='flex gap-8'>
-          <Button asChild appearance='base'>
-            <Link to='#'>Open Button documentation</Link>
+          <Button appearance='base' render={<Link to='#' />}>
+            Open Button documentation
           </Button>
 
-          <Button asChild appearance='accent' icon={ExternalLink}>
-            <a
-              href='https://shop.ledger.com'
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              External Link to Ledger Shop
-            </a>
+          <Button
+            appearance='accent'
+            icon={ExternalLink}
+            render={
+              <a
+                href='https://shop.ledger.com'
+                target='_blank'
+                rel='noopener noreferrer'
+              />
+            }
+          >
+            External Link to Ledger Shop
           </Button>
         </div>
       </div>

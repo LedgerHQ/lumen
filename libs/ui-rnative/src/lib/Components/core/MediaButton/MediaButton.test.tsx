@@ -3,7 +3,7 @@ import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import { createRef } from 'react';
 import type { ViewStyle } from 'react-native';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Settings } from '../../symbols';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
@@ -193,6 +193,26 @@ describe('MediaButton', () => {
       );
       const trigger = screen.getByTestId('trigger');
       expect(trigger.props.style).toBeDefined();
+    });
+  });
+
+  describe('Render prop', () => {
+    it('should render the given element, keep the children and merge onPress', () => {
+      const onPress = jest.fn();
+      const onElementPress = jest.fn();
+      renderWithProvider(
+        <MediaButton
+          onPress={onPress}
+          render={<Pressable testID='custom-root' onPress={onElementPress} />}
+        >
+          Label
+        </MediaButton>,
+      );
+
+      expect(screen.getByText('Label')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('custom-root'));
+      expect(onElementPress).toHaveBeenCalledTimes(1);
+      expect(onPress).toHaveBeenCalledTimes(1);
     });
   });
 });

@@ -309,7 +309,7 @@ export function Slider({
           {valueLabelDisplay === 'auto' ? (
             // Controlled, to skip the Tooltip's own hover delay.
             <Tooltip open={!disabled && (hovered || dragging || focusVisible)}>
-              <TooltipTrigger asChild>{thumb}</TooltipTrigger>
+              <TooltipTrigger render={thumb} />
               {/* Rendered inside the control, so hovering the label keeps it open. The `before` bridges the gap above the thumb. */}
               <TooltipContent
                 aria-hidden

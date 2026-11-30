@@ -142,14 +142,14 @@ export const TruncationShowcase: Story = {
   ),
 };
 
-export const AsChild: Story = {
+export const RenderProp: Story = {
   render: () => (
     <div className='flex gap-16'>
-      <TileButton asChild icon={Settings}>
-        <a href='#settings'>Settings</a>
+      <TileButton icon={Settings} render={<a href='#settings' />}>
+        Settings
       </TileButton>
-      <TileButton asChild icon={User}>
-        <a href='#profile'>Profile</a>
+      <TileButton icon={User} render={<a href='#profile' />}>
+        Profile
       </TileButton>
     </div>
   ),

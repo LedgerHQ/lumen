@@ -8,7 +8,6 @@ import type {
   SlottablePressableProps,
   SlottableViewProps,
 } from '../../../types';
-import { SlotPressable, SlotView } from '../../internal/Slot';
 import type { CheckboxProps } from './types';
 
 const ROOT_COMPONENT_NAME = 'BaseCheckbox';
@@ -47,7 +46,6 @@ function BaseCheckboxRoot({
 }
 
 function BaseCheckboxTrigger({
-  asChild,
   onPress: onPressProp,
   ...props
 }: SlottablePressableProps) {
@@ -69,9 +67,8 @@ function BaseCheckboxTrigger({
     [disabled, checked, onCheckedChange, onPressProp],
   );
 
-  const Component = asChild ? SlotPressable : Pressable;
   return (
-    <Component
+    <Pressable
       nativeID={nativeID}
       aria-disabled={disabled}
       role='checkbox'
@@ -90,7 +87,6 @@ function BaseCheckboxTrigger({
 
 type BaseCheckboxIndicatorProps = ForceMountable & SlottableViewProps;
 function BaseCheckboxIndicator({
-  asChild,
   forceMount,
   ...props
 }: BaseCheckboxIndicatorProps) {
@@ -107,10 +103,8 @@ function BaseCheckboxIndicator({
     }
   }
 
-  const Component = asChild ? SlotView : View;
-
   return (
-    <Component
+    <View
       style={styles.indicator}
       aria-disabled={disabled}
       aria-hidden={!(forceMount || checked)}

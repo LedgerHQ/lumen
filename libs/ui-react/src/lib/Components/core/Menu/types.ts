@@ -147,6 +147,12 @@ export type MenuItemProps = {
    * @default true
    */
   closeOnClick?: boolean;
+
+  /**
+   * Replaces the rendered element, e.g. to make the item a link.
+   * @example render={<RouterLink to='/settings' />}
+   */
+  render?: MenuNamespace.Item.Props['render'];
 } & ComponentPropsWithRef<'div'>;
 
 /**

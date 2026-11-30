@@ -6,6 +6,7 @@ import {
 import { cva } from 'class-variance-authority';
 import { useCallback } from 'react';
 import { getNumberOfLinesClass } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import { InteractiveIcon } from '../InteractiveIcon';
 import type {
   TileContentProps,
@@ -86,11 +87,29 @@ export function Tile({
   centered = false,
   children,
   style,
+  render,
   ...props
 }: TileProps) {
   const disabled = useDisabledContext({
     consumerName: 'Tile',
     mergeWith: { disabled: disabledProp },
+  });
+
+  const action = useButtonRender({
+    render,
+    disabled,
+    props: {
+      ...props,
+      onClick,
+      className: tileVariants.inner({
+        appearance,
+        disabled,
+        centered,
+      }),
+      children: (
+        <DisabledProvider value={{ disabled }}>{children}</DisabledProvider>
+      ),
+    },
   });
 
   return (
@@ -102,18 +121,7 @@ export function Tile({
           className,
         })}
       >
-        <button
-          {...props}
-          onClick={onClick}
-          disabled={disabled}
-          className={tileVariants.inner({
-            appearance,
-            disabled,
-            centered,
-          })}
-        >
-          <DisabledProvider value={{ disabled }}>{children}</DisabledProvider>
-        </button>
+        {action}
         {secondaryAction}
       </div>
     </DisabledProvider>
