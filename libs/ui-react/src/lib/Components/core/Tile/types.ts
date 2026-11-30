@@ -6,6 +6,7 @@ import type {
   ReactNode,
   Ref,
 } from 'react';
+import type { NumberOfLines } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
 import type { IconProps } from '../../symbols/Icon';
 
 export type TileContextValue = {
@@ -79,11 +80,11 @@ export type TileTitleProps = {
    */
   children: ReactNode;
   /**
-   * Whether the text is clamped to a single line with an ellipsis.
-   * When `false`, the text wraps and the tile grows taller.
-   * @default true
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully.
+   * @default 1
    */
-  truncate?: boolean;
+  numberOfLines?: NumberOfLines;
   /**
    * Additional CSS classes for the title.
    */
@@ -96,11 +97,11 @@ export type TileDescriptionProps = {
    */
   children: ReactNode;
   /**
-   * Whether the text is clamped to a single line with an ellipsis.
-   * When `false`, the text wraps and the tile grows taller.
-   * @default true
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully.
+   * @default 1
    */
-  truncate?: boolean;
+  numberOfLines?: NumberOfLines;
   /**
    * Additional CSS classes for the description.
    */

@@ -5,6 +5,7 @@ import {
 } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useCallback } from 'react';
+import { getNumberOfLinesClass } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
 import { InteractiveIcon } from '../InteractiveIcon';
 import type {
   TileContentProps,
@@ -140,12 +141,12 @@ export const TileContent = ({
 
 /**
  * The primary text label for a Tile. Automatically inherits the disabled state from the parent Tile.
- * Text will truncate with ellipsis if it exceeds the available width, unless `truncate` is `false`.
+ * Text will truncate with ellipsis if it exceeds the available width, unless `numberOfLines` is raised.
  */
 export const TileTitle = ({
   children,
   className,
-  truncate = true,
+  numberOfLines = 1,
   ...props
 }: TileTitleProps) => {
   const disabled = useDisabledContext({
@@ -155,8 +156,9 @@ export const TileTitle = ({
   return (
     <div
       className={cn(
-        'w-full body-2-semi-bold',
-        truncate ? 'truncate' : 'wrap-anywhere',
+        'w-full',
+        getNumberOfLinesClass(numberOfLines),
+        'body-2-semi-bold',
         disabled && 'text-disabled',
         className,
       )}
@@ -169,12 +171,12 @@ export const TileTitle = ({
 
 /**
  * The secondary text label for a Tile. Automatically inherits the disabled state from the parent Tile.
- * Text will truncate with ellipsis if it exceeds the available width, unless `truncate` is `false`.
+ * Text will truncate with ellipsis if it exceeds the available width, unless `numberOfLines` is raised.
  */
 export const TileDescription = ({
   children,
   className,
-  truncate = true,
+  numberOfLines = 1,
   ...props
 }: TileDescriptionProps) => {
   const disabled = useDisabledContext({
@@ -184,8 +186,9 @@ export const TileDescription = ({
   return (
     <div
       className={cn(
-        'w-full body-3',
-        truncate ? 'truncate' : 'wrap-anywhere',
+        'w-full',
+        getNumberOfLinesClass(numberOfLines),
+        'body-3',
         disabled ? 'text-disabled' : 'text-muted',
         className,
       )}

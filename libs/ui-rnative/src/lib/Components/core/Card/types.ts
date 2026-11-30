@@ -80,11 +80,11 @@ export type CardContentTitleProps = {
    */
   children: ReactNode;
   /**
-   * Whether the text is clamped to a single line with an ellipsis.
-   * When `false`, the text wraps. Only applies to text children.
-   * @default true
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully. Only applies to text children.
+   * @default 1
    */
-  truncate?: boolean;
+  numberOfLines?: number;
 } & Omit<StyledTextProps, 'children'>;
 
 export type CardContentDescriptionProps = {
@@ -93,11 +93,11 @@ export type CardContentDescriptionProps = {
    */
   children: ReactNode;
   /**
-   * Whether the text is clamped to a single line with an ellipsis.
-   * When `false`, the text wraps. Only applies to text children.
-   * @default true
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully. Only applies to text children.
+   * @default 1
    */
-  truncate?: boolean;
+  numberOfLines?: number;
 } & Omit<StyledTextProps, 'children'>;
 
 export type CardContentRowProps = {

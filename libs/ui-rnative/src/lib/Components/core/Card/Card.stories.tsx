@@ -485,7 +485,7 @@ export const LayoutShowcase: Story = {
   ),
 };
 
-export const TruncationShowcase: Story = {
+export const NumberOfLinesShowcase: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   args: {
     type: 'info',
@@ -522,12 +522,33 @@ export const TruncationShowcase: Story = {
           <CardLeading>
             <CryptoIcon ledgerId='bitcoin' ticker='BTC' size={48} />
             <CardContent>
-              <CardContentTitle truncate={false}>
-                A very long card title that does not fit on a single line
+              <CardContentTitle numberOfLines={2}>
+                A very long card title that should be truncated at 2 lines, but
+                not at 3 lines
               </CardContentTitle>
-              <CardContentDescription truncate={false}>
+              <CardContentDescription numberOfLines={3}>
                 A very long card description that keeps going well past the
-                width of the card
+                width of the card and should be truncated at 3 lines but should
+                not be truncated at 2 lines
+              </CardContentDescription>
+            </CardContent>
+          </CardLeading>
+        </CardHeader>
+      </Card>
+
+      <Card {...args} lx={{ width: 's320' }}>
+        <CardHeader>
+          <CardLeading>
+            <CryptoIcon ledgerId='bitcoin' ticker='BTC' size={48} />
+            <CardContent>
+              <CardContentTitle numberOfLines={0}>
+                A very long card title that does not fit on a single line but it
+                will never truncate because numberOfLines is set to 0.
+              </CardContentTitle>
+              <CardContentDescription numberOfLines={0}>
+                A very long card description that should keep going well past
+                the width of the card but it will never truncate because
+                numberOfLines is set to 0.
               </CardContentDescription>
             </CardContent>
           </CardLeading>

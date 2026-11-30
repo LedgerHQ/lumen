@@ -221,7 +221,7 @@ export const ResponsiveLayout: Story = {
   ),
 };
 
-export const TruncationShowcase: Story = {
+export const NumberOfLinesShowcase: Story = {
   args: {
     children: null,
   },
@@ -231,23 +231,37 @@ export const TruncationShowcase: Story = {
         <Spot icon={Apps} />
         <TileContent>
           <TileTitle>
-            A very long tile title that does not fit on one line
+            A very long tile title that is cut after one line
           </TileTitle>
           <TileDescription>
-            A very long tile description that keeps going well past the width of
-            the tile
+            A very long tile description that is cut after one line, the rest
+            stays hidden
           </TileDescription>
         </TileContent>
       </Tile>
       <Tile lx={{ width: 's224' }} appearance='card'>
         <Spot icon={Apps} />
         <TileContent>
-          <TileTitle truncate={false}>
-            A very long tile title that does not fit on one line
+          <TileTitle numberOfLines={2}>
+            A very long tile title that is cut after two lines, but not after
+            three lines
           </TileTitle>
-          <TileDescription truncate={false}>
-            A very long tile description that keeps going well past the width of
-            the tile
+          <TileDescription numberOfLines={3}>
+            A very long tile description that is cut after three lines, but not
+            after two lines, so the rest of this text stays hidden
+          </TileDescription>
+        </TileContent>
+      </Tile>
+      <Tile lx={{ width: 's224' }} appearance='card'>
+        <Spot icon={Apps} />
+        <TileContent>
+          <TileTitle numberOfLines={0}>
+            A very long tile title that is never cut because numberOfLines is
+            set to 0
+          </TileTitle>
+          <TileDescription numberOfLines={0}>
+            A very long tile description that is never cut because numberOfLines
+            is set to 0, so the whole text stays visible
           </TileDescription>
         </TileContent>
       </Tile>

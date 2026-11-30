@@ -72,11 +72,15 @@ By default the tile fills the width of its container. The title and description 
 
 <Canvas of={TileStories.ResponsiveLayout} />
 
-### Truncation
+### Number of lines
 
-`TileTitle` and `TileDescription` clamp to a single line with an ellipsis by default. Set `truncate={false}` to let the text wrap instead. The tile grows taller.
+`TileTitle` and `TileDescription` take a `numberOfLines` prop:
 
-<Canvas of={TileStories.TruncationShowcase} />
+- `1` (default): one line, cut with an ellipsis.
+- `2` or more: up to that many lines, then cut with an ellipsis.
+- `0`: no limit, the text wraps fully.
+
+<Canvas of={TileStories.NumberOfLinesShowcase} />
 
 ### Centered Content
 

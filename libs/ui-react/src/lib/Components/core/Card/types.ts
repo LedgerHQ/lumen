@@ -3,6 +3,7 @@ import type {
   MouseEventHandler,
   ReactNode,
 } from 'react';
+import type { NumberOfLines } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
 
 export type CardType = 'interactive' | 'expandable' | 'info';
 
@@ -90,11 +91,11 @@ export type CardContentTitleProps = {
    */
   children: ReactNode;
   /**
-   * Whether the text is clamped to a single line with an ellipsis.
-   * When `false`, the text wraps.
-   * @default true
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully.
+   * @default 1
    */
-  truncate?: boolean;
+  numberOfLines?: NumberOfLines;
   /**
    * Additional CSS classes for layout adjustments.
    */
@@ -107,11 +108,11 @@ export type CardContentDescriptionProps = {
    */
   children: ReactNode;
   /**
-   * Whether the text is clamped to a single line with an ellipsis.
-   * When `false`, the text wraps.
-   * @default true
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully.
+   * @default 1
    */
-  truncate?: boolean;
+  numberOfLines?: NumberOfLines;
   /**
    * Additional CSS classes for layout adjustments.
    */

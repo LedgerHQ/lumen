@@ -224,10 +224,8 @@ describe('Card', () => {
     });
   });
 
-  describe('truncate', () => {
-    const renderText = (
-      props: { truncate?: boolean; numberOfLines?: number } = {},
-    ) =>
+  describe('numberOfLines', () => {
+    const renderText = (props: { numberOfLines?: number } = {}) =>
       render(
         <TestWrapper>
           <Card type='info'>
@@ -254,19 +252,29 @@ describe('Card', () => {
       }
     });
 
-    it('does not clamp title and description when truncate is false', () => {
-      renderText({ truncate: false });
+    it('clamps title and description to the given number of lines', () => {
+      renderText({ numberOfLines: 2 });
 
       for (const text of ['Long title', 'Long description']) {
-        expect(screen.getByText(text).props.numberOfLines).toBeUndefined();
-        expect(screen.getByText(text).props.ellipsizeMode).toBeUndefined();
+        expect(screen.getByText(text).props.numberOfLines).toBe(2);
+        expect(screen.getByText(text).props.ellipsizeMode).toBe('tail');
       }
     });
 
-    it('lets an explicit numberOfLines win over truncate', () => {
-      renderText({ numberOfLines: 2 });
+    it('falls back to one line when numberOfLines is undefined', () => {
+      renderText({ numberOfLines: undefined });
 
-      expect(screen.getByText('Long title').props.numberOfLines).toBe(2);
+      for (const text of ['Long title', 'Long description']) {
+        expect(screen.getByText(text).props.numberOfLines).toBe(1);
+      }
+    });
+
+    it('removes the limit when numberOfLines is 0', () => {
+      renderText({ numberOfLines: 0 });
+
+      for (const text of ['Long title', 'Long description']) {
+        expect(screen.getByText(text).props.numberOfLines).toBe(0);
+      }
     });
   });
 });

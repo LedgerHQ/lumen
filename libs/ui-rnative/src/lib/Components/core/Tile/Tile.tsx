@@ -230,14 +230,14 @@ const useTitleStyles = ({ disabled }: { disabled: boolean }) => {
 
 /**
  * The primary text label for a Tile. Automatically inherits the disabled state from the parent Tile.
- * Text will truncate with ellipsis if it exceeds the available width, unless `truncate` is `false`.
+ * Text will truncate with ellipsis if it exceeds the available width, unless `numberOfLines` is changed.
  * If children is a string, it will be automatically wrapped in a Text component.
  */
 export const TileTitle = ({
   children,
   lx,
   style,
-  truncate = true,
+  numberOfLines = 1,
 }: TileTitleProps) => {
   const disabled = useDisabledContext({
     consumerName: 'TileTitle',
@@ -249,7 +249,7 @@ export const TileTitle = ({
     return (
       <Text
         testID='tile-title'
-        numberOfLines={truncate ? 1 : undefined}
+        numberOfLines={numberOfLines}
         lx={lx}
         style={StyleSheet.flatten([styles.text, style])}
       >
@@ -292,7 +292,7 @@ const useDescriptionStyles = ({ disabled }: { disabled: boolean }) => {
 
 /**
  * The secondary text label for a Tile. Automatically inherits the disabled state from the parent Tile.
- * Text will truncate with ellipsis if it exceeds the available width, unless `truncate` is `false`.
+ * Text will truncate with ellipsis if it exceeds the available width, unless `numberOfLines` is changed.
  * If children is a string, it will be automatically wrapped in a Text component.
  *
  * @example
@@ -307,7 +307,7 @@ export const TileDescription = ({
   children,
   lx,
   style,
-  truncate = true,
+  numberOfLines = 1,
 }: TileDescriptionProps) => {
   const disabled = useDisabledContext({
     consumerName: 'TileDescription',
@@ -319,7 +319,7 @@ export const TileDescription = ({
     return (
       <Text
         lx={lx}
-        numberOfLines={truncate ? 1 : undefined}
+        numberOfLines={numberOfLines}
         style={StyleSheet.flatten([styles.text, style])}
         testID='tile-description'
       >

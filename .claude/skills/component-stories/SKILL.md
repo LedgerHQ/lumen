@@ -167,7 +167,8 @@ Stories highlighting specific features.
 Stories that demonstrate how a component truncates text or adapts to constrained space.
 
 - Use `ResponsivenessShowcase` for how the component adapts to constrained space or width.
-- Use `TruncationShowcase` for how text is clamped or wraps (e.g. a `truncate` or `numberOfLines` prop).
+- Use `NumberOfLinesShowcase` for how text is clamped or wraps when a `numberOfLines` prop controls it (the `{Property}Showcase` rule). Show the default, a line count and `0` (no limit).
+- Use `TruncationShowcase` only when truncation is fixed and no prop controls it.
 - Do not use: `TruncateShowcase`, `Truncation`, `LongLabel`
 
 ## Comments

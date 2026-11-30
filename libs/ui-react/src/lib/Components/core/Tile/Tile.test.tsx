@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
 
+import type { NumberOfLines } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
 import { Settings, MoreVertical } from '../../symbols';
 import { Spot } from '../Spot';
 import { Tag } from '../Tag';
@@ -335,8 +336,8 @@ describe('Tile Component', () => {
     });
   });
 
-  describe('truncate', () => {
-    const renderText = (props: { truncate?: boolean } = {}) =>
+  describe('numberOfLines', () => {
+    const renderText = (props: { numberOfLines?: NumberOfLines } = {}) =>
       render(
         <Tile>
           <Spot icon={Settings} />
@@ -347,19 +348,32 @@ describe('Tile Component', () => {
         </Tile>,
       );
 
-    it('truncates title and description by default', () => {
+    it('truncates title and description to one line by default', () => {
       renderText();
 
       expect(screen.getByText('Long title')).toHaveClass('truncate');
       expect(screen.getByText('Long description')).toHaveClass('truncate');
     });
 
-    it('wraps title and description when truncate is false', () => {
-      renderText({ truncate: false });
+    it('clamps title and description to the given number of lines', () => {
+      renderText({ numberOfLines: 3 });
 
       for (const text of ['Long title', 'Long description']) {
+        expect(screen.getByText(text)).toHaveClass(
+          'wrap-anywhere',
+          'line-clamp-3',
+        );
         expect(screen.getByText(text)).not.toHaveClass('truncate');
+      }
+    });
+
+    it('removes the limit when numberOfLines is 0', () => {
+      renderText({ numberOfLines: 0 });
+
+      for (const text of ['Long title', 'Long description']) {
         expect(screen.getByText(text)).toHaveClass('wrap-anywhere');
+        expect(screen.getByText(text)).not.toHaveClass('truncate');
+        expect(screen.getByText(text).className).not.toContain('line-clamp');
       }
     });
   });

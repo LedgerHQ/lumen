@@ -58,11 +58,12 @@ export type TileTitleProps = {
    */
   children: ReactNode;
   /**
-   * Whether the text is clamped to a single line with an ellipsis.
-   * When `false`, the text wraps and the tile grows taller. Only applies to text children.
-   * @default true
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` or an explicit `undefined` means no limit: the text wraps fully.
+   * Only applies to text children.
+   * @default 1
    */
-  truncate?: boolean;
+  numberOfLines?: number;
 } & StyledTextProps;
 
 export type TileDescriptionProps = {
@@ -71,11 +72,12 @@ export type TileDescriptionProps = {
    */
   children: ReactNode;
   /**
-   * Whether the text is clamped to a single line with an ellipsis.
-   * When `false`, the text wraps and the tile grows taller. Only applies to text children.
-   * @default true
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` or an explicit `undefined` means no limit: the text wraps fully.
+   * Only applies to text children.
+   * @default 1
    */
-  truncate?: boolean;
+  numberOfLines?: number;
 } & StyledTextProps;
 
 export type TileTrailingContentProps = {

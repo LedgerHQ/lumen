@@ -2,4 +2,4 @@
 '@ledgerhq/lumen-ui-rnative': patch
 ---
 
-feat(Card): add truncate prop to CardContentTitle and CardContentDescription
+feat(Card): default numberOfLines to 1 on CardContentTitle and CardContentDescription

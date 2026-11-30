@@ -24,8 +24,8 @@ Card is a flexible container component that uses a composite pattern for display
 - **CardHeader**: Horizontal layout for the header row. Becomes the click target when `type="expandable"`.
 - **CardLeading**: Left section containing visual element and content. Reusable in both header and footer.
 - **CardContent**: Column wrapper for title + description.
-- **CardContentTitle**: Primary text label. Truncated by default, see `truncate`.
-- **CardContentDescription**: Secondary muted text. Truncated by default, see `truncate`.
+- **CardContentTitle**: Primary text label. Truncated by default, see `numberOfLines`.
+- **CardContentDescription**: Secondary muted text. Truncated by default, see `numberOfLines`.
 - **CardTrailing**: Right section for trailing content (Button, Tag, right-aligned values, etc.).
 - **CardFooter**: Footer container. `appearance="plain"` (default) uses a muted background; `appearance="no-background"` blends with the card surface. Collapses with a 300ms transition when `expanded === false`.
 
@@ -69,11 +69,15 @@ Cards stack their content horizontally by default. To build a vertical card, wit
 
 <Canvas of={CardStories.WithVerticalLayout} />
 
-## Truncation
+## Number of lines
 
-`CardContentTitle` and `CardContentDescription` clamp to a single line with an ellipsis by default. Set `truncate={false}` to let the text wrap instead.
+`CardContentTitle` and `CardContentDescription` take a `numberOfLines` prop:
 
-<Canvas of={CardStories.TruncationShowcase} />
+- `1` (default): one line, cut with an ellipsis.
+- `2` to `9`: up to that many lines, then cut with an ellipsis.
+- `0`: no limit, the text wraps fully.
+
+<Canvas of={CardStories.NumberOfLinesShowcase} />
 
 ## Compositions
 
