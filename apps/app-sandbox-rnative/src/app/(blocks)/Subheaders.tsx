@@ -33,9 +33,7 @@ export default function Subheaders() {
         <SubheaderRow>
           <SubheaderTitle>With Info Tooltip</SubheaderTitle>
           <Tooltip>
-            <TooltipTrigger asChild>
-              <SubheaderInfo />
-            </TooltipTrigger>
+            <TooltipTrigger render={<SubheaderInfo />} />
             <TooltipContent
               title='Information'
               content={
@@ -56,9 +54,7 @@ export default function Subheaders() {
             format={(n: number) => (n > 99 ? '(99+)' : `(${n})`)}
           />
           <Tooltip>
-            <TooltipTrigger asChild>
-              <SubheaderInfo />
-            </TooltipTrigger>
+            <TooltipTrigger render={<SubheaderInfo />} />
             <TooltipContent
               title='Help'
               content={
