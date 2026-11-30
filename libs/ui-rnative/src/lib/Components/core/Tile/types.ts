@@ -4,8 +4,13 @@ import type {
   StyledTextProps,
   StyledViewProps,
 } from '../../../../styles';
+import type { WithRenderProp } from '../../../utils/useRender';
 
 export type TileContextValue = {
+  disabled: boolean;
+};
+
+export type TileRenderState = {
   disabled: boolean;
 };
 
@@ -42,7 +47,8 @@ export type TileProps = {
    * The children to display inside the tile.
    */
   children: ReactNode;
-} & Omit<StyledPressableProps, 'onPress' | 'onLongPress' | 'disabled'>;
+} & WithRenderProp<TileRenderState, StyledPressableProps> &
+  Omit<StyledPressableProps, 'onPress' | 'onLongPress' | 'disabled'>;
 
 export type TileContentProps = {
   /**

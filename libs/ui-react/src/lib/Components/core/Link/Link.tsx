@@ -1,8 +1,8 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
-import { Slot } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
 import { useCommonTranslation } from '../../../../translations';
+import { useRender } from '../../../../utils/useRender';
 import { ExternalLink } from '../../symbols';
 import type { IconSize } from '../../symbols/Icon';
 import type { LinkProps } from './types';
@@ -69,15 +69,10 @@ const linkVariants = cva(
  *   Inherit Styles
  * </Link>
  *
- * // Link as a router link (asChild pattern)
+ * // Rendered as a router link, keeping the icon and external-link handling
  * import { Link as RouterLink } from 'react-router-dom';
  *
- * <Link asChild>
- *   <RouterLink to="/dashboard">Dashboard</RouterLink>
- * </Link>
- *
- * // Note: When using asChild, the child element is responsible for its own content.
- * // Icons and other Link props like 'icon' are ignored when asChild is true - handle these in the child if needed.
+ * <Link render={<RouterLink to="/dashboard" />}>Dashboard</Link>
  */
 export const Link = ({
   ref,
@@ -88,7 +83,7 @@ export const Link = ({
   underline = true,
   icon,
   isExternal = false,
-  asChild = false,
+  render,
   disabled: disabledProp,
   ...props
 }: LinkProps) => {
@@ -105,12 +100,12 @@ export const Link = ({
   const calculatedIconSize = size ? iconSizeMap[size] : 20;
   const IconComponent = icon;
 
-  const Comp = asChild ? Slot : 'a';
-
-  return (
-    <Comp
-      ref={ref}
-      className={cn(
+  return useRender({
+    render,
+    defaultTagName: 'a',
+    ref,
+    props: {
+      className: cn(
         linkVariants({
           appearance,
           size,
@@ -118,15 +113,12 @@ export const Link = ({
           disabled,
         }),
         className,
-      )}
-      aria-disabled={disabled || undefined}
-      target={isExternal && !asChild ? '_blank' : undefined}
-      rel={isExternal && !asChild ? 'noopener noreferrer' : undefined}
-      {...props}
-    >
-      {asChild ? (
-        children
-      ) : (
+      ),
+      'aria-disabled': disabled || undefined,
+      target: isExternal ? '_blank' : undefined,
+      rel: isExternal ? 'noopener noreferrer' : undefined,
+      ...props,
+      children: (
         <>
           {IconComponent && <IconComponent size={calculatedIconSize} />}
           <span className='min-w-0 truncate'>{children}</span>
@@ -139,7 +131,7 @@ export const Link = ({
             </>
           )}
         </>
-      )}
-    </Comp>
-  );
+      ),
+    },
+  });
 };

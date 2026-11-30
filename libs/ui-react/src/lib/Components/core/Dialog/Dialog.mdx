@@ -64,8 +64,7 @@ The dialog supports two height modes via the `height` prop on `Dialog`:
 Use `DialogFooter` for dialogs with scrollable content and fixed actions:
 
 - **DialogFooter**: Fixed at the bottom for action buttons
-- Best used with `height="fixed"` to ensure consistent layout. 
-
+- Best used with `height="fixed"` to ensure consistent layout.
 
 <Canvas of={DialogStories.WithFooter} />
 
@@ -108,7 +107,6 @@ When displaying lists (`ListItem`, `Tile`) inside a dialog, use **negative margi
 
 <Canvas of={DialogStories.WithListsContent} />
 
-
 ### With Sticky Body Content
 
 Use `DialogBodyStickyContent` inside `DialogBody` when controls such as a search input should remain pinned to the top of the scroll area:
@@ -136,7 +134,6 @@ Built-in accessibility features from Radix UI:
 - **Keyboard navigation**: Press `ESC` to close the dialog
 - **Focus management**: Focus returns to the trigger element on close
 - **Screen reader support**: Uses `DialogTitle` and `DialogDescription` for proper announcements
-
 
 </Tab>
 <Tab label="Implementation">
@@ -166,19 +163,15 @@ import { Button } from '@ledgerhq/lumen-ui-react'; // Example trigger
 function MyComponent() {
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button>Open Dialog</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button>Open Dialog</Button>} />
       <DialogContent>
         <DialogHeader density='compact' title='Dialog Title' />
         <DialogBody>Content here</DialogBody>
         <DialogFooter>
-          <DialogClose asChild>
-            <Button appearance='no-background'>Cancel</Button>
-          </DialogClose>
-          <DialogClose asChild>
-            <Button appearance='base'>Done</Button>
-          </DialogClose>
+          <DialogClose
+            render={<Button appearance='no-background'>Cancel</Button>}
+          />
+          <DialogClose render={<Button appearance='base'>Done</Button>} />
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -230,9 +223,7 @@ Use `DialogBody` and `DialogFooter` for scrollable content with fixed actions:
 
 ```tsx
 <Dialog height='fixed'>
-  <DialogTrigger asChild>
-    <Button>Open</Button>
-  </DialogTrigger>
+  <DialogTrigger render={<Button>Open</Button>} />
   <DialogContent>
     <DialogHeader title='Title' />
     <DialogBody>
@@ -240,11 +231,7 @@ Use `DialogBody` and `DialogFooter` for scrollable content with fixed actions:
       <div className='space-y-16'>{items.map((item) => /* ... */)}</div>
     </DialogBody>
     <DialogFooter>
-      <DialogClose asChild>
-        <Button appearance='base' size='lg' isFull>
-          Confirm
-        </Button>
-      </DialogClose>
+      <DialogClose render={<Button appearance='base' size='lg' isFull>Confirm</Button>} />
     </DialogFooter>
   </DialogContent>
 </Dialog>
@@ -279,7 +266,7 @@ import {
       </div>
     </DialogBody>
   </DialogContent>
-</Dialog>
+</Dialog>;
 ```
 
 ### DialogClose
@@ -290,9 +277,7 @@ Use `DialogClose` to wrap any element that should dismiss the dialog when clicke
 import { DialogClose, Button } from '@ledgerhq/lumen-ui-react';
 
 <DialogFooter>
-  <DialogClose asChild>
-    <Button appearance='no-background'>Cancel</Button>
-  </DialogClose>
+  <DialogClose render={<Button appearance='no-background'>Cancel</Button>} />
   <Button appearance='base'>Confirm</Button>
 </DialogFooter>;
 ```
@@ -319,9 +304,7 @@ function MyControlledDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button>Open Dialog</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button>Open Dialog</Button>} />
       <DialogContent>
         <DialogHeader
           density='compact'
@@ -342,7 +325,6 @@ function MyControlledDialog() {
   );
 }
 ```
-
 
 </Tab>
 </CustomTabs>

@@ -3,6 +3,7 @@ import type {
   MouseEventHandler,
   ReactNode,
 } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 
 export type CardType = 'interactive' | 'expandable' | 'info';
 
@@ -49,7 +50,8 @@ export type CardProps = {
    * Additional CSS classes for layout adjustments.
    */
   className?: string;
-} & ComponentPropsWithRef<'div'>;
+} & WithRenderProp &
+  ComponentPropsWithRef<'div'>;
 
 export type CardHeaderProps = {
   /**

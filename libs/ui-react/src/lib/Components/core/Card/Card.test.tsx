@@ -290,4 +290,26 @@ describe('Card', () => {
       expect(ref.current).toBeInstanceOf(HTMLDivElement);
     });
   });
+
+  describe('Render Prop', () => {
+    it('should render the whole card as the given element', () => {
+      const handleClick = vi.fn();
+      render(
+        <Card render={<a href='/assets/btc' />} onClick={handleClick}>
+          <CardHeader>
+            <CardLeading>
+              <CardContent>
+                <CardContentTitle>Bitcoin</CardContentTitle>
+              </CardContent>
+            </CardLeading>
+          </CardHeader>
+        </Card>,
+      );
+      const link = screen.getByRole('link', { name: 'Bitcoin' });
+      expect(link).toHaveAttribute('href', '/assets/btc');
+      expect(link).not.toHaveAttribute('role');
+      fireEvent.click(link);
+      expect(handleClick).toHaveBeenCalledTimes(1);
+    });
+  });
 });

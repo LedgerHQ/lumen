@@ -65,9 +65,7 @@ export const Base: Story = {
   },
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger asChild>
-        <Button appearance='base'>Open Dialog</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button appearance='base'>Open Dialog</Button>} />
       <DialogContent>
         <DialogHeader
           density='compact'
@@ -91,12 +89,10 @@ export const Base: Story = {
           </div>
         </DialogBody>
         <DialogFooter>
-          <DialogClose asChild>
-            <Button appearance='no-background'>Cancel</Button>
-          </DialogClose>
-          <DialogClose asChild>
-            <Button appearance='base'>Done</Button>
-          </DialogClose>
+          <DialogClose
+            render={<Button appearance='no-background'>Cancel</Button>}
+          />
+          <DialogClose render={<Button appearance='base'>Done</Button>} />
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -109,9 +105,9 @@ export const Controlled: Story = {
 
     return (
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger asChild>
-          <Button appearance='base'>Open Controlled Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger
+          render={<Button appearance='base'>Open Controlled Dialog</Button>}
+        />
         <DialogContent>
           <DialogHeader
             density='compact'
@@ -154,9 +150,9 @@ export const HeightLayouts: Story = {
     return (
       <div className='flex gap-16'>
         <Dialog height='fit'>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Fit (default)</Button>
-          </DialogTrigger>
+          <DialogTrigger
+            render={<Button appearance='base'>Fit (default)</Button>}
+          />
           <DialogContent>
             <DialogHeader
               density='compact'
@@ -173,9 +169,7 @@ export const HeightLayouts: Story = {
         </Dialog>
 
         <Dialog height='fixed'>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Fixed</Button>
-          </DialogTrigger>
+          <DialogTrigger render={<Button appearance='base'>Fixed</Button>} />
           <DialogContent>
             <DialogHeader
               density='compact'
@@ -192,9 +186,9 @@ export const HeightLayouts: Story = {
         </Dialog>
 
         <Dialog height='fixed'>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Scrollable</Button>
-          </DialogTrigger>
+          <DialogTrigger
+            render={<Button appearance='base'>Scrollable</Button>}
+          />
           <DialogContent>
             <DialogHeader
               density='compact'
@@ -229,9 +223,9 @@ export const WithFooter: Story = {
     return (
       <div className='flex flex-wrap gap-16'>
         <Dialog height='fixed'>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Open with Footer</Button>
-          </DialogTrigger>
+          <DialogTrigger
+            render={<Button appearance='base'>Open with Footer</Button>}
+          />
           <DialogContent>
             <DialogHeader
               density='compact'
@@ -240,18 +234,24 @@ export const WithFooter: Story = {
             />
             <DialogBody />
             <DialogFooter>
-              <DialogClose asChild>
-                <Button appearance='base' isFull>
-                  Confirm
-                </Button>
-              </DialogClose>
+              <DialogClose
+                render={
+                  <Button appearance='base' isFull>
+                    Confirm
+                  </Button>
+                }
+              />
             </DialogFooter>
           </DialogContent>
         </Dialog>
         <Dialog height='fixed'>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Open with Multiple Buttons footer</Button>
-          </DialogTrigger>
+          <DialogTrigger
+            render={
+              <Button appearance='base'>
+                Open with Multiple Buttons footer
+              </Button>
+            }
+          />
           <DialogContent>
             <DialogHeader
               density='compact'
@@ -260,12 +260,12 @@ export const WithFooter: Story = {
             />
             <DialogBody />
             <DialogFooter>
-              <DialogClose asChild>
-                <Button appearance='no-background'>Cancel</Button>
-              </DialogClose>
-              <DialogClose asChild>
-                <Button appearance='base'>Confirm</Button>
-              </DialogClose>
+              <DialogClose
+                render={<Button appearance='no-background'>Cancel</Button>}
+              />
+              <DialogClose
+                render={<Button appearance='base'>Confirm</Button>}
+              />
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -280,9 +280,7 @@ export const HeaderVariants: Story = {
     return (
       <div className='flex flex-wrap gap-16'>
         <Dialog>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Compact</Button>
-          </DialogTrigger>
+          <DialogTrigger render={<Button appearance='base'>Compact</Button>} />
           <DialogContent>
             <DialogHeader
               density='compact'
@@ -311,9 +309,7 @@ export const HeaderVariants: Story = {
         </Dialog>
 
         <Dialog>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Expanded</Button>
-          </DialogTrigger>
+          <DialogTrigger render={<Button appearance='base'>Expanded</Button>} />
           <DialogContent>
             <DialogHeader
               density='expanded'
@@ -342,9 +338,9 @@ export const HeaderVariants: Story = {
         </Dialog>
 
         <Dialog>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Compact with Back</Button>
-          </DialogTrigger>
+          <DialogTrigger
+            render={<Button appearance='base'>Compact with Back</Button>}
+          />
           <DialogContent>
             <DialogHeader
               density='compact'
@@ -374,9 +370,9 @@ export const HeaderVariants: Story = {
         </Dialog>
 
         <Dialog>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Expanded with Back</Button>
-          </DialogTrigger>
+          <DialogTrigger
+            render={<Button appearance='base'>Expanded with Back</Button>}
+          />
           <DialogContent>
             <DialogHeader
               density='expanded'
@@ -423,9 +419,9 @@ export const WithMultiSteps: Story = {
 
     return (
       <Dialog height='fixed' open={open} onOpenChange={handleOpenChange}>
-        <DialogTrigger asChild>
-          <Button appearance='base'>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger
+          render={<Button appearance='base'>Open Dialog</Button>}
+        />
         <DialogContent>
           <DialogHeader
             density='expanded'
@@ -479,9 +475,9 @@ export const WithAnimatedHeight: Story = {
 
     return (
       <Dialog animated open={open} onOpenChange={handleOpenChange}>
-        <DialogTrigger asChild>
-          <Button appearance='base'>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger
+          render={<Button appearance='base'>Open Dialog</Button>}
+        />
         <DialogContent>
           <DialogHeader
             className='py-8'
@@ -520,9 +516,9 @@ export const WithListsContent: Story = {
   render: () => {
     return (
       <Dialog height='fixed'>
-        <DialogTrigger asChild>
-          <Button appearance='base'>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger
+          render={<Button appearance='base'>Open Dialog</Button>}
+        />
         <DialogContent>
           <DialogHeader
             density='expanded'
@@ -574,9 +570,7 @@ export const WithListsContent: Story = {
 export const WithStickyBodyContent: Story = {
   render: () => (
     <Dialog height='fixed'>
-      <DialogTrigger asChild>
-        <Button appearance='base'>Open Dialog</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button appearance='base'>Open Dialog</Button>} />
       <DialogContent>
         <DialogHeader
           density='expanded'
@@ -609,9 +603,7 @@ export const WithStickyBodyContent: Story = {
 export const WithScrollbar: Story = {
   render: () => (
     <Dialog height='fixed'>
-      <DialogTrigger asChild>
-        <Button appearance='base'>Open Dialog</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button appearance='base'>Open Dialog</Button>} />
       <DialogContent>
         <DialogHeader
           density='compact'
@@ -643,9 +635,7 @@ export const InfoStateVariants: Story = {
     return (
       <div className='flex gap-16'>
         <Dialog>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Error</Button>
-          </DialogTrigger>
+          <DialogTrigger render={<Button appearance='base'>Error</Button>} />
           <DialogContent>
             <DialogHeader density='compact' className='relative' />
             <DialogBody>
@@ -659,24 +649,26 @@ export const InfoStateVariants: Story = {
               </div>
             </DialogBody>
             <DialogFooter className='gap-8'>
-              <DialogClose asChild>
-                <Button appearance='base' size='lg' isFull>
-                  Label
-                </Button>
-              </DialogClose>
-              <DialogClose asChild>
-                <Button appearance='no-background' size='lg' isFull>
-                  Label
-                </Button>
-              </DialogClose>
+              <DialogClose
+                render={
+                  <Button appearance='base' size='lg' isFull>
+                    Label
+                  </Button>
+                }
+              />
+              <DialogClose
+                render={
+                  <Button appearance='no-background' size='lg' isFull>
+                    Label
+                  </Button>
+                }
+              />
             </DialogFooter>
           </DialogContent>
         </Dialog>
 
         <Dialog>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Success</Button>
-          </DialogTrigger>
+          <DialogTrigger render={<Button appearance='base'>Success</Button>} />
           <DialogContent>
             <DialogHeader density='compact' className='relative' />
             <DialogBody>
@@ -694,24 +686,26 @@ export const InfoStateVariants: Story = {
               </div>
             </DialogBody>
             <DialogFooter className='gap-8'>
-              <DialogClose asChild>
-                <Button appearance='base' size='lg' isFull>
-                  Label
-                </Button>
-              </DialogClose>
-              <DialogClose asChild>
-                <Button appearance='no-background' size='lg' isFull>
-                  Label
-                </Button>
-              </DialogClose>
+              <DialogClose
+                render={
+                  <Button appearance='base' size='lg' isFull>
+                    Label
+                  </Button>
+                }
+              />
+              <DialogClose
+                render={
+                  <Button appearance='no-background' size='lg' isFull>
+                    Label
+                  </Button>
+                }
+              />
             </DialogFooter>
           </DialogContent>
         </Dialog>
 
         <Dialog>
-          <DialogTrigger asChild>
-            <Button appearance='base'>Muted</Button>
-          </DialogTrigger>
+          <DialogTrigger render={<Button appearance='base'>Muted</Button>} />
           <DialogContent>
             <DialogHeader density='compact' className='relative' />
             <DialogBody>
@@ -725,16 +719,20 @@ export const InfoStateVariants: Story = {
               </div>
             </DialogBody>
             <DialogFooter className='gap-8'>
-              <DialogClose asChild>
-                <Button appearance='base' size='lg' isFull>
-                  Confirm
-                </Button>
-              </DialogClose>
-              <DialogClose asChild>
-                <Button appearance='no-background' size='lg' isFull>
-                  Cancel
-                </Button>
-              </DialogClose>
+              <DialogClose
+                render={
+                  <Button appearance='base' size='lg' isFull>
+                    Confirm
+                  </Button>
+                }
+              />
+              <DialogClose
+                render={
+                  <Button appearance='no-background' size='lg' isFull>
+                    Cancel
+                  </Button>
+                }
+              />
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -747,9 +745,7 @@ export const WithDefaultOpen: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
     <Dialog defaultOpen>
-      <DialogTrigger asChild>
-        <Button appearance='base'>Open Dialog</Button>
-      </DialogTrigger>
+      <DialogTrigger render={<Button appearance='base'>Open Dialog</Button>} />
       <DialogContent>
         <DialogHeader
           density='compact'
@@ -762,12 +758,10 @@ export const WithDefaultOpen: Story = {
           </p>
         </DialogBody>
         <DialogFooter>
-          <DialogClose asChild>
-            <Button appearance='no-background'>Cancel</Button>
-          </DialogClose>
-          <DialogClose asChild>
-            <Button appearance='base'>Done</Button>
-          </DialogClose>
+          <DialogClose
+            render={<Button appearance='no-background'>Cancel</Button>}
+          />
+          <DialogClose render={<Button appearance='base'>Done</Button>} />
         </DialogFooter>
       </DialogContent>
     </Dialog>

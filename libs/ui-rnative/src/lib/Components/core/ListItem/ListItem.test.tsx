@@ -1,7 +1,7 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { render, fireEvent, screen } from '@testing-library/react-native';
-import { Text as RNText } from 'react-native';
+import { Pressable, Text as RNText } from 'react-native';
 
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import {
@@ -225,6 +225,40 @@ describe('ListItem', () => {
       expect(screen.getByText('Bitcoin')).toBeTruthy();
       expect(screen.getByText('Tag')).toBeTruthy();
       expect(screen.getByText('BTC')).toBeTruthy();
+    });
+  });
+
+  describe('Render prop', () => {
+    it('should render the given element, keep the children and merge onPress', () => {
+      const onPress = jest.fn();
+      const onElementPress = jest.fn();
+      render(
+        <TestWrapper>
+          <ListItem
+            onPress={onPress}
+            render={<Pressable testID='custom-root' onPress={onElementPress} />}
+          >
+            <ListItemLeading>
+              <ListItemContent>
+                <ListItemTitle>Title</ListItemTitle>
+              </ListItemContent>
+            </ListItemLeading>
+          </ListItem>
+        </TestWrapper>,
+      );
+
+      expect(screen.getByText('Title')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('custom-root'));
+      expect(onElementPress).toHaveBeenCalledTimes(1);
+      expect(onPress).toHaveBeenCalledTimes(1);
+    });
+
+    it('should be interactive when only render is given', () => {
+      renderListItem({ render: <Pressable testID='custom-root' /> });
+
+      expect(screen.getByTestId('custom-root').props.accessibilityRole).toBe(
+        'button',
+      );
     });
   });
 });

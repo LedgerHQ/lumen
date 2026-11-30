@@ -3,6 +3,7 @@ import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
+import { useRender } from '../../../../utils/useRender';
 import { DialogHeader } from './DialogHeader/DialogHeader';
 import type {
   DialogBodyProps,
@@ -53,9 +54,7 @@ const dialogContentVariants = cva(
  * function MyComponent() {
  *   return (
  *     <Dialog>
- *       <DialogTrigger asChild>
- *         <Button>Open Dialog</Button>
- *       </DialogTrigger>
+ *       <DialogTrigger render={<Button>Open Dialog</Button>} />
  *       <DialogContent>
  *         <DialogHeader
  *           density='compact'
@@ -85,23 +84,31 @@ export function Dialog({
 }
 
 /**
- * The element that triggers the dialog to appear when interacted with.
+ * The element that opens the dialog when clicked.
  *
- * This component wraps any interactive element (button, link, icon, etc.) and makes it
- * the trigger for the dialog. When users click on this element, the
- * associated dialog content will be displayed.
+ * Renders a `button` by default. Use `render` to make another element the
+ * trigger, such as a Lumen `Button`; its props and behavior are merged.
  *
  * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
  *
  * @example
  * import { DialogTrigger, Button } from '@ledgerhq/lumen-ui-react';
  *
- * <DialogTrigger asChild>
- *   <Button>Click me for a dialog</Button>
- * </DialogTrigger>
+ * <DialogTrigger render={<Button>Click me for a dialog</Button>} />
  */
-export function DialogTrigger({ ...props }: DialogTriggerProps) {
-  return <DialogPrimitive.Trigger data-slot='dialog-trigger' {...props} />;
+export function DialogTrigger({ ref, render, ...props }: DialogTriggerProps) {
+  const trigger = useRender({
+    render,
+    defaultTagName: 'button',
+    ref,
+    props: { ...(render ? {} : { type: 'button' as const }), ...props },
+  });
+
+  return (
+    <DialogPrimitive.Trigger data-slot='dialog-trigger' asChild>
+      {trigger}
+    </DialogPrimitive.Trigger>
+  );
 }
 
 export { DialogClose } from './DialogClose/DialogClose';

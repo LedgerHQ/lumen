@@ -97,8 +97,7 @@ Set `active` on `TableRow` to highlight the row the user is currently working wi
 
 Sorting controls can be defined using `TableSortButton` that will be shown on hover.  
 Make sure to match the `TableSortButton` alignment with the cell one.  
-Additional content can be defined using the `trailingContent` prop of the `TableHeaderCell`.  
-
+Additional content can be defined using the `trailingContent` prop of the `TableHeaderCell`.
 
 <Canvas of={TableStories.WithCustomHeader} />
 
@@ -106,7 +105,7 @@ Additional content can be defined using the `trailingContent` prop of the `Table
 
 Pass `onScrollBottom` to `TableRoot` to fire a callback when the user scrolls near the bottom.  
 Pass `loading=true` as a `TableRoot` property while fetching to prevent duplicate calls.  
-`onScrollBottom` fires within `128` pixels (about two rows) of the bottom. Set `scrollBottomThreshold` to load earlier, e.g. `scrollBottomThreshold={800}`.  
+`onScrollBottom` fires within `128` pixels (about two rows) of the bottom. Set `scrollBottomThreshold` to load earlier, e.g. `scrollBottomThreshold={800}`.
 
 Place `TableLoadingRow` inside `TableRoot`, it only renders when `loading` is true.  
 A fixed height on `TableRoot` (e.g. `className="h-480"`) is required to enable scrolling.
@@ -136,7 +135,7 @@ Be sure to define the `colSpan` property to match the total number of columns in
 ### Action Bar
 
 The `TableActionBar` sits above the table and splits into `TableActionBarLeading` and `TableActionBarTrailing`.  
-It is rendered outside `TableRoot` so it doesn't scroll with the table content.  
+It is rendered outside `TableRoot` so it doesn't scroll with the table content.
 
 <Canvas of={TableStories.WithNetworkIconsAndActionBar} />
 
@@ -154,7 +153,6 @@ For more complex compositions, use `TableCellContentRow` to lay out a
 description alongside custom trailing content (e.g. a `Tag`).
 
 <Canvas of={TableStories.WithComplexCellContent} />
-
 
 ## Accessibility
 
@@ -282,10 +280,7 @@ function SortableTable() {
 
   return (
     <TableHeaderCell>
-      <TableSortButton
-        sortDirection={sortDir}
-        onToggleSort={setSortDir}
-      >
+      <TableSortButton sortDirection={sortDir} onToggleSort={setSortDir}>
         Name
       </TableSortButton>
     </TableHeaderCell>
@@ -298,21 +293,20 @@ function SortableTable() {
 Combine a truncatable `<span>` and `TableInfoIcon` inside a `TableHeaderCell`:
 
 ```tsx
+import { TableHeaderCell, TableInfoIcon } from '@ledgerhq/lumen-ui-react';
 import {
-  TableHeaderCell,
-  TableInfoIcon,
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
 } from '@ledgerhq/lumen-ui-react';
-import { Tooltip, TooltipTrigger, TooltipContent } from '@ledgerhq/lumen-ui-react';
 
 <TableHeaderCell align='right'>
   <span className='truncate'>Market cap</span>
   <Tooltip>
-    <TooltipTrigger asChild>
-      <TableInfoIcon />
-    </TooltipTrigger>
+    <TooltipTrigger render={<TableInfoIcon />} />
     <TooltipContent>Total market capitalization</TooltipContent>
   </Tooltip>
-</TableHeaderCell>
+</TableHeaderCell>;
 ```
 
 ### Infinite Scroll
@@ -320,14 +314,8 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '@ledgerhq/lumen-ui-reac
 Use `onScrollBottom` and `loading` on `TableRoot`, with `TableLoadingRow` at the bottom:
 
 ```tsx
-<TableRoot
-  className='h-480'
-  loading={loading}
-  onScrollBottom={loadMore}
->
-  <Table>
-    {/* ... */}
-  </Table>
+<TableRoot className='h-480' loading={loading} onScrollBottom={loadMore}>
+  <Table>{/* ... */}</Table>
   <TableLoadingRow />
 </TableRoot>
 ```
@@ -384,13 +372,26 @@ it lets the table grow past its container, up to the larger of `minWidth` and th
     <tbody className='bg-canvas'>
       <tr className='border-b border-muted'>
         <td className='text-accent p-12'>fixed (Lumen)</td>
-        <td className='p-12 text-muted'>Columns take their `TableCol` widths, the remaining space is split equally and cells truncate.</td>
-        <td className='p-12 text-muted'>The table is as wide as the larger of its container, `minWidth` and the sum of the column widths. Widths stay stable while rows load or get sorted.</td>
+        <td className='p-12 text-muted'>
+          Columns take their `TableCol` widths, the remaining space is split
+          equally and cells truncate.
+        </td>
+        <td className='p-12 text-muted'>
+          The table is as wide as the larger of its container, `minWidth` and
+          the sum of the column widths. Widths stay stable while rows load or
+          get sorted.
+        </td>
       </tr>
       <tr>
         <td className='text-accent p-12'>auto</td>
-        <td className='p-12 text-muted'>Truncated cells never wrap, so each column needs its full content width: the table overflows instead of shrinking.</td>
-        <td className='p-12 text-muted'>Columns grow to their content: no truncation, very wide columns for long values (addresses, hashes), and widths that change as rows load.</td>
+        <td className='p-12 text-muted'>
+          Truncated cells never wrap, so each column needs its full content
+          width: the table overflows instead of shrinking.
+        </td>
+        <td className='p-12 text-muted'>
+          Columns grow to their content: no truncation, very wide columns for
+          long values (addresses, hashes), and widths that change as rows load.
+        </td>
       </tr>
     </tbody>
   </table>
@@ -419,9 +420,11 @@ import {
     <SearchInput placeholder='Search...' />
   </TableActionBarLeading>
   <TableActionBarTrailing>
-    <Button appearance='base' size='md'>Export</Button>
+    <Button appearance='base' size='md'>
+      Export
+    </Button>
   </TableActionBarTrailing>
-</TableActionBar>
+</TableActionBar>;
 ```
 
 </Tab>

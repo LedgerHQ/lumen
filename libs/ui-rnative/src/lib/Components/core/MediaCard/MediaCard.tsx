@@ -1,11 +1,17 @@
 import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
+import type { StyledPressableProps } from '../../../../styles';
 import { useCommonTranslation } from '../../../../translations';
+import { useRender } from '../../../utils/useRender';
 import { LinearGradient, Pressable, Text } from '../../primitives';
 import { Close } from '../../symbols';
 import { InteractiveIcon } from '../InteractiveIcon';
-import type { MediaCardProps, MediaCardTitleProps } from './types';
+import type {
+  MediaCardProps,
+  MediaCardRenderState,
+  MediaCardTitleProps,
+} from './types';
 
 const CARD_HEIGHT = 164;
 
@@ -134,6 +140,7 @@ export const MediaCard = ({
   closeAccessibilityLabel,
   lx = {},
   style,
+  render,
   ...pressableProps
 }: MediaCardProps) => {
   const { t } = useCommonTranslation();
@@ -142,16 +149,17 @@ export const MediaCard = ({
 
   const styles = useStyles();
 
-  return (
-    <Pressable
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.root, style])}
-      accessibilityRole={onPress ? 'button' : undefined}
-      onPress={onPress}
-      {...pressableProps}
-    >
-      {({ pressed }) => (
+  return useRender<MediaCardRenderState, StyledPressableProps, View>({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    props: {
+      lx,
+      style: StyleSheet.flatten([styles.root, style]),
+      accessibilityRole: onPress ? 'button' : undefined,
+      onPress,
+      ...pressableProps,
+      children: ({ pressed }) => (
         <>
           {showImage && (
             <Image
@@ -194,7 +202,7 @@ export const MediaCard = ({
             />
           )}
         </>
-      )}
-    </Pressable>
-  );
+      ),
+    },
+  });
 };

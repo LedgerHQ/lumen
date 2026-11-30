@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
 import type { StyledPressableProps, StyledTextProps } from '../../../../styles';
+import type { WithRenderProp } from '../../../utils/useRender';
+
+export type MediaCardRenderState = Record<string, never>;
 
 /**
  * Props for the MediaCard root component
@@ -26,7 +29,8 @@ export type MediaCardProps = {
    * leading content such as tags or icons.
    */
   children: ReactNode;
-} & Omit<StyledPressableProps, 'children' | 'onPress'>;
+} & WithRenderProp<MediaCardRenderState, StyledPressableProps> &
+  Omit<StyledPressableProps, 'children' | 'onPress'>;
 
 /**
  * Props for the MediaCardTitle component

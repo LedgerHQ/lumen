@@ -2,6 +2,7 @@ import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import type { TextStyle, ViewStyle } from 'react-native';
+import { Pressable } from 'react-native';
 
 import { Settings } from '../../symbols';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
@@ -132,6 +133,27 @@ describe('TileButton Component', () => {
       const label = screen.getByText('Label');
       const style = label.props.style as TextStyle;
       expect(style.color).toBe(darkTheme.colors.text.disabled);
+    });
+  });
+
+  describe('Render prop', () => {
+    it('should render the given element, keep the children and merge onPress', () => {
+      const onPress = jest.fn();
+      const onElementPress = jest.fn();
+      renderWithProvider(
+        <TileButton
+          icon={Settings}
+          onPress={onPress}
+          render={<Pressable testID='custom-root' onPress={onElementPress} />}
+        >
+          Settings
+        </TileButton>,
+      );
+
+      expect(screen.getByText('Settings')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('custom-root'));
+      expect(onElementPress).toHaveBeenCalledTimes(1);
+      expect(onPress).toHaveBeenCalledTimes(1);
     });
   });
 });

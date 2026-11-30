@@ -1,5 +1,6 @@
 import type { Density } from '@ledgerhq/lumen-utils-shared';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 
 export type DialogHeight = 'fit' | 'fixed';
 
@@ -50,14 +51,11 @@ export type DialogTriggerProps = {
    */
   children?: ReactNode;
   /**
-   * Change the default rendered element for the one passed as a child, merging their props and behavior.
-   */
-  asChild?: boolean;
-  /**
    * Additional custom CSS classes to apply. Do not use this prop to modify the component's core appearance.
    */
   className?: string;
-};
+} & WithRenderProp &
+  Omit<ComponentPropsWithRef<'button'>, 'children'>;
 
 export type DialogOverlayProps = {
   /**
@@ -71,10 +69,6 @@ export type DialogContentProps = {
    * The content to display inside the dialog.
    */
   children?: ReactNode;
-  /**
-   * Change the default rendered element for the one passed as a child, merging their props and behavior.
-   */
-  asChild?: boolean;
   /**
    * Additional custom CSS classes to apply. Do not use this prop to modify the component's core appearance.
    */
@@ -184,11 +178,4 @@ export type DialogFooterProps = {
   className?: string;
 } & ComponentPropsWithRef<'div'>;
 
-export type DialogCloseProps = {
-  /**
-   * Change the default rendered element for the one passed as a child,
-   * merging their props and behavior.
-   * @default false
-   */
-  asChild?: boolean;
-} & ComponentPropsWithRef<'button'>;
+export type DialogCloseProps = WithRenderProp & ComponentPropsWithRef<'button'>;

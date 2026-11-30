@@ -77,23 +77,20 @@ Use the `onTooltipOpenChange` callback to react when the tooltip open state chan
 />
 ```
 
-## As Child
+## Render
 
-The `asChild` prop allows integration with routing by merging IconButton styles with child elements.
-This is useful when you want to use the IconButton as a child of a Link component.
+The `render` prop swaps the rendered `<button>` for another element, such as a router link, while keeping the icon, styles and tooltip.
 
-<Canvas of={IconButtonStories.AsChild} />
+<Canvas of={IconButtonStories.RenderProp} />
 
   </Tab>
   <Tab label="Implementation">
 
 ```bash
-npm install @ledgerhq/lumen-ui-react @radix-ui/react-slot
+npm install @ledgerhq/lumen-ui-react
 ```
 
 <SetupNote />
-
-The `@radix-ui/react-slot` dependency enables flexible composition patterns, allowing the IconButton to merge its props with child elements when needed.
 
 ## Basic Usage
 
@@ -126,9 +123,9 @@ While the component comes with predefined styles, you can extend them using Tail
 />
 ```
 
-### Using with Routers (asChild)
+### Using with Routers (render)
 
-The `asChild` prop allows integration with routing libraries by merging IconButton styles with child elements:
+Pass the router link as `render`. The IconButton keeps its icon, styles and tooltip, and merges its props onto the link:
 
 ```tsx
 import { IconButton } from '@ledgerhq/lumen-ui-react';
@@ -137,16 +134,15 @@ import { Settings } from '@ledgerhq/lumen-ui-react/symbols';
 
 function MyComponent() {
   return (
-    <IconButton asChild appearance='accent' aria-label='Go to settings'>
-      <Link to='/settings'>
-        <Settings />
-      </Link>
-    </IconButton>
+    <IconButton
+      render={<Link to='/settings' />}
+      icon={Settings}
+      appearance='accent'
+      aria-label='Go to settings'
+    />
   );
 }
 ```
-
-Note: When using asChild, the child element handles its own content. The icon prop is ignored - implement equivalent functionality in the child if needed.
 
   </Tab>
 </CustomTabs>

@@ -27,7 +27,7 @@ export const IconButton = ({
   if (tooltip) {
     return (
       <Tooltip onOpenChange={onTooltipOpenChange}>
-        <TooltipTrigger asChild>{button}</TooltipTrigger>
+        <TooltipTrigger render={button} />
         <TooltipContent side={tooltipPlacement}>
           {tooltipText || ariaLabel}
         </TooltipContent>

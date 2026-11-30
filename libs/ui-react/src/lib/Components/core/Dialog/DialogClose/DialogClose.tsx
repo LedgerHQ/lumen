@@ -1,22 +1,32 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
+import { useRender } from '../../../../../utils/useRender';
 import type { DialogCloseProps } from '../types';
 
 /**
- * A button that closes the dialog when interacted with.
+ * A button that closes the dialog when clicked.
  *
- * This component wraps any interactive element and makes it dismiss the dialog
- * when clicked. It is typically used inside the dialog content to provide
- * an explicit close action, such as a "Cancel" or "Done" button.
+ * Use it inside the dialog content for an explicit close action, such as a
+ * "Cancel" or "Done" button. Renders a `button` by default; use `render` to
+ * close from another element, such as a Lumen `Button`.
  *
  * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
  *
  * @example
  * import { DialogClose, Button } from '@ledgerhq/lumen-ui-react';
  *
- * <DialogClose asChild>
- *   <Button>Cancel</Button>
- * </DialogClose>
+ * <DialogClose render={<Button appearance='gray'>Cancel</Button>} />
  */
-export function DialogClose(props: DialogCloseProps) {
-  return <DialogPrimitive.Close data-slot='dialog-close' {...props} />;
+export function DialogClose({ ref, render, ...props }: DialogCloseProps) {
+  const close = useRender({
+    render,
+    defaultTagName: 'button',
+    ref,
+    props: { ...(render ? {} : { type: 'button' as const }), ...props },
+  });
+
+  return (
+    <DialogPrimitive.Close data-slot='dialog-close' asChild>
+      {close}
+    </DialogPrimitive.Close>
+  );
 }

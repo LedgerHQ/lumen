@@ -8,6 +8,7 @@ import type { ReactElement } from 'react';
 import { useCallback } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { useControllableState } from '../../../../utils/useControllableState';
+import { useRender } from '../../../../utils/useRender';
 import { ExpandRight, ExpandLeft } from '../../symbols';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip/Tooltip';
 import type {
@@ -188,6 +189,10 @@ export const SideBarTrailing = ({
  * </SideBar>
  *
  * @example
+ * // Rendered as a router link
+ * <SideBarItem value="home" icon={Home} activeIcon={HomeFill} label="Home" render={<RouterLink to="/" />} />
+ *
+ * @example
  * // With custom label content
  * <SideBarItem
  *   value="wallet"
@@ -207,6 +212,7 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
   disabled: disabledProp = false,
   className,
   onClick,
+  render,
   ...props
 }: SideBarItemProps<T>) => {
   const disabled = useDisabledContext({
@@ -238,26 +244,27 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
     </>
   );
 
-  const item = (
-    <button
-      ref={ref}
-      type='button'
-      disabled={disabled}
-      onClick={handleClick}
-      className={cn(
+  const item = useRender({
+    render,
+    defaultTagName: 'button',
+    ref,
+    props: {
+      ...(render ? {} : { type: 'button' as const }),
+      disabled,
+      onClick: handleClick,
+      className: cn(
         sideBarVariants.item({ active: isActive, disabled }),
         className,
-      )}
-      aria-current={isActive ? 'page' : undefined}
-      {...props}
-    >
-      {content}
-    </button>
-  );
+      ),
+      'aria-current': isActive ? 'page' : undefined,
+      ...props,
+      children: content,
+    },
+  });
 
   return (
     <Tooltip open={collapsed ? undefined : false}>
-      <TooltipTrigger asChild>{item}</TooltipTrigger>
+      <TooltipTrigger render={item} />
       <TooltipContent side='right' sideOffset={8}>
         {tooltipContent}
       </TooltipContent>
@@ -315,7 +322,7 @@ export const SideBarCollapseToggle = ({
 
   return (
     <Tooltip open={collapsed ? undefined : false}>
-      <TooltipTrigger asChild>{buttonContent}</TooltipTrigger>
+      <TooltipTrigger render={buttonContent} />
       <TooltipContent side='right' sideOffset={8}>
         {tooltipContent}
       </TooltipContent>

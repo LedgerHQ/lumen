@@ -144,6 +144,41 @@ The Button is built on React Native's `Pressable` and accepts all its props:
 </Button>
 ```
 
+### Router Links
+
+To navigate with Expo Router, keep the router `Link` as the parent and let it pass its press handler down with its own `asChild` (that is Expo Router's API, not a Lumen one):
+
+```tsx
+import { Link as ExpoLink } from 'expo-router';
+import { Button } from '@ledgerhq/lumen-ui-rnative';
+
+<ExpoLink href='/swap' asChild>
+  <Button appearance='accent'>Swap</Button>
+</ExpoLink>
+```
+
+### Custom Root Element
+
+The `render` prop replaces the `Pressable` the button renders, while the button keeps its content, styles and behavior. Pass an element to have the button's props merged onto it (both press handlers run, styles are combined, refs are merged), or a function `(props, state) => element` to spread them yourself. `state` holds `disabled` and `loading`. The element must accept `Pressable` props, including a function `children`.
+
+```tsx
+import { Pressable } from 'react-native';
+
+<Button render={<Pressable onLongPress={openMenu} />} onPress={submit}>
+  Submit
+</Button>
+
+<Button
+  render={(props, { disabled }) => (
+    <Pressable {...props} accessibilityHint={disabled ? 'Unavailable' : undefined} />
+  )}
+>
+  Submit
+</Button>
+```
+
+`IconButton` (and `NavBarBackButton`) accept the same `render` prop.
+
 ## Platform Considerations
 
 ### iOS Specific

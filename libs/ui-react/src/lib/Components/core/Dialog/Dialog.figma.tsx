@@ -49,9 +49,7 @@ figma.connect(
     },
     example: (props) => (
       <Dialog open={false} onOpenChange={() => {}}>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <DialogHeader
             density={props.dialogHeader.density}

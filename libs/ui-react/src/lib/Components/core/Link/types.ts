@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef, ComponentType, ReactNode } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
 
 export type LinkProps = {
@@ -28,12 +29,6 @@ export type LinkProps = {
    */
   isExternal?: boolean;
   /**
-   * If true, renders the child element directly with link styles instead of wrapping in an anchor element.
-   * Useful for creating router links or other semantic elements with link appearance.
-   * @default false
-   */
-  asChild?: boolean;
-  /**
    * Whether the link is disabled.
    * @default false
    */
@@ -42,4 +37,5 @@ export type LinkProps = {
    * The link's content, typically text.
    */
   children: ReactNode;
-} & ComponentPropsWithRef<'a'>;
+} & WithRenderProp &
+  ComponentPropsWithRef<'a'>;

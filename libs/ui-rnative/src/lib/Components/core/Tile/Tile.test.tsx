@@ -1,6 +1,7 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
-import { render, fireEvent } from '@testing-library/react-native';
+import { render, fireEvent, screen } from '@testing-library/react-native';
+import { Pressable } from 'react-native';
 
 import { Settings } from '../../symbols';
 import { Tag } from '../Tag';
@@ -222,6 +223,30 @@ describe('Tile Component', () => {
       expect(getByText('Test Title')).toBeTruthy();
       expect(getByText(description)).toBeTruthy();
       expect(getByText(tagText)).toBeTruthy();
+    });
+  });
+
+  describe('Render prop', () => {
+    it('should render the given element, keep the children and merge onPress', () => {
+      const onPress = jest.fn();
+      const onElementPress = jest.fn();
+      render(
+        <TestWrapper>
+          <Tile
+            onPress={onPress}
+            render={<Pressable testID='custom-root' onPress={onElementPress} />}
+          >
+            <TileContent>
+              <TileTitle>Title</TileTitle>
+            </TileContent>
+          </Tile>
+        </TestWrapper>,
+      );
+
+      expect(screen.getByText('Title')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('custom-root'));
+      expect(onElementPress).toHaveBeenCalledTimes(1);
+      expect(onPress).toHaveBeenCalledTimes(1);
     });
   });
 });

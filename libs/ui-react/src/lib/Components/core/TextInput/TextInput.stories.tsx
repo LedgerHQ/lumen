@@ -273,11 +273,13 @@ export const ReadOnly: Story = {
 const InfoTooltip = () => {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <button type='button' aria-label='Username requirements'>
-          <InformationFill size={20} className='text-muted' />
-        </button>
-      </TooltipTrigger>
+      <TooltipTrigger
+        render={
+          <button type='button' aria-label='Username requirements'>
+            <InformationFill size={20} className='text-muted' />
+          </button>
+        }
+      />
       <TooltipContent side='top'>
         Username must be unique and at least 3 characters long
       </TooltipContent>

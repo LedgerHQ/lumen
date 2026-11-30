@@ -1,7 +1,7 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
-import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
+import { useRender } from '../../../../utils/useRender';
 import { Spinner } from '../../core/Spinner';
 import type { IconSize } from '../../symbols/Icon';
 import type { BaseButtonProps } from './types';
@@ -87,11 +87,10 @@ export const BaseButton = ({
   size,
   isFull,
   disabled: disabledProp = false,
-  asChild = false,
+  render,
   icon: Icon,
   loading = false,
   children,
-  onClick,
   ...props
 }: BaseButtonProps) => {
   const disabled = useDisabledContext({
@@ -106,40 +105,40 @@ export const BaseButton = ({
   };
 
   const calculatedIconSize = size ? iconSizeMap[size] : 24;
-  const Comp = asChild ? Slot : 'button';
 
-  return (
-    <Comp
-      className={cn(
+  return useRender({
+    render,
+    defaultTagName: 'button',
+    ref,
+    props: {
+      className: cn(
         baseButtonVariants({ disabled, loading, appearance, size, isFull }),
         className,
-      )}
-      ref={ref}
-      data-disabled={disabled || undefined}
-      disabled={disabled}
-      onClick={onClick}
-      {...(asChild ? {} : { type: 'button' as const })}
-      {...props}
-    >
-      {loading && (
-        <Spinner
-          size={calculatedIconSize}
-          className={iconVariants({ appearance, disabled })}
-        />
-      )}
-      {!loading && Icon && (
-        <Icon
-          size={calculatedIconSize}
-          className={iconVariants({ appearance, disabled })}
-        />
-      )}
-
-      {children &&
-        (asChild ? (
-          <Slottable>{children}</Slottable>
-        ) : (
-          <span className='line-clamp-2 text-start'>{children}</span>
-        ))}
-    </Comp>
-  );
+      ),
+      'data-disabled': disabled || undefined,
+      disabled,
+      // A render element (e.g. an anchor) is not a native button.
+      ...(render ? {} : { type: 'button' as const }),
+      ...props,
+      children: (
+        <>
+          {loading && (
+            <Spinner
+              size={calculatedIconSize}
+              className={iconVariants({ appearance, disabled })}
+            />
+          )}
+          {!loading && Icon && (
+            <Icon
+              size={calculatedIconSize}
+              className={iconVariants({ appearance, disabled })}
+            />
+          )}
+          {children && (
+            <span className='line-clamp-2 text-start'>{children}</span>
+          )}
+        </>
+      ),
+    },
+  });
 };

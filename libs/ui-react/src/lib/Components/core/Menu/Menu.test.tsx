@@ -258,4 +258,23 @@ describe('Menu', () => {
       expect(onValueChange).toHaveBeenCalledWith('option2');
     });
   });
+
+  it('renders an item as the given element', async () => {
+    render(
+      <Menu>
+        <MenuTrigger render={<button type='button'>Open Menu</button>} />
+        <MenuContent>
+          <MenuItem render={<a href='/settings' />}>Settings</MenuItem>
+        </MenuContent>
+      </Menu>,
+    );
+
+    openMenu(screen.getByRole('button', { name: 'Open Menu' }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('menuitem', { name: 'Settings' }),
+      ).toHaveAttribute('href', '/settings');
+    });
+  });
 });

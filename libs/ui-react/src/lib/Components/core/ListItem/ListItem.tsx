@@ -8,6 +8,7 @@ import {
 } from '@ledgerhq/lumen-utils-shared';
 
 import { cva } from 'class-variance-authority';
+import { useRender } from '../../../../utils/useRender';
 
 import type {
   ListItemContentProps,
@@ -100,8 +101,11 @@ const listItemVariants = cva(
  *     <ChevronRight size={24} />
  *   </ListItemTrailing>
  * </ListItem>
+ *
+ * // Rendered as a router link
+ * <ListItem render={<RouterLink to="/accounts" />}>…</ListItem>
  */
-export const ListItem = ({ onClick, ref, ...props }: ListItemProps) => {
+export const ListItem = ({ onClick, ref, render, ...props }: ListItemProps) => {
   const {
     children,
     className,
@@ -116,26 +120,32 @@ export const ListItem = ({ onClick, ref, ...props }: ListItemProps) => {
     mergeWith: { disabled: disabledProp },
   });
 
+  const item = useRender({
+    render,
+    ref,
+    props: {
+      // A render element (e.g. a link) brings its own semantics, so the div
+      // button fallback only applies to the default element.
+      ...(render ? { onClick } : getButtonA11yProps({ onClick, disabled })),
+      'aria-selected': active || undefined,
+      className: cn(
+        listItemVariants({
+          density,
+          interactive: !!onClick || !!render,
+          active,
+          disabled,
+        }),
+        className,
+      ),
+      ...buttonProps,
+      children,
+    },
+  });
+
   return (
     <DisabledProvider value={{ disabled }}>
       <ListItemPriorityProvider value={{ priority }}>
-        <div
-          ref={ref}
-          {...getButtonA11yProps({ onClick, disabled })}
-          aria-selected={active || undefined}
-          className={cn(
-            listItemVariants({
-              density,
-              interactive: !!onClick,
-              active,
-              disabled,
-            }),
-            className,
-          )}
-          {...buttonProps}
-        >
-          {children}
-        </div>
+        {item}
       </ListItemPriorityProvider>
     </DisabledProvider>
   );

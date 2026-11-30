@@ -16,9 +16,7 @@ describe('Dialog', () => {
   it('renders trigger element', () => {
     render(
       <Dialog>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <p>Content</p>
         </DialogContent>
@@ -32,9 +30,7 @@ describe('Dialog', () => {
     const user = userEvent.setup();
     render(
       <Dialog>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <DialogBody>
             <p>Dialog Content</p>
@@ -53,9 +49,7 @@ describe('Dialog', () => {
 
     const { rerender } = render(
       <Dialog open={false} onOpenChange={onOpenChange}>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <p>Controlled Content</p>
         </DialogContent>
@@ -66,9 +60,7 @@ describe('Dialog', () => {
 
     rerender(
       <Dialog open={true} onOpenChange={onOpenChange}>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <p>Controlled Content</p>
         </DialogContent>
@@ -82,9 +74,7 @@ describe('Dialog', () => {
     const user = userEvent.setup();
     render(
       <Dialog>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <p>Fit Height Content</p>
         </DialogContent>
@@ -103,9 +93,7 @@ describe('Dialog', () => {
     const user = userEvent.setup();
     render(
       <Dialog height='fixed'>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <p>Fixed Height Content</p>
         </DialogContent>
@@ -161,9 +149,7 @@ describe('Dialog', () => {
       const user = userEvent.setup();
       render(
         <Dialog {...props}>
-          <DialogTrigger asChild>
-            <Button>Open Dialog</Button>
-          </DialogTrigger>
+          <DialogTrigger render={<Button>Open Dialog</Button>} />
           <DialogContent>
             <DialogBody>
               <p>Animated Content</p>
@@ -206,9 +192,7 @@ describe('Dialog', () => {
     const user = userEvent.setup();
     render(
       <Dialog height='fit'>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <DialogBody>
             <p>Body Content</p>
@@ -228,9 +212,7 @@ describe('Dialog', () => {
     const user = userEvent.setup();
     render(
       <Dialog height='fixed'>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <DialogBody>
             <p>Body Content</p>
@@ -250,17 +232,13 @@ describe('Dialog', () => {
     const user = userEvent.setup();
     render(
       <Dialog>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <DialogBody>
             <p>Content</p>
           </DialogBody>
           <DialogFooter>
-            <DialogClose asChild>
-              <Button>Done</Button>
-            </DialogClose>
+            <DialogClose render={<Button>Done</Button>} />
           </DialogFooter>
         </DialogContent>
       </Dialog>,
@@ -279,9 +257,7 @@ describe('Dialog', () => {
 
     render(
       <Dialog onOpenChange={onOpenChange}>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <p>Content</p>
         </DialogContent>
@@ -297,9 +273,7 @@ describe('Dialog', () => {
     const user = userEvent.setup();
     render(
       <Dialog>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <p>Content</p>
         </DialogContent>
@@ -317,9 +291,7 @@ describe('Dialog', () => {
     const user = userEvent.setup();
     render(
       <Dialog>
-        <DialogTrigger asChild>
-          <Button>Open Dialog</Button>
-        </DialogTrigger>
+        <DialogTrigger render={<Button>Open Dialog</Button>} />
         <DialogContent>
           <DialogHeader density='compact' title='Test Title' />
           <DialogBody>

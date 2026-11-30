@@ -1,6 +1,7 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import type { ComponentProps } from 'react';
+import { useRender } from '../../../../utils/useRender';
 import type {
   TooltipContentProps,
   TooltipProps,
@@ -71,9 +72,7 @@ export const TooltipProvider = ({
  * function MyComponent() {
  *   return (
  *     <Tooltip>
- *       <TooltipTrigger>
- *         <button>Hover me</button>
- *       </TooltipTrigger>
+ *       <TooltipTrigger>Hover me</TooltipTrigger>
  *       <TooltipContent>
  *         <p>This is a tooltip!</p>
  *       </TooltipContent>
@@ -92,26 +91,36 @@ export const Tooltip = ({ delayDuration = 200, ...props }: TooltipProps) => {
 /**
  * The element that triggers the tooltip to appear when interacted with.
  *
- * This component wraps any interactive element (button, link, icon, etc.) and makes it
- * the trigger for the tooltip. When users hover over or focus on this element, the
- * associated tooltip content will be displayed.
+ * Renders a `button` by default. Use `render` to make another element the
+ * trigger (a Lumen button, a link, an icon); its props and behavior are merged.
  *
  * @see {@link https://ldls.vercel.app/?path=/docs/react-tooltip--docs Storybook}
  *
  * @example
- * import { TooltipTrigger } from '@ledgerhq/lumen-ui-react';
+ * import { TooltipTrigger, Button } from '@ledgerhq/lumen-ui-react';
  *
- * <TooltipTrigger>
- *   <button>Hover me for a tooltip</button>
- * </TooltipTrigger>
+ * <TooltipTrigger>Hover me for a tooltip</TooltipTrigger>
  *
- * // Works with any interactive element
- * <TooltipTrigger>
- *   <InteractiveIcon icon={InfoIcon} size="sm" />
- * </TooltipTrigger>
+ * // Any interactive element can be the trigger
+ * <TooltipTrigger render={<Button appearance='gray'>Hover me</Button>} />
  */
-export const TooltipTrigger = ({ ...props }: TooltipTriggerProps) => {
-  return <TooltipPrimitive.Trigger data-slot='tooltip-trigger' {...props} />;
+export const TooltipTrigger = ({
+  ref,
+  render,
+  ...props
+}: TooltipTriggerProps) => {
+  const trigger = useRender({
+    render,
+    defaultTagName: 'button',
+    ref,
+    props: { ...(render ? {} : { type: 'button' as const }), ...props },
+  });
+
+  return (
+    <TooltipPrimitive.Trigger data-slot='tooltip-trigger' asChild>
+      {trigger}
+    </TooltipPrimitive.Trigger>
+  );
 };
 
 /**

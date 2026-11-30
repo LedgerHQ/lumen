@@ -197,7 +197,7 @@ export const TooltipTextVariations: Story = {
   ),
 };
 
-export const AsChild: Story = {
+export const RenderProp: Story = {
   render: () => {
     const CustomLink = ({
       ref,
@@ -212,28 +212,26 @@ export const AsChild: Story = {
     return (
       <div className='flex gap-8'>
         <IconButton
-          asChild
           aria-label='Go to home'
           icon={Home}
           appearance='accent'
           tooltip
-        >
-          <CustomLink to='/' />
-        </IconButton>
+          render={<CustomLink to='/' />}
+        />
 
         <IconButton
-          asChild
           aria-label='Go to Ledger Shop'
           icon={ExternalLink}
           appearance='base'
           tooltip
-        >
-          <CustomLink
-            to='https://shop.ledger.com'
-            target='_blank'
-            rel='noopener noreferrer'
-          />
-        </IconButton>
+          render={
+            <CustomLink
+              to='https://shop.ledger.com'
+              target='_blank'
+              rel='noopener noreferrer'
+            />
+          }
+        />
       </div>
     );
   },

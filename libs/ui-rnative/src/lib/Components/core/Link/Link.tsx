@@ -1,14 +1,18 @@
-import { useState } from 'react';
-import type { GestureResponderEvent } from 'react-native';
+import { Children, useState } from 'react';
+import type { GestureResponderEvent, Text as RNText } from 'react-native';
 import { Linking, StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import type { LumenTypographyTokenName } from '../../../../styles';
+import type {
+  LumenTypographyTokenName,
+  StyledTextProps,
+} from '../../../../styles';
 import { useHapticFeedbackWithPressIn } from '../../../Haptics';
 import type { HapticFeedback } from '../../../Haptics/types';
+import { useRender } from '../../../utils/useRender';
 import { Text } from '../../primitives/Text';
 import { ExternalLink } from '../../symbols';
 import type { IconSize } from '../../symbols/Icon';
-import type { LinkProps } from './types';
+import type { LinkProps, LinkRenderState } from './types';
 
 type Appearance = NonNullable<LinkProps['appearance']>;
 type Size = NonNullable<LinkProps['size']>;
@@ -142,6 +146,7 @@ export const Link = ({
   numberOfLines = 1,
   suppressHighlighting = true,
   ref,
+  render,
   ...props
 }: LinkProps) => {
   const [pressed, setPressed] = useState(false);
@@ -173,35 +178,40 @@ export const Link = ({
     }
   };
 
-  return (
-    <Text
-      ref={ref}
-      lx={lx}
-      typography={typographyMap[size]}
-      style={StyleSheet.flatten([styles.text, style])}
-      onPress={handlePress}
-      onPressIn={handlePressIn}
-      onPressOut={handlePressOut}
-      suppressHighlighting={suppressHighlighting}
-      numberOfLines={numberOfLines}
-      accessibilityRole='link'
-      {...props}
-    >
-      {IconComponent && (
-        <View style={styles.leadingIconWrapper}>
-          <IconComponent size={calculatedIconSize} style={styles.icon} />
-        </View>
-      )}
-      {children}
-      {isExternal && (
-        <View style={styles.trailingIconWrapper}>
-          <ExternalLink
-            size={calculatedIconSize}
-            style={styles.icon}
-            accessible={false}
-          />
-        </View>
-      )}
-    </Text>
-  );
+  return useRender<LinkRenderState, StyledTextProps, RNText>({
+    render,
+    defaultComponent: Text,
+    ref,
+    state: { pressed },
+    props: {
+      lx,
+      typography: typographyMap[size],
+      style: StyleSheet.flatten([styles.text, style]),
+      onPress: handlePress,
+      onPressIn: handlePressIn,
+      onPressOut: handlePressOut,
+      suppressHighlighting,
+      numberOfLines,
+      accessibilityRole: 'link',
+      ...props,
+      // An array, not a fragment, keeps the icons direct children of the Text.
+      children: Children.toArray([
+        IconComponent && (
+          <View style={styles.leadingIconWrapper}>
+            <IconComponent size={calculatedIconSize} style={styles.icon} />
+          </View>
+        ),
+        children,
+        isExternal && (
+          <View style={styles.trailingIconWrapper}>
+            <ExternalLink
+              size={calculatedIconSize}
+              style={styles.icon}
+              accessible={false}
+            />
+          </View>
+        ),
+      ]),
+    },
+  });
 };

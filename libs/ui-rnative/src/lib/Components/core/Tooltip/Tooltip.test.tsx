@@ -1,7 +1,7 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { render, fireEvent } from '@testing-library/react-native';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import { GlobalTooltipBottomSheet } from './GlobalTooltipBottomSheet';
 import { GlobalTooltipProvider } from './GlobalTooltipContext';
@@ -77,5 +77,27 @@ describe('Tooltip', () => {
     }).toThrow();
 
     console.error = originalError;
+  });
+
+  it('opens from the element given to render and keeps its press handler', () => {
+    const onElementPress = jest.fn();
+    const { getByText, getByTestId } = render(
+      <TestWrapper>
+        <Tooltip>
+          <TooltipTrigger
+            render={<Pressable testID='custom-root' onPress={onElementPress} />}
+          >
+            <Text>Press me</Text>
+          </TooltipTrigger>
+          <TooltipContent title='Help' content={<Text>Info</Text>} />
+        </Tooltip>
+      </TestWrapper>,
+    );
+
+    expect(getByText('Press me')).toBeTruthy();
+    fireEvent.press(getByTestId('custom-root'));
+
+    expect(onElementPress).toHaveBeenCalledTimes(1);
+    expect(getByText('Help')).toBeTruthy();
   });
 });

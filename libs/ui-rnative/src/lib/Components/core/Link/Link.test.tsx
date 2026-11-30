@@ -2,7 +2,7 @@ import { describe, it, expect, jest, beforeEach } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { render, fireEvent, screen } from '@testing-library/react-native';
 import { Children } from 'react';
-import { Linking } from 'react-native';
+import { Linking, Text } from 'react-native';
 
 import { Information } from '../../symbols';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
@@ -219,6 +219,27 @@ describe('Link Component', () => {
 
       expect(onPress).toHaveBeenCalledTimes(1);
       expect(Linking.openURL).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Render prop', () => {
+    it('should render the given element, keep the children and merge onPress', () => {
+      const onPress = jest.fn();
+      const onElementPress = jest.fn();
+      renderWithProvider(
+        <Link
+          onPress={onPress}
+          render={<Text testID='custom-link' onPress={onElementPress} />}
+        >
+          Dashboard
+        </Link>,
+      );
+
+      expect(screen.getByText('Dashboard')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('custom-link'));
+      expect(onElementPress).toHaveBeenCalledTimes(1);
+      expect(onPress).toHaveBeenCalledTimes(1);
+      expect(mockOpenURL).not.toHaveBeenCalled();
     });
   });
 });

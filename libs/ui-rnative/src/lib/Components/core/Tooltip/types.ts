@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
-import type { PressableProps } from 'react-native';
+import type { ReactNode, Ref } from 'react';
+import type { PressableProps, View } from 'react-native';
+import type { WithRenderProp } from '../../../utils/useRender';
 
 export type TooltipProps = {
   /**
@@ -12,18 +13,19 @@ export type TooltipProps = {
   onOpenChange?: (open: boolean) => void;
 };
 
+export type TooltipTriggerRenderState = {
+  open: boolean;
+};
+
 export type TooltipTriggerProps = {
   /**
-   * The element that will trigger the tooltip (e.g., button, icon, text).
+   * The content of the trigger (e.g. an icon or text). Optional when `render`
+   * is an element that brings its own children, such as a `Button`.
    */
-  children: ReactNode;
-  /**
-   * Change the default rendered element for the one passed as a child,
-   * merging their props and behavior.
-   * @default false
-   */
-  asChild?: boolean;
-} & Omit<PressableProps, 'children'>;
+  children?: ReactNode;
+  ref?: Ref<View>;
+} & WithRenderProp<TooltipTriggerRenderState> &
+  Omit<PressableProps, 'children'>;
 
 export type TooltipContentProps = {
   /**

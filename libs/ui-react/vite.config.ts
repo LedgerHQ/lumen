@@ -82,7 +82,6 @@ export default defineConfig(() => ({
         'class-variance-authority',
         '@ledgerhq/lumen-design-core/cn',
         '@radix-ui/react-dialog',
-        '@radix-ui/react-slot',
         '@radix-ui/react-tooltip',
         '@tanstack/react-table',
         '@base-ui/react',

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useId } from 'react';
 import { Pressable } from 'react-native';
 import { useControllableState } from '../../../utils';
-import { SlotPressable } from '../../internal/Slot';
+import { useRender } from '../../../utils/useRender';
 import { useTooltipActions } from './GlobalTooltipContext';
 import type { TooltipContentData } from './TooltipContext';
 import {
@@ -11,6 +11,7 @@ import {
 import type {
   TooltipProps,
   TooltipTriggerProps,
+  TooltipTriggerRenderState,
   TooltipContentProps,
 } from './types';
 
@@ -73,17 +74,16 @@ export const Tooltip = ({ children, onOpenChange }: TooltipProps) => {
  * The trigger element that opens the tooltip when pressed.
  *
  * @example
- * <TooltipTrigger asChild>
- *   <Button>Help</Button>
- * </TooltipTrigger>
+ * <TooltipTrigger render={<Button>Help</Button>} />
  */
 export const TooltipTrigger = ({
   children,
-  asChild = false,
+  render,
   style,
+  ref,
   ...props
 }: TooltipTriggerProps) => {
-  const { tooltipId, setOpen, contentData } = useTooltipSafeContext({
+  const { tooltipId, open, setOpen, contentData } = useTooltipSafeContext({
     consumerName: 'TooltipTrigger',
     contextRequired: true,
   });
@@ -105,13 +105,13 @@ export const TooltipTrigger = ({
     }
   };
 
-  const Comp = asChild ? SlotPressable : Pressable;
-
-  return (
-    <Comp {...props} style={style} onPress={handlePress}>
-      {children}
-    </Comp>
-  );
+  return useRender<TooltipTriggerRenderState>({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    state: { open },
+    props: { ...props, style, onPress: handlePress, children },
+  });
 };
 
 export const TooltipContent = ({ title, content }: TooltipContentProps) => {

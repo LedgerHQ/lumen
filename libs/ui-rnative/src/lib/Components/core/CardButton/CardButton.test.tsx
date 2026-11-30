@@ -1,6 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Pressable } from 'react-native';
 
 import { Settings, Plus } from '../../symbols';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
@@ -135,6 +136,25 @@ describe('CardButton Component', () => {
 
       fireEvent.press(screen.getByTestId('card-button'));
       expect(handlePress).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Render prop', () => {
+    it('should render the given element, keep the children and merge onPress', () => {
+      const onPress = jest.fn();
+      const onElementPress = jest.fn();
+      renderWithProvider(
+        <CardButton
+          title='Title'
+          onPress={onPress}
+          render={<Pressable testID='custom-root' onPress={onElementPress} />}
+        />,
+      );
+
+      expect(screen.getByText('Title')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('custom-root'));
+      expect(onElementPress).toHaveBeenCalledTimes(1);
+      expect(onPress).toHaveBeenCalledTimes(1);
     });
   });
 });

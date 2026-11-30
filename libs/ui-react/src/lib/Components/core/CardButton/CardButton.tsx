@@ -1,6 +1,7 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
+import { useRender } from '../../../../utils/useRender';
 import { ChevronRight } from '../../symbols';
 import type { CardButtonProps } from './types';
 
@@ -58,6 +59,7 @@ export const CardButton = ({
   description,
   hideChevron,
   disabled: disabledProp,
+  render,
   ...props
 }: CardButtonProps) => {
   const disabled = useDisabledContext({
@@ -66,34 +68,34 @@ export const CardButton = ({
   });
   const IconComponent = icon;
 
-  return (
-    <button
-      ref={ref}
-      className={cn(
-        buttonVariants({
-          appearance,
-        }),
-        className,
-      )}
-      disabled={disabled}
-      type='button'
-      {...props}
-    >
-      {IconComponent && <IconComponent size={24} />}
-      <div className='flex min-w-0 flex-1 flex-col gap-4 text-start'>
-        <div className='min-w-0 truncate body-2-semi-bold'>{title}</div>
-        {description && (
-          <div className='line-clamp-2 min-w-0 body-3 text-muted group-disabled:text-disabled'>
-            {description}
+  return useRender({
+    render,
+    defaultTagName: 'button',
+    ref,
+    props: {
+      className: cn(buttonVariants({ appearance }), className),
+      disabled,
+      ...(render ? {} : { type: 'button' as const }),
+      ...props,
+      children: (
+        <>
+          {IconComponent && <IconComponent size={24} />}
+          <div className='flex min-w-0 flex-1 flex-col gap-4 text-start'>
+            <div className='min-w-0 truncate body-2-semi-bold'>{title}</div>
+            {description && (
+              <div className='line-clamp-2 min-w-0 body-3 text-muted group-disabled:text-disabled'>
+                {description}
+              </div>
+            )}
           </div>
-        )}
-      </div>
-      {!hideChevron && (
-        <ChevronRight
-          size={24}
-          className='text-muted group-disabled:text-disabled'
-        />
-      )}
-    </button>
-  );
+          {!hideChevron && (
+            <ChevronRight
+              size={24}
+              className='text-muted group-disabled:text-disabled'
+            />
+          )}
+        </>
+      ),
+    },
+  });
 };

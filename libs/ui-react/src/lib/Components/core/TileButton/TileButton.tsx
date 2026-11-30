@@ -1,8 +1,8 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
-import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
 import { useCallback } from 'react';
+import { useRender } from '../../../../utils/useRender';
 import type { TileButtonProps } from './types';
 
 const tileButtonVariants = cva(
@@ -65,11 +65,11 @@ const iconVariants = cva('shrink-0', {
  * </TileButton>
  *
  * @example
- * // Using with router (asChild pattern)
+ * // Rendered as a router link
  * import { Link } from 'react-router-dom';
  *
- * <TileButton asChild icon={Settings}>
- *   <Link to="/settings">Settings</Link>
+ * <TileButton render={<Link to="/settings" />} icon={Settings}>
+ *   Settings
  * </TileButton>
  */
 export const TileButton = ({
@@ -81,7 +81,7 @@ export const TileButton = ({
   isFull = false,
   appearance = 'gray',
   className,
-  asChild = false,
+  render,
   'aria-label': ariaLabel,
   ...props
 }: TileButtonProps) => {
@@ -100,28 +100,27 @@ export const TileButton = ({
     [disabled, onClick],
   );
 
-  const Comp = asChild ? Slot : 'button';
-
-  return (
-    <Comp
-      ref={ref}
-      type={asChild ? undefined : 'button'}
-      className={cn(
+  return useRender({
+    render,
+    defaultTagName: 'button',
+    ref,
+    props: {
+      type: render ? undefined : 'button',
+      className: cn(
         tileButtonVariants({ disabled, isFull, appearance }),
         className,
-      )}
-      onClick={handleClick}
-      disabled={disabled}
-      data-disabled={disabled || undefined}
-      aria-label={ariaLabel}
-      {...props}
-    >
-      <Icon size={20} className={iconVariants({ disabled, appearance })} />
-      {asChild ? (
-        <Slottable>{children}</Slottable>
-      ) : (
-        <span className='line-clamp-2 text-center'>{children}</span>
-      )}
-    </Comp>
-  );
+      ),
+      onClick: handleClick,
+      disabled,
+      'data-disabled': disabled || undefined,
+      'aria-label': ariaLabel,
+      ...props,
+      children: (
+        <>
+          <Icon size={20} className={iconVariants({ disabled, appearance })} />
+          <span className='line-clamp-2 text-center'>{children}</span>
+        </>
+      ),
+    },
+  });
 };

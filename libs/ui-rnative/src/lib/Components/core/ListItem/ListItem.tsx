@@ -9,6 +9,8 @@ import type { ComponentRef, ReactNode, Ref } from 'react';
 import type { ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
+import type { StyledPressableProps } from '../../../../styles';
+import { useRender } from '../../../utils/useRender';
 import { Box, Pressable, Text } from '../../primitives';
 import type {
   ListItemContentProps,
@@ -16,6 +18,7 @@ import type {
   ListItemDescriptionProps,
   ListItemLeadingProps,
   ListItemProps,
+  ListItemRenderState,
   ListItemTitleProps,
   ListItemTrailingProps,
 } from './types';
@@ -110,6 +113,7 @@ export const ListItem = ({
   onPress,
   onLongPress,
   ref,
+  render,
   ...props
 }: ListItemProps) => {
   const disabled = useDisabledContext({
@@ -117,35 +121,39 @@ export const ListItem = ({
     mergeWith: { disabled: disabledProp },
   });
 
-  const isInteractive = !!onPress || !!onLongPress;
+  const isInteractive = !!onPress || !!onLongPress || !!render;
+
+  const pressableRoot = useRender<
+    ListItemRenderState,
+    StyledPressableProps,
+    View
+  >({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    state: { disabled, active },
+    props: {
+      lx,
+      style: style as ViewStyle,
+      disabled,
+      onPress,
+      onLongPress,
+      accessibilityRole: 'button',
+      accessibilityState: { disabled, selected: active },
+      ...(props as Omit<StyledPressableProps, 'style'>),
+      children: ({ pressed }) => (
+        <ListItemPriorityProvider value={{ priority }}>
+          <ListItemInner pressed={pressed} density={density} active={active}>
+            {children}
+          </ListItemInner>
+        </ListItemPriorityProvider>
+      ),
+    },
+  });
 
   if (isInteractive) {
     return (
-      <DisabledProvider value={{ disabled }}>
-        <Pressable
-          ref={ref}
-          lx={lx}
-          style={style as ViewStyle}
-          disabled={disabled}
-          onPress={onPress}
-          onLongPress={onLongPress}
-          accessibilityRole='button'
-          accessibilityState={{ disabled, selected: active }}
-          {...props}
-        >
-          {({ pressed }) => (
-            <ListItemPriorityProvider value={{ priority }}>
-              <ListItemInner
-                pressed={pressed}
-                density={density}
-                active={active}
-              >
-                {children}
-              </ListItemInner>
-            </ListItemPriorityProvider>
-          )}
-        </Pressable>
-      </DisabledProvider>
+      <DisabledProvider value={{ disabled }}>{pressableRoot}</DisabledProvider>
     );
   }
 

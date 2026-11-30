@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react';
 import type { GestureResponderEvent } from 'react-native';
-import type { StyledTextProps, StyledViewProps } from '../../../../styles';
+import type {
+  StyledPressableProps,
+  StyledTextProps,
+  StyledViewProps,
+} from '../../../../styles';
+import type { WithRenderProp } from '../../../utils/useRender';
 
 export type CardType = 'interactive' | 'expandable' | 'info';
 
@@ -14,6 +19,10 @@ export type CardContextValue = {
 
 export type CardContentAlignContextValue = {
   align?: 'left' | 'right';
+};
+
+export type CardRenderState = {
+  disabled: boolean;
 };
 
 export type CardProps = {
@@ -51,6 +60,11 @@ export type CardProps = {
    * The card content (CardHeader, CardFooter, etc.).
    */
   children: ReactNode;
+  /**
+   * Replaces the root element. With `type="interactive"`, passing it makes the
+   * whole card pressable even without `onPress`.
+   */
+  render?: WithRenderProp<CardRenderState, StyledPressableProps>['render'];
 } & Omit<StyledViewProps, 'onPress' | 'disabled' | 'children'>;
 
 export type CardHeaderProps = {

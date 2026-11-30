@@ -5,9 +5,11 @@ import {
 import type { FC, PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
+import type { StyledPressableProps } from '../../../../styles';
+import { useRender } from '../../../utils/useRender';
 import { Pressable, Text } from '../../primitives';
 import type { IconSize } from '../../symbols/Icon';
-import type { TileButtonProps } from './types';
+import type { TileButtonProps, TileButtonRenderState } from './types';
 
 const ICON_SIZE: IconSize = 20;
 
@@ -101,6 +103,8 @@ export const TileButton = ({
   isFull = false,
   appearance = 'gray',
   numberOfLines = 2,
+  ref,
+  render,
   ...props
 }: TileButtonProps) => {
   const disabled = useDisabledContext({
@@ -109,16 +113,19 @@ export const TileButton = ({
   });
   const rootStyles = useRootStyles({ isFull });
 
-  return (
-    <Pressable
-      lx={lx}
-      style={StyleSheet.flatten([style, rootStyles.root])}
-      disabled={disabled}
-      accessibilityRole='button'
-      accessibilityState={{ disabled }}
-      {...props}
-    >
-      {({ pressed }) => (
+  return useRender<TileButtonRenderState, StyledPressableProps, View>({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    state: { disabled },
+    props: {
+      lx,
+      style: StyleSheet.flatten([style, rootStyles.root]),
+      disabled,
+      accessibilityRole: 'button',
+      accessibilityState: { disabled },
+      ...props,
+      children: ({ pressed }) => (
         <TileButtonContent
           disabled={disabled}
           pressed={pressed}
@@ -129,9 +136,9 @@ export const TileButton = ({
         >
           {children}
         </TileButtonContent>
-      )}
-    </Pressable>
-  );
+      ),
+    },
+  });
 };
 
 type TileButtonContentProps = PropsWithChildren<{

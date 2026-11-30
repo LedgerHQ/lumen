@@ -784,9 +784,10 @@ export const WithCustomHeader: Story = {
                   children='Market cap long text that should be truncated'
                   trailingContent={
                     <Tooltip>
-                      <TooltipTrigger aria-label='Open tooltip' asChild>
-                        <TableInfoIcon />
-                      </TooltipTrigger>
+                      <TooltipTrigger
+                        aria-label='Open tooltip'
+                        render={<TableInfoIcon />}
+                      />
                       <TooltipContent>
                         Total market capitalization
                       </TooltipContent>
@@ -797,9 +798,10 @@ export const WithCustomHeader: Story = {
                   align='end'
                   trailingContent={
                     <Tooltip>
-                      <TooltipTrigger aria-label='Open tooltip' asChild>
-                        <TableInfoIcon />
-                      </TooltipTrigger>
+                      <TooltipTrigger
+                        aria-label='Open tooltip'
+                        render={<TableInfoIcon />}
+                      />
                       <TooltipContent>
                         Total market capitalization
                       </TooltipContent>

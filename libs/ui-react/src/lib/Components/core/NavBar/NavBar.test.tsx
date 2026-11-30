@@ -195,4 +195,11 @@ describe('NavBar with NavBarCoinCapsule', () => {
     expect(screen.getByTestId('btc-icon')).toBeInTheDocument();
     expect(screen.getByRole('navigation')).toBeInTheDocument();
   });
+
+  it('should render the back button as the given element', () => {
+    render(<NavBarBackButton render={<a href='/accounts' />} />);
+    expect(
+      screen.getByRole('link', { name: 'components.navBar.goBackAriaLabel' }),
+    ).toHaveAttribute('href', '/accounts');
+  });
 });

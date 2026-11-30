@@ -22,15 +22,16 @@ describe('Link Component', () => {
     expect(linkElement).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('should not add external attributes when asChild is true', () => {
+  it('should keep external attributes and content with a render element', () => {
     render(
-      <Link asChild isExternal>
-        <a href='https://example.com'>External Child</a>
+      <Link isExternal render={<a href='https://example.com' />}>
+        External Child
       </Link>,
     );
     const linkElement = screen.getByRole('link', { name: /external child/i });
-    expect(linkElement).not.toHaveAttribute('target');
-    expect(linkElement).not.toHaveAttribute('rel');
+    expect(linkElement).toHaveAttribute('href', 'https://example.com');
+    expect(linkElement).toHaveAttribute('target', '_blank');
+    expect(linkElement).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('should call the onClick handler when clicked', () => {
@@ -71,10 +72,10 @@ describe('Link Component', () => {
     expect(linkElement).toHaveClass('active:text-muted-pressed');
   });
 
-  it('should render as child with merged props', () => {
+  it('should render the given element with merged props', () => {
     render(
-      <Link asChild appearance='base' size='md'>
-        <a href='/dashboard'>Dashboard</a>
+      <Link appearance='base' size='md' render={<a href='/dashboard' />}>
+        Dashboard
       </Link>,
     );
     const linkElement = screen.getByRole('link', { name: /dashboard/i });

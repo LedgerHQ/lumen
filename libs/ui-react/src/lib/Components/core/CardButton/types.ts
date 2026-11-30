@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef, ComponentType } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
 
 export type CardButtonProps = {
@@ -32,4 +33,5 @@ export type CardButtonProps = {
    * @default 'button'
    */
   type?: 'button' | 'submit' | 'reset';
-} & Omit<ComponentPropsWithRef<'button'>, 'children'>;
+} & WithRenderProp &
+  Omit<ComponentPropsWithRef<'button'>, 'children'>;

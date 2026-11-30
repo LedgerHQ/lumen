@@ -82,9 +82,7 @@ describe('Subheader', () => {
         <SubheaderRow>
           <SubheaderTitle>Title</SubheaderTitle>
           <Tooltip>
-            <TooltipTrigger asChild>
-              <SubheaderInfo />
-            </TooltipTrigger>
+            <TooltipTrigger render={<SubheaderInfo />} />
             <TooltipContent>Info</TooltipContent>
           </Tooltip>
         </SubheaderRow>
@@ -147,9 +145,7 @@ describe('Subheader', () => {
           <SubheaderTitle>Title</SubheaderTitle>
           <SubheaderCount value={42} />
           <Tooltip>
-            <TooltipTrigger asChild>
-              <SubheaderInfo />
-            </TooltipTrigger>
+            <TooltipTrigger render={<SubheaderInfo />} />
             <TooltipContent>Info</TooltipContent>
           </Tooltip>
         </SubheaderRow>

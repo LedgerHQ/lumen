@@ -5,6 +5,7 @@ import {
 } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useCallback } from 'react';
+import { useRender } from '../../../../utils/useRender';
 import { InteractiveIcon } from '../InteractiveIcon';
 import type {
   TileContentProps,
@@ -85,11 +86,30 @@ export const Tile = ({
   centered = false,
   children,
   style,
+  render,
   ...props
 }: TileProps) => {
   const disabled = useDisabledContext({
     consumerName: 'Tile',
     mergeWith: { disabled: disabledProp },
+  });
+
+  const action = useRender({
+    render,
+    defaultTagName: 'button',
+    props: {
+      ...props,
+      onClick,
+      disabled,
+      className: tileVariants.inner({
+        appearance,
+        disabled,
+        centered,
+      }),
+      children: (
+        <DisabledProvider value={{ disabled }}>{children}</DisabledProvider>
+      ),
+    },
   });
 
   return (
@@ -101,18 +121,7 @@ export const Tile = ({
           className,
         })}
       >
-        <button
-          {...props}
-          onClick={onClick}
-          disabled={disabled}
-          className={tileVariants.inner({
-            appearance,
-            disabled,
-            centered,
-          })}
-        >
-          <DisabledProvider value={{ disabled }}>{children}</DisabledProvider>
-        </button>
+        {action}
         {secondaryAction}
       </div>
     </DisabledProvider>

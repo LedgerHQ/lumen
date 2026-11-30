@@ -159,9 +159,7 @@ export const WithTooltip: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <MediaImageGroup data={assets} tabIndex={0} />
-      </TooltipTrigger>
+      <TooltipTrigger render={<MediaImageGroup data={assets} tabIndex={0} />} />
       <TooltipContent>
         {assets.map((asset) => asset.alt).join(', ')}
       </TooltipContent>

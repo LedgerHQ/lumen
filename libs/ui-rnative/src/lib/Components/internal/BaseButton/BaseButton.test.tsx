@@ -2,6 +2,7 @@ import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import type { ViewStyle } from 'react-native';
+import { Pressable } from 'react-native';
 
 import { ThemeProvider } from '../../core/ThemeProvider/ThemeProvider';
 import { Plus, Settings } from '../../symbols';
@@ -144,6 +145,47 @@ describe('BaseButton Component', () => {
       );
       const button = screen.getByTestId('button');
       expect(button.props.style).toBeDefined();
+    });
+  });
+
+  describe('Render prop', () => {
+    it('should render the given element, keep the children and merge onPress', () => {
+      const onPress = jest.fn();
+      const onElementPress = jest.fn();
+      renderWithProvider(
+        <BaseButton
+          onPress={onPress}
+          render={<Pressable testID='custom-root' onPress={onElementPress} />}
+        >
+          Click me
+        </BaseButton>,
+      );
+
+      expect(screen.getByText('Click me')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('custom-root'));
+      expect(onElementPress).toHaveBeenCalledTimes(1);
+      expect(onPress).toHaveBeenCalledTimes(1);
+    });
+
+    it('should pass the disabled and loading state to a render function', () => {
+      const renderSpy = jest.fn();
+      renderWithProvider(
+        <BaseButton
+          disabled
+          render={(props, state) => {
+            renderSpy(state);
+            return <Pressable {...props} testID='fn-root' />;
+          }}
+        >
+          Click me
+        </BaseButton>,
+      );
+
+      expect(renderSpy).toHaveBeenCalledWith({
+        disabled: true,
+        loading: false,
+      });
+      expect(screen.getByTestId('fn-root')).toBeTruthy();
     });
   });
 });

@@ -83,18 +83,15 @@ To be implemented:
 - Keyboard navigation
 - Semantic labeling
 
-### As Child
+### Render
 
-<Canvas of={LinkStories.AsChild} />
+<Canvas of={LinkStories.RenderProp} />
 
 <div className='rounded-8 mt-8 bg-muted p-12 text-base'>
   <p className='mb-4 body-2-semi-bold'>Important Notes:</p>
   <ul className='space-y-2 body-2'>
-    <li>When using asChild, the child element receives all link styles</li>
-    <li>
-      Icon and isExternal props are ignored with asChild - handle these in the
-      child element if needed
-    </li>
+    <li>The render element receives all link styles and props</li>
+    <li>The Link keeps its own content, so icon and isExternal still apply</li>
     <li>Perfect for router links that should look like links</li>
   </ul>
 </div>
@@ -103,12 +100,10 @@ To be implemented:
 <Tab label="Implementation">
 
 ```bash
-npm install @ledgerhq/lumen-ui-react @radix-ui/react-slot
+npm install @ledgerhq/lumen-ui-react
 ```
 
 <SetupNote />
-
-The `@radix-ui/react-slot` dependency enables flexible composition patterns, allowing the Link to merge its props with child elements when needed.
 
 ## Basic Usage
 
@@ -209,42 +204,36 @@ By default, links inherit their appearance and size from the parent element. Thi
 </div>
 ```
 
-### Using with Routers (asChild)
+### Using with Routers (render)
 
-The `asChild` prop allows integration with routing libraries by merging Link styles with child elements:
+Pass the router link as `render`. The Link merges its styles and props onto it and keeps its own content:
 
 ```tsx
 import { Link } from '@ledgerhq/lumen-ui-react';
 import { Link as RouterLink } from 'react-router-dom';
 
 function MyComponent() {
-  return (
-    <Link asChild>
-      <RouterLink to='/dashboard'>Dashboard</RouterLink>
-    </Link>
-  );
+  return <Link render={<RouterLink to='/dashboard' />}>Dashboard</Link>;
 }
 ```
 
 You can specify explicit appearance and size if needed:
 
 ```tsx
-<Link asChild appearance='base' size='md'>
-  <RouterLink to='/dashboard'>Dashboard</RouterLink>
+<Link render={<RouterLink to='/dashboard' />} appearance='base' size='md'>
+  Dashboard
 </Link>
 ```
 
-### With an External Anchor
+### External Router Links
+
+`icon` and `isExternal` keep working with `render`:
 
 ```tsx
-<Link asChild appearance='accent' size='md'>
-  <a href='https://shop.ledger.com' target='_blank' rel='noopener noreferrer'>
-    External Link to Ledger Shop
-  </a>
+<Link render={<RouterLink to='/help' />} isExternal appearance='accent'>
+  Help center
 </Link>
 ```
-
-Note: When using asChild, the child element handles its own content. Props like 'icon' and 'isExternal' are ignored - implement equivalent functionality in the child if needed.
 
 </Tab>
 </CustomTabs>

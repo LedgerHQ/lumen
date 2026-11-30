@@ -222,4 +222,22 @@ describe('ListItem', () => {
       expect(ref.current).toBeInstanceOf(HTMLDivElement);
     });
   });
+
+  describe('Render Prop', () => {
+    it('should render the given element without the div button role', () => {
+      render(
+        <ListItem render={<a href='/accounts' />}>
+          <ListItemLeading>
+            <ListItemContent>
+              <ListItemTitle>Accounts</ListItemTitle>
+            </ListItemContent>
+          </ListItemLeading>
+        </ListItem>,
+      );
+      const link = screen.getByRole('link', { name: 'Accounts' });
+      expect(link).toHaveAttribute('href', '/accounts');
+      expect(link).not.toHaveAttribute('role');
+      expect(link).toHaveClass('cursor-pointer');
+    });
+  });
 });

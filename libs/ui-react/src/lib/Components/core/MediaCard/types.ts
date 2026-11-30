@@ -3,6 +3,7 @@ import type {
   MouseEventHandler,
   ReactNode,
 } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 
 export type MediaCardProps = {
   /**
@@ -30,6 +31,7 @@ export type MediaCardProps = {
    * Additional CSS classes for the card.
    */
   className?: string;
-} & Omit<ComponentPropsWithRef<'div'>, 'onClick'>;
+} & WithRenderProp &
+  Omit<ComponentPropsWithRef<'div'>, 'onClick'>;
 
 export type MediaCardTitleProps = ComponentPropsWithRef<'div'>;
