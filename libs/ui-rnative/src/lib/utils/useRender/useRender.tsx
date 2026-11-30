@@ -1,0 +1,43 @@
+import { useMergedRef } from '@ledgerhq/lumen-utils-shared';
+import type { ReactElement, Ref } from 'react';
+import { cloneElement, isValidElement } from 'react';
+import { Pressable } from 'react-native';
+import { mergeProps } from '../mergeProps';
+import type { RenderPropProps, RenderState, UseRenderParams } from './types';
+
+const getElementRef = <El,>(element: unknown): Ref<El> | undefined =>
+  isValidElement<{ ref?: Ref<El> }>(element) ? element.props.ref : undefined;
+
+/**
+ * Renders a component's root element, letting consumers swap it through a
+ * `render` prop. Call it in place of the root JSX. Same contract as the web
+ * `useRender`: element props are merged (handlers chained, styles combined,
+ * refs merged), a render function receives `(props, state)` to spread itself.
+ */
+export const useRender = <
+  State extends RenderState = RenderState,
+  Props extends object = RenderPropProps,
+  El = unknown,
+>({
+  render,
+  defaultComponent: DefaultComponent = Pressable,
+  props,
+  ref,
+  state,
+}: UseRenderParams<State, Props, El>): ReactElement => {
+  const mergedRef = useMergedRef<El>(ref, getElementRef<El>(render));
+  const ownProps = (props ?? {}) as Props;
+
+  if (typeof render === 'function') {
+    return render({ ...ownProps, ref }, (state ?? {}) as State);
+  }
+
+  if (isValidElement<Record<string, unknown>>(render)) {
+    return cloneElement(render, {
+      ...mergeProps(ownProps, render.props),
+      ref: mergedRef,
+    });
+  }
+
+  return <DefaultComponent {...ownProps} ref={ref} />;
+};
