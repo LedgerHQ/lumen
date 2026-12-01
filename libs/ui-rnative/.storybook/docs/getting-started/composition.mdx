@@ -12,16 +12,42 @@ The `render` prop follows the same convention as the web library and as [Base UI
 
 Pass an element to `render`. The component's props are merged onto it. The element must accept `Pressable` props, including a function as `children`.
 
+A common use is a press animation with Reanimated. The animated element only adds the animation: the button keeps its icon, spinner, label and styles.
+
 ```tsx
 import { Pressable } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
 import { Button } from '@ledgerhq/lumen-ui-rnative';
 
-<Button render={<Pressable accessibilityHint='Opens the swap screen' />}>
-  Swap
-</Button>;
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+const SwapButton = () => {
+  const scale = useSharedValue(1);
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
+
+  return (
+    <Button
+      render={
+        <AnimatedPressable
+          style={animatedStyle}
+          onPressIn={() => (scale.value = withSpring(0.96))}
+          onPressOut={() => (scale.value = withSpring(1))}
+        />
+      }
+    >
+      Swap
+    </Button>
+  );
+};
 ```
 
-The button keeps its icon, spinner and label. If the element you pass has children of its own, the component's children take precedence over them.
+The element's `onPressIn` and `onPressOut` run together with the button's own handlers, and its style is combined with the button's. If the element you pass has children of its own, the component's children take precedence over them.
 
 ## Triggers take the whole element
 
@@ -55,15 +81,38 @@ State such as `disabled` is read by the component itself, so set it on the compo
 
 ## Custom components
 
-A component you pass to `render` must pass its `ref` and all the props it receives to the underlying native element. With React 19, `ref` is a regular prop, so spreading the props is enough:
+A component you pass to `render` must pass its `ref` and all the props it receives to the underlying native element. With React 19, `ref` is a regular prop, so spreading the props is enough.
+
+This makes it easy to add behavior once and reuse it, such as haptic feedback with `expo-haptics`:
 
 ```tsx
-const MyPressable = (props: PressableProps) => (
-  <Pressable {...props} style={[styles.base, props.style]} />
+import * as Haptics from 'expo-haptics';
+import { Pressable, type PressableProps } from 'react-native';
+
+const HapticPressable = ({ onPressIn, ...props }: PressableProps) => (
+  <Pressable
+    {...props}
+    onPressIn={(event) => {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+      onPressIn?.(event);
+    }}
+  />
 );
 
-<Button render={<MyPressable />}>Swap</Button>;
+<Button render={<HapticPressable />}>Swap</Button>;
 ```
+
+## Using another library's Pressable
+
+Any component that accepts `Pressable` props can be the root, including a function as `children`. For example, `Pressable` from `react-native-gesture-handler` when your gesture setup needs it, such as pressables inside a scrollable bottom sheet:
+
+```tsx
+import { Pressable as GesturePressable } from 'react-native-gesture-handler';
+
+<Button render={<GesturePressable />}>Swap</Button>;
+```
+
+Components that only take plain nodes as `children`, such as `TouchableOpacity`, cannot be used: Lumen passes the press state through a function `children`.
 
 ## Render function
 
@@ -74,7 +123,7 @@ const MyPressable = (props: PressableProps) => (
   render={(props, state) => (
     <Pressable
       {...props}
-      accessibilityLabel={state.loading ? 'Loading' : undefined}
+      accessibilityLabel={state.loading ? 'Swapping, please wait' : 'Swap'}
     />
   )}
 >
