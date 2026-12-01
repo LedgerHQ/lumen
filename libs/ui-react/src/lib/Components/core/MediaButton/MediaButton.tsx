@@ -166,7 +166,7 @@ export const MediaButton = ({
         ) : (
           <span className='line-clamp-1 text-start'>{children}</span>
         )}
-        {!hideChevron && <ChevronDown size={20} className='shrink-0 self-center' />}
+        {!hideChevron && <ChevronDown size={size === 'md' ? 24 : 20} />}
       </span>
     </Comp>
   );
