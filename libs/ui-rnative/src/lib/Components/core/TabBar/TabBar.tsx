@@ -218,20 +218,35 @@ const useTabBarAnimations = ({
         [0, 1],
         [TAB_BAR_COMPACT_HEIGHT, expandedHeight],
       ),
-      marginStart: inset,
-      marginEnd: inset,
+      // On web, Reanimated writes animated styles straight to the DOM and skips
+      // react-native-web's mapping of logical keys (`marginStart`,
+      // `marginHorizontal`), which CSS then drops. The inset is symmetric, so
+      // physical sides are safe in RTL.
+      // eslint-disable-next-line lumen/enforce-logical-properties
+      marginLeft: inset,
+      // eslint-disable-next-line lumen/enforce-logical-properties
+      marginRight: inset,
     };
   }, [densityProgress, compactInset, expandedHeight]);
 
-  const pillStyle = useAnimatedStyle(
+  const pillWidth = `${100 / count}%` as const;
+
+  // Sliding a leading spacer, rather than animating the pill's `start`, keeps
+  // the pill on the active tab in RTL (the row flips) and on web (see above).
+  const pillOffsetStyle = useAnimatedStyle(
     () => ({
-      width: `${100 / count}%`,
-      start: `${(pillIndex.value * 100) / count}%`,
+      width: `${(pillIndex.value * 100) / count}%`,
     }),
     [pillIndex, count],
   );
 
-  return { densityProgress, labelOpacity, barStyle, pillStyle };
+  return {
+    densityProgress,
+    labelOpacity,
+    barStyle,
+    pillWidth,
+    pillOffsetStyle,
+  };
 };
 
 export function TabBarItem({
@@ -335,12 +350,17 @@ export function TabBar<T extends TabBarValue = TabBarValue>({
   const styles = useStyles();
   const { theme, colorScheme } = useTheme();
 
-  const { densityProgress, labelOpacity, barStyle, pillStyle } =
-    useTabBarAnimations({
-      active,
-      density,
-      children,
-    });
+  const {
+    densityProgress,
+    labelOpacity,
+    barStyle,
+    pillWidth,
+    pillOffsetStyle,
+  } = useTabBarAnimations({
+    active,
+    density,
+    children,
+  });
 
   return (
     <TabBarContextProvider
@@ -372,7 +392,8 @@ export function TabBar<T extends TabBarValue = TabBarValue>({
             />
           )}
           <View style={styles.pillTrack}>
-            <Animated.View style={[styles.pill, pillStyle]} />
+            <Animated.View style={pillOffsetStyle} />
+            <View style={[styles.pill, { width: pillWidth }]} />
           </View>
         </Animated.View>
       </Box>
@@ -443,6 +464,7 @@ const useStyles = () =>
       },
       pillTrack: {
         position: 'absolute',
+        flexDirection: 'row',
         pointerEvents: 'none',
         top: PILL_INSET,
         bottom: PILL_INSET,
@@ -450,9 +472,6 @@ const useStyles = () =>
         right: PILL_INSET,
       },
       pill: {
-        position: 'absolute',
-        top: 0,
-        bottom: 0,
         borderRadius: t.borderRadius.full,
         backgroundColor: t.colors.bg.mutedTransparent,
       },
