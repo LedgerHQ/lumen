@@ -3,41 +3,35 @@ import type { ComponentPropsWithRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom';
 
-import { useRender } from '../useRender';
 import type { WithRenderProp } from '../useRender';
-import { useButton } from './useButton';
+import type { ButtonKind } from './useButton';
+import { useButtonRender } from './useButtonRender';
 
 type TestButtonProps = ComponentPropsWithRef<'button'> &
   WithRenderProp & {
-    nativeButton?: boolean;
-    isLink?: boolean;
+    kind?: ButtonKind;
+    defaultTagName?: 'button' | 'a' | 'div';
     focusableWhenDisabled?: boolean;
   };
 
 const TestButton = ({
   render: renderProp,
-  nativeButton,
-  isLink,
+  kind,
+  defaultTagName,
   focusableWhenDisabled,
   disabled,
   ref,
   ...props
-}: TestButtonProps) => {
-  const { getButtonProps } = useButton({
-    disabled,
+}: TestButtonProps) =>
+  useButtonRender({
+    render: renderProp,
+    kind,
+    defaultTagName,
     focusableWhenDisabled,
-    render: renderProp,
-    nativeButton,
-    isLink,
-  });
-
-  return useRender({
-    render: renderProp,
-    defaultTagName: 'button',
+    disabled,
     ref,
-    props: getButtonProps(props),
+    props,
   });
-};
 
 // Stands in for a router link: a component that renders an anchor.
 const FakeRouterLink = (props: ComponentPropsWithRef<'a'>) => (
@@ -224,19 +218,74 @@ describe('useButton', () => {
     });
   });
 
-  describe('Overrides', () => {
-    it('should make a component render element native with nativeButton', () => {
+  describe('Kind of root', () => {
+    it('should give a custom button component type="button", so it does not submit a form', () => {
+      const onSubmit = vi.fn((event: { preventDefault: () => void }) =>
+        event.preventDefault(),
+      );
+      const MyButton = (props: ComponentPropsWithRef<'button'>) => (
+        <button {...props} />
+      );
       render(
-        <TestButton nativeButton render={<FakeRouterLink />}>
+        <form onSubmit={onSubmit}>
+          <TestButton render={<MyButton />}>Go</TestButton>
+        </form>,
+      );
+      const button = screen.getByRole('button', { name: 'Go' });
+      expect(button).toHaveAttribute('type', 'button');
+      fireEvent.click(button);
+      expect(onSubmit).not.toHaveBeenCalled();
+    });
+
+    it('should disable a custom button component with the disabled attribute', () => {
+      const MyButton = (props: ComponentPropsWithRef<'button'>) => (
+        <button {...props} />
+      );
+      render(
+        <TestButton disabled render={<MyButton />}>
           Go
         </TestButton>,
       );
-      expect(screen.getByRole('link')).toHaveAttribute('type', 'button');
+      expect(screen.getByRole('button')).toBeDisabled();
     });
 
-    it('should make an anchor a custom element with isLink false', () => {
+    it('should give a render function that mounts a div the button role', () => {
       render(
-        <TestButton isLink={false} render={<a href='#t' />}>
+        <TestButton render={(props) => <div {...props} />}>Go</TestButton>,
+      );
+      const el = screen.getByRole('button', { name: 'Go' });
+      expect(el.tagName).toBe('DIV');
+      expect(el).toHaveAttribute('tabindex', '0');
+    });
+
+    it('should treat a div default root as a custom element', () => {
+      render(
+        <TestButton defaultTagName='div' disabled>
+          Go
+        </TestButton>,
+      );
+      const el = screen.getByRole('button', { name: 'Go' });
+      expect(el.tagName).toBe('DIV');
+      expect(el).toHaveAttribute('aria-disabled', 'true');
+      expect(el).not.toHaveAttribute('type');
+      expect(el).not.toHaveAttribute('disabled');
+    });
+
+    it('should treat an anchor default root as a link', () => {
+      render(
+        <TestButton defaultTagName='a' disabled>
+          Go
+        </TestButton>,
+      );
+      const el = screen.getByText('Go');
+      expect(el.tagName).toBe('A');
+      expect(el).not.toHaveAttribute('role');
+      expect(el).toHaveAttribute('aria-disabled', 'true');
+    });
+
+    it('should let kind force the kind of root', () => {
+      render(
+        <TestButton kind='custom' render={<a href='#t' />}>
           Go
         </TestButton>,
       );

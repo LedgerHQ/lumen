@@ -2,8 +2,9 @@ import type {
   ComponentPropsWithoutRef,
   KeyboardEvent,
   MouseEvent,
+  RefCallback,
 } from 'react';
-import { isValidElement } from 'react';
+import { isValidElement, useCallback, useState } from 'react';
 
 /**
  * What the root element is, which decides how it is made accessible:
@@ -21,24 +22,20 @@ export type UseButtonParams = {
    * @default false
    */
   focusableWhenDisabled?: boolean;
-  /** The `render` prop of the component, used to infer the kind of root. */
+  /** The `render` prop of the component, used to work out the kind of root. */
   render?: unknown;
   /**
-   * Kind of the root when there is no `render`. Use it for a component whose
-   * default root is not a native button, such as a `div`.
+   * Element rendered when there is no `render`. It gives the default kind:
+   * `button` is native, `a` is a link, anything else is a custom element.
    * @default 'button'
    */
-  defaultKind?: ButtonKind;
+  defaultTagName?: string;
   /**
-   * Overrides whether the root is a native `<button>`. Inferred from `render`
-   * by default: native without `render` or with a `<button>` element.
+   * Forces the kind of root. Without it, the kind comes from `defaultTagName`,
+   * from a host element passed to `render` (`<a />`, `<div />`), or, for a
+   * component or a render function, from the element it mounts.
    */
-  nativeButton?: boolean;
-  /**
-   * Overrides whether a non-native root is a link. Inferred from `render` by
-   * default: an `<a>`, a component or a render function is a link.
-   */
-  isLink?: boolean;
+  kind?: ButtonKind;
 };
 
 type ExternalProps = ComponentPropsWithoutRef<'button'>;
@@ -50,46 +47,41 @@ export type UseButtonReturn = {
    * is blocked while disabled, and the accessibility attributes follow the kind.
    */
   getButtonProps: (externalProps?: ExternalProps) => Record<string, unknown>;
+  /** Pass it to the root, merged with the consumer's ref. */
+  ref: RefCallback<Element>;
 };
 
-const inferKind = (
-  render: UseButtonParams['render'],
-  defaultKind: ButtonKind,
-): ButtonKind => {
-  if (!render) {
-    return defaultKind;
-  }
-  if (isValidElement(render) && typeof render.type === 'string') {
-    if (render.type === 'button') {
-      return 'button';
-    }
-    return render.type === 'a' ? 'link' : 'custom';
-  }
-  // A component or a render function: most often a router link.
-  return 'link';
-};
-
-const resolveKind = ({
-  render,
-  nativeButton,
-  isLink,
-  defaultKind = 'button',
-}: Pick<
-  UseButtonParams,
-  'render' | 'nativeButton' | 'isLink' | 'defaultKind'
->): ButtonKind => {
-  const inferred = inferKind(render, defaultKind);
-  const native = nativeButton ?? inferred === 'button';
-  if (native) {
+const kindFromTag = (tagName: string): ButtonKind => {
+  const tag = tagName.toLowerCase();
+  if (tag === 'button') {
     return 'button';
   }
-  const link = isLink ?? inferred === 'link';
-  return link ? 'link' : 'custom';
+  return tag === 'a' ? 'link' : 'custom';
+};
+
+/** The kind known before render, or `undefined` for a component or function. */
+const staticKind = ({
+  render,
+  defaultTagName = 'button',
+  kind,
+}: Pick<UseButtonParams, 'render' | 'defaultTagName' | 'kind'>):
+  | ButtonKind
+  | undefined => {
+  if (kind) {
+    return kind;
+  }
+  if (!render) {
+    return kindFromTag(defaultTagName);
+  }
+  if (isValidElement(render) && typeof render.type === 'string') {
+    return kindFromTag(render.type);
+  }
+  return undefined;
 };
 
 /**
  * Button behavior for a root element a consumer may swap through `render`.
- * Use it with `useRender`.
+ * Use it through `useButtonRender`.
  *
  * - `button`: `type="button"` and the `disabled` attribute.
  * - `link`: keeps the link semantics (no `role`), and while disabled exposes
@@ -97,28 +89,32 @@ const resolveKind = ({
  *   `href` is not followed.
  * - `custom`: `role="button"`, `tabIndex`, and Enter/Space activation.
  *
+ * A component or a render function can mount anything, so its kind is read
+ * from the mounted element and the props are corrected before paint. The first
+ * render, and server rendering, assume a link.
+ *
  * Only the click that goes through the given props is blocked while disabled.
  * Handlers set directly on the render element still run.
- *
- * @example
- * const { getButtonProps } = useButton({ disabled, render });
- *
- * return useRender({
- *   render,
- *   defaultTagName: 'button',
- *   ref,
- *   props: getButtonProps(props),
- * });
  */
 export const useButton = ({
   disabled = false,
   focusableWhenDisabled = false,
   render,
-  nativeButton,
-  isLink,
-  defaultKind,
+  defaultTagName,
+  kind: kindProp,
 }: UseButtonParams = {}): UseButtonReturn => {
-  const kind = resolveKind({ render, nativeButton, isLink, defaultKind });
+  const knownKind = staticKind({ render, defaultTagName, kind: kindProp });
+  const [mountedKind, setMountedKind] = useState<ButtonKind>();
+  const kind = knownKind ?? mountedKind ?? 'link';
+
+  const ref = useCallback(
+    (node: Element | null) => {
+      if (node && !knownKind) {
+        setMountedKind(kindFromTag(node.tagName));
+      }
+    },
+    [knownKind],
+  );
 
   const getButtonProps = (
     externalProps: ExternalProps = {},
@@ -204,5 +200,5 @@ export const useButton = ({
     return props;
   };
 
-  return { kind, getButtonProps };
+  return { kind, getButtonProps, ref };
 };

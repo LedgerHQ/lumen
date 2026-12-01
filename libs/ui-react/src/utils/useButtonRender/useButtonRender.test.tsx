@@ -5,20 +5,17 @@ import { describe, expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom';
 
 import type { WithRenderProp } from '../useRender';
-import type { ButtonKind } from './useButton';
 import { useButtonRender } from './useButtonRender';
 
 type TestButtonProps = Omit<ComponentPropsWithRef<'button'>, 'ref'> &
   WithRenderProp<{ disabled: boolean }> & {
     ref?: React.Ref<HTMLElement>;
-    defaultKind?: ButtonKind;
     defaultTagName?: 'button' | 'div';
     focusableWhenDisabled?: boolean;
   };
 
 const TestButton = ({
   render: renderProp,
-  defaultKind,
   defaultTagName = 'button',
   focusableWhenDisabled,
   disabled,
@@ -29,7 +26,6 @@ const TestButton = ({
   useButtonRender<{ disabled: boolean }, HTMLElement>({
     render: renderProp,
     defaultTagName,
-    defaultKind,
     focusableWhenDisabled,
     disabled,
     ref,
@@ -85,10 +81,10 @@ describe('useButtonRender', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it('should treat a div root as a custom element with defaultKind', () => {
+  it('should treat a div root as a custom element', () => {
     const onClick = vi.fn();
     render(
-      <TestButton defaultTagName='div' defaultKind='custom' onClick={onClick}>
+      <TestButton defaultTagName='div' onClick={onClick}>
         Go
       </TestButton>,
     );
