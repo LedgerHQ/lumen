@@ -85,6 +85,13 @@ describe('useRender', () => {
       expect(link).not.toHaveClass('p-12');
     });
 
+    it('should not render an empty class attribute without a className', () => {
+      const Plain = () =>
+        useRender({ defaultTagName: 'button', props: { children: 'Go' } });
+      render(<Plain />);
+      expect(screen.getByRole('button')).not.toHaveAttribute('class');
+    });
+
     it('should keep the component className when the element has none', () => {
       render(<TestButton render={<a href='/x' />}>Go</TestButton>);
       expect(screen.getByRole('link')).toHaveClass('p-12', 'text-base');

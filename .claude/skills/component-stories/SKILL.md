@@ -111,7 +111,7 @@ const meta = {
 } satisfies Meta<typeof Component>;
 ```
 
-Never hand-write `parameters.docs.source.code`; it drifts from the render. Content a story cannot print (an integration example such as a router `asChild` link, several alternative usages) goes in the component's MDX Implementation tab as a fenced `tsx` block, not in the story.
+Never hand-write `parameters.docs.source.code`; it drifts from the render. Content a story cannot print (an integration example such as a router link passed to `render`, several alternative usages) goes in the component's MDX Implementation tab as a fenced `tsx` block, not in the story.
 
 ### Inline sample data
 

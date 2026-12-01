@@ -46,9 +46,9 @@ export type BaseButtonProps = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
   isFull?: boolean;
   loading?: boolean;
-  asChild?: boolean;
   icon?: ComponentType<{ size?: IconSize; className?: string }>;
-} & ComponentPropsWithRef<'button'>;
+} & WithRenderProp &
+  ComponentPropsWithRef<'button'>;
 
 // core/Button/types.ts — narrows and constrains it
 export type ButtonProps = {
@@ -61,6 +61,22 @@ export type ButtonProps = {
 
 Both types live in the component's `types.ts` (see `component-anatomy`). Prefer
 `Omit`/`Pick` over redefining shared props.
+
+## Swapping the rendered element: `render`, never `asChild`
+
+A component whose root may need to be another element (a router link, an
+anchor) takes a `render` prop: add `WithRenderProp` to its props and call the
+internal `useRender` hook in place of the root JSX (`src/utils/useRender` on
+web, `src/lib/utils/useRender` on React Native). Pass the root's props,
+including `children`, through `props`; the component keeps its own content,
+and the render element only replaces the outer element.
+
+- Element: `<Button render={<RouterLink to='/x' />}>Go</Button>`.
+- Trigger parts (`DialogTrigger`, `TooltipTrigger`, `MenuTrigger`) take the
+  whole element: `<DialogTrigger render={<Button>Open</Button>} />`.
+- Skip `type='button'` when `render` is set: the element is not a native button.
+- A `div` with `getButtonA11yProps` keeps that fallback only for its default
+  element; a render element brings its own semantics.
 
 ## Compound components + `createSafeContext`
 

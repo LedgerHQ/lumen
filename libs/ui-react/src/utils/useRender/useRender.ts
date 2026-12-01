@@ -37,8 +37,17 @@ export const useRender = <
   return useBaseUIRender<State, El, undefined>({
     render: resolvedRender,
     defaultTagName,
-    props: { ...props, className },
+    // An undefined className would still render an empty `class` attribute.
+    props: className ? { ...props, className } : omitClassName(props),
     ref,
     state,
   });
 };
+
+const omitClassName = ({
+  className: _className,
+  ...rest
+}: NonNullable<UseRenderParams<RenderState, Element>['props']>): Record<
+  string,
+  unknown
+> => rest;
