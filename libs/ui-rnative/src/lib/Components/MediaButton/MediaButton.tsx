@@ -102,7 +102,9 @@ const useStyles = ({
             disabled && { backgroundColor: 'transparent' },
         ]),
         label: StyleSheet.flatten([
-          t.typographies.body2SemiBold,
+          size === 'md'
+            ? t.typographies.body1SemiBold
+            : t.typographies.body2SemiBold,
           {
             color: textColor,
             textAlign: 'left',

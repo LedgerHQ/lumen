@@ -5,11 +5,11 @@ import { ChevronDown } from '../../Symbols';
 import { baseButtonVariants } from '../Button/BaseButton';
 import type { MediaButtonProps } from './types';
 
-const triggerVariants = cva('gap-8 body-2-semi-bold', {
+const triggerVariants = cva('gap-8', {
   variants: {
     size: {
-      sm: '',
-      md: '',
+      sm: 'body-2-semi-bold',
+      md: 'body-1-semi-bold',
     },
     leadingContentShape: {
       flat: '',
