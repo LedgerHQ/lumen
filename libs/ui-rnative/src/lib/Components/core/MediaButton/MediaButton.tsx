@@ -232,7 +232,7 @@ const MediaButtonContent = ({
         </Text>
         {!hideChevron && (
           <ChevronDown
-            size={20}
+            size={size === 'md' ? 24 : 20}
             style={styles.chevron}
             testID='button-trigger-chevron'
           />
