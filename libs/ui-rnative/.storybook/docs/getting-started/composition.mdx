@@ -1,0 +1,99 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Getting Started/Composition' />
+
+# Composition
+
+Lumen's pressable components render a `Pressable` by default. When you need a different root, pass it to the `render` prop. The component keeps its own content, styles and behavior, and the element you pass replaces only the root.
+
+The `render` prop follows the same convention as the web library and as [Base UI](https://base-ui.com/react/handbook/composition), so the API is the same on both platforms.
+
+## Rendering a different element
+
+Pass an element to `render`. The component's props are merged onto it. The element must accept `Pressable` props, including a function as `children`.
+
+```tsx
+import { Pressable } from 'react-native';
+import { Button } from '@ledgerhq/lumen-ui-rnative';
+
+<Button render={<Pressable accessibilityHint='Opens the swap screen' />}>
+  Swap
+</Button>;
+```
+
+The button keeps its icon, spinner and label. If the element you pass has children of its own, the component's children take precedence over them.
+
+## Triggers take the whole element
+
+`TooltipTrigger` has no content of its own. Pass the whole element you want to trigger with:
+
+```tsx
+import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+  Button,
+} from '@ledgerhq/lumen-ui-rnative';
+
+<Tooltip>
+  <TooltipTrigger render={<Button>Help</Button>} />
+  <TooltipContent>More information</TooltipContent>
+</Tooltip>;
+```
+
+## How props are merged
+
+The component's props and the element's props end up on one element:
+
+| Prop                                       | Result                                                                                |
+| ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `style`                                    | Combined, with the element's style last. Style functions of `Pressable` are supported |
+| Press handlers (`onPress`, `onPressIn`, …) | Both run                                                                              |
+| `ref`                                      | Both refs point to the same element                                                   |
+| `children`                                 | The component's children win, unless the component has none                           |
+| Other props                                | The element's value wins                                                              |
+
+State such as `disabled` is read by the component itself, so set it on the component.
+
+## Custom components
+
+A component you pass to `render` must pass its `ref` and all the props it receives to the underlying native element. With React 19, `ref` is a regular prop, so spreading the props is enough:
+
+```tsx
+const MyPressable = (props: PressableProps) => (
+  <Pressable {...props} style={[styles.base, props.style]} />
+);
+
+<Button render={<MyPressable />}>Swap</Button>;
+```
+
+## Render function
+
+`render` also accepts a function `(props, state) => element`. It gives you full control over the markup and lets the output depend on the component state, such as `disabled` or `loading`. The function must spread `props` onto the element:
+
+```tsx
+<Button
+  render={(props, state) => (
+    <Pressable
+      {...props}
+      accessibilityLabel={state.loading ? 'Loading' : undefined}
+    />
+  )}
+>
+  Swap
+</Button>
+```
+
+Prefer the element form: it is shorter and covers most cases.
+
+## Navigation with Expo Router
+
+Keep the router `Link` as the parent and let it pass its press handler down with its own `asChild`. That prop belongs to Expo Router, not to Lumen:
+
+```tsx
+import { Link as ExpoLink } from 'expo-router';
+
+<ExpoLink href='/swap' asChild>
+  <Button appearance='accent'>Swap</Button>
+</ExpoLink>;
+```

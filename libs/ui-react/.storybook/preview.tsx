@@ -65,7 +65,7 @@ const preview: Preview = {
       storySort: {
         order: [
           'Getting Started',
-          ['Introduction', 'Setup', 'Setup Tailwind', 'Changelog'],
+          ['Introduction', 'Setup', 'Setup Tailwind', 'Composition', 'Changelog'],
           'Foundations',
           [
             'Overview',
