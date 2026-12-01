@@ -92,6 +92,17 @@ describe('parseConsumers', () => {
     ).toThrow('"upstreamPackages[0]".repo must look like "Org/name"');
   });
 
+  it('accepts Slack channels and rejects malformed ones', () => {
+    expect(
+      parseConsumers([{ ...valid, slackChannels: ['#team', 'C0123ABCD'] }]),
+    ).toHaveLength(1);
+    for (const slackChannels of [[], [''], ['#a b'], ['#a,#b'], '#team']) {
+      expect(() => parseConsumers([{ ...valid, slackChannels }])).toThrow(
+        '"slackChannels" must be a non-empty array of channel names or IDs',
+      );
+    }
+  });
+
   it('requires upstream repos to be registered and distinct from the repo', () => {
     const upstream = (repo: string) => ({
       ...valid,

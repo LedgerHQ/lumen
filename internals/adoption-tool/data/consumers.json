@@ -99,7 +99,8 @@
     "priority": "P1",
     "packageJsonPath": "lib/package.json",
     "eligible": true,
-    "baseBranch": "main"
+    "baseBranch": "main",
+    "slackChannels": ["#lumen-coreteam-tech"]
   },
   {
     "repo": "LedgerHQ/gravitee",
