@@ -120,6 +120,7 @@ const useStyles = ({
         },
         chevron: {
           flexShrink: 0,
+          alignSelf: 'center',
           color: textColor,
         },
       };
@@ -232,7 +233,7 @@ const MediaButtonContent = ({
         </Text>
         {!hideChevron && (
           <ChevronDown
-            size={size === 'md' ? 24 : 20}
+            size={20}
             style={styles.chevron}
             testID='button-trigger-chevron'
           />
