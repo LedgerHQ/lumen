@@ -45,13 +45,11 @@ import {
 
 The component's props and the element's props end up on one element:
 
-| Prop                                       | Result                                                                                |
-| ------------------------------------------ | ------------------------------------------------------------------------------------- |
-| `style`                                    | Combined, with the element's style last. Style functions of `Pressable` are supported |
-| Press handlers (`onPress`, `onPressIn`, …) | Both run                                                                              |
-| `ref`                                      | Both refs point to the same element                                                   |
-| `children`                                 | The component's children win, unless the component has none                           |
-| Other props                                | The element's value wins                                                              |
+- **`style`**: combined, with the element's style last. Style functions of `Pressable` are supported.
+- **Press handlers** (`onPress`, `onPressIn`, …): both run.
+- **`ref`**: both refs point to the same element.
+- **`children`**: the component's children win, unless the component has none.
+- **Other props**: the element's value wins.
 
 State such as `disabled` is read by the component itself, so set it on the component.
 

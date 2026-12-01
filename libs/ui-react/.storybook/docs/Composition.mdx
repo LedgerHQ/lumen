@@ -58,14 +58,59 @@ When two parts set the same data attribute, only one survives. For example, the 
 
 The component's props and the element's props end up on one DOM element:
 
-| Prop                             | Result                                                                              |
-| -------------------------------- | ----------------------------------------------------------------------------------- |
-| `className`                      | Merged with tailwind-merge. When both set a conflicting utility, the element's wins |
-| `style`                          | Objects are merged, and the element's value wins for the same key                   |
-| Event handlers                   | Both run                                                                            |
-| `ref`                            | Both refs point to the same element                                                 |
-| `children`                       | The component's children win, unless the component has none                         |
-| Other attributes (`id`, `title`) | The element's value wins                                                            |
+<div className='my-24 overflow-hidden rounded-lg'>
+  <table className='w-full'>
+    <thead>
+      <tr className='border-b border-muted bg-muted'>
+        <th className='p-12 text-left text-on-accent body-2'>Prop</th>
+        <th className='p-12 text-left text-on-accent body-2'>Result</th>
+      </tr>
+    </thead>
+    <tbody className='bg-canvas'>
+      <tr className='border-b border-muted'>
+        <td className='p-12 text-accent'>
+          <code>className</code>
+        </td>
+        <td className='p-12 text-muted'>
+          Merged with tailwind-merge. When both set a conflicting utility, the
+          element's wins
+        </td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='p-12 text-accent'>
+          <code>style</code>
+        </td>
+        <td className='p-12 text-muted'>
+          Objects are merged, and the element's value wins for the same key
+        </td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='p-12 text-accent'>Event handlers</td>
+        <td className='p-12 text-muted'>Both run</td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='p-12 text-accent'>
+          <code>ref</code>
+        </td>
+        <td className='p-12 text-muted'>Both refs point to the same element</td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='p-12 text-accent'>
+          <code>children</code>
+        </td>
+        <td className='p-12 text-muted'>
+          The component's children win, unless the component has none
+        </td>
+      </tr>
+      <tr>
+        <td className='p-12 text-accent'>
+          Other attributes (<code>id</code>, <code>title</code>)
+        </td>
+        <td className='p-12 text-muted'>The element's value wins</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 Component state such as `disabled` is read by the component itself, so setting `disabled` on the element does not override it. Set it on the component.
 
