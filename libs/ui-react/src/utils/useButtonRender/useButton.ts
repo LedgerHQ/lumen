@@ -4,7 +4,6 @@ import type {
   MouseEvent,
 } from 'react';
 import { isValidElement } from 'react';
-import type { RenderProp } from '../useRender';
 
 /**
  * What the root element is, which decides how it is made accessible:
@@ -23,7 +22,13 @@ export type UseButtonParams = {
    */
   focusableWhenDisabled?: boolean;
   /** The `render` prop of the component, used to infer the kind of root. */
-  render?: RenderProp<never>;
+  render?: unknown;
+  /**
+   * Kind of the root when there is no `render`. Use it for a component whose
+   * default root is not a native button, such as a `div`.
+   * @default 'button'
+   */
+  defaultKind?: ButtonKind;
   /**
    * Overrides whether the root is a native `<button>`. Inferred from `render`
    * by default: native without `render` or with a `<button>` element.
@@ -47,9 +52,12 @@ export type UseButtonReturn = {
   getButtonProps: (externalProps?: ExternalProps) => Record<string, unknown>;
 };
 
-const inferKind = (render: UseButtonParams['render']): ButtonKind => {
+const inferKind = (
+  render: UseButtonParams['render'],
+  defaultKind: ButtonKind,
+): ButtonKind => {
   if (!render) {
-    return 'button';
+    return defaultKind;
   }
   if (isValidElement(render) && typeof render.type === 'string') {
     if (render.type === 'button') {
@@ -65,8 +73,12 @@ const resolveKind = ({
   render,
   nativeButton,
   isLink,
-}: Pick<UseButtonParams, 'render' | 'nativeButton' | 'isLink'>): ButtonKind => {
-  const inferred = inferKind(render);
+  defaultKind = 'button',
+}: Pick<
+  UseButtonParams,
+  'render' | 'nativeButton' | 'isLink' | 'defaultKind'
+>): ButtonKind => {
+  const inferred = inferKind(render, defaultKind);
   const native = nativeButton ?? inferred === 'button';
   if (native) {
     return 'button';
@@ -104,8 +116,9 @@ export const useButton = ({
   render,
   nativeButton,
   isLink,
+  defaultKind,
 }: UseButtonParams = {}): UseButtonReturn => {
-  const kind = resolveKind({ render, nativeButton, isLink });
+  const kind = resolveKind({ render, nativeButton, isLink, defaultKind });
 
   const getButtonProps = (
     externalProps: ExternalProps = {},
