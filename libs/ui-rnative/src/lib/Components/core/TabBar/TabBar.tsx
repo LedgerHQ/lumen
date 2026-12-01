@@ -22,7 +22,7 @@ import { TabBarContextProvider, useTabBarContext } from './TabBarContext';
 import type { TabBarItemProps, TabBarProps, TabBarValue } from './types';
 
 export const TAB_BAR_EXPANDED_HEIGHT = 60;
-export const TAB_BAR_COMPACT_HEIGHT = 44;
+export const TAB_BAR_COMPACT_HEIGHT = 48;
 const PILL_INSET = 4;
 const ICON_SIZE = 20;
 const ICON_LABEL_GAP = 4;
