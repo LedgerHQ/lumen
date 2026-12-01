@@ -4,8 +4,16 @@ import type { ConsumerEntry } from '../shared/consumers.js';
 import { buildPlanInput } from './buildPlanInput.js';
 import { selectRuns } from './selectRuns.js';
 
-/** One GitHub Actions matrix item; `ref` is the branch Cairn clones, `inputs` compact JSON, ready to inline. */
-export type RunMatrixItem = { name: string; ref: string; inputs: string };
+/**
+ * One GitHub Actions matrix item; `ref` is the branch Cairn clones, `inputs` compact JSON, ready to
+ * inline, `slackChannels` the comma-separated channels told about the PR (empty: none).
+ */
+export type RunMatrixItem = {
+  name: string;
+  ref: string;
+  inputs: string;
+  slackChannels: string;
+};
 
 export type RunMatrix = {
   upstream: RunMatrixItem[];
@@ -30,6 +38,7 @@ export function buildMatrix(
     name: entry.repo,
     ref: refOf(entry),
     inputs: JSON.stringify(buildPlanInput(entry, targetVersions)),
+    slackChannels: (entry.slackChannels ?? []).join(','),
   });
   const { upstream, downstream } = selectRuns(registry);
   return { upstream: upstream.map(toItem), downstream: downstream.map(toItem) };

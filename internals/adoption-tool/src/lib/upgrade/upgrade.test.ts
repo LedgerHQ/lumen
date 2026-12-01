@@ -147,6 +147,17 @@ describe('buildMatrix', () => {
     expect(downstream[0].ref).toBe('develop');
   });
 
+  it('sends the Slack channels comma-separated, empty when there are none', () => {
+    const { downstream } = buildMatrix(
+      [entry('a', { slackChannels: ['#one', 'C0123ABCD'] }), entry('b')],
+      versions,
+    );
+    expect(downstream.map((item) => item.slackChannels)).toEqual([
+      '#one,C0123ABCD',
+      '',
+    ]);
+  });
+
   it('refuses to run a repo without a base branch', () => {
     expect(() =>
       buildMatrix([entry('a', { baseBranch: undefined })], versions),

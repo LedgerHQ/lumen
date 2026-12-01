@@ -41,6 +41,8 @@ export type ConsumerEntry = {
   pr?: PrConventions;
   /** The repo's CI requires a changeset file. */
   changeset?: boolean;
+  /** Slack channels (name or ID) told when the upgrade PR opens. Koda must be a member. */
+  slackChannels?: string[];
 };
 
 const ENTRY_KEYS = [
@@ -55,6 +57,7 @@ const ENTRY_KEYS = [
   'upstreamPackages',
   'pr',
   'changeset',
+  'slackChannels',
 ];
 const PR_KEYS = ['titlePrefix', 'labels'];
 const UPSTREAM_KEYS = ['package', 'repo'];
@@ -134,6 +137,11 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0;
 }
 
+/** Joined with commas in the run matrix, so a channel cannot contain one. */
+function isSlackChannel(value: unknown): value is string {
+  return typeof value === 'string' && /^[^\s,]+$/.test(value);
+}
+
 function validateEntry(entry: unknown): string[] {
   if (!isRecord(entry)) return ['must be an object'];
 
@@ -172,6 +180,18 @@ function validateEntry(entry: unknown): string[] {
   }
   if (entry.eligible === true && entry.baseBranch === undefined) {
     errors.push('"baseBranch" is required when "eligible" is true');
+  }
+  if (
+    entry.slackChannels !== undefined &&
+    !(
+      Array.isArray(entry.slackChannels) &&
+      entry.slackChannels.length > 0 &&
+      entry.slackChannels.every(isSlackChannel)
+    )
+  ) {
+    errors.push(
+      '"slackChannels" must be a non-empty array of channel names or IDs, without spaces or commas',
+    );
   }
   if (entry.upstreamPackages !== undefined) {
     errors.push(...validateUpstreamPackages(entry.upstreamPackages));
