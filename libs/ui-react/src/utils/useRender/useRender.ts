@@ -1,6 +1,6 @@
 import { useRender as useBaseUIRender } from '@base-ui/react/use-render';
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { cloneElement, isValidElement } from 'react';
 import type { RenderState, UseRenderParams } from './types';
 
@@ -26,11 +26,20 @@ export const useRender = <
   let resolvedRender = render;
   let className = props.className;
 
-  if (isValidElement<{ className?: unknown }>(render)) {
+  if (isValidElement<{ className?: unknown; children?: unknown }>(render)) {
+    const overrides: { className?: undefined; children?: ReactNode } = {};
     const renderClassName = render.props.className;
     if (typeof renderClassName === 'string') {
       className = cn(className, renderClassName);
-      resolvedRender = cloneElement(render, { className: undefined });
+      overrides.className = undefined;
+    }
+    // The component's own children (icon, label) win over the element's; an
+    // element carrying the content itself (a trigger) is left as it is.
+    if (props.children != null) {
+      overrides.children = props.children as ReactNode;
+    }
+    if (Object.keys(overrides).length > 0) {
+      resolvedRender = cloneElement(render, overrides);
     }
   }
 

@@ -33,8 +33,13 @@ export const useRender = <
   }
 
   if (isValidElement<Record<string, unknown>>(render)) {
+    // The component's own children (icon, label) win over the element's; an
+    // element carrying the content itself (a trigger) is left as it is.
+    const { children: _elementChildren, ...elementProps } = render.props;
+    const hasOwnChildren =
+      (ownProps as { children?: unknown }).children != null;
     return cloneElement(render, {
-      ...mergeProps(ownProps, render.props),
+      ...mergeProps(ownProps, hasOwnChildren ? elementProps : render.props),
       ref: mergedRef,
     });
   }

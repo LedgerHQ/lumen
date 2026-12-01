@@ -46,6 +46,20 @@ describe('useRender', () => {
       expect(link).toHaveAttribute('href', '/swap');
     });
 
+    it('should keep the component children over the element children', () => {
+      render(<TestButton render={<a href='/x'>Own</a>}>Label</TestButton>);
+      const link = screen.getByRole('link');
+      expect(link).toHaveTextContent('Label');
+      expect(link).not.toHaveTextContent('Own');
+    });
+
+    it('should keep the element children when the component has none', () => {
+      const Plain = () =>
+        useRender({ render: <a href='/x'>Own</a>, props: {} });
+      render(<Plain />);
+      expect(screen.getByRole('link')).toHaveTextContent('Own');
+    });
+
     it('should call a render function with props and state', () => {
       const spy = vi.fn();
       const renderLink = (props: object, state: State) => {

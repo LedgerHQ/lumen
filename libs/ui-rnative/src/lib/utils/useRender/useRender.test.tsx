@@ -57,6 +57,37 @@ describe('useRender', () => {
       expect(screen.getByTestId('plain')).toBeTruthy();
     });
 
+    it('should keep the component children over the element children', () => {
+      render(
+        <TestButton
+          render={
+            <Pressable testID='own'>
+              <Text>Own</Text>
+            </Pressable>
+          }
+        >
+          Label
+        </TestButton>,
+        { wrapper: TestWrapper },
+      );
+      expect(screen.getByText('Label')).toBeTruthy();
+      expect(screen.queryByText('Own')).toBeNull();
+    });
+
+    it('should keep the element children when the component has none', () => {
+      const Plain = () =>
+        useRender({
+          render: (
+            <Pressable>
+              <Text>Own</Text>
+            </Pressable>
+          ),
+          props: {},
+        });
+      render(<Plain />, { wrapper: TestWrapper });
+      expect(screen.getByText('Own')).toBeTruthy();
+    });
+
     it('should render the given element and keep the component children', () => {
       render(
         <TestButton render={<Pressable accessibilityHint='custom' />}>
