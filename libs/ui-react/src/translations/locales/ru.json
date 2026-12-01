@@ -1,0 +1,64 @@
+{
+  "common": {
+    "closeAriaLabel": "Закрыть"
+  },
+  "components": {
+    "addressInput": {
+      "qrCodeAriaLabel": "Сканировать QR-код"
+    },
+    "amountDisplay": {
+      "amountHiddenAriaLabel": "Сумма скрыта"
+    },
+    "avatar": {
+      "defaultAriaLabel": "Аватар пользователя"
+    },
+    "baseInput": {
+      "clearInputAriaLabel": "Очистить поле"
+    },
+    "spinner": {
+      "loadingAriaLabel": "Загрузка"
+    },
+    "dialogHeader": {
+      "goBackAriaLabel": "Назад",
+      "closeAriaLabel": "Закрыть"
+    },
+    "banner": {
+      "closeAriaLabel": "Закрыть"
+    },
+    "link": {
+      "opensInNewTabAriaLabel": "(открывается в новой вкладке)"
+    },
+    "navBar": {
+      "goBackAriaLabel": "Назад"
+    },
+    "sideBar": {
+      "navigationAriaLabel": "Боковое меню",
+      "collapseAriaLabel": "Скрыть боковое меню",
+      "expandAriaLabel": "Показать боковое меню"
+    },
+    "stepper": {
+      "progressAriaLabel": "Шаг {{currentStep}} из {{totalSteps}}"
+    },
+    "table": {
+      "ascAriaLabel": "Sort ascending",
+      "descAriaLabel": "Sort descending",
+      "showMore": "Показать ещё"
+    },
+    "pagination": {
+      "navigationAriaLabel": "Навигация по страницам",
+      "previousPageAriaLabel": "Предыдущая страница",
+      "nextPageAriaLabel": "Следующая страница",
+      "pageAriaLabel": "Страница {{page}}",
+      "pageOfTotal": "{{current}} из {{total}}"
+    },
+    "trend": {
+      "positiveAriaLabel": "Trend up {{value}}",
+      "negativeAriaLabel": "Trend down {{value}}",
+      "neutralAriaLabel": "Neutral trend {{value}}"
+    },
+    "clipboard": {
+      "copyAriaLabel": "Копировать",
+      "copiedAriaLabel": "Скопировано"
+    }
+  }
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "repo": "LedgerHQ/agent-intent-frontend",
+    "status": "production",
+    "priority": "P1",
+    "packageJsonPath": "package.json",
+    "eligible": true,
+    "baseBranch": "main",
+    "upstreamPackages": [
+      { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" },
+      {
+        "package": "@ledgerhq/ledger-wallet-provider",
+        "repo": "LedgerHQ/ledger-button"
+      }
+    ]
+  },
+  {
+    "repo": "LedgerHQ/ledger-live",
+    "status": "production",
+    "priority": "P1",
+    "packageJsonPath": "package.json",
+    "packageJsonPaths": {
+      "@ledgerhq/lumen-ui-react": ["apps/ledger-live-desktop/package.json"],
+      "@ledgerhq/lumen-ui-rnative": ["apps/ledger-live-mobile/package.json"]
+    },
+    "notes": "pnpm catalog — versions pinned in pnpm-workspace.yaml",
+    "eligible": true,
+    "baseBranch": "develop",
+    "upstreamPackages": [
+      { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
+    ]
+  },
+  {
+    "repo": "LedgerHQ/device-sdk-ts",
+    "status": "internal-tool",
+    "packageJsonPath": "apps/device-mock-server-ui/package.json",
+    "eligible": true,
+    "baseBranch": "develop"
+  },
+  {
+    "repo": "LedgerHQ/app-openpgp",
+    "status": "production",
+    "priority": "P3",
+    "packageJsonPath": "clients/wui/package.json"
+  },
+  {
+    "repo": "LedgerHQ/app-passwords",
+    "status": "production",
+    "priority": "P3",
+    "packageJsonPath": "clients/wui/package.json"
+  },
+  {
+    "repo": "LedgerHQ/borrow-live-app",
+    "status": "production",
+    "priority": "P1",
+    "packageJsonPath": "packages/ui/package.json",
+    "eligible": true,
+    "baseBranch": "main",
+    "upstreamPackages": [
+      { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
+    ]
+  },
+  {
+    "repo": "LedgerHQ/earn-live-app",
+    "status": "production",
+    "priority": "P1",
+    "packageJsonPath": "package.json",
+    "upstreamPackages": [
+      { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
+    ]
+  },
+  {
+    "repo": "LedgerHQ/swap-live-app",
+    "status": "production",
+    "priority": "P1",
+    "packageJsonPath": "apps/live-app/package.json",
+    "eligible": true,
+    "baseBranch": "develop",
+    "notes": "pnpm catalog — versions pinned in pnpm-workspace.yaml",
+    "upstreamPackages": [
+      { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
+    ]
+  },
+  {
+    "repo": "LedgerHQ/perps-live-app",
+    "status": "production",
+    "priority": "P2",
+    "packageJsonPath": "package.json"
+  },
+  {
+    "repo": "LedgerHQ/ecommerce-shop-frontend",
+    "status": "production",
+    "priority": "P1",
+    "packageJsonPath": "package.json"
+  },
+  {
+    "repo": "LedgerHQ/crypto-icons",
+    "status": "production",
+    "priority": "P1",
+    "packageJsonPath": "lib/package.json",
+    "eligible": true,
+    "baseBranch": "main",
+    "slackChannels": ["#lumen-coreteam-tech"]
+  },
+  {
+    "repo": "LedgerHQ/gravitee",
+    "status": "internal-tool",
+    "packageJsonPath": "promotion-console/package.json"
+  },
+  {
+    "repo": "LedgerHQ/ledger-button",
+    "status": "production",
+    "priority": "P1",
+    "packageJsonPath": "packages/ledger-button/package.json",
+    "packageJsonPaths": {
+      "@ledgerhq/lumen-ui-react": ["apps/test-dapp/package.json"]
+    },
+    "notes": "pnpm catalog — versions pinned in pnpm-workspace.yaml"
+  },
+  {
+    "repo": "LedgerHQ/protect-frontend-lumen",
+    "status": "production",
+    "priority": "P1",
+    "packageJsonPath": "package.json",
+    "eligible": true,
+    "baseBranch": "main"
+  },
+  {
+    "repo": "LedgerHQ/revault",
+    "status": "production",
+    "priority": "P2",
+    "packageJsonPath": "packages/web/package.json",
+    "upstreamPackages": [
+      { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
+    ]
+  },
+  {
+    "repo": "LedgerHQ/is-privacy-request",
+    "status": "production",
+    "priority": "P3",
+    "packageJsonPath": "package.json"
+  },
+  {
+    "repo": "LedgerHQ/les-multisig",
+    "status": "production",
+    "priority": "P2",
+    "packageJsonPath": "packages/web/package.json"
+  },
+  {
+    "repo": "LedgerHQ/predictions-live-app",
+    "status": "production",
+    "priority": "P1",
+    "packageJsonPath": "package.json",
+    "eligible": true,
+    "baseBranch": "main"
+  },
+  {
+    "repo": "LedgerHQ/connect-dashboard",
+    "status": "production",
+    "priority": "P3",
+    "packageJsonPath": "package.json"
+  },
+  {
+    "repo": "LedgerHQ/exchange-payload-checker",
+    "status": "internal-tool",
+    "packageJsonPath": "package.json"
+  },
+  {
+    "repo": "LedgerHQ/coinradar-v2",
+    "status": "internal-tool",
+    "packageJsonPath": "package.json",
+    "upstreamPackages": [
+      { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
+    ]
+  },
+  {
+    "repo": "LedgerHQ/lumen-test-app",
+    "status": "internal-tool",
+    "packageJsonPath": "package.json",
+    "eligible": true,
+    "baseBranch": "main",
+    "upstreamPackages": [
+      { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
+    ]
+  }
+]

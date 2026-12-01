@@ -22,7 +22,7 @@ export default defineConfig(() => ({
       formats: ['es' as LibraryFormats],
     },
     rollupOptions: {
-      external: ['clsx', 'tailwind-merge', 'react', 'react/jsx-runtime'],
+      external: ['react', 'react/jsx-runtime'],
     },
   },
   test: {
@@ -35,7 +35,11 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: './test-output/vitest/coverage',
       provider: 'v8' as const,
-      reporter: ['lcov'],
+      reporter: ['lcov', 'json-summary'],
+      // Count every file, not only the ones a test imports.
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['**/*.test.{ts,tsx}'],
+      thresholds: { lines: 80, statements: 80, functions: 80, branches: 80 },
     },
   },
 }));

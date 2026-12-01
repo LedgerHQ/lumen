@@ -1,0 +1,64 @@
+{
+  "common": {
+    "closeAriaLabel": "Cerrar"
+  },
+  "components": {
+    "addressInput": {
+      "qrCodeAriaLabel": "Escanear código QR"
+    },
+    "amountDisplay": {
+      "amountHiddenAriaLabel": "Importe oculto"
+    },
+    "avatar": {
+      "defaultAriaLabel": "Avatar de usuario"
+    },
+    "baseInput": {
+      "clearInputAriaLabel": "Borrar entrada"
+    },
+    "spinner": {
+      "loadingAriaLabel": "Cargando"
+    },
+    "dialogHeader": {
+      "goBackAriaLabel": "Volver",
+      "closeAriaLabel": "Cerrar"
+    },
+    "banner": {
+      "closeAriaLabel": "Cerrar"
+    },
+    "link": {
+      "opensInNewTabAriaLabel": "(se abre en una pestaña nueva)"
+    },
+    "navBar": {
+      "goBackAriaLabel": "Volver"
+    },
+    "sideBar": {
+      "navigationAriaLabel": "Navegación de barra lateral",
+      "collapseAriaLabel": "Colapsar barra lateral",
+      "expandAriaLabel": "Expandir barra lateral"
+    },
+    "stepper": {
+      "progressAriaLabel": "Paso {{currentStep}} de {{totalSteps}}"
+    },
+    "table": {
+      "ascAriaLabel": "Sort ascending",
+      "descAriaLabel": "Sort descending",
+      "showMore": "Mostrar más"
+    },
+    "pagination": {
+      "navigationAriaLabel": "Paginación",
+      "previousPageAriaLabel": "Página anterior",
+      "nextPageAriaLabel": "Página siguiente",
+      "pageAriaLabel": "Página {{page}}",
+      "pageOfTotal": "{{current}} de {{total}}"
+    },
+    "trend": {
+      "positiveAriaLabel": "Trend up {{value}}",
+      "negativeAriaLabel": "Trend down {{value}}",
+      "neutralAriaLabel": "Neutral trend {{value}}"
+    },
+    "clipboard": {
+      "copyAriaLabel": "Copiar",
+      "copiedAriaLabel": "Copiado"
+    }
+  }
+}

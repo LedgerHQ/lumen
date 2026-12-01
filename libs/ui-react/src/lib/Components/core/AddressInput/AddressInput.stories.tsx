@@ -1,0 +1,213 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState, useEffect } from 'react';
+import { InformationFill, QrCode } from '../../symbols';
+import { AddressInput } from './AddressInput';
+
+const meta = {
+  component: AddressInput,
+  id: 'react-addressinput',
+  title: 'Core/AddressInput',
+  parameters: {
+    docs: {
+      source: {
+        language: 'tsx',
+        format: true,
+        type: 'code',
+      },
+    },
+  },
+  argTypes: {
+    suffix: {
+      control: 'select',
+      options: ['QrCode', 'Information'],
+      mapping: {
+        QrCode: <QrCode size={20} className='text-muted' />,
+        Information: <InformationFill size={20} className='text-muted' />,
+      },
+    },
+    onQrCodeClick: {
+      action: 'qr-code-clicked',
+    },
+  },
+  decorators: [
+    (Story) => (
+      <div className='w-400'>
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof AddressInput>;
+
+export default meta;
+type Story = StoryObj<typeof AddressInput>;
+
+/**
+ * The default address field input with "To:" prefix and clickable QR code scanner icon.
+ */
+export const Default: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  args: {
+    placeholder: 'Enter address or ENS',
+    onQrCodeClick: () => console.log('QR code clicked!'),
+  },
+};
+
+/**
+ * Empty address field showing placeholder text and clickable QR code scanner.
+ */
+export const Empty: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  args: {
+    placeholder: 'Enter address or ENS',
+    onQrCodeClick: () => console.log('QR code clicked!'),
+  },
+};
+
+/**
+ * Address field with content showing the clear button instead of QR code scanner.
+ */
+export const WithContent: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  args: {
+    placeholder: 'Enter address or ENS',
+    defaultValue: '0x95f980s5ag77xe7csuz',
+    onQrCodeClick: () => console.log('QR code clicked!'),
+  },
+};
+
+/**
+ * Disabled address field input.
+ */
+export const Disabled: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  args: {
+    placeholder: 'Enter address or ENS',
+    disabled: true,
+    defaultValue: '0x95f980s5ag77xe7csuz',
+    onQrCodeClick: () => console.log('QR code clicked!'),
+  },
+};
+
+/**
+ * Read-only address field input.
+ */
+export const ReadOnly: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  args: {
+    placeholder: 'Enter address or ENS',
+    readOnly: true,
+    defaultValue: '0x95f980s5ag77xe7csuz',
+    onQrCodeClick: () => console.log('QR code clicked!'),
+  },
+};
+
+/**
+ * Address field in error state with error message.
+ */
+export const Error: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  args: {
+    placeholder: 'Enter address or ENS',
+    defaultValue: 'invalid-address-format',
+    helperText: 'Invalid address format',
+    status: 'error',
+    onQrCodeClick: () => console.log('QR code clicked!'),
+    'aria-label': 'Address or ENS',
+  },
+};
+
+/**
+ * Address field with controlled state and QR code scanning functionality.
+ */
+export const Controlled: Story = {
+  render: () => {
+    const [address, setAddress] = useState('');
+    const [error, setError] = useState('');
+
+    // Simulate address validation
+    useEffect(() => {
+      if (address.length > 0) {
+        const isValidAddress =
+          address.startsWith('0x') && address.length === 42;
+        const isValidENS = address.endsWith('.eth');
+
+        if (!isValidAddress && !isValidENS && address.length > 5) {
+          setError('Please enter a valid Ethereum address or ENS name');
+        } else {
+          setError('');
+        }
+      } else {
+        setError('');
+      }
+    }, [address]);
+
+    const handleQrCodeScan = () => {
+      // Simulate QR code scanning
+      const mockAddress = '0x742d35cc6234567c3c3c2f308bcfb8d6e80f3434';
+      setAddress(mockAddress);
+      console.log('QR code scanned:', mockAddress);
+    };
+
+    const isValid =
+      (address.startsWith('0x') && address.length === 42) ||
+      address.endsWith('.eth');
+
+    return (
+      <div className='space-y-4'>
+        <AddressInput
+          placeholder='Enter address or ENS'
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+          onQrCodeClick={handleQrCodeScan}
+          onClear={() => {
+            setError('');
+            console.log('Address cleared');
+          }}
+          helperText={error || (isValid ? 'Valid address' : undefined)}
+          status={error ? 'error' : isValid ? 'success' : undefined}
+        />
+
+        <div className='body-3 text-muted'>
+          <p>
+            Click the QR code icon when the field is empty to scan an address.
+          </p>
+        </div>
+      </div>
+    );
+  },
+};
+
+export const WithMultilineTextarea: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  args: {
+    placeholder: 'Enter address or ENS',
+    multiline: true,
+    minLines: 2,
+    maxLines: 5,
+    defaultValue: '0x742d35cc6234567c3c3c2f308bcfb8d6e80f3434',
+    onQrCodeClick: () => console.log('QR code clicked!'),
+  },
+};
+
+export const WithMultilineFixedHeight: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  args: {
+    placeholder: 'Enter address or ENS',
+    multiline: true,
+    minLines: 4,
+    maxLines: 4,
+    defaultValue: '0x742d35cc6234567c3c3c2f308bcfb8d6e80f3434',
+    onQrCodeClick: () => console.log('QR code clicked!'),
+  },
+};
+
+/**
+ * Address field without QR code scanner (no onQrCodeClick handler provided).
+ */
+export const WithoutQrCode: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  args: {
+    placeholder: 'Enter address or ENS',
+    onQrCodeClick: undefined,
+  },
+};

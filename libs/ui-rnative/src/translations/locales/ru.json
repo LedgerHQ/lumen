@@ -1,0 +1,43 @@
+{
+  "common": {
+    "closeAriaLabel": "Закрыть"
+  },
+  "components": {
+    "addressInput": {
+      "qrCodeAriaLabel": "Сканировать QR-код"
+    },
+    "amountDisplay": {
+      "amountHiddenAriaLabel": "Сумма скрыта"
+    },
+    "avatar": {
+      "defaultAriaLabel": "Аватар пользователя"
+    },
+    "baseInput": {
+      "clearInputAriaLabel": "Очистить поле"
+    },
+    "spinner": {
+      "loadingAriaLabel": "Загрузка"
+    },
+    "bottomSheetHeader": {
+      "goBackAriaLabel": "Назад",
+      "closeAriaLabel": "Закрыть"
+    },
+    "banner": {
+      "closeAriaLabel": "Закрыть"
+    },
+    "stepper": {
+      "progressAriaLabel": "Шаг {{currentStep}} из {{totalSteps}}"
+    },
+    "pagination": {
+      "navigationAriaLabel": "Навигация по страницам",
+      "previousPageAriaLabel": "Предыдущая страница",
+      "nextPageAriaLabel": "Следующая страница",
+      "pageAriaLabel": "Страница {{page}}",
+      "pageOfTotal": "{{current}} из {{total}}"
+    },
+    "clipboard": {
+      "copyAriaLabel": "Копировать",
+      "copiedAriaLabel": "Скопировано"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as SpotStories from './Spot.stories';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
+
+<Meta title='Core/Spot' of={SpotStories} />
+
+# Spot
+
+<CustomTabs>
+  <Tab label="Overview">
+
+## Introduction
+
+Spots are circular icon containers. `appearance` selects a color palette. `fill` chooses whether that palette paints only the icon, or the circle as well.
+
+> View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=6786-4738).
+
+## Anatomy
+
+<Canvas of={SpotStories.Base} />
+
+- **Circular container**: Transparent muted fill, or a solid fill from the palette
+- **Icon**: Status spots pass a filled symbol such as `CheckmarkCircleFill`
+
+## Properties
+
+<Canvas of={SpotStories.Base} />
+<Controls of={SpotStories.Base} />
+
+### Appearance
+
+`appearance` is the color palette. On a transparent fill it colors the icon. On a plain fill it also paints the circle, using the palette's paired text color.
+
+<Canvas of={SpotStories.AppearanceShowcase} />
+
+### Fill
+
+`transparent` keeps the muted transparent circle. `plain` uses the palette's solid background.
+
+<Canvas of={SpotStories.FillShowcase} />
+
+### Size
+
+<Canvas of={SpotStories.SizeShowcase} />
+
+
+### Loading
+
+Pass `Spinner` as the icon to keep the circle around a loading indicator. Spot sizes the spinner from its own size.
+
+<Canvas of={SpotStories.WithSpinner} />
+
+### Number
+
+A single digit uses `SpotNumber`. It follows the same `appearance`, `fill`, and `size`.
+
+<Canvas of={SpotStories.WithNumber} />
+
+### With DotSymbol
+
+A coin badge stays a `DotSymbol` wrapped around the spot.
+
+<Canvas of={SpotStories.WithDotSymbol} />
+
+## Accessibility
+
+When a spot conveys status, label the Spot container (for example, `<Spot role='img' aria-label='Success' ... />`); bundled symbols are decorative and hidden from assistive technology. Color alone does not communicate the state.
+
+</Tab>
+<Tab label="Implementation">
+
+```bash
+npm install @ledgerhq/lumen-ui-react
+```
+
+<SetupNote />
+
+## Basic usage
+
+<Source of={SpotStories.Base} />
+
+## Appearance
+
+<Source of={SpotStories.AppearanceShowcase} />
+
+## Fill
+
+<Source of={SpotStories.FillShowcase} />
+
+## Size
+
+<Source of={SpotStories.SizeShowcase} />
+
+## Loading
+
+<Source of={SpotStories.WithSpinner} />
+
+## Number
+
+<Source of={SpotStories.WithNumber} />
+
+## With DotSymbol
+
+<Source of={SpotStories.WithDotSymbol} />
+
+</Tab>
+</CustomTabs>

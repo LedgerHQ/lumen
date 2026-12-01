@@ -1,10 +1,24 @@
 {
   "name": "@ledgerhq/lumen-utils-shared",
-  "version": "0.1.6",
+  "version": "0.1.20",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LedgerHQ/lumen.git",
+    "directory": "libs/utils-shared"
+  },
+  "homepage": "https://lumen-ldls.vercel.app/",
+  "bugs": {
+    "url": "https://github.com/LedgerHQ/lumen/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!**/*.tsbuildinfo"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -18,10 +32,6 @@
       "scope:shared",
       "type:utils"
     ]
-  },
-  "dependencies": {
-    "clsx": "^2.1.1",
-    "tailwind-merge": "^2.6.0"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0"

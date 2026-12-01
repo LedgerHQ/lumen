@@ -1,0 +1,102 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as TooltipStories from './Tooltip.stories';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
+
+<Meta title='Core/Tooltip' of={TooltipStories} />
+
+# Tooltip
+
+<CustomTabs>
+<Tab label="Overview">
+
+## Introduction
+
+Tooltips provide contextual information on hover or focus, helping users understand interface elements without cluttering the main UI.
+
+> View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=6387-409).
+
+## Features
+
+- **Default delay**: 200ms before showing, to prevent accidental triggers
+- **Trigger-origin animations**: Slides out of its trigger on enter and back into it on exit
+- **Collision handling**: Flips to the opposite side when there is not enough room in the viewport
+
+## Anatomy
+
+<Canvas of={TooltipStories.Basic} />
+
+<Controls of={TooltipStories.Basic} />
+
+- **Trigger**: The element that opens the tooltip on hover or focus
+- **Content**: The informational text
+- **Arrow**: Visual connector pointing to the trigger
+
+## Properties
+
+### Placement & Animations
+
+The tooltip always slides out of its trigger, following the side it is actually rendered on (including after collision flipping):
+
+- top (default): Slides up from the trigger
+- bottom: Slides down from the trigger
+- left: Slides left from the trigger
+- right: Slides right from the trigger
+
+<Canvas of={TooltipStories.AnimatedPlacements} />
+
+### Timing & Delay
+
+The tooltip has a default 200ms delay before showing, which can be customized with `delayDuration`:
+
+<Canvas of={TooltipStories.CustomDelay} />
+
+### Long content
+
+Long copy wraps automatically at the built-in `max-w-224` limit.
+
+<Canvas of={TooltipStories.LongContent} />
+
+### Trigger Types
+
+Works with any focusable trigger, such as a button or an icon:
+
+<Canvas of={TooltipStories.WithIconTrigger} />
+
+## Accessibility
+
+- Opens on pointer hover and on keyboard focus of the trigger
+- Closes on `Escape`, when the pointer leaves, or when the trigger loses focus
+- Content has `role="tooltip"` and is linked to the trigger via `aria-describedby`
+- Tooltips are not focusable: keep content to plain text, with no links or buttons
+
+</Tab>
+<Tab label="Implementation">
+
+```bash
+npm install @ledgerhq/lumen-ui-react @radix-ui/react-tooltip
+```
+
+<SetupNote />
+
+The `@radix-ui/react-tooltip` dependency provides the accessible tooltip primitives, enhanced with Lumen styling and animations.
+
+## Basic Usage
+
+<Source of={TooltipStories.Basic} />
+
+### Placement
+
+<Source of={TooltipStories.AnimatedPlacements} />
+
+### Custom Delay Duration
+
+<Source of={TooltipStories.CustomDelay} />
+
+`Tooltip` wraps itself in a `TooltipProvider`, so set `delayDuration` on each `Tooltip` rather than on a provider higher in the tree.
+
+</Tab>
+</CustomTabs>

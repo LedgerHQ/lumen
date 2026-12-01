@@ -50,9 +50,18 @@ export default defineConfig(() => ({
       // Could also be a dictionary or array of multiple entry points.
       entry: {
         index: path.resolve(__dirname, 'src/index.ts'),
-        'lib/Symbols/index': path.resolve(
+        'lib/Components/symbols/index': path.resolve(
           __dirname,
-          'src/lib/Symbols/index.ts',
+          'src/lib/Components/symbols/index.ts',
+        ),
+        // Charts are exposed only at `@ledgerhq/lumen-ui-react/visualization`
+        // and never re-exported from src/index.ts. Rollup emits JS only for
+        // modules reachable from a declared entry, so without this line the
+        // subpath would ship declarations with no runtime and no Tailwind
+        // classes to scan — typechecking green, 404 at import.
+        'lib/Components/visualization/index': path.resolve(
+          __dirname,
+          'src/lib/Components/visualization/index.ts',
         ),
       },
       name: '@ledgerhq/lumen-ui-react',
@@ -71,15 +80,19 @@ export default defineConfig(() => ({
         'react-dom',
         'react/jsx-runtime',
         'class-variance-authority',
-        'tailwind-merge',
-        'clsx',
-        '@radix-ui/react-checkbox',
+        '@ledgerhq/lumen-design-core/cn',
         '@radix-ui/react-dialog',
         '@radix-ui/react-slot',
-        '@radix-ui/react-switch',
         '@radix-ui/react-tooltip',
         '@tanstack/react-table',
         '@base-ui/react',
+        /^d3-/,
+        'internmap',
+        // Tripwires: nothing inside this package may import it by name. A
+        // leftover self-import would otherwise resolve through the workspace
+        // symlink and inline a second copy of the library.
+        '@ledgerhq/lumen-ui-react',
+        '@ledgerhq/lumen-ui-react/symbols',
       ],
       preserveEntrySignatures: 'strict' as const,
       output: {
@@ -98,7 +111,18 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: './test-output/vitest/coverage',
       provider: 'v8' as const,
-      reporter: ['lcov'],
+      reporter: ['lcov', 'json-summary'],
+      // Count every file, not only the ones a test imports.
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: [
+        '**/*.test.{ts,tsx}',
+        '**/*.stories.tsx',
+        '**/*.figma.tsx',
+        '**/__stories__/**',
+        'src/lib/Components/symbols/icons/**',
+        'src/test-setup.ts',
+      ],
+      thresholds: { lines: 80, statements: 80, functions: 80, branches: 80 },
     },
     setupFiles: ['./src/test-setup.ts'],
   },

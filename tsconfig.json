@@ -7,13 +7,7 @@
       "path": "./libs/ui-rnative"
     },
     {
-      "path": "./libs/ui-rnative-visualization"
-    },
-    {
       "path": "./libs/ui-react"
-    },
-    {
-      "path": "./libs/ui-react-visualization"
     },
     {
       "path": "./libs/design-core"
@@ -26,6 +20,21 @@
     },
     {
       "path": "./apps/app-sandbox-rnative"
+    },
+    {
+      "path": "./internals/sync-figma"
+    },
+    {
+      "path": "./internals/adoption-tool"
+    },
+    {
+      "path": "./libs/symbols"
+    },
+    {
+      "path": "./internals/design-sources"
+    },
+    {
+      "path": "./internals/design-build"
     }
   ],
   "ts-node": {

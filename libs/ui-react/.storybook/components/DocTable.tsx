@@ -1,4 +1,4 @@
-import { cn } from '@ledgerhq/lumen-utils-shared';
+import { cn } from '@ledgerhq/lumen-design-core/cn';
 import type { ReactNode } from 'react';
 
 type DocTableProps = {
@@ -37,7 +37,7 @@ export const DocTable: React.FC<DocTableProps> = ({
   className,
 }) => {
   return (
-    <table className={cn('my-16 w-full border-collapse text-left', className)}>
+    <table className={cn('my-16 w-full border-collapse text-start', className)}>
       <thead>
         <tr>
           {headers.map((header, index) => (

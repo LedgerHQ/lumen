@@ -4,6 +4,7 @@ import { defineConfig } from 'eslint/config';
 import importPlugin from 'eslint-plugin-import';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+import tseslint from 'typescript-eslint';
 import {
   definedGlobalIgnores,
   defineGlobalRules,
@@ -17,14 +18,96 @@ export const sharedConfig = defineConfig(
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
   ...storybook.configs['flat/recommended'],
+  ...tseslint.configs.recommended,
+  ...tseslint.configs.stylistic,
   {
     plugins: {
       import: importPlugin,
       'jsx-a11y': jsxA11y,
     },
+    settings: {
+      ...importPlugin.flatConfigs.typescript.settings,
+      'import/ignore': ['node_modules'],
+    },
   },
   defineGlobalRules({
     rules: {
+      /**
+       * nx — a graph rule, not a prod/dev quality rule, so it lives at the
+       * all-files layer: libs, apps and internals are all fenced by it.
+       */
+      '@nx/enforce-module-boundaries': [
+        'error',
+        {
+          enforceBuildableLibDependency: true,
+          allow: [
+            '^.*/eslint(\\.base)?\\.config\\.[cm]?js$',
+            '^.*/eslint\\.shared\\.[cm]?js$',
+          ],
+          // Internals are dev-only tooling that is never published, so nothing
+          // that ships (libs, apps) may import them. The allow-lists below
+          // already exclude `scope:internal`; the explicit `notDependOn…`
+          // keeps that true if someone widens an allow-list later.
+          depConstraints: [
+            {
+              sourceTag: 'scope:internal',
+              onlyDependOnLibsWithTags: ['scope:internal', 'scope:shared'],
+            },
+            // The design pipeline runs one way: Figma (extract) → sources →
+            // build. Nothing imports the Figma boundary, and the sources
+            // import no other stage.
+            {
+              sourceTag: 'stage:sources',
+              notDependOnLibsWithTags: ['stage:extract', 'stage:build'],
+            },
+            {
+              sourceTag: 'stage:build',
+              notDependOnLibsWithTags: ['stage:extract'],
+            },
+            {
+              sourceTag: 'stage:extract',
+              notDependOnLibsWithTags: ['stage:build'],
+            },
+            {
+              sourceTag: 'scope:shared',
+              onlyDependOnLibsWithTags: ['scope:shared'],
+              notDependOnLibsWithTags: ['scope:internal'],
+            },
+            {
+              sourceTag: 'type:utils',
+              onlyDependOnLibsWithTags: ['type:utils'],
+            },
+            {
+              sourceTag: 'type:tokens',
+              onlyDependOnLibsWithTags: ['type:utils', 'type:tokens'],
+            },
+            {
+              sourceTag: 'type:assets',
+              onlyDependOnLibsWithTags: ['type:assets'],
+            },
+            {
+              sourceTag: 'scope:react-native',
+              onlyDependOnLibsWithTags: [
+                'scope:react-native',
+                'type:utils',
+                'type:tokens',
+                'type:assets',
+              ],
+              notDependOnLibsWithTags: ['scope:internal'],
+            },
+            {
+              sourceTag: 'scope:react',
+              onlyDependOnLibsWithTags: [
+                'scope:react',
+                'type:utils',
+                'type:tokens',
+                'type:assets',
+              ],
+              notDependOnLibsWithTags: ['scope:internal'],
+            },
+          ],
+        },
+      ],
       /**
        * React
        */
@@ -36,9 +119,7 @@ export const sharedConfig = defineConfig(
       'import/no-unused-modules': 'error',
       'import/no-mutable-exports': 'error',
       'import/no-duplicates': 'error',
-
-      '@typescript-eslint/consistent-type-imports': 'error',
-      '@typescript-eslint/array-type': ['error', { default: 'array' }],
+      'import/no-cycle': ['error', { ignoreExternal: true }],
       'import/order': [
         'error',
         {
@@ -56,6 +137,8 @@ export const sharedConfig = defineConfig(
       /**
        * typescript
        */
+      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/array-type': ['error', { default: 'array' }],
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
@@ -68,10 +151,13 @@ export const sharedConfig = defineConfig(
         },
       ],
       '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-non-null-assertion': 'warn',
+      '@typescript-eslint/no-require-imports': 'warn',
       /**
        * Others
        */
-      'eqeqeq': ['error', 'always', { null: 'ignore' }],
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
       'default-param-last': 'error',
       'no-negated-condition': 'error',
       'no-unused-vars': 'off',
@@ -104,6 +190,11 @@ export const sharedConfig = defineConfig(
               importNames: ['MutableRefObject'],
               message: 'MutableRefObject is deprecated. Use RefObject instead.',
             },
+            {
+              name: '@base-ui/react',
+              message:
+                'Use path import "@base-ui/react/<component-name>" instead.',
+            },
           ],
         },
       ],
@@ -127,38 +218,9 @@ export const prodConfig = defineConfig(
       'no-console': 'error',
       'import/no-extraneous-dependencies': ['error'],
       'import/no-default-export': 'error',
-      /**
-       * nx
-       */
-      '@nx/enforce-module-boundaries': [
-        'error',
-        {
-          enforceBuildableLibDependency: true,
-          allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?js$'],
-          depConstraints: [
-            {
-              sourceTag: 'scope:shared',
-              onlyDependOnLibsWithTags: ['scope:shared'],
-            },
-            {
-              sourceTag: 'scope:react-native',
-              onlyDependOnLibsWithTags: [
-                'scope:shared',
-                'scope:react-native',
-                'scope:ui-shared',
-              ],
-            },
-            {
-              sourceTag: 'scope:react',
-              onlyDependOnLibsWithTags: [
-                'scope:shared',
-                'scope:react',
-                'scope:ui-shared',
-              ],
-            },
-          ],
-        },
-      ],
+
+      '@typescript-eslint/no-non-null-assertion': 'error',
+      '@typescript-eslint/no-require-imports': 'error',
     },
   }),
 );

@@ -14,7 +14,9 @@
 
 - Import components from `@ledgerhq/lumen-ui-react`
 - Import icons from `@ledgerhq/lumen-ui-react/symbols` (not from main package)
+- Import charts from `@ledgerhq/lumen-ui-react/visualization` (not from main package)
 - Import design tokens/presets from `@ledgerhq/lumen-design-core`
+- Import `cn` from `@ledgerhq/lumen-design-core/cn` (subpath only, not the package root)
 
 ### Font Family (REQUIRED)
 
@@ -22,15 +24,23 @@ Lumen typography classes set `font-family: Inter` via design tokens. The consume
 
 ### Tailwind Configuration (REQUIRED)
 
-- Tailwind config MUST include Lumen in content array: `'./node_modules/@ledgerhq/lumen-ui-react/dist/lib/**/*.{js,ts,jsx,tsx}'`
+- Check the installed Tailwind major version first — the two paths differ:
+- **Tailwind v4 (recommended):** the main stylesheet MUST import Lumen's
+  stylesheet so Tailwind scans the compiled components:
+  `@import '@ledgerhq/lumen-ui-react/tailwind.css';` — that single import
+  covers charts too. Do NOT also add
+  `./node_modules/@ledgerhq/lumen-ui-react/dist/**` to the `content` array —
+  that path is internal and may change in any release.
 - Always use a preset from `@ledgerhq/lumen-design-core`: ledgerLivePreset, enterprisePreset or websitesPreset
 - Import presets: `import { ledgerLivePreset } from '@ledgerhq/lumen-design-core'`
+
+### Linting
+
+This project can lint these rules with `@ledgerhq/lumen-lint-plugin` (ESLint or oxlint). When it reports a `shadcn/*` or `better-tailwindcss/*` violation, fix it with a design token instead of disabling the rule.
 
 ### Peer Dependencies
 
 - Button requires `@radix-ui/react-slot`
-- Checkbox requires `@radix-ui/react-checkbox`
-- Switch requires `@radix-ui/react-switch`
 - Dialog requires `@radix-ui/react-dialog`
 - Tooltip requires `@radix-ui/react-tooltip`
 - Select requires `@base-ui/react/combobox`
@@ -146,6 +156,16 @@ To verify or discover additional values, explore:
 - Valid example: `className={cn("text-base", color && "bg-muted")}` ✅
 - Invalid Example: `className={text-${color}}`
 
+### Merging Classnames (`cn`)
+
+- Compose every `className` with `cn` from `@ledgerhq/lumen-design-core/cn`. Do not write a local `twMerge(clsx(...))` helper: plain tailwind-merge misreads Lumen classes
+- Put the incoming `className` last: `cn('p-16 text-base', className)`. On conflict, the later class wins
+- `cn` is configured for the Lumen preset:
+  - Lumen `text-*` tokens are colors, including `text-base` (`text-base` + `text-muted` → `text-muted`). Tailwind size names (`text-sm`, `text-2xl`) and arbitrary lengths (`text-[14px]`) stay font sizes, so they never drop a color. The preset emits no CSS for size names: use typography classes instead
+  - Typography classes (`responsive-display-*`, `heading-*`, `body-*`) replace each other, and replace earlier `font-*`, `leading-*`, `tracking-*` and `text-*` font sizes. A later `font-*` / `leading-*` is kept as a partial override: `cn('body-2', 'font-bold')` → both
+  - `bg-gradient-{name}` is a background image and coexists with `bg-*` colors. `bg-gradient-{n}` / `bg-gradient-overlay-{n}` are color tokens
+- Not merged (both kept, CSS order decides): `icon-*`, `spot-*`, `z-*`, `scrollbar-*`, `mask-fade-*`, `animate-*`, and app-defined custom classes
+
 ---
 
 ## Component Pattern Examples
@@ -217,7 +237,7 @@ const InteractiveList = () => (
     {items.map((item) => (
       <ListItem>
         <ListItemLeading>
-          <Spot appearance='icon' icon={Settings} />
+          <Spot icon={Settings} />
           <ListItemContent>
             <ListItemTitle>Simple composition</ListItemTitle>
             <ListItemDescription>With description</ListItemDescription>

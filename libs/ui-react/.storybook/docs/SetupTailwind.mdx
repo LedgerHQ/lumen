@@ -1,9 +1,4 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import {
-  DoVsDontRow,
-  DoBlockItem,
-  DontBlockItem,
-} from '../../.storybook/components';
 
 <Meta title='Getting Started/Setup Tailwind' />
 
@@ -39,7 +34,7 @@ npm install @ledgerhq/lumen-design-core
 npm install @ledgerhq/lumen-ui-react
 
 # Install peer dependencies
-npm install tailwindcss@^4.1.17 @tailwindcss/postcss @tailwindcss/vite react@^18.3.1 clsx tailwind-merge class-variance-authority
+npm install tailwindcss@^4.1.17 @tailwindcss/postcss @tailwindcss/vite react@^18.3.1 class-variance-authority
 ```
 
 ---
@@ -57,17 +52,32 @@ import type { Config } from 'tailwindcss';
 import { ledgerLivePreset } from '@ledgerhq/lumen-design-core';
 
 const config = {
-  content: [
-    './src/**/*.{js,ts,jsx,tsx}', // Your project's files
-    './node_modules/@ledgerhq/lumen-ui-react/dist/lib/**/*.{js,ts,jsx,tsx}', // Ledger UI Kit components
-  ],
+  content: ['./src/**/*.{js,ts,jsx,tsx}'], // Your project's files
   presets: [ledgerLivePreset], // the installed tailwind preset
 } satisfies Config;
 
 export default config;
 ```
 
-### 2. VSCode Extensions and Setup
+### 2. Register Lumen as a Tailwind source
+
+Tailwind only emits a utility if it has seen the class name in a file it scans,
+and it skips `node_modules` by default. Our components ship with their class
+names compiled into the published JS, so your Tailwind build has to scan them.
+
+Import our stylesheet next to Tailwind in your main CSS file — that's all:
+
+```css
+@import 'tailwindcss';
+@import '@ledgerhq/lumen-ui-react/tailwind.css';
+@config '../tailwind.config.ts';
+```
+
+That single import covers charts as well — they ship inside
+`@ledgerhq/lumen-ui-react` at the `/visualization` subpath, so there is no
+second stylesheet to add.
+
+### 3. VSCode Extensions and Setup
 
 For the best development experience, we recommend the following setup:
 
@@ -87,13 +97,42 @@ For the best development experience, we recommend the following setup:
      }
      ```
 
-2. **ESLint Plugin for Tailwind** ([eslint-plugin-better-tailwindcss](https://github.com/schoero/eslint-plugin-better-tailwindcss))
-   - Lints Tailwind classes (v4-compatible) and enforces consistent ordering
-   - Configure the `entryPoint` to your main Tailwind stylesheet (e.g., `./src/styles.css`)
+2. **Lint plugin** ([@ledgerhq/lumen-lint-plugin](https://www.npmjs.com/package/@ledgerhq/lumen-lint-plugin))
+   - Lints Tailwind classes (v4), including inside `cn` and `cva`, and keeps Lumen components within their design rules
+   - Runs on ESLint and oxlint; point better-tailwindcss at your main Tailwind stylesheet (e.g., `./src/styles.css`)
    - Install with:
      ```bash
-     npm install -D eslint-plugin-better-tailwindcss
+     npm install -D @ledgerhq/lumen-lint-plugin
      ```
+   - ESLint (`eslint.config.mjs`):
+
+     ```javascript
+     import lumen from '@ledgerhq/lumen-lint-plugin/eslint';
+     import tseslint from 'typescript-eslint';
+
+     export default [
+       ...tseslint.configs.recommended, // the presets set no parser
+       lumen.configs.react.recommended,
+       {
+         settings: { 'better-tailwindcss': { entryPoint: './src/styles.css' } },
+       },
+     ];
+     ```
+
+   - oxlint (`.oxlintrc.json`; the oxlint side is experimental):
+     ```json
+     {
+       "extends": [
+         "./node_modules/@ledgerhq/lumen-lint-plugin/oxlint/recommended.json"
+       ],
+       "settings": {
+         "better-tailwindcss": { "entryPoint": "./src/styles.css" }
+       }
+     }
+     ```
+   - The presets register `eslint-plugin-better-tailwindcss` and `@shadcn/lint`: do not register them yourself. The package README covers `oxlint.config.ts`.
+   - Presets: `recommended` is the core: unknown, conflicting or duplicate classes, and importing `tailwind-merge`, `clsx` or `classnames` instead of Lumen's `cn` (an error). `strict` adds a few more rules (class order, arbitrary values, inline styles). Any rule can be overridden like any other config.
+   - Without `entryPoint`, Tailwind's default theme is used and every Lumen class looks unknown.
 
 3. **AI Assistant Rules** (Optional)
    - Lumen includes AI rules for better code suggestions across multiple AI tools
@@ -103,58 +142,25 @@ For the best development experience, we recommend the following setup:
      ```
    - [View documentation →](https://www.npmjs.com/package/@ledgerhq/lumen-ui-react#-ai-assistant-setup)
 
-### 3. Utility Functions
+### 4. Utility Functions
 
-We recommend creating utility functions to help you work with Tailwind classes. Here's how to create powerful utilities that handle conditional classes, Tailwind class conflicts, and type-safe variants:
+**Merging class names with `cn`**
 
-**Creating Class Names Utility**
-
-Create your class names utility file (e.g., `utils/cn.ts`):
+`cn` ships with `@ledgerhq/lumen-design-core`, no extra install needed:
 
 ```typescript
-import { ClassValue, clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+import { cn } from '@ledgerhq/lumen-design-core/cn';
 ```
 
-This utility combines the power of two popular libraries:
+It joins conditional classes ([clsx](https://www.npmjs.com/package/clsx)) and resolves conflicts ([tailwind-merge](https://www.npmjs.com/package/tailwind-merge)): the last class wins, including Lumen tokens like text colors and typography.
 
-- [clsx](https://www.npmjs.com/package/clsx): Handles conditional class names
-- [tailwind-merge](https://www.npmjs.com/package/tailwind-merge): Intelligently handles Tailwind CSS class conflicts
+```tsx
+<div className={cn('flex p-16', isActive && 'bg-active', className)} />;
 
-Example usage of cn utility:
-
-```typescript
-import { cn } from '../utils/cn';
-
-// Basic usage
-<div className={cn(
-  "base-class",
-  isActive && "active-class",
-  variant === "large" && "large-class"
-)}>
-
-// With conditional objects
-<div className={cn(
-  "px-4 py-2 rounded",
-  {
-    "bg-accent": isAccent,
-    "bg-base": !isAccent,
-    "bg-disabled": isDisabled
-  }
-)}>
-
-// Merging with component classes - handles Tailwind conflicts!
-<Component
-  className={cn(
-    "body-1 md:body-2", // Base styles
-    "body-2 md:body-3"  // Override - properly merges breakpoints
-  )}
-/>
+cn('text-base body-2', 'text-muted body-1'); // → 'text-muted body-1'
 ```
+
+Pass `className` last so it overrides the defaults.
 
 **Creating Component Variants Utility**
 
@@ -297,134 +303,6 @@ All design tokens automatically support dark mode:
 </html>
 ```
 
----
-
-## ✅ Best Practices
-
-<div className='flex flex-col gap-24'>
-  <DoVsDontRow>
-    <DoBlockItem
-      title='Use semantic color tokens'
-      description='Use design system color tokens for consistency and dark mode support'
-    >
-
-{/* prettier-ignore */}
-```tsx
-<div className='bg-canvas text-base'>
-  Content
-</div>
-```
-
-    </DoBlockItem>
-    <DontBlockItem
-      title="Don't use arbitrary color values"
-      description='Avoid hardcoded colors that break theming and dark mode'
-    >
-
-{/* prettier-ignore */}
-```tsx
-<div className='bg-[#ffffff] text-[#000000]'>
-  Content
-</div>
-```
-
-    </DontBlockItem>
-
-  </DoVsDontRow>
-
-  <DoVsDontRow>
-    <DoBlockItem
-      title='Follow the 4px spacing grid'
-      description='Use spacing values that align with our 4px grid system'
-    >
-
-{/* prettier-ignore */}
-```tsx
-<div className='p-4 gap-8'>
-  Content
-</div>
-```
-
-    </DoBlockItem>
-    <DontBlockItem
-      title="Don't use arbitrary spacing values"
-      description='Avoid spacing that breaks the design system grid'
-    >
-
-{/* prettier-ignore */}
-```tsx
-<div className='p-5 gap-7'>
-  Content
-</div>
-```
-
-    </DontBlockItem>
-
-  </DoVsDontRow>
-
-  <DoVsDontRow>
-    <DoBlockItem
-      title='Use typography system classes'
-      description='Use predefined typography classes for consistent text styling'
-    >
-
-{/* prettier-ignore */}
-```tsx
-<h1 className='heading-2'>
-  Title
-</h1>
-```
-
-    </DoBlockItem>
-    <DontBlockItem
-      title="Don't use Tailwind's default text utilities"
-      description='These classes are disabled in our preset and will not work'
-    >
-
-{/* prettier-ignore */}
-```tsx
-<h1 className='text-2xl font-semibold'>
-  Title
-</h1>
-```
-
-    </DontBlockItem>
-
-  </DoVsDontRow>
-
-  <DoVsDontRow>
-    <DoBlockItem
-      title='Leverage dark mode utilities'
-      description='Use Tailwind dark mode modifiers for automatic theming'
-    >
-
-{/* prettier-ignore */}
-```tsx
-<div className='bg-canvas dark:bg-canvas-dark'>
-  Content
-</div>
-```
-
-    </DoBlockItem>
-    <DontBlockItem
-      title="Don't use inline styles for theming"
-      description='Inline styles bypass the design system and make maintenance harder'
-    >
-
-{/* prettier-ignore */}
-```tsx
-<div style={{
-  backgroundColor: isDark ? 'var(--color-canvas-dark)' : 'var(--color-canvas)'
-}}>
-  Content
-</div>
-```
-
-    </DontBlockItem>
-
-  </DoVsDontRow>
-</div>
-
 ### Key Principles
 
 - Use our preset's semantic utilities instead of raw Tailwind classes
@@ -445,7 +323,7 @@ import { cssVar } from '@ledgerhq/lumen-design-core';
 <line
   style={{ stroke: cssVar('var(--border-muted)') }}
   strokeWidth={cssVar('var(--stroke-1)')}
-/>
+/>;
 ```
 
 Typos and invalid tokens are caught at compile time. Web-only — React Native should use `useTheme()` instead.

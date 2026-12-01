@@ -1,3 +1,5 @@
+import { type ReactNode } from 'react';
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/consistent-type-imports */
 
@@ -25,6 +27,46 @@ Animated.spring = (
   return originalSpring(value, { ...config, useNativeDriver: false });
 };
 
+jest.mock('react-native-svg', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+
+  // Class components, not function components: react-test-renderer leaves refs
+  // to bare host elements null, while the real react-native-svg exports resolve
+  // to a component instance. A class instance reproduces that, so `ref.current`
+  // is non-null while the rendered tree still carries the svg element names the
+  // chart tests query by.
+  const createMockComponent = (name: string) => {
+    class Component extends mockReact.Component<Record<string, unknown>> {
+      override render() {
+        const { children, ...props } = this.props;
+        return mockReact.createElement(name, props, children as ReactNode);
+      }
+    }
+    Object.defineProperty(Component, 'displayName', { value: name });
+    return Component;
+  };
+
+  return {
+    __esModule: true,
+    default: createMockComponent('Svg'),
+    Svg: createMockComponent('Svg'),
+    Circle: createMockComponent('Circle'),
+    Rect: createMockComponent('Rect'),
+    Path: createMockComponent('Path'),
+    Line: createMockComponent('Line'),
+    Polygon: createMockComponent('Polygon'),
+    G: createMockComponent('G'),
+    Text: createMockComponent('Text'),
+    TSpan: createMockComponent('TSpan'),
+    ClipPath: createMockComponent('ClipPath'),
+    Defs: createMockComponent('Defs'),
+    Mask: createMockComponent('Mask'),
+    LinearGradient: createMockComponent('LinearGradient'),
+    RadialGradient: createMockComponent('RadialGradient'),
+    Stop: createMockComponent('Stop'),
+  };
+});
+
 // Mock expo-haptics (uses native modules not available in Jest)
 jest.mock('expo-haptics', () => ({
   impactAsync: jest.fn(() => Promise.resolve()),
@@ -40,6 +82,10 @@ jest.mock('expo-haptics', () => ({
     Warning: 'warning',
     Error: 'error',
   },
+}));
+
+jest.mock('expo-clipboard', () => ({
+  setStringAsync: jest.fn(() => Promise.resolve(true)),
 }));
 
 // Mock @gorhom/bottom-sheet with more detailed prop tracking
@@ -114,6 +160,69 @@ jest.mock('@gorhom/bottom-sheet', () => {
 });
 
 // Mock react-native-reanimated
+jest.mock('react-native-gesture-handler', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+  const mockRN =
+    jest.requireActual<typeof import('react-native')>('react-native');
+
+  const makeGesture = () => {
+    const handlers: Record<string, (...args: any[]) => any> = {};
+    const gesture: Record<string, unknown> = { __handlers: handlers };
+    const chainable = new Proxy(gesture, {
+      get(target, prop) {
+        if (prop in target) return target[prop as string];
+        if (typeof prop === 'string' && prop.startsWith('on')) {
+          return (callback: (...args: any[]) => any) => {
+            handlers[prop] = callback;
+            return chainable;
+          };
+        }
+        return (..._args: any[]) => chainable;
+      },
+    });
+    return chainable;
+  };
+
+  return {
+    __esModule: true,
+    GestureDetector: ({ children, gesture }: any) =>
+      mockReact.cloneElement(children, gesture?.__handlers ?? {}),
+    Gesture: {
+      Pan: makeGesture,
+      Tap: makeGesture,
+      LongPress: makeGesture,
+      Fling: makeGesture,
+      // Simultaneous gestures all receive the same touch, so a handler both
+      // define (e.g. onFinalize) must run once per gesture, not be overwritten.
+      Simultaneous: (...gestures: any[]) => {
+        const composed = makeGesture();
+        const handlers = composed.__handlers as Record<string, any>;
+        for (const gesture of gestures) {
+          for (const [name, handler] of Object.entries(
+            (gesture?.__handlers ?? {}) as Record<string, any>,
+          )) {
+            const previous = handlers[name];
+            handlers[name] = previous
+              ? (...args: any[]) => {
+                  previous(...args);
+                  handler(...args);
+                }
+              : handler;
+          }
+        }
+        return composed;
+      },
+      Exclusive: makeGesture,
+      Race: makeGesture,
+    },
+    State: {},
+    GestureHandlerRootView: ({ children }: any) =>
+      mockReact.createElement(mockRN.View, {}, children),
+    ScrollView: mockRN.ScrollView,
+    FlatList: mockRN.FlatList,
+  };
+});
+
 jest.mock('react-native-reanimated', () => {
   const mockRN =
     jest.requireActual<typeof import('react-native')>('react-native');
@@ -160,6 +269,7 @@ jest.mock('react-native-reanimated', () => {
     useAnimatedProps: (_cb: any) => {
       return {};
     },
+    useReducedMotion: () => false,
     useAnimatedGestureHandler: (handlers: any) => handlers,
     useAnimatedScrollHandler: () => () => {
       return;
@@ -179,7 +289,19 @@ jest.mock('react-native-reanimated', () => {
       out: (easing: any) => easing,
       inOut: (easing: any) => easing,
     },
+    ReduceMotion: {
+      System: 'system',
+      Always: 'always',
+      Never: 'never',
+    },
   };
 
   return Reanimated;
 });
+
+jest.mock('react-native-worklets', () => ({
+  __esModule: true,
+  scheduleOnRN: (fn: any, ...args: any[]) => fn(...args),
+  scheduleOnUI: (fn: any, ...args: any[]) => fn(...args),
+  scheduleOnRuntime: (fn: any, ...args: any[]) => fn(...args),
+}));

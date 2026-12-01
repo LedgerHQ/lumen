@@ -1,0 +1,29 @@
+import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
+import { Text } from './Text';
+import type { TextProps } from './types';
+
+const meta = {
+  component: Text,
+  id: 'rnative-text',
+  title: 'Primitives/Text',
+  parameters: {
+    docs: {
+      source: {
+        language: 'tsx',
+        format: true,
+        type: 'dynamic',
+      },
+    },
+  },
+} satisfies Meta<TextProps>;
+
+export default meta;
+type Story = StoryObj<TextProps>;
+
+export const Base: Story = {
+  args: {
+    typography: 'body1',
+    lx: { color: 'base' },
+    children: 'Hello World',
+  },
+};

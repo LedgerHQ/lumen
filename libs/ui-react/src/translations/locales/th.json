@@ -1,0 +1,64 @@
+{
+  "common": {
+    "closeAriaLabel": "ปิด"
+  },
+  "components": {
+    "addressInput": {
+      "qrCodeAriaLabel": "สแกน QR Code"
+    },
+    "amountDisplay": {
+      "amountHiddenAriaLabel": "ยอดเงินถูกซ่อน"
+    },
+    "avatar": {
+      "defaultAriaLabel": "อวาตาร์ผู้ใช้"
+    },
+    "baseInput": {
+      "clearInputAriaLabel": "ล้างอินพุต"
+    },
+    "spinner": {
+      "loadingAriaLabel": "กำลังโหลด"
+    },
+    "dialogHeader": {
+      "goBackAriaLabel": "ย้อนกลับ",
+      "closeAriaLabel": "ปิด"
+    },
+    "banner": {
+      "closeAriaLabel": "ปิด"
+    },
+    "link": {
+      "opensInNewTabAriaLabel": "(เปิดในแท็บใหม่)"
+    },
+    "navBar": {
+      "goBackAriaLabel": "ย้อนกลับ"
+    },
+    "sideBar": {
+      "navigationAriaLabel": "เมนูนำทางด้านข้าง",
+      "collapseAriaLabel": "ซ่อนแถบด้านข้าง",
+      "expandAriaLabel": "เปิดแถบด้านข้าง"
+    },
+    "stepper": {
+      "progressAriaLabel": "ขั้นตอนที่ {{currentStep}} จาก {{totalSteps}}"
+    },
+    "table": {
+      "ascAriaLabel": "Sort ascending",
+      "descAriaLabel": "Sort descending",
+      "showMore": "แสดงเพิ่มเติม"
+    },
+    "pagination": {
+      "navigationAriaLabel": "การแบ่งหน้า",
+      "previousPageAriaLabel": "หน้าก่อนหน้า",
+      "nextPageAriaLabel": "หน้าถัดไป",
+      "pageAriaLabel": "หน้า {{page}}",
+      "pageOfTotal": "{{current}} จาก {{total}}"
+    },
+    "trend": {
+      "positiveAriaLabel": "Trend up {{value}}",
+      "negativeAriaLabel": "Trend down {{value}}",
+      "neutralAriaLabel": "Neutral trend {{value}}"
+    },
+    "clipboard": {
+      "copyAriaLabel": "คัดลอก",
+      "copiedAriaLabel": "คัดลอกแล้ว"
+    }
+  }
+}

@@ -22,11 +22,21 @@ import type { Config } from 'tailwindcss';
 import { ledgerLivePreset } from '@ledgerhq/lumen-design-core';
 
 const config = {
-  content: ['./src/**/*.{js,ts,jsx,tsx}', './node_modules/@ledgerhq/lumen-ui-react/dist/lib/**/*.{js,ts,jsx,tsx}'],
+  content: ['./src/**/*.{js,ts,jsx,tsx}'],
   presets: [ledgerLivePreset],
 } satisfies Config;
 
 export default config;
+```
+
+If you also use `@ledgerhq/lumen-ui-react`, import its stylesheet next to
+Tailwind in your main CSS file — it registers the compiled components as a
+Tailwind source so their utilities are emitted:
+
+```css
+@import 'tailwindcss';
+@import '@ledgerhq/lumen-ui-react/tailwind.css';
+@config '../tailwind.config.ts';
 ```
 
 ## 🎨 Design Tokens
@@ -64,7 +74,16 @@ All design tokens automatically support dark mode:
 
 ## 🔧 Alternative Usage
 
-For non-Tailwind projects, use CSS custom properties:
+Without the Tailwind preset, import the brand's CSS variables in your main
+stylesheet. Each file is plain CSS, light on `:root` and dark under `.dark`:
+
+```css
+@import '@ledgerhq/lumen-design-core/themes/css/ledger-live.css';
+```
+
+There is one file per brand (`enterprise.css`, `ledger-live.css`,
+`websites.css`), and `all-brands.css`, where a `.ledger-live`, `.enterprise` or
+`.websites` class on a parent picks the brand. Then use the variables:
 
 ```css
 .my-component {

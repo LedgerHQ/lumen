@@ -19,20 +19,29 @@ Lumen is a comprehensive design system that provides consistent UI components fo
 
 ```bash
 # Install the UI Kit and required peer dependencies
-npm install @ledgerhq/lumen-ui-react @ledgerhq/lumen-design-core clsx tailwind-merge class-variance-authority
+npm install @ledgerhq/lumen-ui-react @ledgerhq/lumen-design-core class-variance-authority
 ```
 
 2. Configure Tailwind:
+
+In your main stylesheet, import Lumen's stylesheet alongside Tailwind. It
+registers Lumen's compiled components as a Tailwind source, so the utilities our
+components rely on end up in your CSS:
+
+```css
+@import 'tailwindcss';
+@import '@ledgerhq/lumen-ui-react/tailwind.css';
+@config '../tailwind.config.ts';
+```
+
+Then point your config at your own files and add the preset:
 
 ```typescript
 import type { Config } from 'tailwindcss';
 import { ledgerLivePreset } from '@ledgerhq/lumen-design-core';
 
 const config = {
-  content: [
-    './src/**/*.{js,ts,jsx,tsx}', // Your project's files
-    './node_modules/@ledgerhq/lumen-ui-react/dist/lib/**/*.{js,ts,jsx,tsx}', // Ledger UI Kit components
-  ],
+  content: ['./src/**/*.{js,ts,jsx,tsx}'], // Your project's files
   presets: [ledgerLivePreset], // the installed tailwind preset
 } satisfies Config;
 
@@ -109,7 +118,10 @@ lumen/
 │   ├── ui-react/      # React components
 │   ├── ui-rnative/    # React Native components
 │   ├── design-core/   # Design tokens and themes
-│   └── utils-shared/  # Shared utilities
+│   ├── utils-shared/  # Shared utilities
+│   └── lint-plugin/   # ESLint and oxlint presets
+├── internals/         # Dev-only Nx projects, never published
+│   └── sync-figma/    # Figma sync: tokens, symbols, code-syntax
 └── apps/
     ├── app-sandbox-rnative  # Demo React-Native application
     └── app-sandbox-react    # Demo React application
@@ -133,7 +145,9 @@ lumen/
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE.md](./LICENSE.md) file for details.
+This project is licensed under the Apache License 2.0 — see the [LICENSE](./LICENSE.MD) file for details.
+
+To report a security vulnerability, see [SECURITY.md](./SECURITY.md).
 
 ---
 

@@ -18,31 +18,34 @@ The Lumen Design System is structured as a monorepo using Nx, with the following
 ```sh
 lumen
   ├──libs/
-  │    ├── ui-react/                  # React components
+  │    ├── ui-react/                  # React components, charts included
   │    │                              # name: @ledgerhq/lumen-ui-react
   │    │
-  │    ├── ui-rnative/                # React Native components
+  │    ├── ui-rnative/                # React Native components, charts included
   │    │                              # name: @ledgerhq/lumen-ui-rnative
-  │    │       
-  │    ├── ui-react-visualization/    # React visualization components
-  │    │                              # name: @ledgerhq/lumen-ui-react-visualization
-  │    │
-  │    ├── ui-rnative-visualization/  # React Native components
-  │    │                              # name: @ledgerhq/lumen-ui-rnative-visualization
   │    │
   │    ├── design-core/               # Design tokens and themes
   │    │                              # name: @ledgerhq/lumen-design-core
   │    │
-  │    └── utils-shared/              # Shared utilities
-  │                                   # name: @ledgerhq/lumen-utils-shared
+  │    ├── utils-shared/              # Shared utilities
+  │    │                              # name: @ledgerhq/lumen-utils-shared
+  │    │
+  │    └── lint-plugin/               # ESLint and oxlint presets
+  │                                   # name: @ledgerhq/lumen-lint-plugin
+  │
+  ├──internals/                       # Dev-only projects — never published
+  │    └── sync-figma/                # Figma sync: design tokens, SVG symbols,
+  │                                   # code-syntax write-back
   │
   └──apps/
        ├── app-sandbox-rnative        # Demo React-Native application
        └── app-sandbox-react          # Demo React application
 ```
 
-- NXJS libraries are prefixed by `@ledgerhq/lumen-*` - defined in the project.json
+- Libraries under `libs/` are prefixed by `@ledgerhq/lumen-*` - defined in the project.json
 - NPM package will match the name of the NXJS library, to make a library publishable a private:false needs to be set
+- `internals/*` projects are dev-only and never published — see `## Internals` in
+  [AGENTS.md](AGENTS.md)
 
 ### Technology Stack
 
@@ -59,23 +62,23 @@ git clone https://github.com/your-org/lumen.git
 cd lumen
 ```
 
-2. Setup proto
-Proto is a pluggable version manager, a unified toolchain.
-[Installation docs](https://moonrepo.dev/docs/proto/install)
+2. Setup mise
+mise is a pluggable version manager, a unified toolchain.
+[Installation docs](https://mise.jdx.dev/getting-started.html)
 
-You might need to run this command to sync your bashprofile, or zshrc
+You might need to run this command to activate mise in your shell (add it to your bashprofile, or zshrc)
 ```bash
-proto setup
+mise activate
 ```
 
 Then run install to synchronize tools versions
 ```bash
-proto install
+mise install
 ```
 
-Then proto use
+Then trust and use the pinned versions
 ```bash
-proto use
+mise use
 ```
 
 
@@ -131,14 +134,14 @@ Components are documented using Storybook stories. Create a `.stories.tsx` file 
 import type { Meta, StoryObj } from '@storybook/react';
 import { YourComponent } from './YourComponent';
 
-const meta: Meta<typeof YourComponent> = {
+const meta = {
   component: YourComponent,
   title: 'Components/YourComponent',
   tags: ['autodocs'], // Enables automatic documentation
-};
+} satisfies Meta<typeof YourComponent>;
 
 export default meta;
-type Story = StoryObj<typeof YourComponent>;
+type Story = StoryObj<typeof meta>;
 
 // Basic usage example
 export const Base: Story = {
@@ -216,7 +219,7 @@ import { CustomTabs, Tab } from '../../../../.storybook/components';
 
 <CustomTabs>
   <Tab label='Overview '>{/* Design documentation, anatomy, properties, showcases */}</Tab>
-  <Tab label='Implementation '>{/* Installation, code examples, do's and don'ts */}</Tab>
+  <Tab label='Implementation '>{/* Installation, code examples */}</Tab>
 </CustomTabs>;
 ```
 
@@ -261,13 +264,13 @@ figma connect publish
 Always dry run before publishing to catch errors early:
 ```bash
 # Dry run with directory
-figma connect publish --dry-run --dir libs/ui-react/src/lib/Components/YourComponent/
+figma connect publish --dry-run --dir libs/ui-react/src/lib/Components/core/YourComponent/
 ```
 
 #### Publish Specific Directory
 When working on a single component, publish only its directory:
 ```bash
-figma connect publish --dir libs/ui-react/src/lib/Components/YourComponent/
+figma connect publish --dir libs/ui-react/src/lib/Components/core/YourComponent/
 ```
 
 #### Publish Symbol Library (Icons & CryptoIcons)
@@ -276,10 +279,33 @@ To publish Code Connect for the Symbol Library (Icons and CryptoIcons), use the 
 npx figma connect publish --config libs/ui-react/figma.symbol-lib.config.json
 ```
 
+#### Publish React Native Components
+To publish Code Connect for all React Native components, use the dedicated config:
+```bash
+npx figma connect publish --config libs/ui-rnative/figma.config.json
+```
+
+To dry-run first:
+```bash
+npx figma connect publish --config libs/ui-rnative/figma.config.json --dry-run
+```
+
+To publish a single React Native component directory:
+```bash
+figma connect publish --dir libs/ui-rnative/src/lib/Components/core/YourComponent/
+```
+
+To unpublish all React Native connections:
+```bash
+npx figma connect unpublish --config libs/ui-rnative/figma.config.json
+```
+
 #### Remove Broken Connections
 If a component connection is broken, unpublish it by node URL, and label, specified in figma.config.json:
 ```bash
 figma connect unpublish --node "https://figma.com/file/abc?node-id=123" --label "React"
+# Or for React Native:
+figma connect unpublish --node "https://figma.com/file/abc?node-id=123" --label "React Native"
 ```
 
 ## Testing Guidelines

@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["src/**/*.js", "scripts/**/*.js", "vitest.config.mjs"],
+  "references": [
+    {
+      "path": "../design-core"
+    }
+  ]
+}

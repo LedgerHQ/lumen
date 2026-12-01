@@ -1,12 +1,13 @@
 import { Text, View } from 'react-native';
-import { resolveTheme } from '../';
+import { useResolvedTheme } from '../';
 
 type ColorTableProps = {
   category: 'bg' | 'text' | 'border' | 'crypto' | 'discover';
 };
 
 export const ColorTable = ({ category }: ColorTableProps) => {
-  const colors = resolveTheme().colors[category];
+  const theme = useResolvedTheme();
+  const colors = theme.colors[category];
 
   const cells = Object.entries(colors).filter(([, v]) => {
     return !(category === 'crypto' && v.endsWith('00')); // filter out "[crypto] 0" tokens
@@ -66,13 +67,13 @@ export const ColorTable = ({ category }: ColorTableProps) => {
    */
   const isCloseToWhite = (hex: string, threshold = 230) => {
     // treat full transparency as white
-    if (parseInt(hex.slice(7, 9)) === 0) {
+    if (Number.parseInt(hex.slice(7, 9)) === 0) {
       return true;
     }
 
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
+    const r = Number.parseInt(hex.slice(1, 3), 16);
+    const g = Number.parseInt(hex.slice(3, 5), 16);
+    const b = Number.parseInt(hex.slice(5, 7), 16);
 
     return (r + g + b) / 3 >= threshold;
   };
@@ -88,13 +89,13 @@ export const ColorTable = ({ category }: ColorTableProps) => {
   };
 
   return (
-    <table style={{ width: '100%' }}>
+    <table style={{ width: '100%', color: theme.colors.text.base }}>
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Theme object</th>
-          <th>Hex</th>
-          <th>Sample</th>
+          <th style={{ textAlign: 'left' }}>Name</th>
+          <th style={{ textAlign: 'left' }}>Theme object</th>
+          <th style={{ textAlign: 'left' }}>Hex</th>
+          <th style={{ textAlign: 'left' }}>Sample</th>
         </tr>
       </thead>
       <tbody>

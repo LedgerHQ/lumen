@@ -1,0 +1,64 @@
+{
+  "common": {
+    "closeAriaLabel": "Kapat"
+  },
+  "components": {
+    "addressInput": {
+      "qrCodeAriaLabel": "Karekodu okut"
+    },
+    "amountDisplay": {
+      "amountHiddenAriaLabel": "Tutar gizlendi"
+    },
+    "avatar": {
+      "defaultAriaLabel": "Kullanıcı avatarı"
+    },
+    "baseInput": {
+      "clearInputAriaLabel": "Girdiyi temizle"
+    },
+    "spinner": {
+      "loadingAriaLabel": "Yükleniyor"
+    },
+    "dialogHeader": {
+      "goBackAriaLabel": "Geri dön",
+      "closeAriaLabel": "Kapat"
+    },
+    "banner": {
+      "closeAriaLabel": "Kapat"
+    },
+    "link": {
+      "opensInNewTabAriaLabel": "(yeni sekmede açılır)"
+    },
+    "navBar": {
+      "goBackAriaLabel": "Geri dön"
+    },
+    "sideBar": {
+      "navigationAriaLabel": "Kenar çubuğu menüsü",
+      "collapseAriaLabel": "Kenar çubuğunu daralt",
+      "expandAriaLabel": "Kenar çubuğunu genişlet"
+    },
+    "stepper": {
+      "progressAriaLabel": "Adım {{totalSteps}} / {{currentStep}}"
+    },
+    "table": {
+      "ascAriaLabel": "Sort ascending",
+      "descAriaLabel": "Sort descending",
+      "showMore": "Daha fazla göster"
+    },
+    "pagination": {
+      "navigationAriaLabel": "Sayfalama",
+      "previousPageAriaLabel": "Önceki sayfa",
+      "nextPageAriaLabel": "Sonraki sayfa",
+      "pageAriaLabel": "Sayfa {{page}}",
+      "pageOfTotal": "{{current}} / {{total}}"
+    },
+    "trend": {
+      "positiveAriaLabel": "Trend up {{value}}",
+      "negativeAriaLabel": "Trend down {{value}}",
+      "neutralAriaLabel": "Neutral trend {{value}}"
+    },
+    "clipboard": {
+      "copyAriaLabel": "Kopyala",
+      "copiedAriaLabel": "Kopyalandı"
+    }
+  }
+}
