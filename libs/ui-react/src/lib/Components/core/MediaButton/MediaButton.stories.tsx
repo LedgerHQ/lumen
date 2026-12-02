@@ -39,7 +39,7 @@ export const Base: Story = {
     leadingContentShape: 'flat',
   },
   render: (args) => (
-    <MediaButton {...args} leadingContent={<Settings size={20} />}>
+    <MediaButton {...args} leadingContent={<Settings size={24} />}>
       {args.children}
     </MediaButton>
   ),
@@ -57,7 +57,7 @@ export const SizeShowcase: Story = {
       </MediaButton>
       <MediaButton
         size='md'
-        leadingContent={<Star size={20} />}
+        leadingContent={<Star size={24} />}
         leadingContentShape='flat'
       >
         Medium
@@ -71,7 +71,7 @@ export const LeadingContentShapeShowcase: Story = {
     <div className='flex flex-col gap-16'>
       <div className='flex items-center gap-16'>
         <MediaButton
-          leadingContent={<Settings size={20} />}
+          leadingContent={<Settings size={24} />}
           leadingContentShape='flat'
           appearance='gray'
         >
@@ -135,7 +135,7 @@ export const AllAppearancesWithLeadingShowcase: Story = {
             <MediaButton appearance={appearance}>{appearance}</MediaButton>
             <MediaButton
               appearance={appearance}
-              leadingContent={<Settings size={20} />}
+              leadingContent={<Settings size={24} />}
               leadingContentShape='flat'
             >
               {appearance}
