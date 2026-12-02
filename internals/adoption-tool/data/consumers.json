@@ -100,7 +100,7 @@
     "packageJsonPath": "lib/package.json",
     "eligible": true,
     "baseBranch": "main",
-    "slackChannels": ["#lumen-coreteam-tech"]
+    "slackChannels": ["#lumen-upgrade"]
   },
   {
     "repo": "LedgerHQ/gravitee",
