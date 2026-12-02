@@ -39,7 +39,10 @@ export const Base: Story = {
     leadingContentShape: 'flat',
   },
   render: (args) => (
-    <MediaButton {...args} leadingContent={<Settings size={24} />}>
+    <MediaButton
+      {...args}
+      leadingContent={<Settings size={args.size === 'sm' ? 20 : 24} />}
+    >
       {args.children}
     </MediaButton>
   ),
