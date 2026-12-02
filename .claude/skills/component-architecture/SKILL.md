@@ -59,6 +59,11 @@ export type ButtonProps = {
 } & Omit<BaseButtonProps, 'children' | 'size'>;
 ```
 
+A prop contract shared by the web and native components lives in `utils-shared`
+and is named `*SharedProps` (e.g. `LottieViewSharedProps`), never `Base*Props`,
+which is reserved for an internal `Base*` wrapper inside one lib. A change to it
+lands on both platforms.
+
 Both types live in the component's `types.ts` (see `component-anatomy`). Prefer
 `Omit`/`Pick` over redefining shared props.
 

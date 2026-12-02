@@ -4,7 +4,7 @@ export type LottieColorScheme = 'light' | 'dark';
 
 export type LottieAnimation = Record<LottieColorScheme, LottieSource>;
 
-export type LottieViewBaseProps = {
+export type LottieViewSharedProps = {
   /**
    * The animation to play: a single source, or a variant per color scheme.
    */

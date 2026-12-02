@@ -1,6 +1,6 @@
 {
   "name": "@ledgerhq/lumen-ui-rnative",
-  "version": "0.1.77",
+  "version": "0.1.78",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -49,6 +49,12 @@
       "react-native": "./src/lib/Components/visualization/index.ts",
       "import": "./dist/module/lib/Components/visualization/index.js",
       "default": "./dist/module/lib/Components/visualization/index.js"
+    },
+    "./lottie": {
+      "types": "./dist/typescript/src/lib/Components/lottie/index.d.ts",
+      "react-native": "./src/lib/Components/lottie/index.ts",
+      "import": "./dist/module/lib/Components/lottie/index.js",
+      "default": "./dist/module/lib/Components/lottie/index.js"
     }
   },
   "files": [
@@ -72,6 +78,7 @@
     "d3-shape": "^3.2.0"
   },
   "devDependencies": {
+    "@ledgerhq/lumen-symbols": "0.0.3",
     "@types/react": "^19.0.0"
   },
   "peerDependencies": {
@@ -96,6 +103,9 @@
       "optional": true
     },
     "react-native-worklets": {
+      "optional": true
+    },
+    "lottie-react-native": {
       "optional": true
     }
   },

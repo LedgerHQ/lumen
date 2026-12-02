@@ -3,6 +3,6 @@ export type {
   LottieAnimation,
   LottieColorScheme,
   LottieSource,
-  LottieViewBaseProps,
+  LottieViewSharedProps,
   LottieViewRef,
 } from './types';
