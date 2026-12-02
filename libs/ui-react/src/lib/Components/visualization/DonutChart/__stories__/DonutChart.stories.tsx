@@ -40,7 +40,6 @@ const meta = {
   component: DonutChart,
   id: 'react-donutchart',
   title: 'Visualization/DonutChart',
-  tags: ['experimental'],
   args: {
     series: cryptoSegments,
     size: 'md',

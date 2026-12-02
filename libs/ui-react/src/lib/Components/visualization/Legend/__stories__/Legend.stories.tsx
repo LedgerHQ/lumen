@@ -34,7 +34,6 @@ const meta = {
   component: Legend,
   id: 'react-legend',
   title: 'Visualization/Legend',
-  tags: ['experimental'],
   parameters: {
     docs: {
       source: {
