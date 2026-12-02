@@ -3,9 +3,7 @@
   "compilerOptions": {
     "outDir": "dist/typescript",
     "emitDeclarationOnly": true,
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "jsx": "react-jsx",
     "tsBuildInfoFile": "dist/typescript/tsconfig.lib.tsbuildinfo"
   },
@@ -39,10 +37,13 @@
   ],
   "references": [
     {
-      "path": "../design-core/tsconfig.lib.json"
+      "path": "../utils-shared/tsconfig.lib.json"
     },
     {
-      "path": "../utils-shared/tsconfig.lib.json"
+      "path": "../symbols/tsconfig.lib.json"
+    },
+    {
+      "path": "../design-core/tsconfig.lib.json"
     }
   ]
 }
