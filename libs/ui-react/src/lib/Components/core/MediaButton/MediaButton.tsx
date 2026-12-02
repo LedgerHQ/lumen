@@ -100,7 +100,7 @@ const triggerVariants = cva('gap-8', {
  * import { Settings } from '@ledgerhq/lumen-ui-react/symbols';
  *
  * // With flat interface icon
- * <MediaButton leadingContent={<Settings size={20} />} leadingContentShape="flat">
+ * <MediaButton leadingContent={<Settings size={24} />} leadingContentShape="flat">
  *   Network
  * </MediaButton>
  *
