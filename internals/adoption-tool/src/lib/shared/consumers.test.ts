@@ -59,6 +59,7 @@ describe('parseConsumers', () => {
         {
           ...valid,
           eligible: true,
+          baseBranch: 'develop',
           changeset: true,
           pr: { titlePrefix: 'LIVE-1 ', labels: ['deps'] },
           upstreamPackages: [
@@ -74,6 +75,12 @@ describe('parseConsumers', () => {
     expect(() => parseConsumers([{ ...valid, eligible: 'yes' }])).toThrow(
       '"eligible" must be a boolean',
     );
+    expect(() => parseConsumers([{ ...valid, eligible: true }])).toThrow(
+      '"baseBranch" is required when "eligible" is true',
+    );
+    expect(() => parseConsumers([{ ...valid, baseBranch: '' }])).toThrow(
+      '"baseBranch" must be a non-empty string',
+    );
     expect(() => parseConsumers([{ ...valid, pr: { title: 'x' } }])).toThrow(
       '"pr" has unknown key "title"',
     );
@@ -83,6 +90,17 @@ describe('parseConsumers', () => {
     expect(() =>
       parseConsumers([{ ...valid, upstreamPackages: [{ package: 'x' }] }]),
     ).toThrow('"upstreamPackages[0]".repo must look like "Org/name"');
+  });
+
+  it('accepts Slack channels and rejects malformed ones', () => {
+    expect(
+      parseConsumers([{ ...valid, slackChannels: ['#team', 'C0123ABCD'] }]),
+    ).toHaveLength(1);
+    for (const slackChannels of [[], [''], ['#a b'], ['#a,#b'], '#team']) {
+      expect(() => parseConsumers([{ ...valid, slackChannels }])).toThrow(
+        '"slackChannels" must be a non-empty array of channel names or IDs',
+      );
+    }
   });
 
   it('requires upstream repos to be registered and distinct from the repo', () => {

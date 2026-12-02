@@ -6,11 +6,11 @@ import { baseButtonVariants } from '../../internal/BaseButton';
 import { ChevronDown } from '../../symbols';
 import type { MediaButtonProps } from './types';
 
-const triggerVariants = cva('gap-8 body-2-semi-bold', {
+const triggerVariants = cva('gap-8', {
   variants: {
     size: {
-      sm: '',
-      md: '',
+      sm: 'body-2-semi-bold',
+      md: 'body-1-semi-bold',
     },
     leadingContentShape: {
       flat: '',
@@ -166,7 +166,7 @@ export const MediaButton = ({
         ) : (
           <span className='line-clamp-1 text-start'>{children}</span>
         )}
-        {!hideChevron && <ChevronDown size={20} />}
+        {!hideChevron && <ChevronDown size={size === 'md' ? 24 : 20} />}
       </span>
     </Comp>
   );

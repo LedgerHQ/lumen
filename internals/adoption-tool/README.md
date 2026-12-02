@@ -60,6 +60,7 @@ in a PR.
 | `upstreamPackages` | optional, `{ package, repo }` per Lumen-based package it consumes; `repo` is upgraded first, and cannot have upstreams itself |
 | `pr`               | optional, `titlePrefix` (prepended to the default title) and `labels` for the upgrade PR                                      |
 | `changeset`        | optional, the repo's CI requires a changeset file                                                                             |
+| `slackChannels`    | optional, Slack channels (name or ID) told when the upgrade PR opens; Koda must be a member of each                           |
 
 Prototypes, hackathon projects and experiments are not consumers. They go in
 `data/ignored-repos.json` with a `reason`, and `discover` stops reporting them.
@@ -78,9 +79,13 @@ libs there.
 `.github/workflows/lumen-upgrade.yml` only notifies that repo after a release.
 It reads the registry and the libs' versions, and starts nothing itself. Only `eligible`
 repos are listed, in two groups: upstream repos first, then the
-rest by priority (`P1` to `P3`, then unset). Each item carries the plan input:
+rest by priority (`P1` to `P3`, then unset). Each item carries the repo's
+`baseBranch`, required for eligible repos, as the `ref` Cairn clones: without
+it, Cairn updates whatever the sandbox image left checked out, and fails on a
+detached checkout. Each item also carries the plan input:
 target versions, PR title and labels, changeset flag and upstream packages
-(names prefixed with `npm:`, as the Cairn action reads a leading `@` as a file).
+(names prefixed with `npm:`, as the Cairn action reads a leading `@` as a file),
+and the repo's `slackChannels`, comma-separated, for the notification step.
 `--out <file>` also writes the JSON.
 
 ## Architecture
