@@ -8,6 +8,7 @@ changes:
       - { pattern: '\b(ledgerLive|enterprise|websites|allBrands)Preset\b' }
       - { pattern: '@config\s', expect: review }
       - { pattern: '"tailwindcss":\s*"[~^]?3\.', in: manifests, expect: review }
+      - { pattern: '\btheme:\s*\{', expect: review }
   - change: removed
     surface: token
     ref: '@ledgerhq/lumen-design-core#--tw-shadow*'
@@ -32,6 +33,11 @@ export default { presets: [ledgerLivePreset], content: ['./src/**/*.tsx'] };
 @import '@ledgerhq/lumen-ui-react/tailwind.css';
 ```
 
+```ts before
+// tailwind.config.ts: an app value that overrode the preset's
+export default { theme: { extend: { zIndex: { tooltip: '50' } } } };
+```
+
 ```css before
 .card {
   --tw-shadow-color: var(--background-muted);
@@ -46,6 +52,11 @@ export default { presets: [ledgerLivePreset], content: ['./src/**/*.tsx'] };
 @import 'tailwindcss';
 @import '@ledgerhq/lumen-design-core/themes/tailwind/ledger-live.css';
 @import '@ledgerhq/lumen-ui-react/tailwind.css';
+
+/* The app's own values, after Lumen's, so they win. */
+@theme {
+  --z-index-tooltip: 50;
+}
 ```
 
 ## Decide
@@ -65,6 +76,14 @@ screen.
   `@ledgerhq/lumen-ui-react/tailwind.css` after it.
 - Remove the preset from `tailwind.config.ts`, and delete the file when nothing
   is left. Keep `@config` only for settings of your own.
+- A value the config sets for a key Lumen also defines (`zIndex.tooltip`,
+  `borderRadius.md`, `spacing`…) no longer wins: the preset was a config, so
+  the app's config overrode it, but Lumen's CSS theme now beats any
+  `@config`. Move each such value to an `@theme` block after the Lumen
+  imports, with the Tailwind variable name: `zIndex` → `--z-index-*`,
+  `borderRadius` → `--radius-*`, `spacing` → `--spacing-*`, `boxShadow` →
+  `--shadow-*`, `screens` → `--breakpoint-*`, `colors` → `--color-*`. Values
+  for keys Lumen doesn't define can stay in the config.
 - Point the Prettier Tailwind plugin (`tailwindStylesheet`) and
   `eslint-plugin-better-tailwindcss` (`entryPoint`) at the stylesheet instead
   of the config.
@@ -79,4 +98,5 @@ screen.
 
 The app builds, and a page using Lumen classes (`bg-base`, `heading-0`,
 `text-muted`) renders as before, in light and dark. Zero `detect` hits for the
-preset names; each remaining `@config` and shadow-color hit is reviewed.
+preset names; each remaining `@config`, config `theme` and shadow-color hit is
+reviewed, and the values the app overrode (a tooltip's z-index…) still apply.
