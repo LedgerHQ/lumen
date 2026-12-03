@@ -79,6 +79,12 @@ export type CardContentTitleProps = {
    * The title text or custom inline content.
    */
   children: ReactNode;
+  /**
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully. Only applies to text children.
+   * @default 1
+   */
+  numberOfLines?: number;
 } & Omit<StyledTextProps, 'children'>;
 
 export type CardContentDescriptionProps = {
@@ -86,6 +92,12 @@ export type CardContentDescriptionProps = {
    * The description text or custom inline content.
    */
   children: ReactNode;
+  /**
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully. Only applies to text children.
+   * @default 1
+   */
+  numberOfLines?: number;
 } & Omit<StyledTextProps, 'children'>;
 
 export type CardContentRowProps = {

@@ -542,6 +542,82 @@ export const LayoutShowcase: Story = {
   ),
 };
 
+export const NumberOfLinesShowcase: Story = {
+  render: () => (
+    <div className='flex w-480 flex-col gap-32'>
+      <Card type='info' className='w-320'>
+        <CardHeader>
+          <CardLeading>
+            <CryptoIcon
+              ledgerId='bitcoin'
+              ticker='BTC'
+              size={48}
+              alt='Bitcoin'
+            />
+            <CardContent>
+              <CardContentTitle>
+                A very long card title that does not fit on a single line
+              </CardContentTitle>
+              <CardContentDescription>
+                A very long card description that keeps going well past the
+                width of the card
+              </CardContentDescription>
+            </CardContent>
+          </CardLeading>
+        </CardHeader>
+      </Card>
+
+      <Card type='info' className='w-320'>
+        <CardHeader>
+          <CardLeading>
+            <CryptoIcon
+              ledgerId='bitcoin'
+              ticker='BTC'
+              size={48}
+              alt='Bitcoin'
+            />
+            <CardContent>
+              <CardContentTitle numberOfLines={2}>
+                A very long card title that should be truncated at 2 lines, but
+                not at 3 lines
+              </CardContentTitle>
+              <CardContentDescription numberOfLines={3}>
+                A very long card description that keeps going well past the
+                width of the card and should be truncated at 3 lines but should
+                not be truncated at 2 lines
+              </CardContentDescription>
+            </CardContent>
+          </CardLeading>
+        </CardHeader>
+      </Card>
+
+      <Card type='info' className='w-320'>
+        <CardHeader>
+          <CardLeading>
+            <CryptoIcon
+              ledgerId='bitcoin'
+              ticker='BTC'
+              size={48}
+              alt='Bitcoin'
+            />
+            <CardContent>
+              <CardContentTitle numberOfLines={0}>
+                A very long card title that does not fit on a single line but it
+                will never truncate because numberOfLines is set to 0.
+              </CardContentTitle>
+              <CardContentDescription numberOfLines={0}>
+                A very long card description that should keep going well past
+                the width of the card but it will never truncate because
+                numberOfLines is set to 0.
+              </CardContentDescription>
+            </CardContent>
+          </CardLeading>
+        </CardHeader>
+      </Card>
+    </div>
+  ),
+};
+
 export const CompositionsShowcase: Story = {
   args: {
     className: 'w-320',

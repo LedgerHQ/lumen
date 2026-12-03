@@ -221,6 +221,54 @@ export const ResponsiveLayout: Story = {
   ),
 };
 
+export const NumberOfLinesShowcase: Story = {
+  args: {
+    children: null,
+  },
+  render: () => (
+    <Box lx={{ flexDirection: 'row', alignItems: 'flex-start', gap: 's16' }}>
+      <Tile lx={{ width: 's224' }} appearance='card'>
+        <Spot icon={Apps} />
+        <TileContent>
+          <TileTitle>
+            A very long tile title that is cut after one line
+          </TileTitle>
+          <TileDescription>
+            A very long tile description that is cut after one line, the rest
+            stays hidden
+          </TileDescription>
+        </TileContent>
+      </Tile>
+      <Tile lx={{ width: 's224' }} appearance='card'>
+        <Spot icon={Apps} />
+        <TileContent>
+          <TileTitle numberOfLines={2}>
+            A very long tile title that is cut after two lines, but not after
+            three lines
+          </TileTitle>
+          <TileDescription numberOfLines={3}>
+            A very long tile description that is cut after three lines, but not
+            after two lines, so the rest of this text stays hidden
+          </TileDescription>
+        </TileContent>
+      </Tile>
+      <Tile lx={{ width: 's224' }} appearance='card'>
+        <Spot icon={Apps} />
+        <TileContent>
+          <TileTitle numberOfLines={0}>
+            A very long tile title that is never cut because numberOfLines is
+            set to 0
+          </TileTitle>
+          <TileDescription numberOfLines={0}>
+            A very long tile description that is never cut because numberOfLines
+            is set to 0, so the whole text stays visible
+          </TileDescription>
+        </TileContent>
+      </Tile>
+    </Box>
+  ),
+};
+
 export const AppearanceShowcase: Story = {
   args: {
     children: null,

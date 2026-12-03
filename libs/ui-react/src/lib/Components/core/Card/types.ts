@@ -3,6 +3,7 @@ import type {
   MouseEventHandler,
   ReactNode,
 } from 'react';
+import type { NumberOfLines } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
 
 export type CardType = 'interactive' | 'expandable' | 'info';
 
@@ -90,6 +91,12 @@ export type CardContentTitleProps = {
    */
   children: ReactNode;
   /**
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully.
+   * @default 1
+   */
+  numberOfLines?: NumberOfLines;
+  /**
    * Additional CSS classes for layout adjustments.
    */
   className?: string;
@@ -100,6 +107,12 @@ export type CardContentDescriptionProps = {
    * The description text or custom inline content.
    */
   children: ReactNode;
+  /**
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully.
+   * @default 1
+   */
+  numberOfLines?: NumberOfLines;
   /**
    * Additional CSS classes for layout adjustments.
    */

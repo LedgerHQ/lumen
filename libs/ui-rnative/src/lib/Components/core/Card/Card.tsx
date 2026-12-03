@@ -467,6 +467,7 @@ export const CardContentTitle = ({
   children,
   lx = {},
   style,
+  numberOfLines = 1,
   ...props
 }: CardContentTitleProps & { ref?: Ref<View> }) => {
   const { disabled } = useCardContext({
@@ -505,7 +506,7 @@ export const CardContentTitle = ({
         ref={ref as Ref<ComponentRef<typeof Text>>}
         lx={lx}
         style={StyleSheet.flatten([styles.asText, style])}
-        numberOfLines={1}
+        numberOfLines={numberOfLines}
         ellipsizeMode='tail'
         {...props}
       >
@@ -534,6 +535,7 @@ export const CardContentDescription = ({
   children,
   lx = {},
   style,
+  numberOfLines = 1,
   ...props
 }: CardContentDescriptionProps & { ref?: Ref<View> }) => {
   const { disabled } = useCardContext({
@@ -572,7 +574,7 @@ export const CardContentDescription = ({
         ref={ref as Ref<ComponentRef<typeof Text>>}
         lx={lx}
         style={StyleSheet.flatten([styles.asText, style])}
-        numberOfLines={1}
+        numberOfLines={numberOfLines}
         ellipsizeMode='tail'
         {...props}
       >

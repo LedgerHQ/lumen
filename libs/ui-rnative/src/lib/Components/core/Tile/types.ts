@@ -57,6 +57,13 @@ export type TileTitleProps = {
    * The title text to display.
    */
   children: ReactNode;
+  /**
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` or an explicit `undefined` means no limit: the text wraps fully.
+   * Only applies to text children.
+   * @default 1
+   */
+  numberOfLines?: number;
 } & StyledTextProps;
 
 export type TileDescriptionProps = {
@@ -64,6 +71,13 @@ export type TileDescriptionProps = {
    * The description text to display.
    */
   children: ReactNode;
+  /**
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` or an explicit `undefined` means no limit: the text wraps fully.
+   * Only applies to text children.
+   * @default 1
+   */
+  numberOfLines?: number;
 } & StyledTextProps;
 
 export type TileTrailingContentProps = {
