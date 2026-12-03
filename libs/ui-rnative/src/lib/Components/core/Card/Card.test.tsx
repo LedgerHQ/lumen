@@ -223,4 +223,58 @@ describe('Card', () => {
       expect(screen.getByText('BTC')).toBeTruthy();
     });
   });
+
+  describe('numberOfLines', () => {
+    const renderText = (props: { numberOfLines?: number } = {}) =>
+      render(
+        <TestWrapper>
+          <Card type='info'>
+            <CardHeader>
+              <CardLeading>
+                <CardContent>
+                  <CardContentTitle {...props}>Long title</CardContentTitle>
+                  <CardContentDescription {...props}>
+                    Long description
+                  </CardContentDescription>
+                </CardContent>
+              </CardLeading>
+            </CardHeader>
+          </Card>
+        </TestWrapper>,
+      );
+
+    it('truncates title and description to one line by default', () => {
+      renderText();
+
+      for (const text of ['Long title', 'Long description']) {
+        expect(screen.getByText(text).props.numberOfLines).toBe(1);
+        expect(screen.getByText(text).props.ellipsizeMode).toBe('tail');
+      }
+    });
+
+    it('clamps title and description to the given number of lines', () => {
+      renderText({ numberOfLines: 2 });
+
+      for (const text of ['Long title', 'Long description']) {
+        expect(screen.getByText(text).props.numberOfLines).toBe(2);
+        expect(screen.getByText(text).props.ellipsizeMode).toBe('tail');
+      }
+    });
+
+    it('falls back to one line when numberOfLines is undefined', () => {
+      renderText({ numberOfLines: undefined });
+
+      for (const text of ['Long title', 'Long description']) {
+        expect(screen.getByText(text).props.numberOfLines).toBe(1);
+      }
+    });
+
+    it('removes the limit when numberOfLines is 0', () => {
+      renderText({ numberOfLines: 0 });
+
+      for (const text of ['Long title', 'Long description']) {
+        expect(screen.getByText(text).props.numberOfLines).toBe(0);
+      }
+    });
+  });
 });

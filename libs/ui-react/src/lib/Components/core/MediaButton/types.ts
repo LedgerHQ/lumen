@@ -14,7 +14,7 @@ export type MediaButtonProps = {
   size?: 'sm' | 'md';
   /**
    * An optional leading content, usually a pre-rendered icon.
-   * Consumer is responsible for sizing the icon (typically 20px).
+   * Consumer is responsible for sizing the icon (20px for `sm`, 24px for `md`, same as Button).
    */
   leadingContent?: ReactNode;
   /**

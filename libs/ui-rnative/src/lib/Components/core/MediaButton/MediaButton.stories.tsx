@@ -46,7 +46,7 @@ export const SizeShowcase: Story = {
       </MediaButton>
       <MediaButton
         size='md'
-        leadingContent={<Star size={20} />}
+        leadingContent={<Star size={24} />}
         leadingContentShape='flat'
       >
         Medium
@@ -63,7 +63,7 @@ export const LeadingContentShapeShowcase: Story = {
     <Box lx={{ flexDirection: 'column', gap: 's16' }}>
       <Box lx={{ flexDirection: 'row', alignItems: 'center', gap: 's16' }}>
         <MediaButton
-          leadingContent={<Settings size={20} />}
+          leadingContent={<Settings size={24} />}
           leadingContentShape='flat'
           appearance='gray'
         >
@@ -123,7 +123,7 @@ export const AppearanceShowcase: Story = {
             <MediaButton appearance={appearance}>{appearance}</MediaButton>
             <MediaButton
               appearance={appearance}
-              leadingContent={<Settings size={20} />}
+              leadingContent={<Settings size={24} />}
               leadingContentShape='flat'
             >
               {appearance}
