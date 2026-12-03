@@ -7,7 +7,7 @@ import { LottieView } from './LottieView';
 
 const meta = {
   id: 'react-lottieview',
-  title: 'Core/LottieView',
+  title: 'Lottie/LottieView',
   component: LottieView,
   parameters: {
     layout: 'centered',

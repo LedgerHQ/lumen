@@ -9,6 +9,7 @@ const player = vi.hoisted(() => {
   const listeners: Record<string, (event?: unknown) => void> = {};
   return {
     listeners,
+    isLoaded: true,
     play: vi.fn(),
     pause: vi.fn(),
     stop: vi.fn(),
@@ -46,7 +47,13 @@ const getSrc = () => screen.getByTestId('lottie').getAttribute('data-src');
 describe('LottieView', () => {
   afterEach(() => {
     vi.clearAllMocks();
+    player.isLoaded = true;
   });
+
+  const load = () => {
+    player.isLoaded = true;
+    act(() => player.listeners.load?.());
+  };
 
   it('plays the variant matching the theme', () => {
     renderLottie();
@@ -106,6 +113,42 @@ describe('LottieView', () => {
 
     rerender(<LottieView animation={animation} paused={false} />);
     expect(player.play).toHaveBeenCalledTimes(1);
+  });
+
+  it('plays on load when resumed before loading, even without autoPlay', () => {
+    player.isLoaded = false;
+    const { rerender } = renderLottie({ autoPlay: false, paused: true });
+
+    rerender(
+      <LottieView animation={animation} autoPlay={false} paused={false} />,
+    );
+    expect(player.play).not.toHaveBeenCalled();
+
+    load();
+    expect(player.play).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not play on load when paused again before loading', () => {
+    player.isLoaded = false;
+    const { rerender } = renderLottie({ paused: true });
+
+    rerender(<LottieView animation={animation} paused={false} />);
+    rerender(<LottieView animation={animation} paused />);
+
+    load();
+    expect(player.play).not.toHaveBeenCalled();
+  });
+
+  it('applies ref calls made before loading once loaded', () => {
+    player.isLoaded = false;
+    const ref = createRef<LottieViewRef>();
+    renderLottie({ ref });
+
+    act(() => ref.current?.stop());
+    expect(player.stop).not.toHaveBeenCalled();
+
+    load();
+    expect(player.play).not.toHaveBeenCalled();
   });
 
   it('calls onLoop on each loop', () => {

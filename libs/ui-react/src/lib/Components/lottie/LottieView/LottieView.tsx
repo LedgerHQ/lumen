@@ -3,7 +3,13 @@ import {
   type LottieSource,
 } from '@ledgerhq/lumen-utils-shared';
 import { DotLottieReact, type DotLottie } from '@lottiefiles/dotlottie-react';
-import { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 import { useTheme } from '../../core/ThemeProvider';
 import type { LottieViewProps } from './types';
 
@@ -44,19 +50,31 @@ export const LottieView = ({
   const { colorScheme: themeColorScheme } = useTheme();
   const [dotLottie, setDotLottie] = useState<DotLottie | null>(null);
   const wasPausedRef = useRef(paused);
+  const pendingPlayRef = useRef<boolean | null>(null);
 
   const src = toWebSrc(
     resolveLottieSource(animation, colorScheme ?? themeColorScheme),
   );
 
+  const control = useCallback(
+    (action: 'play' | 'pause' | 'stop'): void => {
+      if (dotLottie?.isLoaded) {
+        dotLottie[action]();
+        return;
+      }
+      pendingPlayRef.current = action === 'play';
+    },
+    [dotLottie],
+  );
+
   useImperativeHandle(
     ref,
     () => ({
-      play: () => dotLottie?.play(),
-      pause: () => dotLottie?.pause(),
-      stop: () => dotLottie?.stop(),
+      play: () => control('play'),
+      pause: () => control('pause'),
+      stop: () => control('stop'),
     }),
-    [dotLottie],
+    [control],
   );
 
   useEffect(() => {
@@ -64,12 +82,8 @@ export const LottieView = ({
       return;
     }
     wasPausedRef.current = paused;
-    if (paused) {
-      dotLottie?.pause();
-    } else {
-      dotLottie?.play();
-    }
-  }, [paused, dotLottie]);
+    control(paused ? 'pause' : 'play');
+  }, [paused, control]);
 
   useEffect(() => {
     if (!dotLottie) {
@@ -79,7 +93,10 @@ export const LottieView = ({
     // Autoplay is driven here rather than by the player, so a source swap
     // (e.g. a theme change) replays while `paused` stays respected.
     const handleLoad = (): void => {
-      if (autoPlay && !wasPausedRef.current) {
+      const shouldPlay =
+        pendingPlayRef.current ?? (autoPlay && !wasPausedRef.current);
+      pendingPlayRef.current = null;
+      if (shouldPlay) {
         dotLottie.play();
       }
       onLoad?.();
