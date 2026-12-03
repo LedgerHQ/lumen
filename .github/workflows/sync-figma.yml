@@ -186,5 +186,7 @@ jobs:
           commit-message: ${{ steps.plans.outputs.title }}
           title: ${{ steps.plans.outputs.title }}
           body-path: ${{ runner.temp }}/export/report.md
-          draft: ${{ needs.export.outputs.build-failed == 'true' }}
+          # `always-true` also turns an open PR from an earlier sync into a
+          # draft; a later passing sync leaves it a draft until reviewed.
+          draft: ${{ needs.export.outputs.build-failed == 'true' && 'always-true' || 'false' }}
           branch: sync-figma-${{ inputs.kind }}

@@ -45,7 +45,8 @@ Generated files are never edited by hand: change the source or the target.
 3. It exports to `design-sources`, builds every output, and opens a PR on
    `sync-figma-<kind>` with the diff report as its description and a version
    plan per changed package. If the build fails, the PR opens as a draft with
-   the error: fix it on that branch.
+   the error (an open one turns into a draft): fix it on that branch. A later
+   passing sync doesn't mark it ready: do that once the fix is reviewed.
 4. Review the PR: the checks below, and Chromatic for visual changes.
 5. After merging a tokens sync, [upload the code syntax](#publish-the-names-to-dev-mode).
 

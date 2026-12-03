@@ -64,8 +64,8 @@ matchUtilities({ 'bg-dot': (value) => ({ '--dot-color': value }) }, { values: fl
 @import '@ledgerhq/lumen-design-core/themes/tailwind/ledger-live.css';
 @import '@ledgerhq/lumen-ui-react/tailwind.css';
 
-/* The app's own values, after Lumen's, so they win. */
-@theme {
+/* The app's own values, after Lumen's, written into the classes so they win. */
+@theme inline {
   --z-index-tooltip: 50;
   /* A Tailwind default color the app's plugins read (`bg-dot-white`). */
   --color-white: #fff;
@@ -92,11 +92,13 @@ screen.
 - A value the config sets for a key Lumen also defines (`zIndex.tooltip`,
   `borderRadius.md`, `spacing`…) no longer wins: the preset was a config, so
   the app's config overrode it, but Lumen's CSS theme now beats any
-  `@config`. Move each such value to an `@theme` block after the Lumen
-  imports, with the Tailwind variable name: `zIndex` → `--z-index-*`,
+  `@config`. Move each such value to an `@theme inline` block after the
+  Lumen imports, with the Tailwind variable name: `zIndex` → `--z-index-*`,
   `borderRadius` → `--radius-*`, `spacing` → `--spacing-*`, `boxShadow` →
-  `--shadow-*`, `screens` → `--breakpoint-*`, `colors` → `--color-*`. Values
-  for keys Lumen doesn't define can stay in the config.
+  `--shadow-*`, `screens` → `--breakpoint-*`, `colors` → `--color-*`. Use
+  `inline`: Lumen's brand files also declare some of these variables
+  (`--spacing-4: 4px`), and they would win over a plain `@theme` value.
+  Values for keys Lumen doesn't define can stay in the config.
 - Point the Prettier Tailwind plugin (`tailwindStylesheet`) and
   `eslint-plugin-better-tailwindcss` (`entryPoint`) at the stylesheet instead
   of the config.
@@ -108,7 +110,7 @@ screen.
   `theme('colors')` still saw `white`, `black`, `red-500`… and built a class
   for each. Now it sees only the colors the app declares, and classes like
   `bg-dot-white` disappear. Declare each default color such a plugin needs in
-  the `@theme` block after the Lumen imports (`--color-white: #fff;`). Lumen's
+  the `@theme inline` block after the Lumen imports (`--color-white: #fff;`). Lumen's
   own classes (`bg-white`, `text-white`…) don't change.
 - The `shadow-*` classes now use the shadow tokens as they are, so
   `--tw-shadow-color` and the `shadow-current`, `shadow-inherit` and
