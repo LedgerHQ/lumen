@@ -73,6 +73,12 @@ describe('Lumen Tailwind classes', () => {
     expect(zIndex('z-toast')).toBeGreaterThan(zIndex('z-above-popup-trigger'));
   });
 
+  it('keeps the Tailwind classes that are not Lumen tokens', () => {
+    expect(css('max-w-prose')).toMatchInlineSnapshot(
+      `".max-w-prose { max-width: 65ch }"`,
+    );
+  });
+
   it('drops the Tailwind defaults Lumen replaces with tokens', () => {
     for (const className of [
       'text-lg',

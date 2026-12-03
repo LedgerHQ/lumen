@@ -16,6 +16,12 @@ changes:
     detect:
       - { pattern: '--tw-shadow-color', expect: review }
       - { pattern: '\bshadow-(current|inherit|transparent)\b', expect: review }
+  - change: removed
+    surface: token
+    ref: 'tailwindcss#--color-*'
+    signal: silent # the app builds; its plugin just stops generating some classes
+    detect:
+      - { pattern: 'theme\(\s*[''"]colors', expect: review }
 ---
 
 ## Before → after
@@ -48,6 +54,11 @@ export default { theme: { extend: { zIndex: { tooltip: '50' } } } };
 <div className='shadow-lg shadow-current' />
 ```
 
+```ts before
+// plugins/dotBackground.ts: an app plugin making one class per color
+matchUtilities({ 'bg-dot': (value) => ({ '--dot-color': value }) }, { values: flattenColorPalette(theme('colors')) });
+```
+
 ```css after
 @import 'tailwindcss';
 @import '@ledgerhq/lumen-design-core/themes/tailwind/ledger-live.css';
@@ -56,6 +67,8 @@ export default { theme: { extend: { zIndex: { tooltip: '50' } } } };
 /* The app's own values, after Lumen's, so they win. */
 @theme {
   --z-index-tooltip: 50;
+  /* A Tailwind default color the app's plugins read (`bg-dot-white`). */
+  --color-white: #fff;
 }
 ```
 
@@ -89,6 +102,14 @@ screen.
   of the config.
 - `tailwindcss` is now an optional peer of `@ledgerhq/lumen-design-core`: web
   apps already install it, React Native apps don't need it.
+- Lumen's theme removes Tailwind's default palette (`--color-*`), which is
+  what keeps `bg-red-500` and the other palette classes out. The preset hid
+  only the classes, so a plugin of the app's own that lists
+  `theme('colors')` still saw `white`, `black`, `red-500`… and built a class
+  for each. Now it sees only the colors the app declares, and classes like
+  `bg-dot-white` disappear. Declare each default color such a plugin needs in
+  the `@theme` block after the Lumen imports (`--color-white: #fff;`). Lumen's
+  own classes (`bg-white`, `text-white`…) don't change.
 - The `shadow-*` classes now use the shadow tokens as they are, so
   `--tw-shadow-color` and the `shadow-current`, `shadow-inherit` and
   `shadow-transparent` classes no longer change their color. Review each use:
@@ -99,4 +120,5 @@ screen.
 The app builds, and a page using Lumen classes (`bg-base`, `heading-0`,
 `text-muted`) renders as before, in light and dark. Zero `detect` hits for the
 preset names; each remaining `@config`, config `theme` and shadow-color hit is
-reviewed, and the values the app overrode (a tooltip's z-index…) still apply.
+reviewed, the values the app overrode (a tooltip's z-index…) still apply, and
+the classes the app's own plugins build from `theme('colors')` still exist.
