@@ -150,7 +150,12 @@ export const tailwindTarget = (
         {},
         ...[...groupNamespaces].map(([ns, values]) => namespace(ns, values)),
       ),
-      ...namespace('--max-width', mapTo(sizeOnly, '--size-')),
+      // Resetting the namespace drops Tailwind's `max-w-prose`, which the
+      // presets kept: it reads text width, not a Lumen size.
+      ...namespace('--max-width', {
+        ...mapTo(sizeOnly, '--size-'),
+        prose: '65ch',
+      }),
       ...namespace('--flex-basis', mapTo(sizeOnly, '--size-')),
       ...Object.fromEntries(
         Object.entries(animations).map(([key, value]) => [

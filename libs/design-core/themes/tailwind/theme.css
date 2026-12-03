@@ -1590,6 +1590,7 @@
   --max-width-400: var(--size-400);
   --max-width-480: var(--size-480);
   --max-width-560: var(--size-560);
+  --max-width-prose: 65ch;
   --flex-basis-*: initial;
   --flex-basis-28: var(--size-28);
   --flex-basis-36: var(--size-36);
