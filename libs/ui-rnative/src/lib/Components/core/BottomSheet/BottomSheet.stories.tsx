@@ -603,10 +603,10 @@ export const StickyHeaderContent: Story = {
         <BottomSheet {...args} ref={bottomSheetRef2}>
           <BottomSheetScrollView>
             <BottomSheetHeader
-              spacing
+              sticky
               title='BottomSheetScrollView'
               density='compact'
-              description='The search input is rendered as a sticky list header'
+              description='The header stays in place while the content scrolls'
             />
             {data.map((item) => (
               <Box

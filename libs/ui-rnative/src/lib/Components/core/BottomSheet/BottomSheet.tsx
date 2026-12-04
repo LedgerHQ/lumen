@@ -12,6 +12,11 @@ import {
 import { StyleSheet } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
 import { RuntimeConstants } from '../../../utils';
+import type { BottomSheetHeaderSlot } from './BottomSheetHeaderSlot';
+import {
+  createHandleWithHeader,
+  createHeaderSlot,
+} from './BottomSheetHeaderSlot';
 import { CustomBackdrop } from './CustomBackdrop';
 import { CustomHandle, HiddenHandle } from './CustomHandle';
 import type { BottomSheetProps } from './types';
@@ -70,6 +75,7 @@ const [BottomSheetProvider, useBottomSheetContext] = createSafeContext<
   > & {
     hasFooter: boolean;
     setHasFooter: Dispatch<SetStateAction<boolean>>;
+    headerSlot: BottomSheetHeaderSlot;
   }
 >('BottomSheet');
 
@@ -103,6 +109,11 @@ export const BottomSheet = ({
   const mergedRefs = useMergedRef<GorhomBottomSheetModal>(ref, innerRef);
   const [isOpen, setIsOpen] = useState(false);
   const [hasFooter, setHasFooter] = useState(false);
+  const [headerSlot] = useState(createHeaderSlot);
+  const [handles] = useState(() => ({
+    visible: createHandleWithHeader(headerSlot, CustomHandle),
+    hidden: createHandleWithHeader(headerSlot, HiddenHandle),
+  }));
 
   const styles = useStyles({
     shadow: hideBackdrop && isOpen,
@@ -214,7 +225,7 @@ export const BottomSheet = ({
       /**
        * Components
        */
-      handleComponent={hideHandle ? HiddenHandle : CustomHandle}
+      handleComponent={hideHandle ? handles.hidden : handles.visible}
       backdropComponent={hideBackdrop ? undefined : renderBackdrop}
     >
       <BottomSheetProvider
@@ -224,6 +235,7 @@ export const BottomSheet = ({
           onHeaderClosePressed,
           hasFooter,
           setHasFooter,
+          headerSlot,
         }}
       >
         {children}
@@ -232,4 +244,4 @@ export const BottomSheet = ({
   );
 };
 
-export { useBottomSheetContext };
+export { BottomSheetProvider, useBottomSheetContext };

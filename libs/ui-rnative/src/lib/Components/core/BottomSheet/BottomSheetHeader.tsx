@@ -1,13 +1,18 @@
 import { useBottomSheet } from '@gorhom/bottom-sheet';
-import { useCallback } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { StyleSheet } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
 import { useCommonTranslation } from '../../../../translations';
 import { Box, Text } from '../../primitives';
 import { ArrowLeft, Close } from '../../symbols';
 import { IconButton } from '../IconButton';
-import { useBottomSheetContext } from './BottomSheet';
-import { useBottomSheetStickyHeaderContext } from './BottomSheetStickyHeaderContext';
+import { BottomSheetProvider, useBottomSheetContext } from './BottomSheet';
 import type { BottomSheetHeaderProps } from './types';
 
 type DensityValue = NonNullable<BottomSheetHeaderProps['density']>;
@@ -18,12 +23,10 @@ const useStyles = ({
   density,
   spacing,
   hidden,
-  pinned,
 }: {
   density: DensityValue;
   spacing: boolean;
   hidden: boolean;
-  pinned: boolean;
 }) => {
   return useStyleSheet(
     (t) => ({
@@ -36,10 +39,6 @@ const useStyles = ({
         },
         spacing && {
           paddingHorizontal: t.spacings.s16,
-        },
-        // Opaque so the content scrolling underneath stays hidden.
-        pinned && {
-          backgroundColor: t.colors.bg.canvasSheet,
         },
       ]),
       inner: StyleSheet.flatten([
@@ -89,20 +88,21 @@ const useStyles = ({
         height: t.sizes.s32,
       },
     }),
-    [density, spacing, hidden, pinned],
+    [density, spacing, hidden],
   );
 };
 
-export const BottomSheetHeader = ({
+type BottomSheetHeaderContentProps = Omit<BottomSheetHeaderProps, 'sticky'>;
+
+const BottomSheetHeaderContent = ({
   lx,
   style,
   title,
   description,
   density = 'compact',
   spacing = false,
-  sticky = true,
   ...props
-}: BottomSheetHeaderProps) => {
+}: BottomSheetHeaderContentProps) => {
   const { t } = useCommonTranslation();
   const { close } = useBottomSheet();
   const { onBack, hideCloseButton, onHeaderClosePressed } =
@@ -118,11 +118,6 @@ export const BottomSheetHeader = ({
     close();
   }, [close, onHeaderClosePressed]);
 
-  const { isSticky = false } = useBottomSheetStickyHeaderContext({
-    consumerName: 'BottomSheetHeader',
-    contextRequired: false,
-  });
-
   const hasTitleSection = Boolean(title || description);
   const hasIcons = Boolean(onBack || !hideCloseButton);
 
@@ -130,7 +125,6 @@ export const BottomSheetHeader = ({
     density,
     spacing,
     hidden: !hasIcons && density !== 'compact',
-    pinned: sticky && isSticky,
   });
 
   const titleComponent = hasTitleSection ? (
@@ -187,4 +181,54 @@ export const BottomSheetHeader = ({
       {density === 'expanded' && titleComponent}
     </Box>
   );
+};
+
+export const BottomSheetHeader = ({
+  sticky = false,
+  ...props
+}: BottomSheetHeaderProps) => {
+  const context = useBottomSheetContext({
+    consumerName: 'BottomSheetHeader',
+    contextRequired: true,
+  });
+  const { headerSlot } = context;
+  const [owner] = useState(() => ({}));
+  const hasHost = useSyncExternalStore(
+    headerSlot.subscribe,
+    headerSlot.hasHost,
+    headerSlot.hasHost,
+  );
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  // The handle mounts in the same commit as the content, after it, so until
+  // the first effects run, a handle is assumed and the header never shows in
+  // the content first. Without one (gorhom's jest mock renders none), the
+  // header falls back to rendering in place.
+  const inHandle = sticky && (hasHost || !hasMounted);
+
+  useLayoutEffect(() => {
+    if (!inHandle) {
+      return;
+    }
+    // The handle is outside BottomSheetProvider, so the header takes it along.
+    // Content containers pad their children; the handle doesn't, hence `spacing`.
+    headerSlot.setHeader(
+      owner,
+      <BottomSheetProvider value={context}>
+        <BottomSheetHeaderContent {...props} spacing />
+      </BottomSheetProvider>,
+    );
+  });
+
+  useLayoutEffect(() => {
+    if (!inHandle) {
+      return;
+    }
+    return () => headerSlot.clearHeader(owner);
+  }, [inHandle, headerSlot, owner]);
+
+  return inHandle ? null : <BottomSheetHeaderContent {...props} />;
 };

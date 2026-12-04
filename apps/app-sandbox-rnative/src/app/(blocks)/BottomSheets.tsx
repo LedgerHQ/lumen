@@ -185,9 +185,10 @@ const BottomSheetStickyHeader = ({ ref, ...props }: BottomSheetProps) => {
     >
       <BottomSheetScrollView>
         <BottomSheetHeader
+          sticky
           title='Sticky Header'
           density='compact'
-          description='The header stays pinned while the ScrollView scrolls'
+          description='The header stays in place while the ScrollView scrolls'
         />
         {data.map((item) => (
           <Box

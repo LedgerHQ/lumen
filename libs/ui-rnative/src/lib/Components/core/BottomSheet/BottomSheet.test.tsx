@@ -1,14 +1,15 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import type { RenderOptions } from '@testing-library/react-native';
-import { fireEvent, render } from '@testing-library/react-native';
+import { fireEvent, render, within } from '@testing-library/react-native';
 import { StyleSheet, Text, View } from 'react-native';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import { BottomSheet as BottomSheetComponent } from './BottomSheet';
 import { BottomSheetContent } from './BottomSheetContent';
 import { BottomSheetFooter } from './BottomSheetFooter';
 import { BottomSheetHeader } from './BottomSheetHeader';
-import { BottomSheetScrollView, BottomSheetView } from './Scrollables';
+import { createHeaderSlot } from './BottomSheetHeaderSlot';
+import { BottomSheetView } from './Scrollables';
 // Mock react-native-gesture-handler which is used by @gorhom/bottom-sheet
 jest.mock('react-native-gesture-handler', () => ({}));
 
@@ -538,89 +539,150 @@ describe('BottomSheetView', () => {
   });
 });
 
-describe('BottomSheetScrollView sticky header', () => {
-  const renderScrollView = (ui: React.ReactElement) => {
+describe('BottomSheetHeader sticky', () => {
+  const renderSheet = (
+    ui: React.ReactElement,
+    props: Record<string, unknown> = {},
+  ) => {
     const { BottomSheet } = require('./BottomSheet');
     return renderWithTheme(
-      <BottomSheet testID='bottom-sheet'>{ui}</BottomSheet>,
+      <BottomSheet testID='bottom-sheet' {...props}>
+        {ui}
+      </BottomSheet>,
     );
   };
 
-  it('should pin a BottomSheetHeader child by default', () => {
-    const { getByTestId } = renderScrollView(
-      <BottomSheetScrollView testID='scroll-view'>
-        <Text>Before</Text>
-        <BottomSheetHeader title='Title' />
-        <Text>Content</Text>
-      </BottomSheetScrollView>,
+  it('should render a sticky header in the handle, out of the content', () => {
+    const { getByTestId } = renderSheet(
+      <View testID='content'>
+        <BottomSheetHeader sticky title='Title' testID='header' />
+      </View>,
     );
 
-    expect(getByTestId('scroll-view').props.stickyHeaderIndices).toEqual([1]);
+    expect(getByTestId('header')).toBeTruthy();
+    expect(within(getByTestId('content')).queryByTestId('header')).toBeNull();
   });
 
-  it('should not pin the header when sticky is false', () => {
-    const { getByTestId } = renderScrollView(
-      <BottomSheetScrollView testID='scroll-view'>
-        <BottomSheetHeader title='Title' sticky={false} />
-        <Text>Content</Text>
-      </BottomSheetScrollView>,
-    );
-
-    expect(
-      getByTestId('scroll-view').props.stickyHeaderIndices,
-    ).toBeUndefined();
-  });
-
-  it('should merge the header index with consumer stickyHeaderIndices', () => {
-    const { getByTestId } = renderScrollView(
-      <BottomSheetScrollView testID='scroll-view' stickyHeaderIndices={[2]}>
-        <BottomSheetHeader title='Title' />
-        <Text>Content</Text>
-        <Text>Section</Text>
-      </BottomSheetScrollView>,
-    );
-
-    expect(getByTestId('scroll-view').props.stickyHeaderIndices).toEqual([
-      0, 2,
-    ]);
-  });
-
-  it('should give the pinned header an opaque background', () => {
-    const { getByTestId } = renderScrollView(
-      <BottomSheetScrollView testID='scroll-view'>
+  it('should render a header without sticky in place', () => {
+    const { getByTestId } = renderSheet(
+      <View testID='content'>
         <BottomSheetHeader title='Title' testID='header' />
-      </BottomSheetScrollView>,
+      </View>,
     );
 
-    expect(
-      StyleSheet.flatten(getByTestId('header').props.style).backgroundColor,
-    ).not.toBe('transparent');
+    expect(within(getByTestId('content')).getByTestId('header')).toBeTruthy();
   });
 
-  it('should neither pin nor fill a header wrapped in another element', () => {
-    const { getByTestId } = renderScrollView(
-      <BottomSheetScrollView testID='scroll-view'>
-        <View>
-          <BottomSheetHeader title='Title' testID='header' />
-        </View>
-      </BottomSheetScrollView>,
+  it('should keep a sticky header when the handle is hidden', () => {
+    const { getByTestId } = renderSheet(
+      <BottomSheetHeader sticky title='Title' testID='header' />,
+      { hideHandle: true },
     );
 
-    expect(
-      getByTestId('scroll-view').props.stickyHeaderIndices,
-    ).toBeUndefined();
-    expect(
-      StyleSheet.flatten(getByTestId('header').props.style).backgroundColor,
-    ).toBe('transparent');
+    expect(getByTestId('bottom-sheet-handle-hidden')).toBeTruthy();
+    expect(getByTestId('header')).toBeTruthy();
   });
 
-  it('should keep a transparent background outside of a scroll view', () => {
-    const { getByTestId } = renderScrollView(
-      <BottomSheetHeader title='Title' testID='header' />,
+  it('should add horizontal spacing to a sticky header', () => {
+    const { getByTestId } = renderSheet(
+      <BottomSheetHeader sticky title='Title' testID='header' />,
     );
 
     expect(
-      StyleSheet.flatten(getByTestId('header').props.style).backgroundColor,
-    ).toBe('transparent');
+      StyleSheet.flatten(getByTestId('header').props.style).paddingHorizontal,
+    ).toBeGreaterThan(0);
+  });
+
+  it('should update a sticky header when its props change', () => {
+    const { getByText, rerender } = renderSheet(
+      <BottomSheetHeader sticky title='Before' />,
+    );
+    const { BottomSheet } = require('./BottomSheet');
+
+    rerender(
+      <TestWrapper>
+        <BottomSheet testID='bottom-sheet'>
+          <BottomSheetHeader sticky title='After' />
+        </BottomSheet>
+      </TestWrapper>,
+    );
+
+    expect(getByText('After')).toBeTruthy();
+  });
+
+  it('should remove a sticky header when it unmounts', () => {
+    const { queryByTestId, rerender } = renderSheet(
+      <BottomSheetHeader sticky title='Title' testID='header' />,
+    );
+    const { BottomSheet } = require('./BottomSheet');
+
+    rerender(
+      <TestWrapper>
+        <BottomSheet testID='bottom-sheet'>
+          <Text>Content</Text>
+        </BottomSheet>
+      </TestWrapper>,
+    );
+
+    expect(queryByTestId('header')).toBeNull();
+  });
+
+  it('should call onHeaderClosePressed from a sticky header', () => {
+    const onHeaderClosePressed = jest.fn();
+    const { getByTestId } = renderSheet(
+      <BottomSheetHeader sticky title='Title' />,
+      { onHeaderClosePressed },
+    );
+
+    fireEvent.press(getByTestId('bottom-sheet-header-close-button'));
+
+    expect(onHeaderClosePressed).toHaveBeenCalledTimes(1);
+  });
+
+  it('should render a sticky header in place when no handle is mounted', () => {
+    const { BottomSheetProvider } = require('./BottomSheet');
+    const { getByTestId } = renderWithTheme(
+      <BottomSheetProvider
+        value={{
+          hideCloseButton: false,
+          hasFooter: false,
+          setHasFooter: jest.fn(),
+          headerSlot: createHeaderSlot(),
+        }}
+      >
+        <BottomSheetHeader sticky title='Title' testID='header' />
+      </BottomSheetProvider>,
+    );
+
+    expect(getByTestId('header')).toBeTruthy();
+  });
+});
+
+describe('createHeaderSlot', () => {
+  it('should keep the header of a newer owner when an older one clears', () => {
+    const slot = createHeaderSlot();
+    const first = {};
+    const second = {};
+
+    slot.setHeader(first, 'first');
+    slot.setHeader(second, 'second');
+    slot.clearHeader(first);
+    expect(slot.getHeader()).toBe('second');
+
+    slot.clearHeader(second);
+    expect(slot.getHeader()).toBeNull();
+  });
+
+  it('should report a host while one is registered', () => {
+    const slot = createHeaderSlot();
+    const listener = jest.fn();
+    slot.subscribe(listener);
+
+    const removeHost = slot.addHost();
+    expect(slot.hasHost()).toBe(true);
+
+    removeHost();
+    expect(slot.hasHost()).toBe(false);
+    expect(listener).toHaveBeenCalledTimes(2);
   });
 });

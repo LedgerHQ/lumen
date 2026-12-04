@@ -186,9 +186,11 @@ export type BottomSheetHeaderProps = {
    */
   spacing?: boolean;
   /**
-   * Keep the header pinned to the top while the content scrolls, when it is a direct child of a `BottomSheetScrollView`.
-   * Outside of a scroll view the header doesn't scroll, so this has no effect.
-   * @default true
+   * Keeps the header in place while the content scrolls underneath it, wherever it sits in the sheet
+   * and whatever the scrollable. The header moves to the sheet's handle area, so `enableDynamicSizing`
+   * still counts it and custom sheet backgrounds show through. A sheet shows one sticky header: the
+   * last one rendered.
+   * @default false
    */
   sticky?: boolean;
 } & Omit<StyledViewProps, 'children'>;
