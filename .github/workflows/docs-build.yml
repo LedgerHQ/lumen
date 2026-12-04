@@ -1,0 +1,96 @@
+name: docs-build
+
+# After a merge to main: build both Storybooks, wrap each static site in an nginx
+# image and push it to JFrog. Deploying is docs-deploy.yml (manual).
+#   react        -> infra-oci-web-apps-prod-green/lumen/react/prod:<version>
+#   react-native -> infra-oci-web-apps-prod-green/lumen/react-native/prod:<version>
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: docs-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC -> JFrog
+
+env:
+  REGISTRY: jfrog.ledgerlabs.net
+  IMAGE_BASE: infra-oci-web-apps-prod-green/lumen
+  # The platform React Storybook embeds the platform React Native one.
+  STORYBOOK_RN_URL: https://lumen-react-native.aws.ldg-ps-default.ldg-tech.com/
+
+jobs:
+  build:
+    name: build (${{ matrix.site }})
+    runs-on: ledgerhq-shared-medium
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - site: react
+            project: "@ledgerhq/lumen-ui-react"
+            dir: libs/ui-react
+          - site: react-native
+            project: "@ledgerhq/lumen-ui-rnative"
+            dir: libs/ui-rnative
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
+          set-shas: "false"
+
+      - name: Build Storybook
+        env:
+          NX_NO_CLOUD: true
+          NODE_OPTIONS: "--max-old-space-size=6144"
+          PROJECT: ${{ matrix.project }}
+        run: npx nx run "${PROJECT}:build:storybook"
+
+      # Run number keeps tags ordered, the short sha ties an image to a commit.
+      - name: Image version
+        id: version
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+          SHA: ${{ github.sha }}
+        run: echo "version=${RUN_NUMBER}-${SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: JFrog OIDC login
+        id: jfrog
+        uses: jfrog/setup-jfrog-cli@5a4fbe1e30dbb570cc62d2513421c4b9bc3c9959 # v4
+        env:
+          JF_URL: https://${{ env.REGISTRY }}
+        with:
+          oidc-provider-name: github-oidc
+          oidc-audience: jfrog-github # mandatory — else "Invalid audience"
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ steps.jfrog.outputs.oidc-user }}
+          password: ${{ steps.jfrog.outputs.oidc-token }}
+
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: ./Dockerfile
+          build-args: STATIC_DIR=${{ matrix.dir }}/storybook-static
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}/${{ matrix.site }}/prod:${{ steps.version.outputs.version }}
+
+      - name: Summary
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}/${{ matrix.site }}/prod:${{ steps.version.outputs.version }}
+        run: |
+          {
+            echo "### Built ${{ matrix.site }}"
+            echo "Image: \`${IMAGE}\`"
+            echo "Deploy with the **docs-deploy** workflow: site=${{ matrix.site }}, app_version=${{ steps.version.outputs.version }}"
+          } >> "$GITHUB_STEP_SUMMARY"
