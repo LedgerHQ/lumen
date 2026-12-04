@@ -627,6 +627,28 @@ describe('BottomSheetHeader sticky', () => {
     expect(queryByTestId('header')).toBeNull();
   });
 
+  it('should move the header back in place when sticky is turned off', () => {
+    const { BottomSheet } = require('./BottomSheet');
+    const renderWithSticky = (sticky: boolean) => (
+      <TestWrapper>
+        <BottomSheet testID='bottom-sheet'>
+          <View testID='content'>
+            <BottomSheetHeader sticky={sticky} title='Title' testID='header' />
+          </View>
+        </BottomSheet>
+      </TestWrapper>
+    );
+    const { getAllByTestId, getByTestId, rerender } = render(
+      renderWithSticky(true),
+    );
+    expect(within(getByTestId('content')).queryByTestId('header')).toBeNull();
+
+    rerender(renderWithSticky(false));
+
+    expect(getAllByTestId('header')).toHaveLength(1);
+    expect(within(getByTestId('content')).getByTestId('header')).toBeTruthy();
+  });
+
   it('should call onHeaderClosePressed from a sticky header', () => {
     const onHeaderClosePressed = jest.fn();
     const { getByTestId } = renderSheet(
