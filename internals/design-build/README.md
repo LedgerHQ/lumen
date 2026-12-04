@@ -24,7 +24,7 @@ design-sources (model) ──► Target.emit(model) ──► writer (prettier, 
   `groups.ts` (which outputs read each token group), `modes.ts` (the mode
   combinations), `cssLayers.ts` (the CSS declarations), `naming.ts` (Figma
   names → output names).
-- `src/icons/` — the React and React Native symbol targets (svgr).
+- `src/icons/` — the React and React Native symbol targets (svgr), and the raw SVGs `libs/symbols` publishes.
 - `src/config.ts` — every output folder. A target owns its folder: files it
   stops emitting are deleted.
 

@@ -16,9 +16,11 @@
   "sideEffects": false,
   "files": [
     "dist",
+    "icons",
     "!**/*.tsbuildinfo"
   ],
   "exports": {
+    "./icons/*.svg": "./icons/*.svg",
     "./lotties/*": {
       "types": "./dist/lotties/*.d.ts",
       "import": "./dist/lotties/*.js",
