@@ -6,6 +6,7 @@ import {
 } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useMemo } from 'react';
+import { getNumberOfLinesClass } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
 import { ChevronDown, ChevronUp } from '../../symbols';
 import type {
   CardContentAlignContextValue,
@@ -304,6 +305,7 @@ export const CardContentTitle = ({
   ref,
   children,
   className,
+  numberOfLines = 1,
   ...props
 }: CardContentTitleProps) => {
   const { disabled } = useCardContext({
@@ -315,7 +317,8 @@ export const CardContentTitle = ({
     <div
       ref={ref}
       className={cn(
-        'truncate body-2-semi-bold',
+        getNumberOfLinesClass(numberOfLines),
+        'body-2-semi-bold',
         disabled && 'text-disabled',
         className,
       )}
@@ -333,6 +336,7 @@ export const CardContentDescription = ({
   ref,
   children,
   className,
+  numberOfLines = 1,
   ...props
 }: CardContentDescriptionProps) => {
   const { disabled } = useCardContext({
@@ -344,7 +348,8 @@ export const CardContentDescription = ({
     <div
       ref={ref}
       className={cn(
-        'truncate body-3',
+        getNumberOfLinesClass(numberOfLines),
+        'body-3',
         disabled ? 'text-disabled' : 'text-muted',
         className,
       )}

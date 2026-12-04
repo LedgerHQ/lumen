@@ -224,4 +224,47 @@ describe('Tile Component', () => {
       expect(getByText(tagText)).toBeTruthy();
     });
   });
+
+  describe('numberOfLines', () => {
+    const renderText = (props: { numberOfLines?: number } = {}) =>
+      render(
+        <TestWrapper>
+          <Tile>
+            <Settings size={24} />
+            <TileContent>
+              <TileTitle {...props}>Long title</TileTitle>
+              <TileDescription {...props}>Long description</TileDescription>
+            </TileContent>
+          </Tile>
+        </TestWrapper>,
+      );
+
+    it('truncates title and description to one line by default', () => {
+      const { getByTestId } = renderText();
+
+      expect(getByTestId('tile-title').props.numberOfLines).toBe(1);
+      expect(getByTestId('tile-description').props.numberOfLines).toBe(1);
+    });
+
+    it('clamps title and description to the given number of lines', () => {
+      const { getByTestId } = renderText({ numberOfLines: 3 });
+
+      expect(getByTestId('tile-title').props.numberOfLines).toBe(3);
+      expect(getByTestId('tile-description').props.numberOfLines).toBe(3);
+    });
+
+    it('falls back to one line when numberOfLines is undefined', () => {
+      const { getByTestId } = renderText({ numberOfLines: undefined });
+
+      expect(getByTestId('tile-title').props.numberOfLines).toBe(1);
+      expect(getByTestId('tile-description').props.numberOfLines).toBe(1);
+    });
+
+    it('removes the limit when numberOfLines is 0', () => {
+      const { getByTestId } = renderText({ numberOfLines: 0 });
+
+      expect(getByTestId('tile-title').props.numberOfLines).toBe(0);
+      expect(getByTestId('tile-description').props.numberOfLines).toBe(0);
+    });
+  });
 });

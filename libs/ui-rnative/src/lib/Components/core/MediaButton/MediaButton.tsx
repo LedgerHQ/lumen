@@ -142,7 +142,7 @@ const useStyles = ({
  * import { MediaButton } from '@ledgerhq/lumen-ui-rnative';
  * import { Settings } from '@ledgerhq/lumen-ui-rnative/symbols';
  *
- * <MediaButton leadingContent={<Settings size={20} />} leadingContentShape="flat">
+ * <MediaButton leadingContent={<Settings size={24} />} leadingContentShape="flat">
  *   Network
  * </MediaButton>
  *

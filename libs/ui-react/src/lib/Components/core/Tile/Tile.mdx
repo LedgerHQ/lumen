@@ -69,6 +69,16 @@ By default the tile fills the width of its container. The title and description 
 
 <Canvas of={TileStories.ResponsiveLayout} />
 
+### Number of lines
+
+`TileTitle` and `TileDescription` take a `numberOfLines` prop:
+
+- `1` (default): one line, cut with an ellipsis.
+- `2` to `9`: up to that many lines, then cut with an ellipsis.
+- `0`: no limit, the text wraps fully.
+
+<Canvas of={TileStories.NumberOfLinesShowcase} />
+
 ### Centered Content
 
 Use the `centered` prop to vertically center tile content. This is useful when a tile has less content than its neighbors, like a "Show more" tile in a grid.

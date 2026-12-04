@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
 
+import type { NumberOfLines } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
 import {
   Card,
   CardHeader,
@@ -288,6 +289,53 @@ describe('Card', () => {
         </Card>,
       );
       expect(ref.current).toBeInstanceOf(HTMLDivElement);
+    });
+  });
+
+  describe('numberOfLines', () => {
+    const renderText = (props: { numberOfLines?: NumberOfLines } = {}) =>
+      render(
+        <Card type='info'>
+          <CardHeader>
+            <CardLeading>
+              <CardContent>
+                <CardContentTitle {...props}>Long title</CardContentTitle>
+                <CardContentDescription {...props}>
+                  Long description
+                </CardContentDescription>
+              </CardContent>
+            </CardLeading>
+          </CardHeader>
+        </Card>,
+      );
+
+    it('truncates title and description to one line by default', () => {
+      renderText();
+
+      expect(screen.getByText('Long title')).toHaveClass('truncate');
+      expect(screen.getByText('Long description')).toHaveClass('truncate');
+    });
+
+    it('clamps title and description to the given number of lines', () => {
+      renderText({ numberOfLines: 2 });
+
+      for (const text of ['Long title', 'Long description']) {
+        expect(screen.getByText(text)).toHaveClass(
+          'wrap-anywhere',
+          'line-clamp-2',
+        );
+        expect(screen.getByText(text)).not.toHaveClass('truncate');
+      }
+    });
+
+    it('removes the limit when numberOfLines is 0', () => {
+      renderText({ numberOfLines: 0 });
+
+      for (const text of ['Long title', 'Long description']) {
+        expect(screen.getByText(text)).toHaveClass('wrap-anywhere');
+        expect(screen.getByText(text)).not.toHaveClass('truncate');
+        expect(screen.getByText(text).className).not.toContain('line-clamp');
+      }
     });
   });
 });
