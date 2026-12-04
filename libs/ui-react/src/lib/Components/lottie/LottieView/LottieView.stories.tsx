@@ -23,7 +23,13 @@ type Story = StoryObj<typeof LottieView>;
 
 export const Base: Story = {
   parameters: {
-    docs: { source: { type: 'dynamic' } },
+    docs: {
+      source: {
+        type: 'dynamic',
+        transform: (code: string): string =>
+          code.replace(/animation=\{\{[\s\S]*?\}\}/, 'animation={success}'),
+      },
+    },
   },
   args: {
     animation: success,
@@ -33,9 +39,6 @@ export const Base: Story = {
 };
 
 export const ColorSchemeShowcase: Story = {
-  parameters: {
-    docs: { source: { type: 'dynamic' } },
-  },
   render: () => (
     <div className='flex gap-24'>
       <div className='flex flex-col items-center gap-8'>
