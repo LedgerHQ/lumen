@@ -42,6 +42,16 @@ export const toExportName = (name: string): string =>
   `${toKebabCase(name).replace(/-(\w)/g, (_, char: string) => char.toUpperCase())}Icon`;
 
 /**
+ * Gives the root `<svg>` the classes `lumen-icon lumen-icon-<name>`: a string
+ * takes no props, so CSS on that class is how consumers size every icon at once.
+ */
+export const withIconClass = (svg: string, name: string): string =>
+  svg.replace(
+    /^(\s*<svg)\b/,
+    `$1 class="lumen-icon lumen-icon-${toKebabCase(name)}"`,
+  );
+
+/**
  * One ES module per icon exporting its SVG as a string, built to
  * `@ledgerhq/lumen-symbols/icons/<name>`. The only published icon format: a
  * `.svg` import needs bundler setup, while plain JS resolves everywhere, so a
@@ -54,6 +64,6 @@ export const symbolModulesTarget = (outDir: string): Target<IconModel> => ({
   emit: ({ icons }) =>
     icons.map(({ name, svg }) => ({
       path: `${toKebabCase(name)}.ts`,
-      contents: `export const ${toExportName(name)} = ${JSON.stringify(withCurrentColor(svg).trim())} as string;\n`,
+      contents: `export const ${toExportName(name)} = ${JSON.stringify(withIconClass(withCurrentColor(svg).trim(), name))} as string;\n`,
     })),
 });

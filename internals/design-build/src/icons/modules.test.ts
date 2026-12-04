@@ -4,6 +4,7 @@ import {
   toExportName,
   toKebabCase,
   withCurrentColor,
+  withIconClass,
 } from './modules.js';
 
 describe('toKebabCase', () => {
@@ -64,9 +65,19 @@ describe('symbolModulesTarget', () => {
       {
         path: 'arrow-up.ts',
         contents:
-          'export const arrowUpIcon = "<svg viewBox=\\"0 0 16 16\\"><path stroke=\\"currentColor\\" d=\\"M8 2v12\\"/></svg>" as string;\n',
+          'export const arrowUpIcon = "<svg class=\\"lumen-icon lumen-icon-arrow-up\\" viewBox=\\"0 0 16 16\\"><path stroke=\\"currentColor\\" d=\\"M8 2v12\\"/></svg>" as string;\n',
       },
     ]);
+  });
+});
+
+describe('withIconClass', () => {
+  it('adds the shared and per-icon classes to the root svg only', () => {
+    expect(
+      withIconClass('<svg viewBox="0 0 16 16"><svg/></svg>', 'ai bubble'),
+    ).toBe(
+      '<svg class="lumen-icon lumen-icon-ai-bubble" viewBox="0 0 16 16"><svg/></svg>',
+    );
   });
 });
 

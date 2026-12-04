@@ -31,10 +31,19 @@ In React and React Native apps, prefer the components from `@ledgerhq/lumen-ui-r
 
 ```ts
 import { arrowLeftIcon } from '@ledgerhq/lumen-symbols/icons/arrow-left';
-// '<svg width="16" height="16" viewBox="0 0 16 16" …>…</svg>'
+// '<svg class="lumen-icon lumen-icon-arrow-left" width="16" height="16" viewBox="0 0 16 16" …>…</svg>'
 ```
 
-Mark decorative icons `aria-hidden`; give a meaningful one `role="img"` and an `aria-label`. The SVG is 16×16 by default; to resize it, style the `svg` element (for example `.icon > svg { width: 100%; height: 100% }` on a sized wrapper).
+Mark decorative icons `aria-hidden`; give a meaningful one `role="img"` and an `aria-label`.
+
+The SVG is 16×16 by default. Every icon has the classes `lumen-icon` and `lumen-icon-<name>`, so CSS resizes them:
+
+```css
+.lumen-icon {
+  width: 24px;
+  height: 24px;
+}
+```
 
 **Lit**
 
