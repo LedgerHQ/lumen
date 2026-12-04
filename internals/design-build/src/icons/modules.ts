@@ -51,19 +51,50 @@ export const withIconClass = (svg: string, name: string): string =>
     `$1 class="lumen-icon lumen-icon-${toKebabCase(name)}"`,
   );
 
+/** Module of the name list, next to the icons: no icon may take this name. */
+const NAMES_MODULE = 'names';
+
+/**
+ * The canonical names (`arrow-left`), sorted, and their `IconName` type. Names
+ * only: a map holding every SVG would ship all icons to whoever imports it.
+ */
+const namesModule = (names: string[]): string =>
+  `export const iconNames = [\n${names.map((name) => `  '${name}',`).join('\n')}\n] as const;\n\nexport type IconName = (typeof iconNames)[number];\n`;
+
 /**
  * One ES module per icon exporting its SVG as a string, built to
- * `@ledgerhq/lumen-symbols/icons/<name>`. The only published icon format: a
- * `.svg` import needs bundler setup, while plain JS resolves everywhere, so a
- * library can leave the import external and its own consumers (webpack, Node,
- * Jest, Metro) still resolve it.
+ * `@ledgerhq/lumen-symbols/icons/<name>`, plus `icons/names`. The only
+ * published icon format: a `.svg` import needs bundler setup, while plain JS
+ * resolves everywhere, so a library can leave the import external and its own
+ * consumers (webpack, Node, Jest, Metro) still resolve it.
  */
 export const symbolModulesTarget = (outDir: string): Target<IconModel> => ({
   name: 'symbol-modules',
   outDir,
-  emit: ({ icons }) =>
-    icons.map(({ name, svg }) => ({
-      path: `${toKebabCase(name)}.ts`,
-      contents: `export const ${toExportName(name)} = ${JSON.stringify(withIconClass(withCurrentColor(svg).trim(), name))} as string;\n`,
-    })),
+  emit: ({ icons }) => {
+    const byName = new Map<string, string>();
+    for (const { name } of icons) {
+      const kebab = toKebabCase(name);
+      const clash =
+        byName.get(kebab) ??
+        (kebab === NAMES_MODULE ? NAMES_MODULE : undefined);
+      if (clash !== undefined) {
+        throw new Error(
+          `Icon "${name}" is published as "${kebab}", already taken by "${clash}". Rename it in Figma.`,
+        );
+      }
+      byName.set(kebab, name);
+    }
+
+    return [
+      ...icons.map(({ name, svg }) => ({
+        path: `${toKebabCase(name)}.ts`,
+        contents: `export const ${toExportName(name)} = ${JSON.stringify(withIconClass(withCurrentColor(svg).trim(), name))} as string;\n`,
+      })),
+      {
+        path: `${NAMES_MODULE}.ts`,
+        contents: namesModule([...byName.keys()].sort()),
+      },
+    ];
+  },
 });
