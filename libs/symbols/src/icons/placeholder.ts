@@ -1,0 +1,2 @@
+export const placeholderIcon =
+  '<svg class="lumen-icon lumen-icon-placeholder" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">\n<g clip-path="url(#clip0_5625_429)">\n<path d="M1.88883 1.88878L14.1111 14.111M1.88883 14.1111L14.1111 1.88883M1.33337 1.33325H14.6667V14.6666H1.33337V1.33325Z" stroke="currentColor" stroke-width="1.3"/>\n</g>\n<defs>\n<clipPath id="clip0_5625_429">\n<rect width="16" height="16" fill="white"/>\n</clipPath>\n</defs>\n</svg>' as string;
