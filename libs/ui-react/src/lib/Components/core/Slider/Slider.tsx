@@ -7,6 +7,7 @@ import {
   getSliderValueFromRatio,
   normalizeSliderValue,
   sliderValueToPercent,
+  stepSliderValue,
   useDisabledContext,
   type SliderConfig,
 } from '@ledgerhq/lumen-utils-shared';
@@ -79,6 +80,7 @@ export const Slider = ({
   name,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
   ...props
 }: SliderProps) => {
   const disabled = useDisabledContext({
@@ -88,11 +90,13 @@ export const Slider = ({
   const marks = getSliderMarks(marksProp, min, max, step);
   const config: SliderConfig = { min, max, step, marks };
 
-  const [value, setValue] = useControllableState({
+  const [rawValue, setValue] = useControllableState({
     prop: valueProp,
     defaultProp: getSliderDefaultValue(defaultValue, config),
     onChange: onLiveChange,
   });
+  // `min`, `max`, `step` or `marks` can change after the value was set.
+  const value = normalizeSliderValue(rawValue, config);
   const [dragging, setDragging] = useState(false);
   const [moving, setMoving] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -118,6 +122,10 @@ export const Slider = ({
     onValueChange?.(next);
   };
 
+  // `disabled` misses a disabled ancestor fieldset, which only the input sees.
+  const isDisabled = (): boolean =>
+    !!disabled || !!inputRef.current?.matches(':disabled');
+
   const updateFromPointer = (clientX: number): void => {
     const rect = controlRef.current?.getBoundingClientRect();
     if (!rect || rect.width <= 0) return;
@@ -138,7 +146,7 @@ export const Slider = ({
   };
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>): void => {
-    if (disabled || event.button !== 0 || pointerIdRef.current !== null) {
+    if (isDisabled() || event.button !== 0 || pointerIdRef.current !== null) {
       return;
     }
     try {
@@ -156,7 +164,7 @@ export const Slider = ({
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>): void => {
     if (event.pointerId !== pointerIdRef.current) return;
-    if (disabled) {
+    if (isDisabled()) {
       endDrag(event);
       return;
     }
@@ -170,7 +178,22 @@ export const Slider = ({
     const next = getSliderValueForKey(event.key, valueRef.current, config);
     if (next === null) return;
     event.preventDefault();
+    // The input keeps its focus from a click, so onFocus doesn't run again.
+    setFocusVisible(true);
     updateAndNotify(next);
+  };
+
+  // Assistive technology can set the value without a key press.
+  const handleInputChange = (raw: number): void => {
+    const current = valueRef.current;
+    const next = normalizeSliderValue(raw, config);
+    // With `step={null}` a screen reader moves by a tiny amount, which snaps
+    // back to the current mark: move to the next mark in that direction instead.
+    updateAndNotify(
+      next === current && raw !== current
+        ? stepSliderValue(current, raw > current ? 1 : -1, config)
+        : next,
+    );
   };
 
   const formattedValue = valueLabelFormat
@@ -201,6 +224,7 @@ export const Slider = ({
           type='range'
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
           aria-valuetext={valueLabelFormat ? formattedValue : undefined}
           className='pointer-events-none absolute inset-0 size-full opacity-0'
           min={min}
@@ -213,12 +237,7 @@ export const Slider = ({
           // Not :focus-visible: Chrome matches it for the focus that follows a click.
           onFocus={() => setFocusVisible(pointerIdRef.current === null)}
           onBlur={() => setFocusVisible(false)}
-          onChange={(event) => {
-            // Assistive technology can set the value without a key press.
-            updateAndNotify(
-              normalizeSliderValue(event.target.valueAsNumber, config),
-            );
-          }}
+          onChange={(event) => handleInputChange(event.target.valueAsNumber)}
         />
       </div>
     </div>

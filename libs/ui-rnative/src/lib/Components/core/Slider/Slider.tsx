@@ -3,6 +3,7 @@ import {
   getSliderMarkLabelRoom,
   getSliderMarks,
   getSliderValueFromRatio,
+  normalizeSliderValue,
   sliderValueToPercent,
   stepSliderValue,
   useDisabledContext,
@@ -27,9 +28,9 @@ import { SliderTooltip } from './SliderTooltip';
 import type { SliderProps } from './types';
 import { useAnimatedSliderPosition } from './useAnimatedSliderPosition';
 
-// A finger moves a little during a tap. Below this distance it is still a tap
-// (the thumb animates), not a drag.
-const MOVE_THRESHOLD = 3;
+// A drag starts after this many points sideways. Moving this far vertically first
+// hands the touch to the enclosing scroll view instead.
+const DRAG_THRESHOLD = 10;
 
 const useSliderStyles = ({
   disabled,
@@ -157,6 +158,7 @@ export const Slider = ({
   valueLabelFormat,
   disabled: disabledProp,
   accessibilityLabel,
+  accessibilityHint,
   ...props
 }: SliderProps) => {
   const disabled = useDisabledContext({
@@ -166,11 +168,13 @@ export const Slider = ({
   const marks = getSliderMarks(marksProp, min, max, step);
   const config: SliderConfig = { min, max, step, marks };
 
-  const [value, setValue] = useControllableState({
+  const [rawValue, setValue] = useControllableState({
     prop: valueProp,
     defaultProp: getSliderDefaultValue(defaultValue, config),
     onChange: onLiveChange,
   });
+  // `min`, `max`, `step` or `marks` can change after the value was set.
+  const value = normalizeSliderValue(rawValue, config);
   const [pressed, setPressed] = useState(false);
   const [moving, setMoving] = useState(false);
   const [touched, setTouched] = useState(false);
@@ -201,35 +205,51 @@ export const Slider = ({
 
   // A new gesture on every render reconfigures the native handler mid-drag,
   // which makes fast drags lag. Build it once and read the latest callbacks here.
-  const latest = useRef({ updateFromPosition, onValueChange });
-  latest.current = { updateFromPosition, onValueChange };
+  const notifyIfChanged = (): void => {
+    if (valueRef.current !== startValueRef.current) {
+      onValueChange?.(valueRef.current);
+    }
+  };
 
-  const pan = useMemo(
-    () =>
-      Gesture.Pan()
-        .enabled(!disabled)
-        .minDistance(0)
-        .runOnJS(true)
-        .onBegin((event) => {
-          setPressed(true);
-          setTouched(true);
-          startValueRef.current = valueRef.current;
-          latest.current.updateFromPosition(event.x);
-        })
-        .onUpdate((event) => {
-          if (Math.abs(event.translationX) > MOVE_THRESHOLD) setMoving(true);
-          latest.current.updateFromPosition(event.x);
-        })
-        // Not onEnd: a tap with no movement never activates the pan, so it skips onEnd.
-        .onFinalize(() => {
-          setPressed(false);
-          setMoving(false);
-          if (valueRef.current !== startValueRef.current) {
-            latest.current.onValueChange?.(valueRef.current);
-          }
-        }),
-    [disabled],
-  );
+  const latest = useRef({ updateFromPosition, notifyIfChanged });
+  latest.current = { updateFromPosition, notifyIfChanged };
+
+  // The value only changes once a tap or a horizontal drag is recognized, so a
+  // vertical swipe that starts on the track scrolls without touching the value.
+  const gesture = useMemo(() => {
+    const drag = Gesture.Pan()
+      .enabled(!disabled)
+      .activeOffsetX([-DRAG_THRESHOLD, DRAG_THRESHOLD])
+      .failOffsetY([-DRAG_THRESHOLD, DRAG_THRESHOLD])
+      .runOnJS(true)
+      .onBegin(() => {
+        setPressed(true);
+        setTouched(true);
+      })
+      .onStart((event) => {
+        startValueRef.current = valueRef.current;
+        setMoving(true);
+        latest.current.updateFromPosition(event.x);
+      })
+      .onUpdate((event) => latest.current.updateFromPosition(event.x))
+      .onEnd(() => latest.current.notifyIfChanged())
+      .onFinalize(() => {
+        setPressed(false);
+        setMoving(false);
+      });
+    const tap = Gesture.Tap()
+      .enabled(!disabled)
+      .maxDistance(DRAG_THRESHOLD)
+      .runOnJS(true)
+      .onEnd((event, success) => {
+        if (!success) return;
+        startValueRef.current = valueRef.current;
+        setTouched(true);
+        latest.current.updateFromPosition(event.x);
+        latest.current.notifyIfChanged();
+      });
+    return Gesture.Race(drag, tap);
+  }, [disabled]);
 
   const adjust = (direction: SliderDirection): void => {
     const next = stepSliderValue(valueRef.current, direction, config);
@@ -269,7 +289,7 @@ export const Slider = ({
       style={StyleSheet.flatten([styles.root, style])}
       {...props}
     >
-      <GestureDetector gesture={pan}>
+      <GestureDetector gesture={gesture}>
         <View
           testID='slider-control'
           accessible
@@ -282,6 +302,7 @@ export const Slider = ({
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
           onAccessibilityAction={onAccessibilityAction}
           accessibilityLabel={accessibilityLabel}
+          accessibilityHint={accessibilityHint}
           style={styles.control}
           onLayout={onLayout}
         >

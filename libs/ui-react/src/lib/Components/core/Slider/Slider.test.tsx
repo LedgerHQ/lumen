@@ -269,6 +269,18 @@ describe('Slider', () => {
         expect(screen.queryByText('30')).not.toBeInTheDocument();
       });
 
+      it('should show the value label when the keyboard is used after a click', async () => {
+        const { control } = renderPointerSlider({
+          defaultValue: 30,
+          valueLabelDisplay: 'auto',
+        });
+        fireEvent.pointerDown(control, { pointerId: 1, clientX: 30 });
+        fireEvent.pointerUp(control, { pointerId: 1, clientX: 30 });
+        await userEvent.keyboard('{ArrowRight}');
+
+        expect(screen.getAllByText('31').length).toBeGreaterThan(0);
+      });
+
       it('should stop dragging when disabled mid-drag', () => {
         const { control, rerender } = renderPointerSlider();
         fireEvent.pointerDown(control, { pointerId: 1, clientX: 20 });
@@ -302,6 +314,48 @@ describe('Slider', () => {
       );
       expect(screen.getByRole('slider')).toHaveValue('0.1');
     });
+
+    it('should move to the next mark when assistive technology nudges the value', () => {
+      const onValueChange = vi.fn();
+      render(
+        <Slider
+          aria-label='Slippage'
+          min={0.1}
+          max={3}
+          step={null}
+          marks={marks}
+          onValueChange={onValueChange}
+        />,
+      );
+      const slider = screen.getByRole('slider');
+      fireEvent.change(slider, { target: { value: '0.13' } });
+      expect(onValueChange).toHaveBeenLastCalledWith(0.5);
+
+      fireEvent.change(slider, { target: { value: '0.47' } });
+      expect(onValueChange).toHaveBeenLastCalledWith(0.1);
+    });
+
+    it('should snap the value when the range changes', () => {
+      const { rerender } = render(
+        <Slider aria-label='Volume' defaultValue={80} />,
+      );
+      rerender(<Slider aria-label='Volume' defaultValue={80} max={50} />);
+      expect(screen.getByRole('slider')).toHaveValue('50');
+    });
+  });
+
+  describe('Accessibility', () => {
+    it('should describe the input with aria-describedby', () => {
+      render(
+        <>
+          <Slider aria-label='Volume' aria-describedby='help' />
+          <p id='help'>Applies to all devices</p>
+        </>,
+      );
+      expect(screen.getByRole('slider')).toHaveAccessibleDescription(
+        'Applies to all devices',
+      );
+    });
   });
 
   describe('States', () => {
@@ -326,6 +380,23 @@ describe('Slider', () => {
       );
       const data = new FormData(screen.getByTestId('form') as HTMLFormElement);
       expect(data.get('volume')).toBe('30');
+    });
+
+    it('should ignore the pointer inside a disabled fieldset', () => {
+      const onLiveChange = vi.fn();
+      render(
+        <fieldset disabled>
+          <Slider aria-label='Volume' onLiveChange={onLiveChange} />
+        </fieldset>,
+      );
+      const control = screen
+        .getByRole('slider')
+        .closest('.group\\/control') as HTMLElement;
+      control.getBoundingClientRect = () =>
+        ({ left: 0, width: 100 }) as DOMRect;
+      fireEvent.pointerDown(control, { pointerId: 1, clientX: 60 });
+
+      expect(onLiveChange).not.toHaveBeenCalled();
     });
   });
 });

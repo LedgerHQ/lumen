@@ -26,22 +26,23 @@ export const useAnimatedSliderPosition = (
   moving: boolean,
 ): AnimatedSliderPosition => {
   const position = useSharedValue(percent);
-  const [animating, setAnimating] = useState(false);
+  // The percent the thumb last landed on. Compared during render, so `animating`
+  // is already true in the render that sets a new value.
+  const [landed, setLanded] = useState(percent);
   const timingConfig = useTimingConfig({ duration: 200, easing: 'easeOut' });
 
   useEffect(() => {
     cancelAnimation(position);
     if (moving || position.value === percent) {
       position.value = percent;
-      setAnimating(false);
+      setLanded(percent);
       return;
     }
-    setAnimating(true);
     position.value = withTiming(
       percent,
       { ...timingConfig, reduceMotion: ReduceMotion.System },
       (finished) => {
-        if (finished) scheduleOnRN(setAnimating, false);
+        if (finished) scheduleOnRN(setLanded, percent);
       },
     );
     return () => cancelAnimation(position);
@@ -56,5 +57,5 @@ export const useAnimatedSliderPosition = (
     [position],
   );
 
-  return { fillStyle, thumbStyle, animating };
+  return { fillStyle, thumbStyle, animating: !moving && landed !== percent };
 };

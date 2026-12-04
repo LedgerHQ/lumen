@@ -105,7 +105,8 @@ describe('Slider', () => {
     });
 
     describe('Gesture', () => {
-      // The gesture mock passes the pan handlers to the control as props.
+      // The gesture mock merges the drag and tap handlers onto the control's
+      // props: `end` runs both, with `success` telling whether the tap won.
       const renderGestureSlider = () => {
         const onValueChange = jest.fn();
         renderSlider(
@@ -118,19 +119,46 @@ describe('Slider', () => {
         return { control, onValueChange };
       };
 
-      it('should commit the value on release', () => {
+      const valueNow = (): number =>
+        screen.getByTestId('slider-control').props['aria-valuenow'];
+
+      it('should commit the value at the end of a drag', () => {
         const { control, onValueChange } = renderGestureSlider();
         fireEvent(control, 'begin', { x: 30 });
-        fireEvent(control, 'update', { x: 60, translationX: 30 });
+        fireEvent(control, 'start', { x: 40 });
+        fireEvent(control, 'update', { x: 60 });
+        fireEvent(control, 'end', { x: 60 }, false);
         fireEvent(control, 'finalize');
 
+        expect(valueNow()).toBe(60);
         expect(onValueChange).toHaveBeenCalledTimes(1);
         expect(onValueChange).toHaveBeenCalledWith(60);
+      });
+
+      it('should move to a tapped position', () => {
+        const { control, onValueChange } = renderGestureSlider();
+        fireEvent(control, 'begin', { x: 80 });
+        fireEvent(control, 'end', { x: 80 }, true);
+        fireEvent(control, 'finalize');
+
+        expect(valueNow()).toBe(80);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith(80);
+      });
+
+      it('should not change the value when a touch turns into a scroll', () => {
+        const { control, onValueChange } = renderGestureSlider();
+        fireEvent(control, 'begin', { x: 80 });
+        fireEvent(control, 'finalize');
+
+        expect(valueNow()).toBe(30);
+        expect(onValueChange).not.toHaveBeenCalled();
       });
 
       it('should not call onValueChange when a tap keeps the value', () => {
         const { control, onValueChange } = renderGestureSlider();
         fireEvent(control, 'begin', { x: 30 });
+        fireEvent(control, 'end', { x: 30 }, true);
         fireEvent(control, 'finalize');
 
         expect(onValueChange).not.toHaveBeenCalled();
@@ -165,6 +193,23 @@ describe('Slider', () => {
       expect(onValueChange).toHaveBeenLastCalledWith(1);
       act('decrement');
       expect(onValueChange).toHaveBeenLastCalledWith(0.5);
+    });
+
+    it('should snap the value when the range changes', () => {
+      const { rerender } = renderSlider(<Slider defaultValue={80} />);
+      rerender(<Slider defaultValue={80} max={50} />);
+      expect(screen.getByTestId('slider-control').props['aria-valuenow']).toBe(
+        50,
+      );
+    });
+  });
+
+  describe('Accessibility', () => {
+    it('should give the hint to the slider control', () => {
+      renderSlider(<Slider accessibilityHint='Adjusts the fee' />);
+      expect(screen.getByTestId('slider-control').props.accessibilityHint).toBe(
+        'Adjusts the fee',
+      );
     });
   });
 
