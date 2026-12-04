@@ -3,10 +3,10 @@ import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactNode, Ref } from 'react';
 import { createRef } from 'react';
-import type { PressableProps } from 'react-native';
+import type { PressableProps, ViewProps } from 'react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ThemeProvider } from '../../Components/core/ThemeProvider/ThemeProvider';
-import type { WithRenderProp } from './types';
+import type { RenderState, WithRenderProp } from './types';
 import { useRender } from './useRender';
 
 const TestWrapper = ({ children }: { children: ReactNode }) => (
@@ -52,7 +52,10 @@ describe('useRender', () => {
 
     it('should render the given default component', () => {
       const Plain = () =>
-        useRender({ defaultComponent: View, props: { testID: 'plain' } });
+        useRender<RenderState, ViewProps, View>({
+          defaultComponent: View,
+          props: { testID: 'plain' },
+        });
       render(<Plain />, { wrapper: TestWrapper });
       expect(screen.getByTestId('plain')).toBeTruthy();
     });
