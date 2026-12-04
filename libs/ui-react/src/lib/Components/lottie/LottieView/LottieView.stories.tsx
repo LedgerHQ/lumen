@@ -31,6 +31,34 @@ export const Base: Story = {
   },
 };
 
+export const ColorSchemeShowcase: Story = {
+  parameters: {
+    docs: { source: { type: 'dynamic' } },
+  },
+  render: () => (
+    <div className='flex gap-24'>
+      <div className='flex flex-col items-center gap-8'>
+        <LottieView
+          animation={success}
+          colorScheme='light'
+          loop
+          className='size-80'
+        />
+        <span className='body-3 text-muted'>light</span>
+      </div>
+      <div className='flex flex-col items-center gap-8'>
+        <LottieView
+          animation={success}
+          colorScheme='dark'
+          loop
+          className='size-80'
+        />
+        <span className='body-3 text-muted'>dark</span>
+      </div>
+    </div>
+  ),
+};
+
 export const WithRef: Story = {
   render: () => {
     const ref = useRef<LottieViewRef>(null);

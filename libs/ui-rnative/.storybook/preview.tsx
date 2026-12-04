@@ -45,6 +45,7 @@ const preview: Preview = {
           'Primitives',
           'Core',
           'Visualization',
+          'Lottie',
         ],
       },
     },
