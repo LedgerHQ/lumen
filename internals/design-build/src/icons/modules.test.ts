@@ -40,14 +40,42 @@ describe('withCurrentColor', () => {
 });
 
 describe('symbolModulesTarget', () => {
+  const target = symbolModulesTarget('libs/symbols/src/icons');
+
   it('names the module and its export after the kebab-case icon name', async () => {
-    const files = await symbolModulesTarget('libs/symbols/src/icons').emit({
+    const files = await target.emit({
       icons: [{ name: 'ai bubble', svg: '<svg/>' }],
       warnings: [],
     });
 
-    expect(files.map(({ path }) => path)).toEqual(['ai-bubble.ts']);
+    expect(files.map(({ path }) => path)).toEqual(['ai-bubble.ts', 'names.ts']);
     expect(files[0].contents).toMatch(/^export const aiBubbleIcon = /);
+  });
+
+  it('lists the sorted canonical names and their type in names.ts', async () => {
+    const files = await target.emit({
+      icons: [
+        { name: 'zoom', svg: '<svg/>' },
+        { name: 'auto-Lock', svg: '<svg/>' },
+      ],
+      warnings: [],
+    });
+
+    expect(files.find(({ path }) => path === 'names.ts')?.contents).toBe(
+      "export const iconNames = [\n  'auto-lock',\n  'zoom',\n] as const;\n\nexport type IconName = (typeof iconNames)[number];\n",
+    );
+  });
+
+  it.each([
+    [['ai bubble', 'ai-bubble'], 'already taken by "ai bubble"'],
+    [['names'], 'already taken by "names"'],
+  ])('fails when %j clash on one published name', (names, message) => {
+    expect(() =>
+      target.emit({
+        icons: names.map((name) => ({ name, svg: '<svg/>' })),
+        warnings: [],
+      }),
+    ).toThrow(message);
   });
 
   it('emits one module per icon exporting the recolored SVG string', async () => {
@@ -61,13 +89,11 @@ describe('symbolModulesTarget', () => {
       warnings: [],
     });
 
-    expect(files).toEqual([
-      {
-        path: 'arrow-up.ts',
-        contents:
-          'export const arrowUpIcon = "<svg class=\\"lumen-icon lumen-icon-arrow-up\\" viewBox=\\"0 0 16 16\\"><path stroke=\\"currentColor\\" d=\\"M8 2v12\\"/></svg>" as string;\n',
-      },
-    ]);
+    expect(files[0]).toEqual({
+      path: 'arrow-up.ts',
+      contents:
+        'export const arrowUpIcon = "<svg class=\\"lumen-icon lumen-icon-arrow-up\\" viewBox=\\"0 0 16 16\\"><path stroke=\\"currentColor\\" d=\\"M8 2v12\\"/></svg>" as string;\n',
+    });
   });
 });
 

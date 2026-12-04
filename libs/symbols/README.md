@@ -34,6 +34,27 @@ import { arrowLeftIcon } from '@ledgerhq/lumen-symbols/icons/arrow-left';
 // '<svg class="lumen-icon lumen-icon-arrow-left" width="16" height="16" viewBox="0 0 16 16" …>…</svg>'
 ```
 
+#### Names
+
+Each icon has one canonical name, its kebab-case file name. Every other spelling is derived from it:
+
+| Where                                         | Spelling        |
+| --------------------------------------------- | --------------- |
+| Canonical name, import path, CSS class, Figma | `arrow-left`    |
+| String export in this package                 | `arrowLeftIcon` |
+| Component in `ui-react` / `ui-rnative`        | `ArrowLeft`     |
+
+`icons/names` lists every canonical name and types it. It holds names only, so importing it ships no icon:
+
+```ts
+import { iconNames, type IconName } from '@ledgerhq/lumen-symbols/icons/names';
+
+const name: IconName = 'arrow-left'; // a typo is a type error
+
+// Look icons up by name through your own map of the ones you use, so only those ship.
+const icons = { 'arrow-left': arrowLeftIcon } satisfies Partial<Record<IconName, string>>;
+```
+
 Mark decorative icons `aria-hidden`; give a meaningful one `role="img"` and an `aria-label`.
 
 The SVG is 16×16 by default. Every icon has the classes `lumen-icon` and `lumen-icon-<name>`, so CSS resizes them:
