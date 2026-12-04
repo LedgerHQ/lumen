@@ -1,4 +1,4 @@
-import successLottie from './assets/lottie-success.lottie';
+import successLottie from './assets/success.lottie';
 import type { LottieAnimation } from './types';
 
 // @todo no dark variant yet, so both appearances share one file.
