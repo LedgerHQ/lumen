@@ -46,6 +46,7 @@ const preview: Preview = {
           'Core',
           'Visualization',
           'Lottie',
+          ['Gallery', 'LottieView'],
         ],
       },
     },
