@@ -1,0 +1,104 @@
+name: docs-preview
+
+# Preview environments for the docs sites. Opt-in: add the `preview` label to a PR
+# against main (builds both Storybooks, so it is not run for every PR).
+# Image: infra-oci-web-apps-sandbox-green/lumen/<site>/dev:pr-<number>
+# Preview host MUST match host.override built by the ApplicationSets in sre-argocd:
+#   lumen-<site>-pr-<number>.aws.sbx.ldg-tech.com
+on:
+  pull_request:
+    branches: [main]
+    types: [labeled, synchronize, reopened]
+
+concurrency:
+  group: docs-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC -> JFrog
+  pull-requests: write # sticky comment
+  issues: write
+
+env:
+  REGISTRY: jfrog.ledgerlabs.net
+  IMAGE_BASE: infra-oci-web-apps-sandbox-green/lumen
+  PR: ${{ github.event.pull_request.number }}
+
+jobs:
+  build:
+    name: preview (${{ matrix.site }})
+    # Labelled PRs from this repo only (no OIDC/secrets for forks).
+    if: >
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'preview')
+    runs-on: ledgerhq-shared-medium
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - site: react
+            project: "@ledgerhq/lumen-ui-react"
+            dir: libs/ui-react
+          - site: react-native
+            project: "@ledgerhq/lumen-ui-rnative"
+            dir: libs/ui-rnative
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
+          set-shas: "false"
+
+      - name: Build Storybook
+        env:
+          NX_NO_CLOUD: true
+          NODE_OPTIONS: "--max-old-space-size=6144"
+          PROJECT: ${{ matrix.project }}
+          # The React preview embeds the React Native preview of the same PR.
+          STORYBOOK_RN_URL: https://lumen-react-native-pr-${{ github.event.pull_request.number }}.aws.sbx.ldg-tech.com/
+        run: npx nx run "${PROJECT}:build:storybook"
+
+      - name: JFrog OIDC login
+        id: jfrog
+        uses: jfrog/setup-jfrog-cli@5a4fbe1e30dbb570cc62d2513421c4b9bc3c9959 # v4
+        env:
+          JF_URL: https://${{ env.REGISTRY }}
+        with:
+          oidc-provider-name: github-oidc
+          oidc-audience: jfrog-github # mandatory — else "Invalid audience"
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ steps.jfrog.outputs.oidc-user }}
+          password: ${{ steps.jfrog.outputs.oidc-token }}
+
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: ./Dockerfile
+          build-args: STATIC_DIR=${{ matrix.dir }}/storybook-static
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}/${{ matrix.site }}/dev:pr-${{ env.PR }}
+
+  comment:
+    needs: build
+    runs-on: ledgerhq-shared-small
+    timeout-minutes: 5
+    steps:
+      - uses: marocchino/sticky-pull-request-comment@773744901bac0e8cbb5a0dc842800d45e9b2b405 # v2.9.4
+        with:
+          header: docs-preview
+          message: |
+            🚀 **Docs preview environments**
+
+            **React:** https://lumen-react-pr-${{ github.event.pull_request.number }}.aws.sbx.ldg-tech.com
+            **React Native:** https://lumen-react-native-pr-${{ github.event.pull_request.number }}.aws.sbx.ldg-tech.com
+            **Commit:** `${{ github.event.pull_request.head.sha }}`
+
+            ArgoCD syncs each env within ~30–60s after its image is pushed.
