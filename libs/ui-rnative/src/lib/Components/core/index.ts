@@ -37,6 +37,7 @@ export * from './SectionHeader';
 export * from './SegmentedControl';
 export * from './SelectList';
 export * from './Skeleton';
+export * from './Slider';
 export * from './Spinner';
 export * from './Spot';
 export * from './Stepper';
