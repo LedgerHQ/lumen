@@ -41,6 +41,8 @@ Animations come from design as a light and a dark `.lottie` file. The design gui
 
    If design delivered a single file for both themes, point `light` and `dark` to it.
 
+   > This step is manual for now. An import pipeline will generate these modules from the assets, and this step will go away.
+
 3. Run Storybook (`npx nx run @ledgerhq/lumen-ui-react:serve:storybook`) and open **Lottie / Gallery**. The new animation shows up there on its own. Check it in both themes.
 4. Add a version plan for `@ledgerhq/lumen-symbols` (see the `release-plan` skill), for example `feat(lotties): add <name>`.
 
