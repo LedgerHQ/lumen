@@ -16,11 +16,9 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "icons",
     "!**/*.tsbuildinfo"
   ],
   "exports": {
-    "./icons/*.svg": "./icons/*.svg",
     "./icons/*": {
       "types": "./dist/icons/*.d.ts",
       "import": "./dist/icons/*.js",

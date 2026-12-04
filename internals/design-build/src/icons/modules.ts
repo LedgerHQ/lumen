@@ -15,7 +15,7 @@ const BLACK = /^(black|#000|#000000)$/i;
 const MASKS = /<(mask|clipPath)\b[\s\S]*?<\/\1>/g;
 
 /**
- * Figma exports black; a raw SVG must follow the text color like the
+ * Figma exports black; the SVG must follow the text color like the
  * components do, or every non-React consumer has to recolor it.
  */
 export const withCurrentColor = (svg: string): string => {
@@ -35,21 +35,6 @@ export const withCurrentColor = (svg: string): string => {
 };
 
 /**
- * One SVG per icon, for consumers that render raw SVG (Lit, plain DOM, `<img>`).
- * Kept byte for byte apart from the color, so no formatting.
- */
-export const symbolSvgsTarget = (outDir: string): Target<IconModel> => ({
-  name: 'symbol-svgs',
-  outDir,
-  format: false,
-  emit: ({ icons }) =>
-    icons.map(({ name, svg }) => ({
-      path: `${toKebabCase(name)}.svg`,
-      contents: withCurrentColor(svg),
-    })),
-});
-
-/**
  * Export name: `arrow-left` → `arrowLeftIcon`. The suffix keeps names such as
  * `delete` and `switch` from being reserved words.
  */
@@ -58,9 +43,10 @@ export const toExportName = (name: string): string =>
 
 /**
  * One ES module per icon exporting its SVG as a string, built to
- * `@ledgerhq/lumen-symbols/icons/<name>`. Unlike the `.svg` files it needs no
- * bundler setup, so a library can leave the import external and its own
- * consumers (webpack, Node, Jest) still resolve it.
+ * `@ledgerhq/lumen-symbols/icons/<name>`. The only published icon format: a
+ * `.svg` import needs bundler setup, while plain JS resolves everywhere, so a
+ * library can leave the import external and its own consumers (webpack, Node,
+ * Jest, Metro) still resolve it.
  */
 export const symbolModulesTarget = (outDir: string): Target<IconModel> => ({
   name: 'symbol-modules',

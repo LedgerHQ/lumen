@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   symbolModulesTarget,
-  symbolSvgsTarget,
   toExportName,
   toKebabCase,
   withCurrentColor,
-} from './svgs.js';
+} from './modules.js';
 
 describe('toKebabCase', () => {
   it.each([
@@ -39,30 +38,17 @@ describe('withCurrentColor', () => {
   });
 });
 
-describe('symbolSvgsTarget', () => {
-  it('emits one kebab-case SVG per icon, unformatted', async () => {
-    const target = symbolSvgsTarget('libs/symbols/icons');
-    const files = await target.emit({
-      icons: [
-        {
-          name: 'ai bubble',
-          svg: '<svg viewBox="0 0 16 16"><path fill="black"/></svg>',
-        },
-      ],
+describe('symbolModulesTarget', () => {
+  it('names the module and its export after the kebab-case icon name', async () => {
+    const files = await symbolModulesTarget('libs/symbols/src/icons').emit({
+      icons: [{ name: 'ai bubble', svg: '<svg/>' }],
       warnings: [],
     });
 
-    expect(target.format).toBe(false);
-    expect(files).toEqual([
-      {
-        path: 'ai-bubble.svg',
-        contents: '<svg viewBox="0 0 16 16"><path fill="currentColor"/></svg>',
-      },
-    ]);
+    expect(files.map(({ path }) => path)).toEqual(['ai-bubble.ts']);
+    expect(files[0].contents).toMatch(/^export const aiBubbleIcon = /);
   });
-});
 
-describe('symbolModulesTarget', () => {
   it('emits one module per icon exporting the recolored SVG string', async () => {
     const files = await symbolModulesTarget('libs/symbols/src/icons').emit({
       icons: [

@@ -1,7 +1,7 @@
 import type { IconModel, TokenModel } from '@lumen/design-sources';
 import type { Target } from './core/target.js';
 import { symbolComponentsTarget } from './icons/components.js';
-import { symbolModulesTarget, symbolSvgsTarget } from './icons/svgs.js';
+import { symbolModulesTarget } from './icons/modules.js';
 import { cnClassesTarget } from './tokens/cnClasses.js';
 import { codeSyntaxTarget } from './tokens/codeSyntax.js';
 import { cssThemesTarget } from './tokens/cssThemes.js';
@@ -27,8 +27,6 @@ export const outputPaths = {
   codeSyntax: 'internals/design-build/generated',
   reactSymbols: 'libs/ui-react/src/lib/Components/symbols',
   reactNativeSymbols: 'libs/ui-rnative/src/lib/Components/symbols',
-  /** Published as `@ledgerhq/lumen-symbols/icons/<name>.svg`. */
-  symbolSvgs: 'libs/symbols/icons',
   /** Built to `@ledgerhq/lumen-symbols/icons/<name>` (an ES module exporting the SVG string). */
   symbolModules: 'libs/symbols/src/icons',
 };
@@ -55,6 +53,5 @@ export const iconTargets: Target<IconModel>[] = [
     templatePath: `${outputPaths.reactNativeSymbols}/utils/icon-template.ts`,
     native: true,
   }),
-  symbolSvgsTarget(outputPaths.symbolSvgs),
   symbolModulesTarget(outputPaths.symbolModules),
 ];

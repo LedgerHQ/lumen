@@ -2,10 +2,10 @@
 
 Symbols for the Lumen design system, one folder per kind and one typed module per symbol.
 
-| Folder     | Contents                                                      | Import                                                         |
-| ---------- | ------------------------------------------------------------- | -------------------------------------------------------------- |
-| `icons/`   | Icons: an ES module exporting the SVG string, or the SVG file | `@ledgerhq/lumen-symbols/icons/<name>` or `…/icons/<name>.svg` |
-| `lotties/` | Lottie animations, JSON                                       | `@ledgerhq/lumen-symbols/lotties/<name>`                       |
+| Folder     | Contents                                     | Import                                   |
+| ---------- | -------------------------------------------- | ---------------------------------------- |
+| `icons/`   | Icons, an ES module exporting the SVG string | `@ledgerhq/lumen-symbols/icons/<name>`   |
+| `lotties/` | Lottie animations, JSON                      | `@ledgerhq/lumen-symbols/lotties/<name>` |
 
 ## Install
 
@@ -25,8 +25,51 @@ If your bundler emits Lottie JSON as separate files rather than inlining it, mak
 
 ### Icons
 
-Icons are generated from the Figma export and paint with `currentColor`, so they follow the text color. Use them where the React or React Native components from `ui-react` / `ui-rnative` don't fit (Lit, plain DOM, `<img>`). Prefer the module (one named export, `<camelCaseName>Icon`): it is plain JavaScript, so it works in every bundler, in Node and in tests, and a library can leave the import external. The `.svg` file needs bundler setup (`?raw` in Vite, an asset rule in webpack).
+Each icon is an ES module with one named export, `<camelCaseName>Icon`, holding the SVG markup as a string. It is generated from the Figma export and paints with `currentColor`, so it follows the text color. Plain JavaScript resolves in every bundler, in Node and in tests, and a library can leave the import external.
+
+In React and React Native apps, prefer the components from `@ledgerhq/lumen-ui-react` / `@ledgerhq/lumen-ui-rnative`. Use these strings where they don't fit: web components, Vue, plain DOM, `<img>`.
 
 ```ts
-import { arrowLeftIcon } from '@ledgerhq/lumen-symbols/icons/arrow-left'; // '<svg …>…</svg>'
+import { arrowLeftIcon } from '@ledgerhq/lumen-symbols/icons/arrow-left';
+// '<svg width="16" height="16" viewBox="0 0 16 16" …>…</svg>'
 ```
+
+Mark decorative icons `aria-hidden`; give a meaningful one `role="img"` and an `aria-label`. The SVG is 16×16 by default; to resize it, style the `svg` element (for example `.icon > svg { width: 100%; height: 100% }` on a sized wrapper).
+
+**Lit**
+
+```ts
+import { html } from 'lit';
+import { unsafeHTML } from 'lit/directives/unsafe-html.js';
+
+html`<span aria-hidden="true">${unsafeHTML(arrowLeftIcon)}</span>`;
+```
+
+**Vue**
+
+```vue
+<span aria-hidden="true" v-html="arrowLeftIcon" />
+```
+
+**React** (when the `ui-react` components don't fit)
+
+```tsx
+<span aria-hidden dangerouslySetInnerHTML={{ __html: arrowLeftIcon }} />
+```
+
+**React Native** (with `react-native-svg`)
+
+```tsx
+import { SvgXml } from 'react-native-svg';
+
+<SvgXml xml={arrowLeftIcon} color={color} width={24} height={24} />;
+```
+
+**Plain DOM, `<img>` or CSS**
+
+```ts
+element.innerHTML = arrowLeftIcon;
+const url = `data:image/svg+xml,${encodeURIComponent(arrowLeftIcon)}`; // <img src> or background-image, no currentColor
+```
+
+The package is ESM only: with Jest, let babel-jest transform it (`transformIgnorePatterns: ['/node_modules/(?!@ledgerhq/)']`). Vitest needs no setup.
