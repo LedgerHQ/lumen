@@ -1,8 +1,5 @@
-import securityCheckLottie from './assets/security-check.lottie';
+import dark from './assets/security-check.dark.lottie';
+import light from './assets/security-check.light.lottie';
 import type { LottieAnimation } from './types';
 
-// @todo no dark variant yet, so both appearances share one file.
-export const securityCheck: LottieAnimation = {
-  light: securityCheckLottie,
-  dark: securityCheckLottie,
-};
+export const securityCheck: LottieAnimation = { light, dark };

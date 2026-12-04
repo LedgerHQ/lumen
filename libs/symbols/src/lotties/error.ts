@@ -1,8 +1,5 @@
-import errorLottie from './assets/error.lottie';
+import dark from './assets/error.dark.lottie';
+import light from './assets/error.light.lottie';
 import type { LottieAnimation } from './types';
 
-// @todo no dark variant yet, so both appearances share one file.
-export const error: LottieAnimation = {
-  light: errorLottie,
-  dark: errorLottie,
-};
+export const error: LottieAnimation = { light, dark };

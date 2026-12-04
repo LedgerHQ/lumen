@@ -1,8 +1,5 @@
-import bluetoothLottie from './assets/bluetooth.lottie';
+import dark from './assets/bluetooth.dark.lottie';
+import light from './assets/bluetooth.light.lottie';
 import type { LottieAnimation } from './types';
 
-// @todo no dark variant yet, so both appearances share one file.
-export const bluetooth: LottieAnimation = {
-  light: bluetoothLottie,
-  dark: bluetoothLottie,
-};
+export const bluetooth: LottieAnimation = { light, dark };
