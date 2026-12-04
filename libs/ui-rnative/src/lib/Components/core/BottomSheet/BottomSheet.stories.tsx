@@ -546,7 +546,7 @@ export const StickyHeaderContent: Story = {
         <Button size='sm' onPress={() => bottomSheetRef.current?.present()}>
           Toggle open virtual-list
         </Button>
-        <Button size='sm' onPress={() => bottomSheetRef.current?.present()}>
+        <Button size='sm' onPress={() => bottomSheetRef2.current?.present()}>
           Toggle open scrollview
         </Button>
         <BottomSheet {...args} ref={bottomSheetRef}>
@@ -601,12 +601,12 @@ export const StickyHeaderContent: Story = {
         </BottomSheet>
 
         <BottomSheet {...args} ref={bottomSheetRef2}>
-          <BottomSheetScrollView stickyHeaderIndices={[0]}>
+          <BottomSheetScrollView>
             <BottomSheetHeader
-              spacing
+              sticky
               title='BottomSheetScrollView'
               density='compact'
-              description='The search input is rendered as a sticky list header'
+              description='The header stays in place while the content scrolls'
             />
             {data.map((item) => (
               <Box
