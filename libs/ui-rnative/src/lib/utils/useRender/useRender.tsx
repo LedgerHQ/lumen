@@ -1,5 +1,5 @@
 import { useMergedRef } from '@ledgerhq/lumen-utils-shared';
-import type { ReactElement, Ref } from 'react';
+import type { ComponentType, ReactElement, Ref } from 'react';
 import { cloneElement, isValidElement } from 'react';
 import { Pressable } from 'react-native';
 import { mergeProps } from '../mergeProps';
@@ -20,7 +20,11 @@ export const useRender = <
   El = unknown,
 >({
   render,
-  defaultComponent: DefaultComponent = Pressable,
+  // Pressable matches the default `Props`; a caller that changes `Props` passes
+  // its own `defaultComponent`, which is then checked against them.
+  defaultComponent: DefaultComponent = Pressable as ComponentType<
+    Props & { ref?: Ref<El> }
+  >,
   props,
   ref,
   state,

@@ -77,7 +77,7 @@ The component's props and the element's props end up on one element:
 - **`children`**: the component's children win, unless the component has none.
 - **Other props**: the element's value wins.
 
-State such as `disabled` is read by the component itself, so set it on the component.
+Set `disabled` on the component. On the element, it replaces the prop without updating the component's state, so styles and behavior no longer match.
 
 ## Custom components
 

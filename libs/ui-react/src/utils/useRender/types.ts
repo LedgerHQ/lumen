@@ -1,22 +1,19 @@
 import type { HTMLProps } from '@base-ui/react/types';
 import type {
-  RenderProp as SharedRenderProp,
-  WithRenderProp as SharedWithRenderProp,
+  BaseRenderProp,
+  BaseWithRenderProp,
 } from '@ledgerhq/lumen-utils-shared';
 import type { JSX, Ref } from 'react';
 
 export type RenderState = Record<string, unknown>;
 
 /** Web render prop: an element, or `(props, state) => element` with HTML props to spread. */
-export type RenderProp<State = RenderState> = SharedRenderProp<
-  HTMLProps,
-  State
->;
+export type RenderProp<State = RenderState> = BaseRenderProp<State, HTMLProps>;
 
 /** Adds the `render` prop to a component's props. */
-export type WithRenderProp<State = RenderState> = SharedWithRenderProp<
-  HTMLProps,
-  State
+export type WithRenderProp<State = RenderState> = BaseWithRenderProp<
+  State,
+  HTMLProps
 >;
 
 export type UseRenderParams<State, El extends Element> = {

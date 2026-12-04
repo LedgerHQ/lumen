@@ -112,7 +112,7 @@ The component's props and the element's props end up on one DOM element:
   </table>
 </div>
 
-Component state such as `disabled` is read by the component itself, so setting `disabled` on the element does not override it. Set it on the component.
+Set `disabled` on the component. On the element, it replaces the attribute without updating the component's state, so styles and behavior no longer match.
 
 ## Custom components
 
