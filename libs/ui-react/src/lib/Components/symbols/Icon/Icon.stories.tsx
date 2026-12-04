@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
-import { SearchInput } from '../../core/SearchInput/SearchInput';
+import { SymbolGallery } from '../../../../../.storybook/components';
 import * as Icons from '../../symbols';
 import type { IconSize } from './types';
 
@@ -95,76 +94,14 @@ export const Sizes: StoryObj = {
 
 export const Gallery: StoryObj = {
   parameters: { layout: 'fullscreen' },
-  render: () => {
-    const [searchTerm, setSearchTerm] = useState('');
-    const [copiedName, setCopiedName] = useState<string | null>(null);
-
-    const filteredIcons = Object.entries(Icons).filter(([name]) =>
-      name.toLowerCase().includes(searchTerm.toLowerCase()),
-    );
-
-    const copyName = async (name: string) => {
-      try {
-        await navigator.clipboard.writeText(name);
-        setCopiedName(name);
-        setTimeout(() => setCopiedName(null), 1500);
-      } catch (err) {
-        console.error('Failed to copy:', err);
-      }
-    };
-
-    return (
-      <div className='p-8'>
-        <div className='mb-32'>
-          <div className='mb-8 max-w-md'>
-            <SearchInput
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder='Search icons...'
-              className='w-full'
-            />
-          </div>
-
-          <div className='mb-4'>
-            <span className='ms-8 body-3 text-muted'>
-              {filteredIcons.length} of {Object.keys(Icons).length} icons
-              {searchTerm && ` matching "${searchTerm}"`}
-            </span>
-          </div>
-        </div>
-
-        <div className='grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-8'>
-          {filteredIcons.map(([name, IconComponent]) => (
-            <div
-              key={name}
-              className='relative flex cursor-pointer flex-col items-center gap-2 rounded-lg p-4 transition-colors hover:bg-muted-pressed'
-              onClick={() => copyName(name)}
-            >
-              <IconComponent size={24} className='text-base' />
-              <span className='body-4 text-muted'>{name}</span>
-              {copiedName === name && (
-                <div className='absolute inset-0 flex items-center justify-center rounded-lg bg-muted'>
-                  <span className='body-4 text-on-accent'>Copied!</span>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {filteredIcons.length === 0 && searchTerm && (
-          <div className='flex flex-col items-center justify-center py-16'>
-            <p className='body-2 text-muted'>
-              No icons found matching "{searchTerm}"
-            </p>
-            <button
-              onClick={() => setSearchTerm('')}
-              className='mt-4 body-2 text-interactive hover:text-interactive-hover'
-            >
-              Clear search
-            </button>
-          </div>
-        )}
-      </div>
-    );
-  },
+  render: () => (
+    <SymbolGallery
+      label='icons'
+      items={Object.entries(Icons).map(([name, IconComponent]) => ({
+        name,
+        preview: <IconComponent size={24} className='text-base' />,
+        copyValue: name,
+      }))}
+    />
+  ),
 };

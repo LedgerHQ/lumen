@@ -8,6 +8,7 @@ import { LottieView } from './LottieView';
 const meta = {
   id: 'react-lottieview',
   title: 'Lottie/LottieView',
+  tags: ['experimental'],
   component: LottieView,
   parameters: {
     layout: 'centered',
@@ -22,13 +23,44 @@ type Story = StoryObj<typeof LottieView>;
 
 export const Base: Story = {
   parameters: {
-    docs: { source: { type: 'dynamic' } },
+    docs: {
+      source: {
+        type: 'dynamic',
+        transform: (code: string): string =>
+          code.replace(/animation=\{\{[\s\S]*?\}\}/, 'animation={success}'),
+      },
+    },
   },
   args: {
     animation: success,
     loop: true,
     className: 'size-80',
   },
+};
+
+export const ColorSchemeShowcase: Story = {
+  render: () => (
+    <div className='flex gap-24'>
+      <div className='flex flex-col items-center gap-8'>
+        <LottieView
+          animation={success}
+          colorScheme='light'
+          loop
+          className='size-80'
+        />
+        <span className='body-3 text-muted'>light</span>
+      </div>
+      <div className='flex flex-col items-center gap-8'>
+        <LottieView
+          animation={success}
+          colorScheme='dark'
+          loop
+          className='size-80'
+        />
+        <span className='body-3 text-muted'>dark</span>
+      </div>
+    </div>
+  ),
 };
 
 export const WithRef: Story = {
