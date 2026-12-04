@@ -50,7 +50,7 @@
       "import": "./dist/module/lib/Components/visualization/index.js",
       "default": "./dist/module/lib/Components/visualization/index.js"
     },
-    "./lottie": {
+    "./animations/lottie": {
       "types": "./dist/typescript/src/lib/Components/lottie/index.d.ts",
       "react-native": "./src/lib/Components/lottie/index.ts",
       "import": "./dist/module/lib/Components/lottie/index.js",

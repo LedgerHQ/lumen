@@ -1,5 +1,5 @@
 import { ThemeProvider } from '@ledgerhq/lumen-ui-react';
-import { LottieView } from '@ledgerhq/lumen-ui-react/lottie';
+import { LottieView } from '@ledgerhq/lumen-ui-react/animations/lottie';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 

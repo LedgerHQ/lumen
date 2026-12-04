@@ -90,7 +90,7 @@ const PROFILES = {
       { name: 'visualization components', path: 'Components/visualization/' },
       { name: 'd3 (any package)', path: 'node_modules/d3-' },
       { name: 'internmap (d3-scale dep)', path: 'internmap' },
-      // LottieView ships at the ./lottie subpath only, with its optional peer.
+      // LottieView ships at the ./animations/lottie subpath only, with its optional peer.
       { name: 'lottie components', path: 'Components/lottie/' },
       { name: 'dotlottie runtime', path: 'node_modules/@lottiefiles/' },
     ],
@@ -114,7 +114,7 @@ const PROFILES = {
     ],
   },
   lottie: {
-    description: 'LottieView, imported from the ./lottie subpath',
+    description: 'LottieView, imported from the ./animations/lottie subpath',
     required: [
       { name: 'LottieView component', path: 'Components/lottie/LottieView/' },
       {

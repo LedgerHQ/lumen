@@ -63,8 +63,8 @@ export default defineConfig(() => ({
           __dirname,
           'src/lib/Components/visualization/index.ts',
         ),
-        // Same for `/lottie`, which keeps the optional dotlottie peer out of
-        // the main entry.
+        // Same for `/animations/lottie`, which keeps the optional dotlottie peer
+        // out of the main entry.
         'lib/Components/lottie/index': path.resolve(
           __dirname,
           'src/lib/Components/lottie/index.ts',

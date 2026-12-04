@@ -42,7 +42,7 @@
       "import": "./dist/lib/Components/visualization/index.js",
       "default": "./dist/lib/Components/visualization/index.js"
     },
-    "./lottie": {
+    "./animations/lottie": {
       "types": "./dist/lib/Components/lottie/index.d.ts",
       "import": "./dist/lib/Components/lottie/index.js",
       "default": "./dist/lib/Components/lottie/index.js"
