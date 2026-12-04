@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { symbolSvgsTarget, toKebabCase, withCurrentColor } from './svgs.js';
+import {
+  symbolModulesTarget,
+  symbolSvgsTarget,
+  toExportName,
+  toKebabCase,
+  withCurrentColor,
+} from './svgs.js';
 
 describe('toKebabCase', () => {
   it.each([
@@ -53,5 +59,38 @@ describe('symbolSvgsTarget', () => {
         contents: '<svg viewBox="0 0 16 16"><path fill="currentColor"/></svg>',
       },
     ]);
+  });
+});
+
+describe('symbolModulesTarget', () => {
+  it('emits one module per icon exporting the recolored SVG string', async () => {
+    const files = await symbolModulesTarget('libs/symbols/src/icons').emit({
+      icons: [
+        {
+          name: 'arrow-up',
+          svg: '<svg viewBox="0 0 16 16"><path stroke="black" d="M8 2v12"/></svg>\n',
+        },
+      ],
+      warnings: [],
+    });
+
+    expect(files).toEqual([
+      {
+        path: 'arrow-up.ts',
+        contents:
+          'export const arrowUpIcon = "<svg viewBox=\\"0 0 16 16\\"><path stroke=\\"currentColor\\" d=\\"M8 2v12\\"/></svg>" as string;\n',
+      },
+    ]);
+  });
+});
+
+describe('toExportName', () => {
+  it.each([
+    ['arrow-left', 'arrowLeftIcon'],
+    ['delete', 'deleteIcon'],
+    ['chart-5-fill', 'chart5FillIcon'],
+    ['ai bubble', 'aiBubbleIcon'],
+  ])('%s → %s', (name, expected) => {
+    expect(toExportName(name)).toBe(expected);
   });
 });

@@ -48,3 +48,26 @@ export const symbolSvgsTarget = (outDir: string): Target<IconModel> => ({
       contents: withCurrentColor(svg),
     })),
 });
+
+/**
+ * Export name: `arrow-left` → `arrowLeftIcon`. The suffix keeps names such as
+ * `delete` and `switch` from being reserved words.
+ */
+export const toExportName = (name: string): string =>
+  `${toKebabCase(name).replace(/-(\w)/g, (_, char: string) => char.toUpperCase())}Icon`;
+
+/**
+ * One ES module per icon exporting its SVG as a string, built to
+ * `@ledgerhq/lumen-symbols/icons/<name>`. Unlike the `.svg` files it needs no
+ * bundler setup, so a library can leave the import external and its own
+ * consumers (webpack, Node, Jest) still resolve it.
+ */
+export const symbolModulesTarget = (outDir: string): Target<IconModel> => ({
+  name: 'symbol-modules',
+  outDir,
+  emit: ({ icons }) =>
+    icons.map(({ name, svg }) => ({
+      path: `${toKebabCase(name)}.ts`,
+      contents: `export const ${toExportName(name)} = ${JSON.stringify(withCurrentColor(svg).trim())} as string;\n`,
+    })),
+});
