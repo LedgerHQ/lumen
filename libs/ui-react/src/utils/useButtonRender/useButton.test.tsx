@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import type { ComponentPropsWithRef } from 'react';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom';
 
@@ -219,6 +220,33 @@ describe('useButton', () => {
   });
 
   describe('Kind of root', () => {
+    // Server HTML stays as rendered until hydration, before the mounted root
+    // is read, so it must already be safe for a button and for a link.
+    it('should server-render a custom button component with type="button" and disabled', () => {
+      const MyButton = (props: ComponentPropsWithRef<'button'>) => (
+        <button {...props} />
+      );
+      const html = renderToString(
+        <TestButton disabled render={<MyButton />}>
+          Go
+        </TestButton>,
+      );
+      expect(html).toContain('type="button"');
+      expect(html).toMatch(/ disabled=""/);
+      expect(html).toContain('aria-disabled="true"');
+    });
+
+    it('should server-render a disabled router link out of the tab order', () => {
+      const html = renderToString(
+        <TestButton disabled render={<FakeRouterLink />}>
+          Go
+        </TestButton>,
+      );
+      expect(html).toContain('aria-disabled="true"');
+      expect(html).toContain('tabindex="-1"');
+      expect(html).not.toContain('role=');
+    });
+
     it('should give a custom button component type="button", so it does not submit a form', () => {
       const onSubmit = vi.fn((event: { preventDefault: () => void }) =>
         event.preventDefault(),

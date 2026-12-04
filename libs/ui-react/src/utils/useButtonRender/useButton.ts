@@ -41,7 +41,8 @@ export type UseButtonParams = {
 type ExternalProps = ComponentPropsWithoutRef<'button'>;
 
 export type UseButtonReturn = {
-  kind: ButtonKind;
+  /** `undefined` until a component or render function has mounted its root. */
+  kind: ButtonKind | undefined;
   /**
    * Resolves the props to spread on the root, merged with the given ones. Click
    * is blocked while disabled, and the accessibility attributes follow the kind.
@@ -90,8 +91,10 @@ const staticKind = ({
  * - `custom`: `role="button"`, `tabIndex`, and Enter/Space activation.
  *
  * A component or a render function can mount anything, so its kind is read
- * from the mounted element and the props are corrected before paint. The first
- * render, and server rendering, assume a link.
+ * from the mounted element and the props are corrected before paint. Until
+ * then, including in server-rendered HTML, the root gets only what is safe on
+ * both a button and a link: `type="button"`, and while disabled the `disabled`
+ * attribute, `aria-disabled` and `tabIndex={-1}`.
  *
  * Only the click that goes through the given props is blocked while disabled.
  * Handlers set directly on the render element still run.
@@ -105,7 +108,7 @@ export const useButton = ({
 }: UseButtonParams = {}): UseButtonReturn => {
   const knownKind = staticKind({ render, defaultTagName, kind: kindProp });
   const [mountedKind, setMountedKind] = useState<ButtonKind>();
-  const kind = knownKind ?? mountedKind ?? 'link';
+  const kind = knownKind ?? mountedKind;
 
   const ref = useCallback(
     (node: Element | null) => {
@@ -159,6 +162,16 @@ export const useButton = ({
         }
       }
       return { ...props, onKeyDown, onKeyUp, tabIndex };
+    }
+
+    if (!kind) {
+      // `type` and `disabled` are ignored by an anchor, and keep a button from
+      // submitting a form or being clicked before hydration.
+      props.type = type ?? 'button';
+      props.disabled = (disabled && !focusableWhenDisabled) || undefined;
+      props['aria-disabled'] = disabled || undefined;
+      props.tabIndex = disabled ? -1 : tabIndex;
+      return { ...props, onKeyDown, onKeyUp };
     }
 
     props['aria-disabled'] = disabled || undefined;
