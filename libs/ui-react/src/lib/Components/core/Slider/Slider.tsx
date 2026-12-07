@@ -220,7 +220,7 @@ export const Slider = ({
   // inside it, so the value label above it stays in place across states.
   const thumb = (
     <div
-      data-moving={moving ? '' : undefined}
+      data-moving={moving && marks.length === 0 ? '' : undefined}
       className='absolute inset-y-0 flex w-0 items-center justify-center transition-[left] duration-200 ease-out data-moving:transition-none motion-reduce:transition-none'
       style={{ left: position }}
     >
@@ -272,7 +272,7 @@ export const Slider = ({
       >
         <div className='relative h-8 w-full rounded-full bg-muted group-has-disabled/control:bg-disabled'>
           <div
-            data-moving={moving ? '' : undefined}
+            data-moving={moving && marks.length === 0 ? '' : undefined}
             className='h-full rounded-full bg-muted-strong transition-[width] duration-200 ease-out group-has-disabled/control:bg-disabled-strong data-moving:transition-none motion-reduce:transition-none'
             style={{ width: position }}
           />
@@ -281,15 +281,30 @@ export const Slider = ({
               <span
                 key={mark.value}
                 data-testid='slider-mark'
-                className={cn(
-                  'absolute top-1/2 size-4 -translate-1/2 rounded-full',
-                  mark.value <= value ? 'bg-muted' : 'bg-muted-strong',
-                )}
+                className='absolute top-1/2 size-4 -translate-1/2 rounded-full bg-muted-strong'
                 style={{
                   left: `${sliderValueToPercent(mark.value, min, max)}%`,
                 }}
               />
             ))}
+          </div>
+          {/* Clipped to the fill as it animates, so a dot turns light when the fill reaches it, not when the value changes. */}
+          <div
+            aria-hidden
+            className='absolute inset-0 transition-[clip-path] duration-200 ease-out motion-reduce:transition-none'
+            style={{ clipPath: `inset(0 calc(100% - ${position}) 0 0)` }}
+          >
+            <div className='absolute inset-x-4 inset-y-0'>
+              {marks.map((mark) => (
+                <span
+                  key={mark.value}
+                  className='absolute top-1/2 size-4 -translate-1/2 rounded-full bg-muted'
+                  style={{
+                    left: `${sliderValueToPercent(mark.value, min, max)}%`,
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </div>
         <div className='absolute inset-x-4 inset-y-0'>

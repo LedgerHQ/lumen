@@ -83,6 +83,21 @@ const useSliderStyles = ({
       },
       markFilled: { backgroundColor: t.colors.bg.muted },
       markEmpty: { backgroundColor: t.colors.bg.mutedStrong },
+      // Clipped to the fill as it animates, so a dot turns light when the fill
+      // reaches it, not when the value changes.
+      filledMarksClip: {
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        start: 0,
+        overflow: 'hidden',
+      },
+      filledMarks: {
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        start: t.sizes.s4,
+      },
       thumbAnchor: {
         position: 'absolute',
         top: 0,
@@ -281,7 +296,7 @@ export const Slider = ({
     : String(value);
   const { fillStyle, thumbStyle, animating } = useAnimatedSliderPosition(
     sliderValueToPercent(value, min, max),
-    moving,
+    moving && marks.length === 0,
   );
   // After a tap, the label rides along with the thumb until it lands, instead
   // of vanishing mid-track on release.
@@ -326,12 +341,31 @@ export const Slider = ({
                   testID='slider-mark'
                   style={[
                     styles.mark,
+                    styles.markEmpty,
                     { start: `${sliderValueToPercent(mark.value, min, max)}%` },
-                    mark.value <= value ? styles.markFilled : styles.markEmpty,
                   ]}
                 />
               ))}
             </View>
+            <Animated.View
+              pointerEvents='none'
+              style={[styles.filledMarksClip, fillStyle]}
+            >
+              <View style={[styles.filledMarks, { width: railWidth }]}>
+                {marks.map((mark) => (
+                  <View
+                    key={mark.value}
+                    style={[
+                      styles.mark,
+                      styles.markFilled,
+                      {
+                        start: `${sliderValueToPercent(mark.value, min, max)}%`,
+                      },
+                    ]}
+                  />
+                ))}
+              </View>
+            </Animated.View>
           </View>
           <View style={styles.rail} pointerEvents='none'>
             <Animated.View style={[styles.thumbAnchor, thumbStyle]}>
