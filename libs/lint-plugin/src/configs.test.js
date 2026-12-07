@@ -33,14 +33,12 @@ const levels = (rules) =>
   );
 
 describe('presets', () => {
-  it('recommended is better-tailwindcss’ correctness config plus duplicates and class-merging imports as errors, and physical classes as warnings', () => {
+  it('recommended is better-tailwindcss’ correctness config plus duplicates and class-merging imports as errors', () => {
     expect(levels(RULES.recommended)).toEqual({
       'better-tailwindcss/no-unknown-classes': 'error',
       'better-tailwindcss/no-conflicting-classes': 'error',
       'better-tailwindcss/no-concatenated-classes': 'error',
       'better-tailwindcss/no-duplicate-classes': 'error',
-      'better-tailwindcss/enforce-logical-properties': 'warn',
-      'better-tailwindcss/no-restricted-classes': 'warn',
       'no-restricted-imports': 'error',
     });
   });
@@ -56,25 +54,18 @@ describe('presets', () => {
       'better-tailwindcss/no-duplicate-classes': 'error',
       'better-tailwindcss/no-unnecessary-whitespace': 'error',
       'better-tailwindcss/enforce-consistent-line-wrapping': 'off',
-      'better-tailwindcss/enforce-logical-properties': 'error',
-      'better-tailwindcss/no-restricted-classes': 'error',
       'shadcn/no-arbitrary-values': 'warn',
       'shadcn/no-inline-styles': 'warn',
       'no-restricted-imports': 'error',
     });
   });
 
-  it("react-native-recommended warns with Lumen's own logical-properties rule", () => {
-    expect(levels(RULES['react-native-recommended'])).toEqual({
-      'lumen/enforce-logical-properties': 'warn',
-    });
-  });
-
-  it("react-native-strict is Lumen's own logical-properties rule only", () => {
-    expect(levels(RULES['react-native-strict'])).toEqual({
-      'lumen/enforce-logical-properties': 'error',
-    });
-  });
+  it.each(['react-native-recommended', 'react-native-strict'])(
+    '%s turns no rule on: the logical-properties rule is opt-in',
+    (preset) => {
+      expect(RULES[/** @type {PresetName} */ (preset)]).toEqual({});
+    },
+  );
 
   it.each([
     'recommended',

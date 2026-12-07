@@ -3,6 +3,10 @@ import betterTailwindcss from 'eslint-plugin-better-tailwindcss';
 // The presets are better-tailwindcss' own configs plus shadcn's rules, with
 // options that know Lumen. Both engines read these same objects, so they must
 // stay JSON-serializable: oxlint rejects anything else.
+//
+// The logical-properties rules are left out of every preset: Lumen enforces
+// them on its own components, but layout direction in an app is the app's call.
+// Their options are exported for an app that opts in.
 
 const LUMEN_COMPONENTS = ['^@ledgerhq/lumen-ui-react(/|$)'];
 
@@ -117,16 +121,6 @@ export const RULES = {
     'better-tailwindcss/no-concatenated-classes': 'error',
     // Never a valid choice, and `--fix` removes it.
     'better-tailwindcss/no-duplicate-classes': 'error',
-    // A warning first: physical classes are a lot of existing code, and they
-    // only break right-to-left locales. Strict raises both to errors.
-    'better-tailwindcss/enforce-logical-properties': [
-      'warn',
-      LOGICAL_PROPERTIES_OPTIONS,
-    ],
-    'better-tailwindcss/no-restricted-classes': [
-      'warn',
-      NO_RESTRICTED_CLASSES_OPTIONS,
-    ],
     'no-restricted-imports': ['error', NO_RESTRICTED_IMPORTS_OPTIONS],
   },
   // Adds better-tailwindcss' stylistic rules (autofixable, so an error costs
@@ -135,22 +129,12 @@ export const RULES = {
     ...betterTailwindcss.configs['recommended-error'].rules,
     // Conflicts with Prettier, which owns line breaks.
     'better-tailwindcss/enforce-consistent-line-wrapping': 'off',
-    'better-tailwindcss/enforce-logical-properties': [
-      'error',
-      LOGICAL_PROPERTIES_OPTIONS,
-    ],
-    'better-tailwindcss/no-restricted-classes': [
-      'error',
-      NO_RESTRICTED_CLASSES_OPTIONS,
-    ],
     'shadcn/no-arbitrary-values': ['warn', NO_ARBITRARY_VALUES_OPTIONS],
     'shadcn/no-inline-styles': 'warn',
     'no-restricted-imports': ['error', NO_RESTRICTED_IMPORTS_OPTIONS],
   },
-  'react-native-recommended': {
-    'lumen/enforce-logical-properties': 'warn',
-  },
-  'react-native-strict': {
-    'lumen/enforce-logical-properties': 'error',
-  },
+  // Register the `lumen` plugin only: its rule is opt-in, like the web
+  // logical-properties rules.
+  'react-native-recommended': {},
+  'react-native-strict': {},
 };
