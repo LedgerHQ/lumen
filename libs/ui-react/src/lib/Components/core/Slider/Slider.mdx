@@ -63,7 +63,7 @@ With `step={null}`, only the values of `marks` can be picked, even when they are
 - The thumb holds a native `input type="range"`, which exposes `role="slider"` with its min, max and current value.
 - Give it a name with `aria-label`, or `aria-labelledby` pointing to the visible title.
 - `valueLabelFormat` also sets `aria-valuetext`, so screen readers read `1%`, not `1`.
-- Keyboard: arrows move by one step, Page Up / Page Down by ten steps, Home / End to the min and max. With `step={null}`, arrows and Page Up / Page Down move to the next mark, and Home / End to the first and last mark.
+- Keyboard: arrows move by one step, Shift + arrows and Page Up / Page Down by 10, Home / End to the min and max. With `step={null}`, arrows, Shift + arrows and Page Up / Page Down move to the next mark, and Home / End to the first and last mark.
 
 </Tab>
 <Tab label="Implementation">

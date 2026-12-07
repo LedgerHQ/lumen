@@ -115,8 +115,6 @@ export type SliderConfig = {
   marks: SliderMark[];
 };
 
-const LARGE_STEP_MULTIPLIER = 10;
-
 export const snapsToSliderMarks = ({ step, marks }: SliderConfig): boolean =>
   step === null && marks.length > 0;
 
@@ -161,12 +159,11 @@ export const getSliderValueFromRatio = (
 
 export type SliderDirection = 1 | -1;
 
-/** Moves one step, or one mark with `step={null}`. `multiplier` is ignored for marks. */
+/** Moves one step, or one mark with `step={null}`. */
 export const stepSliderValue = (
   value: number,
   direction: SliderDirection,
   config: SliderConfig,
-  multiplier = 1,
 ): number => {
   if (snapsToSliderMarks(config)) {
     const values = config.marks.map((mark) => mark.value);
@@ -174,33 +171,5 @@ export const stepSliderValue = (
     return values[clampSliderValue(index + direction, 0, values.length - 1)];
   }
   if (!isValidStep(config.step)) return value;
-  return normalizeSliderValue(
-    value + direction * config.step * multiplier,
-    config,
-  );
-};
-
-export const getSliderValueForKey = (
-  key: string,
-  value: number,
-  config: SliderConfig,
-): number | null => {
-  switch (key) {
-    case 'Home':
-      return normalizeSliderValue(config.min, config);
-    case 'End':
-      return normalizeSliderValue(config.max, config);
-    case 'ArrowRight':
-    case 'ArrowUp':
-      return stepSliderValue(value, 1, config);
-    case 'ArrowLeft':
-    case 'ArrowDown':
-      return stepSliderValue(value, -1, config);
-    case 'PageUp':
-      return stepSliderValue(value, 1, config, LARGE_STEP_MULTIPLIER);
-    case 'PageDown':
-      return stepSliderValue(value, -1, config, LARGE_STEP_MULTIPLIER);
-    default:
-      return null;
-  }
+  return normalizeSliderValue(value + direction * config.step, config);
 };

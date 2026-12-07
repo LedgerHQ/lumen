@@ -149,6 +149,24 @@ describe('Slider', () => {
       expect(screen.getByRole('slider')).toHaveValue('15');
     });
 
+    it('should move by 10 with Shift + arrow and Page keys', async () => {
+      const onValueChange = vi.fn();
+      render(
+        <Slider
+          aria-label='Fee'
+          defaultValue={20}
+          onValueChange={onValueChange}
+        />,
+      );
+      screen.getByRole('slider').focus();
+
+      await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}');
+      expect(onValueChange).toHaveBeenLastCalledWith(30);
+
+      await userEvent.keyboard('{PageDown}');
+      expect(onValueChange).toHaveBeenLastCalledWith(20);
+    });
+
     it('should not call onValueChange for a key that keeps the value', async () => {
       const onValueChange = vi.fn();
       render(
@@ -309,6 +327,19 @@ describe('Slider', () => {
 
         expect(screen.getByRole('slider')).toHaveFocus();
         expect(screen.queryByText('30')).not.toBeInTheDocument();
+      });
+
+      it('should keep the value label open while hovering it', () => {
+        const { control } = renderPointerSlider({
+          defaultValue: 30,
+          valueLabelDisplay: 'auto',
+        });
+        fireEvent.pointerEnter(control);
+        const label = screen.getAllByText('30')[0];
+        fireEvent.pointerOut(control, { relatedTarget: label });
+        fireEvent.pointerOver(label, { relatedTarget: control });
+
+        expect(screen.getAllByText('30').length).toBeGreaterThan(0);
       });
 
       it('should show the value label when the keyboard is used after a click', async () => {

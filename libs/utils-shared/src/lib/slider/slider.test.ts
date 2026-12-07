@@ -1,7 +1,6 @@
 import {
   clampSliderValue,
   getSliderDefaultValue,
-  getSliderValueForKey,
   getSliderValueFromRatio,
   normalizeSliderValue,
   stepSliderValue,
@@ -151,7 +150,6 @@ describe('normalizeSliderValue', () => {
     const uneven: SliderConfig = { min: 0, max: 10, step: 4, marks: [] };
     expect(normalizeSliderValue(10, uneven)).toBe(8);
     expect(getSliderValueFromRatio(1, uneven)).toBe(8);
-    expect(getSliderValueForKey('End', 0, uneven)).toBe(8);
   });
 
   it('snaps to the nearest mark when step is null', () => {
@@ -187,7 +185,7 @@ describe('stepSliderValue', () => {
   it('moves by the step and stays in range', () => {
     expect(stepSliderValue(10, 1, linear)).toBe(15);
     expect(stepSliderValue(0, -1, linear)).toBe(0);
-    expect(stepSliderValue(95, 1, linear, 10)).toBe(100);
+    expect(stepSliderValue(100, 1, linear)).toBe(100);
   });
 
   it('moves to the next or previous mark when step is null', () => {
@@ -203,29 +201,5 @@ describe('stepSliderValue', () => {
     expect(
       stepSliderValue(5, 1, { min: 0, max: 10, step: -1, marks: [] }),
     ).toBe(5);
-  });
-});
-
-describe('getSliderValueForKey', () => {
-  it.each([
-    ['ArrowRight', 15],
-    ['ArrowUp', 15],
-    ['ArrowLeft', 5],
-    ['ArrowDown', 5],
-    ['PageUp', 60],
-    ['PageDown', 0],
-    ['Home', 0],
-    ['End', 100],
-  ])('%s moves 10 to %s', (key, expected) => {
-    expect(getSliderValueForKey(key, 10, linear)).toBe(expected);
-  });
-
-  it('goes to the first and last mark with Home and End', () => {
-    expect(getSliderValueForKey('Home', 1, snapped)).toBe(0.1);
-    expect(getSliderValueForKey('End', 1, snapped)).toBe(3);
-  });
-
-  it('ignores other keys', () => {
-    expect(getSliderValueForKey('a', 10, linear)).toBeNull();
   });
 });

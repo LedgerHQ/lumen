@@ -3,7 +3,6 @@ import {
   getSliderDefaultValue,
   getSliderMarkLabelRoom,
   getSliderMarks,
-  getSliderValueForKey,
   getSliderValueFromRatio,
   normalizeSliderValue,
   sliderValueToPercent,
@@ -17,6 +16,7 @@ import { useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { useControllableState } from '../../../../utils/useControllableState';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip';
+import { getSliderValueForKey } from './getSliderValueForKey';
 import type { SliderProps } from './types';
 
 const DRAG_START_DISTANCE = 3;
@@ -183,7 +183,12 @@ export const Slider = ({
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
-    const next = getSliderValueForKey(event.key, valueRef.current, config);
+    const next = getSliderValueForKey(
+      event.key,
+      valueRef.current,
+      config,
+      event.shiftKey,
+    );
     if (next === null) return;
     event.preventDefault();
     // The input keeps its focus from a click, so onFocus doesn't run again.
@@ -305,10 +310,14 @@ export const Slider = ({
             // Controlled, to skip the Tooltip's own hover delay.
             <Tooltip open={!disabled && (hovered || dragging || focusVisible)}>
               <TooltipTrigger asChild>{thumb}</TooltipTrigger>
+              {/* Rendered inside the control, so hovering the label keeps it open. The `before` bridges the gap above the thumb. */}
               <TooltipContent
                 aria-hidden
                 updatePositionStrategy='always'
-                className='pointer-events-none'
+                className={cn(
+                  'relative before:absolute before:inset-x-0 before:top-full before:h-12',
+                  dragging ? 'cursor-grabbing' : 'cursor-grab',
+                )}
               >
                 {formattedValue}
               </TooltipContent>
