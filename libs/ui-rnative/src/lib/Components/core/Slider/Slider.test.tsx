@@ -114,8 +114,9 @@ describe('Slider', () => {
           <Slider defaultValue={30} onValueChange={onValueChange} />,
         );
         const control = screen.getByTestId('slider-control');
+        // The rail sits 4pt inside each end, so x = 4 + value.
         fireEvent(control, 'layout', {
-          nativeEvent: { layout: { width: 100 } },
+          nativeEvent: { layout: { width: 108 } },
         });
         return { control, onValueChange };
       };
@@ -125,10 +126,10 @@ describe('Slider', () => {
 
       it('should commit the value at the end of a drag', () => {
         const { control, onValueChange } = renderGestureSlider();
-        fireEvent(control, 'begin', { x: 30 });
-        fireEvent(control, 'start', { x: 40 });
-        fireEvent(control, 'update', { x: 60 });
-        fireEvent(control, 'end', { x: 60 }, false);
+        fireEvent(control, 'begin', { x: 34 });
+        fireEvent(control, 'start', { x: 44 });
+        fireEvent(control, 'update', { x: 64 });
+        fireEvent(control, 'end', { x: 64 }, false);
         fireEvent(control, 'finalize');
 
         expect(valueNow()).toBe(60);
@@ -138,8 +139,8 @@ describe('Slider', () => {
 
       it('should move to a tapped position', () => {
         const { control, onValueChange } = renderGestureSlider();
-        fireEvent(control, 'begin', { x: 80 });
-        fireEvent(control, 'end', { x: 80 }, true);
+        fireEvent(control, 'begin', { x: 84 });
+        fireEvent(control, 'end', { x: 84 }, true);
         fireEvent(control, 'finalize');
 
         expect(valueNow()).toBe(80);
@@ -149,7 +150,7 @@ describe('Slider', () => {
 
       it('should not change the value when a touch turns into a scroll', () => {
         const { control, onValueChange } = renderGestureSlider();
-        fireEvent(control, 'begin', { x: 80 });
+        fireEvent(control, 'begin', { x: 84 });
         fireEvent(control, 'finalize');
 
         expect(valueNow()).toBe(30);
@@ -162,14 +163,14 @@ describe('Slider', () => {
           StyleSheet.flatten(screen.getByTestId('slider-thumb').props.style);
         expect(thumbStyle()).toMatchObject({ width: 16, height: 16 });
 
-        fireEvent(control, 'begin', { x: 30 });
+        fireEvent(control, 'begin', { x: 34 });
         expect(thumbStyle()).toMatchObject({ width: 10, height: 28 });
       });
 
       it('should not call onValueChange when a tap keeps the value', () => {
         const { control, onValueChange } = renderGestureSlider();
-        fireEvent(control, 'begin', { x: 30 });
-        fireEvent(control, 'end', { x: 30 }, true);
+        fireEvent(control, 'begin', { x: 34 });
+        fireEvent(control, 'end', { x: 34 }, true);
         fireEvent(control, 'finalize');
 
         expect(onValueChange).not.toHaveBeenCalled();
@@ -220,6 +221,13 @@ describe('Slider', () => {
       renderSlider(<Slider accessibilityHint='Adjusts the fee' />);
       expect(screen.getByTestId('slider-control').props.accessibilityHint).toBe(
         'Adjusts the fee',
+      );
+    });
+
+    it('should name the slider control with aria-label', () => {
+      renderSlider(<Slider aria-label='Volume' />);
+      expect(screen.getByTestId('slider-control').props['aria-label']).toBe(
+        'Volume',
       );
     });
   });

@@ -20,7 +20,7 @@ import {
 } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated from 'react-native-reanimated';
-import { useStyleSheet } from '../../../../styles';
+import { useStyleSheet, useTheme } from '../../../../styles';
 import { triggerHapticFeedback } from '../../../Haptics';
 import { useControllableState } from '../../../utils';
 import { Box, Text } from '../../primitives';
@@ -65,12 +65,12 @@ const useSliderStyles = ({
           ? t.colors.bg.disabledStrong
           : t.colors.bg.mutedStrong,
       },
-      marks: {
+      rail: {
         position: 'absolute',
         top: 0,
         bottom: 0,
-        start: t.sizes.s8 / 2,
-        end: t.sizes.s8 / 2,
+        start: t.sizes.s4,
+        end: t.sizes.s4,
       },
       mark: {
         position: 'absolute',
@@ -160,6 +160,9 @@ export const Slider = ({
   disabled: disabledProp,
   accessibilityLabel,
   accessibilityHint,
+  accessibilityLabelledBy,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   ...props
 }: SliderProps) => {
   const disabled = useDisabledContext({
@@ -186,6 +189,9 @@ export const Slider = ({
   const startValueRef = useRef(value);
 
   const styles = useSliderStyles({ disabled: !!disabled, pressed });
+  const { theme } = useTheme();
+  const railInset = theme.sizes.s4;
+  const railWidth = width - railInset * 2;
   const thumbSizeStyle = useAnimatedThumbSize(styles.thumb);
 
   const update = (next: number): void => {
@@ -198,8 +204,8 @@ export const Slider = ({
   };
 
   const updateFromPosition = (x: number): void => {
-    if (width <= 0) return;
-    const ratio = x / width;
+    if (railWidth <= 0) return;
+    const ratio = (x - railInset) / railWidth;
     update(
       getSliderValueFromRatio(I18nManager.isRTL ? 1 - ratio : ratio, config),
     );
@@ -305,12 +311,15 @@ export const Slider = ({
           onAccessibilityAction={onAccessibilityAction}
           accessibilityLabel={accessibilityLabel}
           accessibilityHint={accessibilityHint}
+          accessibilityLabelledBy={accessibilityLabelledBy}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
           style={styles.control}
           onLayout={onLayout}
         >
           <View style={styles.track}>
             <Animated.View style={[styles.fill, fillStyle]} />
-            <View style={styles.marks} pointerEvents='none'>
+            <View style={styles.rail} pointerEvents='none'>
               {marks.map((mark) => (
                 <View
                   key={mark.value}
@@ -324,18 +333,17 @@ export const Slider = ({
               ))}
             </View>
           </View>
-          <Animated.View
-            pointerEvents='none'
-            style={[styles.thumbAnchor, thumbStyle]}
-          >
-            {valueLabelDisplay === 'auto' && touched && !disabled && (
-              <SliderTooltip label={formattedValue} />
-            )}
-            <Animated.View
-              testID='slider-thumb'
-              style={[styles.thumb, thumbSizeStyle]}
-            />
-          </Animated.View>
+          <View style={styles.rail} pointerEvents='none'>
+            <Animated.View style={[styles.thumbAnchor, thumbStyle]}>
+              {valueLabelDisplay === 'auto' && touched && !disabled && (
+                <SliderTooltip label={formattedValue} />
+              )}
+              <Animated.View
+                testID='slider-thumb'
+                style={[styles.thumb, thumbSizeStyle]}
+              />
+            </Animated.View>
+          </View>
         </View>
       </GestureDetector>
       {labeledMarks.length > 0 && (
@@ -347,7 +355,7 @@ export const Slider = ({
           {labeledMarks.map((mark, i) => {
             const markPosition = sliderValueToPercent(mark.value, min, max);
             const room = getSliderMarkLabelRoom(labeledMarks, i, min, max);
-            const labelWidth = (room / 100) * width;
+            const labelWidth = (room / 100) * railWidth;
             return (
               <Text
                 key={mark.value}
@@ -356,7 +364,10 @@ export const Slider = ({
                   styles.label,
                   {
                     width: labelWidth,
-                    start: (markPosition / 100) * width - labelWidth / 2,
+                    start:
+                      railInset +
+                      (markPosition / 100) * railWidth -
+                      labelWidth / 2,
                   },
                 ]}
               >

@@ -48,6 +48,10 @@ const trimToStepPrecision = (
 const getSliderStepCount = (min: number, max: number, step: number): number =>
   Math.floor((max - min) / step + 1e-9);
 
+/** A zero or negative step can't divide the range: it acts as no step. */
+const isValidStep = (step: number | null): step is number =>
+  step !== null && step > 0;
+
 /**
  * Resolves the `marks` prop to a sorted list. `true` puts a mark on every
  * step, which is not possible with `step={null}`.
@@ -61,7 +65,7 @@ export const getSliderMarks = (
   if (Array.isArray(marks)) {
     return [...marks].sort((a, b) => a.value - b.value);
   }
-  if (!marks || step === null || step <= 0) {
+  if (!marks || !isValidStep(step)) {
     return [];
   }
   return Array.from(
@@ -147,7 +151,7 @@ export const normalizeSliderValue = (
   if (snapsToSliderMarks(config)) {
     return getNearestSliderMark(clamped, config.marks);
   }
-  if (step === null) return clamped;
+  if (!isValidStep(step)) return clamped;
   const lastStep = trimToStepPrecision(
     min + getSliderStepCount(min, max, step) * step,
     step,
@@ -193,8 +197,9 @@ export const stepSliderValue = (
     const index = values.indexOf(getNearestSliderMark(value, config.marks));
     return values[clampSliderValue(index + direction, 0, values.length - 1)];
   }
-  const stepSize =
-    config.step ?? (config.max - config.min) / FALLBACK_STEP_DIVISOR;
+  const stepSize = isValidStep(config.step)
+    ? config.step
+    : (config.max - config.min) / FALLBACK_STEP_DIVISOR;
   return normalizeSliderValue(
     value + direction * stepSize * multiplier,
     config,

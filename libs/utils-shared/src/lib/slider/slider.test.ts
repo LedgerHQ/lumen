@@ -163,6 +163,15 @@ describe('normalizeSliderValue', () => {
       normalizeSliderValue(2.345, { min: 0, max: 10, step: null, marks: [] }),
     ).toBe(2.345);
   });
+
+  it('treats a zero or negative step as no step', () => {
+    expect(
+      normalizeSliderValue(2.345, { min: 0, max: 10, step: 0, marks: [] }),
+    ).toBe(2.345);
+    expect(
+      normalizeSliderValue(2.345, { min: 0, max: 10, step: -1, marks: [] }),
+    ).toBe(2.345);
+  });
 });
 
 describe('getSliderValueFromRatio', () => {
@@ -190,6 +199,12 @@ describe('stepSliderValue', () => {
   it('moves by a hundredth of the range without step or marks', () => {
     expect(
       stepSliderValue(5, 1, { min: 0, max: 10, step: null, marks: [] }),
+    ).toBe(5.1);
+  });
+
+  it('still moves in the key direction with a negative step', () => {
+    expect(
+      stepSliderValue(5, 1, { min: 0, max: 10, step: -1, marks: [] }),
     ).toBe(5.1);
   });
 });

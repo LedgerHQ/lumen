@@ -9,6 +9,7 @@ import {
   sliderValueToPercent,
   stepSliderValue,
   useDisabledContext,
+  useMergedRef,
   type SliderConfig,
 } from '@ledgerhq/lumen-utils-shared';
 import { cva, type VariantProps } from 'class-variance-authority';
@@ -22,15 +23,18 @@ import type { SliderProps } from './types';
 // (the thumb animates), not a drag.
 const MOVE_THRESHOLD = 3;
 
+// The dots sit this far inside the track's rounded ends (`inset-x-4`). The
+// thumb and the labels use the same inset so they line up with the dots.
+const TRACK_INSET = 4;
+
 const thumbVariants = cva(
-  'relative shrink-0 rounded-full transition-[width,height] duration-150 ease-out data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus motion-reduce:transition-none',
+  'relative shrink-0 rounded-full bg-interactive transition-[width,height] duration-150 ease-out has-disabled:bg-disabled-strong data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus motion-reduce:transition-none',
   {
     variants: {
       state: {
         enabled:
-          'size-16 bg-interactive group-hover/control:h-24 group-hover/control:w-14',
-        pressed: 'h-28 w-10 bg-interactive',
-        disabled: 'size-16 bg-disabled-strong',
+          'size-16 group-hover/control:has-enabled:h-24 group-hover/control:has-enabled:w-14',
+        pressed: 'h-28 w-10',
       },
     },
   },
@@ -78,9 +82,9 @@ export const Slider = ({
   valueLabelFormat,
   disabled: disabledProp,
   name,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
-  'aria-describedby': ariaDescribedBy,
+  onKeyDown,
+  onFocus,
+  onBlur,
   ...props
 }: SliderProps) => {
   const disabled = useDisabledContext({
@@ -103,6 +107,7 @@ export const Slider = ({
   const [focusVisible, setFocusVisible] = useState(false);
   const controlRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const mergedInputRef = useMergedRef(ref, inputRef);
   const pointerIdRef = useRef<number | null>(null);
   const startXRef = useRef(0);
   const startValueRef = useRef(value);
@@ -128,8 +133,14 @@ export const Slider = ({
 
   const updateFromPointer = (clientX: number): void => {
     const rect = controlRef.current?.getBoundingClientRect();
-    if (!rect || rect.width <= 0) return;
-    update(getSliderValueFromRatio((clientX - rect.left) / rect.width, config));
+    const trackWidth = (rect?.width ?? 0) - TRACK_INSET * 2;
+    if (!rect || trackWidth <= 0) return;
+    update(
+      getSliderValueFromRatio(
+        (clientX - rect.left - TRACK_INSET) / trackWidth,
+        config,
+      ),
+    );
   };
 
   const endDrag = (event: PointerEvent<HTMLDivElement>): void => {
@@ -175,6 +186,8 @@ export const Slider = ({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
+    onKeyDown?.(event);
+    if (event.defaultPrevented) return;
     const next = getSliderValueForKey(event.key, valueRef.current, config);
     if (next === null) return;
     event.preventDefault();
@@ -201,11 +214,7 @@ export const Slider = ({
     : String(value);
   const labeledMarks = marks.filter((mark) => mark.label);
   const position = `${sliderValueToPercent(value, min, max)}%`;
-  const thumbState: ThumbState = disabled
-    ? 'disabled'
-    : dragging
-      ? 'pressed'
-      : 'enabled';
+  const thumbState: ThumbState = dragging ? 'pressed' : 'enabled';
 
   // The anchor keeps the control's full height while the thumb changes size
   // inside it, so the value label above it stays in place across states.
@@ -220,11 +229,9 @@ export const Slider = ({
         className={thumbVariants({ state: thumbState })}
       >
         <input
-          ref={inputRef}
+          {...props}
+          ref={mergedInputRef}
           type='range'
-          aria-label={ariaLabel}
-          aria-labelledby={ariaLabelledBy}
-          aria-describedby={ariaDescribedBy}
           aria-valuetext={valueLabelFormat ? formattedValue : undefined}
           className='pointer-events-none absolute inset-0 size-full opacity-0'
           min={min}
@@ -235,8 +242,14 @@ export const Slider = ({
           disabled={disabled}
           onKeyDown={handleKeyDown}
           // Not :focus-visible: Chrome matches it for the focus that follows a click.
-          onFocus={() => setFocusVisible(pointerIdRef.current === null)}
-          onBlur={() => setFocusVisible(false)}
+          onFocus={(event) => {
+            setFocusVisible(pointerIdRef.current === null);
+            onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            setFocusVisible(false);
+            onBlur?.(event);
+          }}
           onChange={(event) => handleInputChange(event.target.valueAsNumber)}
         />
       </div>
@@ -244,36 +257,23 @@ export const Slider = ({
   );
 
   return (
-    <div
-      {...props}
-      ref={ref}
-      className={cn('flex w-full flex-col gap-8', className)}
-    >
+    <div className={cn('flex w-full flex-col gap-8', className)}>
       <div
         ref={controlRef}
-        data-disabled={disabled ? '' : undefined}
         data-dragging={dragging ? '' : undefined}
-        className='group/control relative flex h-28 w-full cursor-grab touch-none items-center select-none data-disabled:cursor-not-allowed data-dragging:cursor-grabbing'
+        className='group/control relative flex h-28 w-full cursor-grab touch-none items-center select-none has-disabled:cursor-not-allowed data-dragging:cursor-grabbing'
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onLostPointerCapture={endDrag}
-        onPointerEnter={() => setHovered(true)}
+        onPointerEnter={() => setHovered(!isDisabled())}
         onPointerLeave={() => setHovered(false)}
       >
-        <div
-          className={cn(
-            'relative h-8 w-full rounded-full',
-            disabled ? 'bg-disabled' : 'bg-muted',
-          )}
-        >
+        <div className='relative h-8 w-full rounded-full bg-muted group-has-disabled/control:bg-disabled'>
           <div
             data-moving={moving ? '' : undefined}
-            className={cn(
-              'h-full rounded-full transition-[width] duration-200 ease-out data-moving:transition-none motion-reduce:transition-none',
-              disabled ? 'bg-disabled-strong' : 'bg-muted-strong',
-            )}
+            className='h-full rounded-full bg-muted-strong transition-[width] duration-200 ease-out group-has-disabled/control:bg-disabled-strong data-moving:transition-none motion-reduce:transition-none'
             style={{ width: position }}
           />
           <div aria-hidden className='absolute inset-x-4 inset-y-0'>
@@ -292,25 +292,27 @@ export const Slider = ({
             ))}
           </div>
         </div>
-        {valueLabelDisplay === 'auto' ? (
-          // Controlled: the label follows hover and drag, not the Tooltip's own hover delay.
-          <Tooltip open={!disabled && (hovered || dragging || focusVisible)}>
-            <TooltipTrigger asChild>{thumb}</TooltipTrigger>
-            <TooltipContent
-              aria-hidden
-              // Re-measures every frame, so the label follows the moving thumb.
-              updatePositionStrategy='always'
-              className='pointer-events-none'
-            >
-              {formattedValue}
-            </TooltipContent>
-          </Tooltip>
-        ) : (
-          thumb
-        )}
+        <div className='absolute inset-x-4 inset-y-0'>
+          {valueLabelDisplay === 'auto' ? (
+            // Controlled: the label follows hover and drag, not the Tooltip's own hover delay.
+            <Tooltip open={!disabled && (hovered || dragging || focusVisible)}>
+              <TooltipTrigger asChild>{thumb}</TooltipTrigger>
+              <TooltipContent
+                aria-hidden
+                // Re-measures every frame, so the label follows the moving thumb.
+                updatePositionStrategy='always'
+                className='pointer-events-none'
+              >
+                {formattedValue}
+              </TooltipContent>
+            </Tooltip>
+          ) : (
+            thumb
+          )}
+        </div>
       </div>
       {labeledMarks.length > 0 && (
-        <div aria-hidden className='relative h-16 w-full'>
+        <div aria-hidden className='relative mx-4 h-16'>
           {labeledMarks.map((mark, i) => (
             <span
               key={mark.value}

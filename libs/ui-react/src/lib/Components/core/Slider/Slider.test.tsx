@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
 import { Slider } from './Slider';
@@ -58,6 +59,19 @@ describe('Slider', () => {
       expect(
         screen.getByRole('slider', { name: 'Slippage' }),
       ).toBeInTheDocument();
+    });
+
+    it('should forward the ref and native props to the input', () => {
+      const ref = createRef<HTMLInputElement>();
+      render(
+        <>
+          <label htmlFor='volume'>Volume</label>
+          <Slider ref={ref} id='volume' aria-invalid />
+        </>,
+      );
+      const slider = screen.getByRole('slider', { name: 'Volume' });
+      expect(ref.current).toBe(slider);
+      expect(slider).toHaveAttribute('aria-invalid', 'true');
     });
 
     it('should render mark labels', () => {
@@ -215,8 +229,9 @@ describe('Slider', () => {
         const control = screen
           .getByRole('slider')
           .closest('.group\\/control') as HTMLElement;
+        // The rail starts 4px inside the control, so clientX 0-100 spans the range.
         control.getBoundingClientRect = () =>
-          ({ left: 0, width: 100 }) as DOMRect;
+          ({ left: -4, width: 108 }) as DOMRect;
         return {
           control,
           onValueChange,
@@ -393,10 +408,29 @@ describe('Slider', () => {
         .getByRole('slider')
         .closest('.group\\/control') as HTMLElement;
       control.getBoundingClientRect = () =>
-        ({ left: 0, width: 100 }) as DOMRect;
+        ({ left: -4, width: 108 }) as DOMRect;
       fireEvent.pointerDown(control, { pointerId: 1, clientX: 60 });
 
       expect(onLiveChange).not.toHaveBeenCalled();
+    });
+
+    it('should not show the value label on hover inside a disabled fieldset', () => {
+      render(
+        <fieldset disabled>
+          <Slider
+            aria-label='Volume'
+            defaultValue={20}
+            valueLabelDisplay='auto'
+            valueLabelFormat={(value) => `${value}%`}
+          />
+        </fieldset>,
+      );
+      const control = screen
+        .getByRole('slider')
+        .closest('.group\\/control') as HTMLElement;
+      fireEvent.pointerEnter(control);
+
+      expect(screen.queryByText('20%')).not.toBeInTheDocument();
     });
   });
 });

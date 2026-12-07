@@ -66,6 +66,18 @@ export type SliderProps = {
    */
   className?: string;
 } & Omit<
-  ComponentPropsWithRef<'div'>,
-  'defaultValue' | 'onChange' | 'children' | 'className' | 'dir'
+  ComponentPropsWithRef<'input'>,
+  | 'value'
+  | 'defaultValue'
+  | 'onChange'
+  | 'min'
+  | 'max'
+  | 'step'
+  | 'disabled'
+  | 'name'
+  | 'type'
+  | 'size'
+  | 'children'
+  | 'className'
+  | 'dir'
 >;
