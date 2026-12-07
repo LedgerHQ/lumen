@@ -23,7 +23,7 @@ import type { SliderProps } from './types';
 const MOVE_THRESHOLD = 3;
 
 const thumbVariants = cva(
-  'relative shrink-0 rounded-full data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus',
+  'relative shrink-0 rounded-full transition-[width,height] duration-150 ease-out data-focus-visible:outline-2 data-focus-visible:outline-offset-2 data-focus-visible:outline-focus motion-reduce:transition-none',
   {
     variants: {
       state: {
@@ -252,7 +252,8 @@ export const Slider = ({
       <div
         ref={controlRef}
         data-disabled={disabled ? '' : undefined}
-        className='group/control relative flex h-28 w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed'
+        data-dragging={dragging ? '' : undefined}
+        className='group/control relative flex h-28 w-full cursor-grab touch-none items-center select-none data-disabled:cursor-not-allowed data-dragging:cursor-grabbing'
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}

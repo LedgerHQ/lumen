@@ -2,6 +2,7 @@ import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { render, fireEvent, screen } from '@testing-library/react-native';
 import type { ReactElement, ReactNode } from 'react';
+import { StyleSheet } from 'react-native';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import { Slider } from './Slider';
 
@@ -153,6 +154,16 @@ describe('Slider', () => {
 
         expect(valueNow()).toBe(30);
         expect(onValueChange).not.toHaveBeenCalled();
+      });
+
+      it('should resize the thumb while pressed', () => {
+        const { control } = renderGestureSlider();
+        const thumbStyle = () =>
+          StyleSheet.flatten(screen.getByTestId('slider-thumb').props.style);
+        expect(thumbStyle()).toMatchObject({ width: 16, height: 16 });
+
+        fireEvent(control, 'begin', { x: 30 });
+        expect(thumbStyle()).toMatchObject({ width: 10, height: 28 });
       });
 
       it('should not call onValueChange when a tap keeps the value', () => {

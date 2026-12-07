@@ -27,6 +27,7 @@ import { Box, Text } from '../../primitives';
 import { SliderTooltip } from './SliderTooltip';
 import type { SliderProps } from './types';
 import { useAnimatedSliderPosition } from './useAnimatedSliderPosition';
+import { useAnimatedThumbSize } from './useAnimatedThumbSize';
 
 // A drag starts after this many points sideways. Moving this far vertically first
 // hands the touch to the enclosing scroll view instead.
@@ -185,6 +186,7 @@ export const Slider = ({
   const startValueRef = useRef(value);
 
   const styles = useSliderStyles({ disabled: !!disabled, pressed });
+  const thumbSizeStyle = useAnimatedThumbSize(styles.thumb);
 
   const update = (next: number): void => {
     if (next === valueRef.current) return;
@@ -329,7 +331,10 @@ export const Slider = ({
             {valueLabelDisplay === 'auto' && touched && !disabled && (
               <SliderTooltip label={formattedValue} />
             )}
-            <View style={styles.thumb} />
+            <Animated.View
+              testID='slider-thumb'
+              style={[styles.thumb, thumbSizeStyle]}
+            />
           </Animated.View>
         </View>
       </GestureDetector>
