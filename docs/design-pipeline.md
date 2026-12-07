@@ -26,14 +26,16 @@ flowchart TD
 
 ## Outputs
 
-| Output                     | Path                                                  | Consumers import                                          |
-| -------------------------- | ----------------------------------------------------- | --------------------------------------------------------- |
-| Plain CSS variables        | `libs/design-core/themes/css/<brand>.css`             | `@ledgerhq/lumen-design-core/themes/css/<brand>.css`      |
-| Tailwind v4 theme          | `libs/design-core/themes/tailwind/<brand>.css`        | `@ledgerhq/lumen-design-core/themes/tailwind/<brand>.css` |
-| React Native theme + types | `libs/design-core/src/lib/generated/js/`              | `@ledgerhq/lumen-design-core` (`ledgerLiveThemes`…)       |
-| `cssVar` names             | `libs/design-core/src/lib/generated/css/`             | `cssVar('var(--…)')`                                      |
-| Icons                      | `libs/design-core/symbols/icons/` + symbol components | `./symbols/*`, `ui-react`, `ui-rnative`                   |
-| Dev Mode code syntax       | `internals/design-build/generated/code-syntax.json`   | Figma Dev Mode, after upload                              |
+| Output                           | Path                                                  | Consumers import                                                         |
+| -------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------ |
+| Plain CSS variables              | `libs/design-core/themes/css/<brand>.css`             | `@ledgerhq/lumen-design-core/themes/css/<brand>.css`                     |
+| Tailwind v4 theme                | `libs/design-core/themes/tailwind/<brand>.css`        | `@ledgerhq/lumen-design-core/themes/tailwind/<brand>.css`                |
+| React Native theme + types       | `libs/design-core/src/lib/generated/js/`              | `@ledgerhq/lumen-design-core` (`ledgerLiveThemes`…)                      |
+| `cssVar` names                   | `libs/design-core/src/lib/generated/css/`             | `cssVar('var(--…)')`                                                     |
+| Icon sources (Figma SVGs, black) | `libs/design-core/symbols/icons/`                     | `@ledgerhq/lumen-design-core/symbols/*` (to deprecate, see ADR 0004)     |
+| Icon components                  | `libs/ui-{react,rnative}/src/lib/Components/symbols/` | `@ledgerhq/lumen-ui-react/symbols`, `@ledgerhq/lumen-ui-rnative/symbols` |
+| Icon SVG strings + names         | `libs/symbols/src/icons/`                             | `@ledgerhq/lumen-symbols/icons/<name>`, `…/icons/names`                  |
+| Dev Mode code syntax             | `internals/design-build/generated/code-syntax.json`   | Figma Dev Mode, after upload                                             |
 
 Generated files are never edited by hand: change the source or the target.
 
