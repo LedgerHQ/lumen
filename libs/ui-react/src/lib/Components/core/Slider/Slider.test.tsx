@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { createRef } from 'react';
+import { createRef, useState } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
 import { Slider } from './Slider';
@@ -181,6 +181,27 @@ describe('Slider', () => {
       expect(screen.getByRole('slider')).toHaveValue('11');
     });
 
+    it('should not run ahead of a controlled parent that caps the value', async () => {
+      const Capped = () => {
+        const [value, setValue] = useState(50);
+        return (
+          <Slider
+            aria-label='Volume'
+            value={value}
+            onLiveChange={(next) => setValue(Math.min(next, 50))}
+          />
+        );
+      };
+      render(<Capped />);
+      const slider = screen.getByRole('slider');
+      slider.focus();
+      await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
+      expect(slider).toHaveValue('50');
+
+      await userEvent.keyboard('{ArrowLeft}');
+      expect(slider).toHaveValue('49');
+    });
+
     it('should move between marks with the keyboard when step is null', async () => {
       const onLiveChange = vi.fn();
       const onValueChange = vi.fn();
@@ -268,6 +289,13 @@ describe('Slider', () => {
         fireEvent.pointerUp(control, { pointerId: 1, clientX: 30 });
 
         expect(onValueChange).not.toHaveBeenCalled();
+      });
+
+      it('should focus the input on release', () => {
+        const { control } = renderPointerSlider();
+        fireEvent.pointerDown(control, { pointerId: 1, clientX: 30 });
+        fireEvent.pointerUp(control, { pointerId: 1, clientX: 30 });
+        expect(screen.getByRole('slider')).toHaveFocus();
       });
 
       it('should hide the value label on hover out after a click', () => {

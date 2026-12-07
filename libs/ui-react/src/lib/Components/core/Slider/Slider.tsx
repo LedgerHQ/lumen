@@ -117,7 +117,7 @@ export const Slider = ({
 
   const update = (next: number): void => {
     if (next === valueRef.current) return;
-    valueRef.current = next;
+    if (valueProp === undefined) valueRef.current = next;
     setValue(next);
   };
 
@@ -202,11 +202,12 @@ export const Slider = ({
     const next = normalizeSliderValue(raw, config);
     // With `step={null}` a screen reader moves by a tiny amount, which snaps
     // back to the current mark: move to the next mark in that direction instead.
-    updateAndNotify(
-      next === current && raw !== current
-        ? stepSliderValue(current, raw > current ? 1 : -1, config)
-        : next,
-    );
+    if (next === current && raw !== current) {
+      const direction = raw > current ? 1 : -1;
+      updateAndNotify(stepSliderValue(current, direction, config));
+      return;
+    }
+    updateAndNotify(next);
   };
 
   const formattedValue = valueLabelFormat

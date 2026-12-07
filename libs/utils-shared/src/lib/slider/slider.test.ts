@@ -196,16 +196,13 @@ describe('stepSliderValue', () => {
     expect(stepSliderValue(3, 1, snapped)).toBe(3);
   });
 
-  it('moves by a hundredth of the range without step or marks', () => {
+  it('stays put without step or marks', () => {
     expect(
       stepSliderValue(5, 1, { min: 0, max: 10, step: null, marks: [] }),
-    ).toBe(5.1);
-  });
-
-  it('still moves in the key direction with a negative step', () => {
+    ).toBe(5);
     expect(
       stepSliderValue(5, 1, { min: 0, max: 10, step: -1, marks: [] }),
-    ).toBe(5.1);
+    ).toBe(5);
   });
 });
 

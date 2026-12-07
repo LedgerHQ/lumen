@@ -131,8 +131,6 @@ export type SliderConfig = {
 };
 
 const LARGE_STEP_MULTIPLIER = 10;
-/** Without a step, the keyboard moves by a hundredth of the range. */
-const FALLBACK_STEP_DIVISOR = 100;
 
 export const snapsToSliderMarks = ({ step, marks }: SliderConfig): boolean =>
   step === null && marks.length > 0;
@@ -184,7 +182,8 @@ export type SliderDirection = 1 | -1;
 
 /**
  * Moves one step, or one mark with `step={null}`. `multiplier` makes bigger
- * steps (Page Up / Page Down) and is ignored when snapping to marks.
+ * steps (Page Up / Page Down) and is ignored when snapping to marks. Without a
+ * step or marks, there is no next value: it stays put.
  */
 export const stepSliderValue = (
   value: number,
@@ -197,11 +196,9 @@ export const stepSliderValue = (
     const index = values.indexOf(getNearestSliderMark(value, config.marks));
     return values[clampSliderValue(index + direction, 0, values.length - 1)];
   }
-  const stepSize = isValidStep(config.step)
-    ? config.step
-    : (config.max - config.min) / FALLBACK_STEP_DIVISOR;
+  if (!isValidStep(config.step)) return value;
   return normalizeSliderValue(
-    value + direction * stepSize * multiplier,
+    value + direction * config.step * multiplier,
     config,
   );
 };
@@ -212,14 +209,12 @@ export const getSliderValueForKey = (
   value: number,
   config: SliderConfig,
 ): number | null => {
-  const snaps = snapsToSliderMarks(config);
   switch (key) {
+    // Snaps to the first or last mark with `step={null}`.
     case 'Home':
-      return snaps ? config.marks[0].value : config.min;
+      return normalizeSliderValue(config.min, config);
     case 'End':
-      return snaps
-        ? config.marks[config.marks.length - 1].value
-        : normalizeSliderValue(config.max, config);
+      return normalizeSliderValue(config.max, config);
     case 'ArrowRight':
     case 'ArrowUp':
       return stepSliderValue(value, 1, config);

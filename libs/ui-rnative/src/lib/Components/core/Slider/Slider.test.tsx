@@ -175,6 +175,20 @@ describe('Slider', () => {
 
         expect(onValueChange).not.toHaveBeenCalled();
       });
+
+      it('should hide the value label after a tap that keeps the value', () => {
+        renderSlider(<Slider defaultValue={30} valueLabelDisplay='auto' />);
+        const control = screen.getByTestId('slider-control');
+        fireEvent(control, 'layout', {
+          nativeEvent: { layout: { width: 108 } },
+        });
+        // The tap wins, so the drag finalizes before the tap ends.
+        fireEvent(control, 'begin', { x: 34 });
+        fireEvent(control, 'finalize');
+        fireEvent(control, 'end', { x: 34 }, true);
+
+        expect(screen.queryByText('30')).toBeNull();
+      });
     });
 
     it('should keep the controlled value until the parent updates it', () => {
@@ -222,6 +236,11 @@ describe('Slider', () => {
       expect(screen.getByTestId('slider-control').props.accessibilityHint).toBe(
         'Adjusts the fee',
       );
+    });
+
+    it('should forward testID to the slider control', () => {
+      renderSlider(<Slider testID='volume' />);
+      expect(screen.getByTestId('volume').props.role).toBe('slider');
     });
 
     it('should name the slider control with aria-label', () => {

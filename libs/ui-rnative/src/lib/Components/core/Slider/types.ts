@@ -9,8 +9,7 @@ export type SliderProps = {
    */
   value?: number;
   /**
-   * The initial value (uncontrolled).
-   * @default min
+   * The initial value (uncontrolled). Defaults to `min`, or to the first mark when `step` is `null`.
    */
   defaultValue?: number;
   /**
@@ -19,8 +18,8 @@ export type SliderProps = {
    */
   onLiveChange?: (value: number) => void;
   /**
-   * Called once when the user releases the thumb or adjusts the value with an accessibility action.
-   * Use it for API calls, saving, or analytics.
+   * Called once when the user releases the thumb or adjusts the value with an accessibility action,
+   * and only if the value changed. Use it for API calls, saving, or analytics.
    */
   onValueChange?: (value: number) => void;
   /**
@@ -44,7 +43,7 @@ export type SliderProps = {
    */
   marks?: boolean | SliderMark[];
   /**
-   * Shows the value in a tooltip above the thumb while it is pressed.
+   * Shows the value in a tooltip above the thumb while it is pressed, and until it lands after a tap.
    * @default 'off'
    */
   valueLabelDisplay?: 'auto' | 'off';

@@ -173,11 +173,7 @@ export const Slider = ({
   valueLabelDisplay = 'off',
   valueLabelFormat,
   disabled: disabledProp,
-  accessibilityLabel,
-  accessibilityHint,
-  accessibilityLabelledBy,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
+  onLayout: onLayoutProp,
   ...props
 }: SliderProps) => {
   const disabled = useDisabledContext({
@@ -211,7 +207,8 @@ export const Slider = ({
 
   const update = (next: number): void => {
     if (next === valueRef.current) return;
-    valueRef.current = next;
+    // A controlled parent may reject the value: keep the rendered one until it re-renders.
+    if (valueProp === undefined) valueRef.current = next;
     setValue(next);
     if (marks.some((mark) => mark.value === next)) {
       triggerHapticFeedback('light');
@@ -267,8 +264,8 @@ export const Slider = ({
       .onEnd((event, success) => {
         if (!success) return;
         startValueRef.current = valueRef.current;
-        setTouched(true);
         latest.current.updateFromPosition(event.x);
+        if (valueRef.current !== startValueRef.current) setTouched(true);
         latest.current.notifyIfChanged();
       });
     return Gesture.Race(drag, tap);
@@ -289,6 +286,7 @@ export const Slider = ({
 
   const onLayout = (event: LayoutChangeEvent): void => {
     setWidth(event.nativeEvent.layout.width);
+    onLayoutProp?.(event);
   };
 
   const formattedValue = valueLabelFormat
@@ -306,15 +304,12 @@ export const Slider = ({
   const labeledMarks = marks.filter((mark) => mark.label);
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.root, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.root, style])}>
       <GestureDetector gesture={gesture}>
         <View
           testID='slider-control'
+          {...props}
+          ref={ref}
           accessible
           role='slider'
           accessibilityState={{ disabled: !!disabled }}
@@ -324,11 +319,6 @@ export const Slider = ({
           aria-valuetext={formattedValue}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
           onAccessibilityAction={onAccessibilityAction}
-          accessibilityLabel={accessibilityLabel}
-          accessibilityHint={accessibilityHint}
-          accessibilityLabelledBy={accessibilityLabelledBy}
-          aria-label={ariaLabel}
-          aria-labelledby={ariaLabelledBy}
           style={styles.control}
           onLayout={onLayout}
         >
