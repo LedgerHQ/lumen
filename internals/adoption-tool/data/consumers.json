@@ -1,5 +1,6 @@
 [
   {
+    "name": "Agent Intent",
     "repo": "LedgerHQ/agent-intent-frontend",
     "status": "production",
     "priority": "P1",
@@ -15,6 +16,7 @@
     ]
   },
   {
+    "name": "Ledger Live",
     "repo": "LedgerHQ/ledger-live",
     "status": "production",
     "priority": "P1",
@@ -31,25 +33,30 @@
     ]
   },
   {
+    "name": "Device SDK",
     "repo": "LedgerHQ/device-sdk-ts",
     "status": "internal-tool",
+    "priority": "P1",
     "packageJsonPath": "apps/device-mock-server-ui/package.json",
     "eligible": true,
     "baseBranch": "develop"
   },
   {
+    "name": "App OpenPGP",
     "repo": "LedgerHQ/app-openpgp",
     "status": "production",
     "priority": "P3",
     "packageJsonPath": "clients/wui/package.json"
   },
   {
+    "name": "App Passwords",
     "repo": "LedgerHQ/app-passwords",
     "status": "production",
     "priority": "P3",
     "packageJsonPath": "clients/wui/package.json"
   },
   {
+    "name": "Borrow",
     "repo": "LedgerHQ/borrow-live-app",
     "status": "production",
     "priority": "P1",
@@ -61,6 +68,7 @@
     ]
   },
   {
+    "name": "Earn",
     "repo": "LedgerHQ/earn-live-app",
     "status": "production",
     "priority": "P1",
@@ -70,6 +78,7 @@
     ]
   },
   {
+    "name": "Swap",
     "repo": "LedgerHQ/swap-live-app",
     "status": "production",
     "priority": "P1",
@@ -82,18 +91,21 @@
     ]
   },
   {
+    "name": "Perps",
     "repo": "LedgerHQ/perps-live-app",
     "status": "production",
     "priority": "P2",
     "packageJsonPath": "package.json"
   },
   {
+    "name": "E-commerce",
     "repo": "LedgerHQ/ecommerce-shop-frontend",
     "status": "production",
     "priority": "P1",
     "packageJsonPath": "package.json"
   },
   {
+    "name": "Crypto Icons",
     "repo": "LedgerHQ/crypto-icons",
     "status": "production",
     "priority": "P1",
@@ -103,11 +115,13 @@
     "slackChannels": ["#lumen-upgrade"]
   },
   {
+    "name": "Gravitee",
     "repo": "LedgerHQ/gravitee",
     "status": "internal-tool",
     "packageJsonPath": "promotion-console/package.json"
   },
   {
+    "name": "Ledger Button",
     "repo": "LedgerHQ/ledger-button",
     "status": "production",
     "priority": "P1",
@@ -118,6 +132,7 @@
     "notes": "pnpm catalog — versions pinned in pnpm-workspace.yaml"
   },
   {
+    "name": "Protect Frontend Lumen",
     "repo": "LedgerHQ/protect-frontend-lumen",
     "status": "production",
     "priority": "P1",
@@ -126,6 +141,7 @@
     "baseBranch": "main"
   },
   {
+    "name": "Revault",
     "repo": "LedgerHQ/revault",
     "status": "production",
     "priority": "P2",
@@ -135,18 +151,21 @@
     ]
   },
   {
+    "name": "Is Privacy Request",
     "repo": "LedgerHQ/is-privacy-request",
     "status": "production",
     "priority": "P3",
     "packageJsonPath": "package.json"
   },
   {
+    "name": "Les Multisig",
     "repo": "LedgerHQ/les-multisig",
     "status": "production",
     "priority": "P2",
     "packageJsonPath": "packages/web/package.json"
   },
   {
+    "name": "Predictions",
     "repo": "LedgerHQ/predictions-live-app",
     "status": "production",
     "priority": "P1",
@@ -155,17 +174,20 @@
     "baseBranch": "main"
   },
   {
+    "name": "Connect Dashboard",
     "repo": "LedgerHQ/connect-dashboard",
     "status": "production",
     "priority": "P3",
     "packageJsonPath": "package.json"
   },
   {
+    "name": "Exchange Payload Checker",
     "repo": "LedgerHQ/exchange-payload-checker",
     "status": "internal-tool",
     "packageJsonPath": "package.json"
   },
   {
+    "name": "Coinradar",
     "repo": "LedgerHQ/coinradar-v2",
     "status": "internal-tool",
     "packageJsonPath": "package.json",
@@ -174,6 +196,7 @@
     ]
   },
   {
+    "name": "Lumen Test App",
     "repo": "LedgerHQ/lumen-test-app",
     "status": "internal-tool",
     "packageJsonPath": "package.json",
