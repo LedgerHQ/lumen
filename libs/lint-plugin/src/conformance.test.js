@@ -10,11 +10,7 @@ import { ESLint } from 'eslint';
 import tseslint from 'typescript-eslint';
 import { afterAll, describe, expect, it } from 'vitest';
 
-import lumen, {
-  LOGICAL_PROPERTIES_OPTIONS,
-  NO_RESTRICTED_CLASSES_OPTIONS,
-  NO_RESTRICTED_IMPORTS_OPTIONS,
-} from './eslint.js';
+import lumen, { NO_RESTRICTED_IMPORTS_OPTIONS } from './eslint.js';
 
 /** @import { Linter } from 'eslint' */
 
@@ -197,13 +193,16 @@ describe('every way of setting the presets up reports the same diagnostics', () 
         'no-restricted-imports:3:error',
       ]),
     );
-    // Physical classes are the app's call: no preset reports them.
-    expect(ruleIds(strict)).not.toContain(
-      'better-tailwindcss/enforce-logical-properties',
-    );
-    expect(ruleIds(strict)).not.toContain(
-      'better-tailwindcss/no-restricted-classes',
-    );
+    expect(
+      strict.filter((e) =>
+        e.startsWith('better-tailwindcss/enforce-logical-properties'),
+      ),
+    ).toEqual(['better-tailwindcss/enforce-logical-properties:15:error']);
+    expect(
+      strict.filter((e) =>
+        e.startsWith('better-tailwindcss/no-restricted-classes'),
+      ),
+    ).toEqual(['better-tailwindcss/no-restricted-classes:16:error']);
     // Every core rule still reports; strict only adds rules.
     expect(ruleIds(strict)).toEqual(
       expect.arrayContaining(ruleIds(recommended)),
@@ -253,62 +252,23 @@ describe('every way of setting the presets up reports the same diagnostics', () 
     expect(eslint).toContain('no-restricted-imports:3:error');
   });
 
-  it('a consumer opts in to the web logical-properties rules, on both engines', async () => {
-    /** @type {Linter.RulesRecord} */
-    const rules = {
-      'better-tailwindcss/enforce-logical-properties': [
-        'error',
-        LOGICAL_PROPERTIES_OPTIONS,
-      ],
-      'better-tailwindcss/no-restricted-classes': [
-        'error',
-        NO_RESTRICTED_CLASSES_OPTIONS,
-      ],
-    };
+  it('react-native-recommended: no rule on', async () => {
+    const styles = fixture('src/styles.native.tsx');
     const [eslint, json] = await Promise.all([
-      lintWithEslint(page, [
-        lumen.configs.react.recommended,
-        tailwindSettings,
-        { rules },
-      ]),
-      lintWithOxlint(oxlintrc('recommended.json', rules), page),
+      lintWithEslint(styles, [lumen.configs.reactnative.recommended]),
+      lintWithOxlint(oxlintrc('react-native-recommended.json'), styles),
     ]);
 
     expect(json).toEqual(eslint);
-    expect(eslint).toEqual(
-      expect.arrayContaining([
-        'better-tailwindcss/enforce-logical-properties:15:error',
-        'better-tailwindcss/no-restricted-classes:16:error',
-      ]),
-    );
+    expect(eslint).toEqual([]);
   });
 
-  it.each(['recommended', 'strict'])(
-    'react-native-%s: no rule on by default',
-    async (level) => {
-      const styles = fixture('src/styles.native.tsx');
-      const [eslint, json] = await Promise.all([
-        lintWithEslint(styles, [
-          lumen.configs.reactnative[
-            /** @type {'recommended' | 'strict'} */ (level)
-          ],
-        ]),
-        lintWithOxlint(oxlintrc(`react-native-${level}.json`), styles),
-      ]);
-
-      expect(json).toEqual(eslint);
-      expect(eslint).toEqual([]);
-    },
-  );
-
-  it('react-native opt-in: start/end style keys, without Tailwind', async () => {
+  it('react-native-strict: start/end style keys, without Tailwind', async () => {
     const styles = fixture('src/styles.native.tsx');
-    /** @type {Linter.RulesRecord} */
-    const rules = { 'lumen/enforce-logical-properties': 'error' };
     const [eslint, oxlint, json] = await Promise.all([
-      lintWithEslint(styles, [lumen.configs.reactnative.strict, { rules }]),
+      lintWithEslint(styles, [lumen.configs.reactnative.strict]),
       lintWithOxlint(fixture('oxlint.native.config.ts'), styles),
-      lintWithOxlint(oxlintrc('react-native-strict.json', rules), styles),
+      lintWithOxlint(oxlintrc('react-native-strict.json'), styles),
     ]);
 
     expect(oxlint).toEqual(eslint);

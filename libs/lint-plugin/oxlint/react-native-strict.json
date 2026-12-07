@@ -1,4 +1,4 @@
 {
   "jsPlugins": [{ "name": "lumen", "specifier": "../src/plugins/lumen.js" }],
-  "rules": {}
+  "rules": { "lumen/enforce-logical-properties": "error" }
 }

@@ -1,8 +1,5 @@
 /** @import { Linter } from 'eslint' */
-import lumen, {
-  LOGICAL_PROPERTIES_OPTIONS,
-  NO_RESTRICTED_CLASSES_OPTIONS,
-} from '@ledgerhq/lumen-lint-plugin/eslint';
+import lumen from '@ledgerhq/lumen-lint-plugin/eslint';
 import { getDefaultSelectors } from 'eslint-plugin-better-tailwindcss/defaults';
 import storybook from 'eslint-plugin-storybook';
 import { globalIgnores } from 'eslint/config';
@@ -161,7 +158,7 @@ export const defineLumenReactNativeRules = (ignores) => {
   return defineProdRules({
     name: 'lumen-react-native-rules',
     plugins,
-    rules: { ...rules, 'lumen/enforce-logical-properties': 'error' },
+    rules,
     ignores,
   });
 };
@@ -196,16 +193,6 @@ export const defineLumenReactRules = ({ entryPoint, tailwindConfig }) => [
     rules: {
       // A component library sets dynamic styles by design; the rule targets apps.
       'shadcn/no-inline-styles': 'off',
-      // Off in the presets: Lumen's components must mirror in right-to-left
-      // locales, an app's own layout is the app's call.
-      'better-tailwindcss/enforce-logical-properties': [
-        'error',
-        LOGICAL_PROPERTIES_OPTIONS,
-      ],
-      'better-tailwindcss/no-restricted-classes': [
-        'error',
-        NO_RESTRICTED_CLASSES_OPTIONS,
-      ],
     },
   },
   defineTokenRulesExemptions(),

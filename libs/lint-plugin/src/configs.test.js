@@ -54,18 +54,23 @@ describe('presets', () => {
       'better-tailwindcss/no-duplicate-classes': 'error',
       'better-tailwindcss/no-unnecessary-whitespace': 'error',
       'better-tailwindcss/enforce-consistent-line-wrapping': 'off',
+      'better-tailwindcss/enforce-logical-properties': 'error',
+      'better-tailwindcss/no-restricted-classes': 'error',
       'shadcn/no-arbitrary-values': 'warn',
       'shadcn/no-inline-styles': 'warn',
       'no-restricted-imports': 'error',
     });
   });
 
-  it.each(['react-native-recommended', 'react-native-strict'])(
-    '%s turns no rule on: the logical-properties rule is opt-in',
-    (preset) => {
-      expect(RULES[/** @type {PresetName} */ (preset)]).toEqual({});
-    },
-  );
+  it('react-native-recommended turns no rule on', () => {
+    expect(RULES['react-native-recommended']).toEqual({});
+  });
+
+  it("react-native-strict is Lumen's own logical-properties rule only", () => {
+    expect(levels(RULES['react-native-strict'])).toEqual({
+      'lumen/enforce-logical-properties': 'error',
+    });
+  });
 
   it.each([
     'recommended',
