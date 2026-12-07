@@ -19,17 +19,12 @@ export const sliderValueToPercent = (
   return Math.min(Math.max(((value - min) / (max - min)) * 100, 0), 100);
 };
 
-/** Decimal places of a number, including the exponent form (`1e-7` has 7). */
 const getDecimalPrecision = (value: number): number => {
   if (!Number.isFinite(value) || Number.isInteger(value)) return 0;
   const [mantissa, exponent] = value.toExponential().split('e');
   return Math.max(0, (mantissa.split('.')[1] ?? '').length - Number(exponent));
 };
 
-/**
- * Trims the floating-point noise of step arithmetic. Values on the step grid
- * have as many decimals as the step or `min`, whichever has more.
- */
 const trimToStepPrecision = (
   value: number,
   step: number,
@@ -41,21 +36,14 @@ const trimToStepPrecision = (
     ),
   );
 
-/**
- * Number of whole steps that fit in the range. The epsilon absorbs float
- * noise, so `0.3 / 0.1` (2.9999999999999996) counts as 3.
- */
+// The epsilon absorbs float noise: `0.3 / 0.1` is 2.9999999999999996.
 const getSliderStepCount = (min: number, max: number, step: number): number =>
   Math.floor((max - min) / step + 1e-9);
 
-/** A zero or negative step can't divide the range: it acts as no step. */
 const isValidStep = (step: number | null): step is number =>
   step !== null && step > 0;
 
-/**
- * Resolves the `marks` prop to a sorted list. `true` puts a mark on every
- * step, which is not possible with `step={null}`.
- */
+/** `true` puts a mark on every step, so it yields none with `step={null}`. */
 export const getSliderMarks = (
   marks: boolean | SliderMark[] | undefined,
   min: number,
@@ -102,10 +90,7 @@ export const roundSliderValueToStep = (
 ): number =>
   trimToStepPrecision(Math.round((value - min) / step) * step + min, step, min);
 
-/**
- * Width available to a mark label, in percent of the track: each label gets
- * half of the gap to its neighbors on either side, so labels never overlap.
- */
+/** Percent of the track a label can use: half the gap to each neighbor, so labels never overlap. */
 export const getSliderMarkLabelRoom = (
   labeledMarks: SliderMark[],
   index: number,
@@ -135,11 +120,7 @@ const LARGE_STEP_MULTIPLIER = 10;
 export const snapsToSliderMarks = ({ step, marks }: SliderConfig): boolean =>
   step === null && marks.length > 0;
 
-/**
- * Clamps a raw value, then snaps it to the step or to the nearest mark. When
- * the step does not divide the range, the last step before `max` is the highest
- * value, so rounding never goes past `max`.
- */
+/** Clamps, then snaps to the step or nearest mark, never past the last step before `max`. */
 export const normalizeSliderValue = (
   raw: number,
   config: SliderConfig,
@@ -180,11 +161,7 @@ export const getSliderValueFromRatio = (
 
 export type SliderDirection = 1 | -1;
 
-/**
- * Moves one step, or one mark with `step={null}`. `multiplier` makes bigger
- * steps (Page Up / Page Down) and is ignored when snapping to marks. Without a
- * step or marks, there is no next value: it stays put.
- */
+/** Moves one step, or one mark with `step={null}`. `multiplier` is ignored for marks. */
 export const stepSliderValue = (
   value: number,
   direction: SliderDirection,
@@ -203,14 +180,12 @@ export const stepSliderValue = (
   );
 };
 
-/** The value a key moves to, or `null` when the key does nothing. */
 export const getSliderValueForKey = (
   key: string,
   value: number,
   config: SliderConfig,
 ): number | null => {
   switch (key) {
-    // Snaps to the first or last mark with `step={null}`.
     case 'Home':
       return normalizeSliderValue(config.min, config);
     case 'End':

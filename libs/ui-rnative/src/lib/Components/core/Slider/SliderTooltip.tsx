@@ -1,7 +1,10 @@
 import { View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
 import { Text } from '../../primitives';
-import type { SliderTooltipProps } from './types';
+
+type SliderTooltipProps = {
+  label: string;
+};
 
 const useSliderTooltipStyles = () =>
   useStyleSheet(
@@ -35,10 +38,7 @@ const useSliderTooltipStyles = () =>
     [],
   );
 
-/**
- * The value bubble above the Slider thumb. It draws the web Tooltip's look,
- * because the React Native Tooltip opens a bottom sheet instead.
- */
+// Draws the web Tooltip's look
 export const SliderTooltip = ({ label }: SliderTooltipProps) => {
   const styles = useSliderTooltipStyles();
 

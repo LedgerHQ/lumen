@@ -7,10 +7,6 @@ import { useTimingConfig } from '../../animations/useTimingConfig';
 
 type ThumbSize = { width: number; height: number };
 
-/**
- * Animates the thumb to the given size, so it eases between its resting and
- * pressed shapes instead of snapping.
- */
 export const useAnimatedThumbSize = ({
   width,
   height,

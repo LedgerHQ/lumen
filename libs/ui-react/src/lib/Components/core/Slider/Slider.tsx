@@ -19,12 +19,9 @@ import { useControllableState } from '../../../../utils/useControllableState';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip';
 import type { SliderProps } from './types';
 
-// A finger moves a little during a tap. Below this distance it is still a tap
-// (the thumb animates), not a drag.
-const MOVE_THRESHOLD = 3;
+const DRAG_START_DISTANCE = 3;
 
-// The dots sit this far inside the track's rounded ends (`inset-x-4`). The
-// thumb and the labels use the same inset so they line up with the dots.
+// Matches `inset-x-4`, so the thumb and the labels line up with the dots.
 const TRACK_INSET = 4;
 
 const thumbVariants = cva(
@@ -99,7 +96,6 @@ export const Slider = ({
     defaultProp: getSliderDefaultValue(defaultValue, config),
     onChange: onLiveChange,
   });
-  // `min`, `max`, `step` or `marks` can change after the value was set.
   const value = normalizeSliderValue(rawValue, config);
   const [dragging, setDragging] = useState(false);
   const [moving, setMoving] = useState(false);
@@ -145,8 +141,7 @@ export const Slider = ({
 
   const endDrag = (event: PointerEvent<HTMLDivElement>): void => {
     if (event.pointerId !== pointerIdRef.current) return;
-    // After the browser's own mousedown focus handling, so the keyboard works right after a click.
-    // Before clearing the pointer, so this focus does not open the value label.
+    // After the browser's mousedown focus, and before clearing the pointer so the value label stays closed.
     inputRef.current?.focus({ preventScroll: true });
     pointerIdRef.current = null;
     setDragging(false);
@@ -179,7 +174,7 @@ export const Slider = ({
       endDrag(event);
       return;
     }
-    if (Math.abs(event.clientX - startXRef.current) > MOVE_THRESHOLD) {
+    if (Math.abs(event.clientX - startXRef.current) > DRAG_START_DISTANCE) {
       setMoving(true);
     }
     updateFromPointer(event.clientX);
@@ -196,12 +191,10 @@ export const Slider = ({
     updateAndNotify(next);
   };
 
-  // Assistive technology can set the value without a key press.
   const handleInputChange = (raw: number): void => {
     const current = valueRef.current;
     const next = normalizeSliderValue(raw, config);
-    // With `step={null}` a screen reader moves by a tiny amount, which snaps
-    // back to the current mark: move to the next mark in that direction instead.
+    // With `step={null}` a screen reader's tiny nudge snaps back: move to the next mark instead.
     if (next === current && raw !== current) {
       const direction = raw > current ? 1 : -1;
       updateAndNotify(stepSliderValue(current, direction, config));
@@ -217,8 +210,7 @@ export const Slider = ({
   const position = `${sliderValueToPercent(value, min, max)}%`;
   const thumbState: ThumbState = dragging ? 'pressed' : 'enabled';
 
-  // The anchor keeps the control's full height while the thumb changes size
-  // inside it, so the value label above it stays in place across states.
+  // Full-height anchor, so the value label stays put while the thumb resizes.
   const thumb = (
     <div
       data-moving={moving && marks.length === 0 ? '' : undefined}
@@ -289,7 +281,7 @@ export const Slider = ({
               />
             ))}
           </div>
-          {/* Clipped to the fill as it animates, so a dot turns light when the fill reaches it, not when the value changes. */}
+          {/* Clipped to the animated fill, so a dot turns light when the fill reaches it. */}
           <div
             aria-hidden
             className='absolute inset-0 transition-[clip-path] duration-200 ease-out motion-reduce:transition-none'
@@ -310,12 +302,11 @@ export const Slider = ({
         </div>
         <div className='absolute inset-x-4 inset-y-0'>
           {valueLabelDisplay === 'auto' ? (
-            // Controlled: the label follows hover and drag, not the Tooltip's own hover delay.
+            // Controlled, to skip the Tooltip's own hover delay.
             <Tooltip open={!disabled && (hovered || dragging || focusVisible)}>
               <TooltipTrigger asChild>{thumb}</TooltipTrigger>
               <TooltipContent
                 aria-hidden
-                // Re-measures every frame, so the label follows the moving thumb.
                 updatePositionStrategy='always'
                 className='pointer-events-none'
               >

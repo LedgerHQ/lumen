@@ -106,8 +106,7 @@ describe('Slider', () => {
     });
 
     describe('Gesture', () => {
-      // The gesture mock merges the drag and tap handlers onto the control's
-      // props: `end` runs both, with `success` telling whether the tap won.
+      // The gesture mock's `end` runs both drag and tap, with `success` telling whether the tap won.
       const renderGestureSlider = () => {
         const onValueChange = jest.fn();
         renderSlider(

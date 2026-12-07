@@ -12,22 +12,15 @@ import { useTimingConfig } from '../../animations/useTimingConfig';
 type AnimatedSliderPosition = {
   fillStyle: ReturnType<typeof useAnimatedStyle>;
   thumbStyle: ReturnType<typeof useAnimatedStyle>;
-  /** True while the thumb travels to a new value. */
   animating: boolean;
 };
 
-/**
- * Animates the fill and the thumb together to the given percentage, like the
- * ProgressBar. While the finger moves, both follow it with no animation. The
- * first render does not animate either.
- */
 export const useAnimatedSliderPosition = (
   percent: number,
   moving: boolean,
 ): AnimatedSliderPosition => {
   const position = useSharedValue(percent);
-  // The percent the thumb last landed on. Compared during render, so `animating`
-  // is already true in the render that sets a new value.
+  // Compared during render, so `animating` is already true in the render that sets a new value.
   const [landed, setLanded] = useState(percent);
   const timingConfig = useTimingConfig({ duration: 200, easing: 'easeOut' });
 
@@ -35,7 +28,8 @@ export const useAnimatedSliderPosition = (
     cancelAnimation(position);
     if (moving || position.value === percent) {
       position.value = percent;
-      setLanded(percent);
+      // `animating` is false while moving: skip a second render per drag frame.
+      if (!moving) setLanded(percent);
       return;
     }
     position.value = withTiming(

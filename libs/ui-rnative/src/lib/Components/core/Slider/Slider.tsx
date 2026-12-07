@@ -29,8 +29,6 @@ import type { SliderProps } from './types';
 import { useAnimatedSliderPosition } from './useAnimatedSliderPosition';
 import { useAnimatedThumbSize } from './useAnimatedThumbSize';
 
-// A drag starts after this many points sideways. Moving this far vertically first
-// hands the touch to the enclosing scroll view instead.
 const DRAG_THRESHOLD = 10;
 
 const useSliderStyles = ({
@@ -83,8 +81,7 @@ const useSliderStyles = ({
       },
       markFilled: { backgroundColor: t.colors.bg.muted },
       markEmpty: { backgroundColor: t.colors.bg.mutedStrong },
-      // Clipped to the fill as it animates, so a dot turns light when the fill
-      // reaches it, not when the value changes.
+      // Clipped to the animated fill, so a dot turns light when the fill reaches it.
       filledMarksClip: {
         position: 'absolute',
         top: 0,
@@ -188,13 +185,12 @@ export const Slider = ({
     defaultProp: getSliderDefaultValue(defaultValue, config),
     onChange: onLiveChange,
   });
-  // `min`, `max`, `step` or `marks` can change after the value was set.
   const value = normalizeSliderValue(rawValue, config);
   const [pressed, setPressed] = useState(false);
   const [moving, setMoving] = useState(false);
   const [touched, setTouched] = useState(false);
   const [width, setWidth] = useState(0);
-  // The gesture callbacks outlive a render: read the latest value from a ref.
+  // The gesture callbacks outlive a render.
   const valueRef = useRef(value);
   valueRef.current = value;
   const startValueRef = useRef(value);
@@ -223,19 +219,17 @@ export const Slider = ({
     );
   };
 
-  // A new gesture on every render reconfigures the native handler mid-drag,
-  // which makes fast drags lag. Build it once and read the latest callbacks here.
   const notifyIfChanged = (): void => {
     if (valueRef.current !== startValueRef.current) {
       onValueChange?.(valueRef.current);
     }
   };
 
+  // The gesture is built once: rebuilding it reconfigures the native handler mid-drag and lags.
   const latest = useRef({ updateFromPosition, notifyIfChanged });
   latest.current = { updateFromPosition, notifyIfChanged };
 
-  // The value only changes once a tap or a horizontal drag is recognized, so a
-  // vertical swipe that starts on the track scrolls without touching the value.
+  // A vertical swipe that starts on the track scrolls without changing the value.
   const gesture = useMemo(() => {
     const drag = Gesture.Pan()
       .enabled(!disabled)
@@ -296,8 +290,7 @@ export const Slider = ({
     sliderValueToPercent(value, min, max),
     moving && marks.length === 0,
   );
-  // After a tap, the label rides along with the thumb until it lands, instead
-  // of vanishing mid-track on release.
+  // After a tap, keep the label until the thumb lands instead of hiding it mid-track.
   useEffect(() => {
     if (!pressed && !animating) setTouched(false);
   }, [pressed, animating]);

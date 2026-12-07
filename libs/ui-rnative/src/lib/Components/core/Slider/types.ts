@@ -57,10 +57,3 @@ export type SliderProps = {
    */
   disabled?: boolean;
 } & Omit<StyledViewProps, 'children'>;
-
-export type SliderTooltipProps = {
-  /**
-   * The text shown in the bubble.
-   */
-  label: string;
-};

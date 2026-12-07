@@ -234,7 +234,6 @@ describe('Slider', () => {
     });
 
     describe('Pointer', () => {
-      // jsdom has no layout: give the control a 100px track, so clientX is the value.
       const renderPointerSlider = (
         props: Partial<Parameters<typeof Slider>[0]> = {},
       ): {
@@ -250,7 +249,7 @@ describe('Slider', () => {
         const control = screen
           .getByRole('slider')
           .closest('.group\\/control') as HTMLElement;
-        // The rail starts 4px inside the control, so clientX 0-100 spans the range.
+        // jsdom has no layout: a 100px rail 4px inside the control, so clientX is the value.
         control.getBoundingClientRect = () =>
           ({ left: -4, width: 108 }) as DOMRect;
         return {

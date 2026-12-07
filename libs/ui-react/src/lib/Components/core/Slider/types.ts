@@ -78,5 +78,6 @@ export type SliderProps = {
   | 'size'
   | 'children'
   | 'className'
+  | 'style'
   | 'dir'
 >;
