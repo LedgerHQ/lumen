@@ -14,11 +14,11 @@ import type {
   ViewProps,
   TextProps,
   ImageProps,
-  StyleProp,
   PressableStateCallbackType,
-  ImageStyle as RNImageStyle,
 } from 'react-native';
-import { StyleSheet } from 'react-native';
+import { mergeProps } from '../../../utils/mergeProps';
+
+type AnyProps = Record<string, any>;
 
 const SlotPressable = ({
   ref,
@@ -114,67 +114,6 @@ function composeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
         (ref as RefObject<T>).current = node;
       }
     });
-}
-
-type AnyProps = Record<string, any>;
-
-function mergeProps(slotProps: AnyProps, childProps: AnyProps) {
-  // all child props should override
-  const overrideProps = { ...childProps };
-
-  for (const propName in childProps) {
-    const slotPropValue = slotProps[propName];
-    const childPropValue = childProps[propName];
-
-    const isHandler = /^on[A-Z]/.test(propName);
-    if (isHandler) {
-      // if the handler exists on both, we compose them
-      if (slotPropValue && childPropValue) {
-        overrideProps[propName] = (...args: unknown[]) => {
-          childPropValue(...args);
-          slotPropValue(...args);
-        };
-      }
-      // but if it exists only on the slot, we use only this one
-      else if (slotPropValue) {
-        overrideProps[propName] = slotPropValue;
-      }
-    }
-    // if it's `style`, we merge them
-    else if (propName === 'style') {
-      overrideProps[propName] = combineStyles(slotPropValue, childPropValue);
-    }
-  }
-
-  return { ...slotProps, ...overrideProps };
-}
-
-type PressableStyle = PressableProps['style'];
-type ImageStyle = StyleProp<RNImageStyle>;
-type Style = PressableStyle | ImageStyle;
-
-function combineStyles(slotStyle?: Style, childValue?: Style) {
-  if (typeof slotStyle === 'function' && typeof childValue === 'function') {
-    return (state: PressableStateCallbackType) => {
-      return StyleSheet.flatten([slotStyle(state), childValue(state)]);
-    };
-  }
-  if (typeof slotStyle === 'function') {
-    return (state: PressableStateCallbackType) => {
-      return childValue
-        ? StyleSheet.flatten([slotStyle(state), childValue])
-        : slotStyle(state);
-    };
-  }
-  if (typeof childValue === 'function') {
-    return (state: PressableStateCallbackType) => {
-      return slotStyle
-        ? StyleSheet.flatten([slotStyle, childValue(state)])
-        : childValue(state);
-    };
-  }
-
-  return StyleSheet.flatten([slotStyle, childValue].filter(Boolean));
 }
 
 export function isTextChildren(

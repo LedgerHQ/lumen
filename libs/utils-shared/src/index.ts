@@ -9,6 +9,7 @@ export * from './lib/useMergeRef';
 export * from './lib/useTimeoutFlag';
 export * from './lib/getObjectPath';
 export * from './lib/resolveProps';
+export * from './lib/renderProp';
 export * from './lib/components';
 export * from './lib/throttle';
 export * from './lib/debounce';

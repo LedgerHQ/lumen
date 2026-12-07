@@ -1,0 +1,153 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Getting Started/Composition' />
+
+# Composition
+
+Lumen components render a sensible element by default: a `button` for `Button`, an anchor for `Link`, a `div` for `Card`. When you need something else, such as a router link, pass it to the `render` prop. The component keeps its own content, styles and behavior, and the element you pass replaces only the outer element.
+
+The `render` prop follows the same convention as [Base UI](https://base-ui.com/react/handbook/composition), so Lumen components compose with Base UI parts and with each other.
+
+## Rendering a different element
+
+Pass an element to `render`. Give it the props it needs (`to`, `href`) and leave its children empty: the component supplies the content.
+
+```tsx
+import { Button, Link } from '@ledgerhq/lumen-ui-react';
+import { Link as RouterLink } from 'react-router-dom';
+
+<Button render={<RouterLink to='/swap' />}>Swap</Button>
+
+<Link render={<RouterLink to='/dashboard' />}>Dashboard</Link>
+```
+
+The Button keeps its icon, spinner and label wrapper, and the result is one `a` element. If the element you pass has children of its own, the component's children take precedence over them.
+
+Each component already picks the most suitable element, so change it only when you have a reason, such as navigation or an `h2` instead of an `h3` to fit your heading order.
+
+## Triggers take the whole element
+
+`DialogTrigger`, `DialogClose`, `TooltipTrigger` and `MenuTrigger` have no content of their own. Pass the whole element you want to trigger with:
+
+```tsx
+import { Dialog, DialogTrigger, Button } from '@ledgerhq/lumen-ui-react';
+
+<Dialog>
+  <DialogTrigger render={<Button>Open</Button>} />
+  {/* … */}
+</Dialog>;
+```
+
+## Composing several components
+
+`render` props can be nested, so a single element can be a trigger for several parts at once:
+
+```tsx
+<Dialog>
+  <Tooltip>
+    <TooltipTrigger render={<DialogTrigger render={<Button>Open</Button>} />} />
+    <TooltipContent>Opens the dialog</TooltipContent>
+  </Tooltip>
+  {/* … */}
+</Dialog>
+```
+
+When two parts set the same data attribute, only one survives. For example, the tooltip's `data-slot` replaces the dialog's, so target such an element with something other than `data-slot`.
+
+## How props are merged
+
+The component's props and the element's props end up on one DOM element:
+
+<div className='my-24 overflow-hidden rounded-lg'>
+  <table className='w-full'>
+    <thead>
+      <tr className='border-b border-muted bg-muted'>
+        <th className='p-12 text-left text-on-accent body-2'>Prop</th>
+        <th className='p-12 text-left text-on-accent body-2'>Result</th>
+      </tr>
+    </thead>
+    <tbody className='bg-canvas'>
+      <tr className='border-b border-muted'>
+        <td className='p-12 text-accent'>
+          <code>className</code>
+        </td>
+        <td className='p-12 text-muted'>
+          Merged with tailwind-merge. When both set a conflicting utility, the
+          element's wins
+        </td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='p-12 text-accent'>
+          <code>style</code>
+        </td>
+        <td className='p-12 text-muted'>
+          Objects are merged, and the element's value wins for the same key
+        </td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='p-12 text-accent'>Event handlers</td>
+        <td className='p-12 text-muted'>Both run</td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='p-12 text-accent'>
+          <code>ref</code>
+        </td>
+        <td className='p-12 text-muted'>Both refs point to the same element</td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='p-12 text-accent'>
+          <code>children</code>
+        </td>
+        <td className='p-12 text-muted'>
+          The component's children win, unless the component has none
+        </td>
+      </tr>
+      <tr>
+        <td className='p-12 text-accent'>
+          Other attributes (<code>id</code>, <code>title</code>)
+        </td>
+        <td className='p-12 text-muted'>The element's value wins</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+Set `disabled` on the component. On the element, it replaces the attribute without updating the component's state, so styles and behavior no longer match.
+
+## Custom components
+
+A component you pass to `render` must pass its `ref` and all the props it receives to its underlying DOM node. With React 19, `ref` is a regular prop, so spreading the props is enough:
+
+```tsx
+const MyLink = (props: ComponentPropsWithRef<'a'>) => (
+  <a {...props} className={cn('my-link', props.className)} />
+);
+
+<Button render={<MyLink href='/swap' />}>Swap</Button>;
+```
+
+A component that drops `ref` or the event handlers breaks focus handling, tooltips and menus.
+
+## Render function
+
+`render` also accepts a function `(props, state) => element`. It gives you full control over the markup and lets the output depend on the component state. The function must spread `props` onto the element:
+
+```tsx
+<Button
+  render={(props, state) => (
+    <a {...props} href='/swap' data-busy={state.loading}>
+      {props.children}
+    </a>
+  )}
+>
+  Swap
+</Button>
+```
+
+Prefer the element form: it is shorter and covers most cases.
+
+## Good to know
+
+- **Accessibility lint rules.** Rules such as `jsx-a11y/anchor-has-content` flag `render={<a href='/x' />}`, because the label comes from the component and not from inside the anchor. Disable the rule on that line when the component provides the label.
+- **No nested links.** Do not place a `Link` or another anchor inside a component rendered as an anchor, for example a `Card` rendered as a link.
+- **Do not render a Lumen component into another.** `Button render={<Link />}` stacks the styles of both. Render a plain element or your router link instead.
