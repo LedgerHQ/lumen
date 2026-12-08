@@ -233,7 +233,7 @@ export const DialogBody = ({
   ref,
   className,
   children,
-  scrollbarWidth = 'none',
+  scrollbarWidth = 'auto',
   style,
   ...props
 }: DialogBodyProps) => {
