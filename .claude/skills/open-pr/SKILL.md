@@ -3,7 +3,8 @@ name: open-pr
 description: >-
   Open a PR from the current branch to `main`: find the DLS ticket in the
   current sprint, ensure an Nx version plan exists, commit, push, and create the
-  PR from the repo's PR template. Run only when the user explicitly asks to
+  PR from the repo's PR template, with before/after screenshots for visual
+  changes. Run only when the user explicitly asks to
   open/create a PR.
 disable-model-invocation: true
 ---
@@ -45,7 +46,30 @@ ignores tests, stories and docs (`nx.json` → `ignorePatternsForPlanCheck`). Ad
 one plan per listed package following the `release-plan` skill, commit them,
 and rerun until it passes.
 
-## 4. Push
+## 4. Screenshots
+
+Capture them by default for any change a reviewer can see: a visual change
+under `libs/ui-react/src` or `libs/ui-rnative/src` (component, story, token
+that alters rendering). Skip for tests, types, docs, tooling, `internals/*` and
+`design-core`/`utils-shared` changes with no rendered effect.
+
+- **Before/after** when the change alters an existing visual; **after only**
+  for a new component or state. Same story, same args, same viewport, so the
+  pair differs only by the change.
+- Shoot the story that shows the change (Storybook via the browser preview
+  tools for `ui-react`, the iOS simulator `control` tool for `ui-rnative`).
+  One pair per distinct visual change, usually 1–3 pairs; crop to the
+  component, no full-page shots.
+- **Before** comes from `origin/main`. The tree is clean after step 2, so
+  `git checkout --detach origin/main`, shoot, then return to the branch. Ask
+  once before switching branches. If main can't be run, say so in the PR and
+  ship after-only.
+- Save to `$TMPDIR/pr-shots/` with names like `button-loading-before.png`,
+  never inside the repo. Do not commit them.
+- If no preview can run (no browser/simulator available, or the story fails),
+  continue without screenshots and mention it in the final message.
+
+## 5. Push
 
 Push to the branch's own name, never to its upstream (a branch created from
 `origin/main` tracks `main`, and a bare push would target it):
@@ -56,7 +80,7 @@ git push -u origin "HEAD:refs/heads/$(git branch --show-current)"
 
 If `gh pr view --json url` finds a PR, print its URL and stop.
 
-## 5. Title
+## 6. Title
 
 `<prefix> DLS-<n> <type>(<scope>): <summary>`, e.g. `[M] DLS-1023 feat(Toast): add Toast component`
 
@@ -68,7 +92,7 @@ If `gh pr view --json url` finds a PR, print its URL and stop.
   version plan (see the `release-plan` skill).
 - Without a ticket, drop `DLS-<n>`.
 
-## 6. Body
+## 7. Body
 
 Fill `.github/pull_request_template.md` from `git diff origin/main...HEAD`, then strip
 every HTML comment:
@@ -84,8 +108,21 @@ doesn't need.
   reviewing, never a file-by-file list. A fix states the root cause in one
   bullet, a feature shows a short usage snippet, an architectural change links
   its ADR in `docs/adr/`.
-- **How to test**: 1–3 steps or story names, and a reminder to add before/after
-  screenshots for UI changes. Remove it when CI covers the change.
+- **How to test**: 1–3 steps or story names. Remove it when CI covers the change.
+- **Screenshots**: when step 4 produced images, add this section after
+  **How to test**, referencing each file by its local path (`gh` uploads it in
+  step 8). Skip the section otherwise.
+
+  ```markdown
+  ## Screenshots
+
+  | Before                                 | After                                |
+  | -------------------------------------- | ------------------------------------ |
+  | ![before](./button-loading-before.png) | ![after](./button-loading-after.png) |
+  ```
+
+  After-only: a single `![after](./….png)` line, no table.
+
 - **Breaking change**: uncomment and fill (before → after, migration) when the
   title has `!` after the scope; remove it otherwise.
 
@@ -102,13 +139,32 @@ otherwise:
 </details>
 ```
 
-## 7. Create
+## 8. Create
+
+Without screenshots:
 
 ```bash
 gh pr create --base main --head "$(git branch --show-current)" --title "<title>" --body-file - <<'EOF'
 <body>
 EOF
 ```
+
+With screenshots, `gh pr create` can't upload files, so create the PR first
+(body without the Screenshots section), then rewrite the body with `--attach`.
+`gh` uploads each referenced local file and rewrites the path to its GitHub URL:
+
+```bash
+cd "$TMPDIR/pr-shots"   # the body's ./name.png paths resolve from here
+gh pr edit <n> --body-file body.md \
+  --attach button-loading-before.png --attach button-loading-after.png
+```
+
+- Write the full body, Screenshots section included, to `body.md` in that folder.
+- Each file once per command, at most 50 files; needs push access.
+- Alt text can follow a `#`: `--attach './x.png#Loading state'`. An attached
+  file the body never references is appended at the end.
+- If `--attach` is unknown, `gh` is too old: tell the user to upgrade it
+  (`brew upgrade gh`) and leave the PR without images.
 
 Print the PR URL. If `gh` is missing or unauthenticated, tell the user to install
 the [GitHub CLI](https://cli.github.com/) and run `gh auth login`.
