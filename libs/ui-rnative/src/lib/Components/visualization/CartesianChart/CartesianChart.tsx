@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import type { LayoutChangeEvent } from 'react-native';
 import { Svg } from 'react-native-svg';
 
+import { useResolveViewStyle } from '../../../../styles';
 import { useCommonTranslation } from '../../../../translations';
 import { Box } from '../../primitives/Box';
 import { MagneticPointsProvider } from '../Point/pointContext';
@@ -19,6 +20,7 @@ import {
 
 export function CartesianChart({
   ref,
+  lx = {},
   style,
   series,
   xAxis,
@@ -39,6 +41,7 @@ export function CartesianChart({
   ...props
 }: Readonly<CartesianChartProps>) {
   const { t } = useCommonTranslation();
+  const lxStyle = useResolveViewStyle(lx);
   const [measuredWidth, setMeasuredWidth] = useState<number | undefined>(width);
 
   const needsMeasurement = width === undefined;
@@ -91,6 +94,7 @@ export function CartesianChart({
       accessibilityState={{ busy: ariaBusy }}
       style={[
         style,
+        lxStyle,
         {
           width: needsMeasurement ? undefined : resolvedWidth,
           height,

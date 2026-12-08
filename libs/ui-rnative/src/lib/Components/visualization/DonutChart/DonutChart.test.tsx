@@ -887,14 +887,14 @@ describe('DonutChart', () => {
 });
 
 describe('DonutChart prop forwarding', () => {
-  it('forwards ref and lx, and keeps its own size over style', () => {
+  it('forwards ref and lx, and keeps its own size over style and lx', () => {
     const ref = createRef<View>();
     const { getByTestId } = renderWithTheme(
       <DonutChart
         ref={ref}
         series={sampleSeries}
         style={{ width: 10 }}
-        lx={{ marginTop: 's8' }}
+        lx={{ marginTop: 's8', width: 's40' }}
       />,
     );
 

@@ -2,7 +2,7 @@ import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { render, fireEvent } from '@testing-library/react-native';
 import { createRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import { GlobalTooltipBottomSheet } from './GlobalTooltipBottomSheet';
 import { GlobalTooltipProvider } from './GlobalTooltipContext';
@@ -98,5 +98,43 @@ describe('TooltipTrigger prop forwarding', () => {
     const trigger = getByTestId('trigger');
     expect(ref.current).not.toBeNull();
     expect(StyleSheet.flatten(trigger.props.style).padding).toBe(8);
+  });
+
+  it('applies lx to an asChild trigger', () => {
+    const { getByTestId } = render(
+      <TestWrapper>
+        <Tooltip>
+          <TooltipTrigger asChild lx={{ padding: 's8' }}>
+            <Pressable testID='trigger'>
+              <Text>Press me</Text>
+            </Pressable>
+          </TooltipTrigger>
+          <TooltipContent content={<Text>Info</Text>} />
+        </Tooltip>
+      </TestWrapper>,
+    );
+
+    expect(StyleSheet.flatten(getByTestId('trigger').props.style).padding).toBe(
+      8,
+    );
+  });
+
+  it('calls the consumer onPress after opening the tooltip', () => {
+    const onPress = jest.fn();
+    const { getByTestId, getByText } = render(
+      <TestWrapper>
+        <Tooltip>
+          <TooltipTrigger testID='trigger' onPress={onPress}>
+            <Text>Press me</Text>
+          </TooltipTrigger>
+          <TooltipContent content={<Text>Info</Text>} />
+        </Tooltip>
+      </TestWrapper>,
+    );
+
+    fireEvent.press(getByTestId('trigger'));
+
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(getByText('Info')).toBeTruthy();
   });
 });

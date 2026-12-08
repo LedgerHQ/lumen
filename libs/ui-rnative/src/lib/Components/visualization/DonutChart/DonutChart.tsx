@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { scheduleOnRN } from 'react-native-worklets';
+import { useResolveViewStyle } from '../../../../styles';
 import { useCommonTranslation } from '../../../../translations';
 import { useControllableState } from '../../../utils';
 import { Box } from '../../primitives/Box';
@@ -22,6 +23,7 @@ import {
 
 export function DonutChart({
   ref,
+  lx = {},
   style,
   series: seriesProp,
   size = 'md',
@@ -36,6 +38,7 @@ export function DonutChart({
   ...props
 }: DonutChartProps) {
   const { t } = useCommonTranslation();
+  const lxStyle = useResolveViewStyle(lx);
   const geometry = DONUT_GEOMETRY[size];
 
   const [activeId, setActiveId] = useControllableState({
@@ -115,7 +118,7 @@ export function DonutChart({
       testID='donut-chart'
       {...props}
       ref={ref}
-      style={[style, { width: geometry.box, height: geometry.box }]}
+      style={[style, lxStyle, { width: geometry.box, height: geometry.box }]}
     >
       <DonutRing
         segments={segments}
