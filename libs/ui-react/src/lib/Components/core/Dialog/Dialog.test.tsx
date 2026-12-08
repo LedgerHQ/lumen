@@ -1,5 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { Button } from '../Button/Button';
 import {
@@ -332,5 +333,28 @@ describe('Dialog', () => {
     await user.click(screen.getByText('Open Dialog'));
 
     expect(screen.getAllByText('Test Title').length).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe('Dialog prop forwarding', () => {
+  it('forwards ref and element props to DialogTrigger and DialogContent', () => {
+    const triggerRef = createRef<HTMLButtonElement>();
+    const contentRef = createRef<HTMLDivElement>();
+
+    render(
+      <Dialog open>
+        <DialogTrigger ref={triggerRef} data-testid='trigger'>
+          Open
+        </DialogTrigger>
+        <DialogContent ref={contentRef} data-testid='content'>
+          <DialogBody>
+            <p>Content</p>
+          </DialogBody>
+        </DialogContent>
+      </Dialog>,
+    );
+
+    expect(triggerRef.current).toBe(screen.getByTestId('trigger'));
+    expect(contentRef.current).toBe(screen.getByTestId('content'));
   });
 });

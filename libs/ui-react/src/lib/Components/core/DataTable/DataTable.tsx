@@ -470,6 +470,8 @@ export const DataTableShowMore = ({
   hasMore,
   children,
   className,
+  ref,
+  ...props
 }: DataTableShowMoreProps) => {
   const { t } = useCommonTranslation();
   const { table, loading } = useDataTableContext({
@@ -496,10 +498,12 @@ export const DataTableShowMore = ({
 
   return (
     <div
+      ref={ref}
       className={cn(
         'sticky start-0 flex w-full justify-center p-12',
         className,
       )}
+      {...props}
     >
       <Button
         type='button'

@@ -1,5 +1,5 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
+import { createSafeContext, useMergedRef } from '@ledgerhq/lumen-utils-shared';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
@@ -183,6 +183,7 @@ const DialogOverlay = ({ ref, className, ...props }: DialogOverlayProps) => {
  * </DialogContent>
  */
 export function DialogContent({
+  ref,
   className,
   children,
   ...props
@@ -192,7 +193,7 @@ export function DialogContent({
     contextRequired: true,
   });
   const isAnimated = animated && height === 'fit';
-  const animatedRef = useAnimatedHeight(isAnimated);
+  const animatedRef = useMergedRef(ref, useAnimatedHeight(isAnimated));
 
   return (
     <DialogPortal data-slot='dialog-portal'>

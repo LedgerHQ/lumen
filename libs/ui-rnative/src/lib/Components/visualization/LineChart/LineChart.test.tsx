@@ -1,6 +1,8 @@
-import { describe, it, expect } from '@jest/globals';
+import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
+import { createRef } from 'react';
+import { StyleSheet, type View } from 'react-native';
 import { Circle } from 'react-native-svg';
 import { ThemeProvider } from '../../core/ThemeProvider';
 
@@ -389,5 +391,45 @@ describe('LineChart', () => {
       const d = getByTestId('line-path').props.d as string;
       expect(countMoves(d)).toBe(2);
     });
+  });
+});
+
+describe('LineChart prop forwarding', () => {
+  it('forwards ref and lx, and keeps its own height over style', () => {
+    const ref = createRef<View>();
+    const { getByTestId } = render(
+      <LineChartWrapper>
+        <LineChart
+          ref={ref}
+          series={sampleSeries}
+          width={400}
+          height={200}
+          style={{ height: 10 }}
+          lx={{ marginTop: 's8' }}
+        />
+      </LineChartWrapper>,
+    );
+
+    const container = getByTestId('chart-container');
+    const style = StyleSheet.flatten(container.props.style);
+    expect(ref.current).not.toBeNull();
+    expect(style.height).toBe(200);
+    expect(style.marginTop).toBe(8);
+    expect(container.props.accessibilityRole).toBe('image');
+  });
+
+  it('calls the consumer onLayout alongside its own measurement', () => {
+    const onLayout = jest.fn();
+    const { getByTestId } = render(
+      <LineChartWrapper>
+        <LineChart series={sampleSeries} onLayout={onLayout} />
+      </LineChartWrapper>,
+    );
+
+    fireEvent(getByTestId('chart-container'), 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width: 300, height: 200 } },
+    });
+
+    expect(onLayout).toHaveBeenCalledTimes(1);
   });
 });

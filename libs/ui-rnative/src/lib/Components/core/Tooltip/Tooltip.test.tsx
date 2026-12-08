@@ -1,7 +1,8 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { render, fireEvent } from '@testing-library/react-native';
-import { Text, View } from 'react-native';
+import { createRef } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import { GlobalTooltipBottomSheet } from './GlobalTooltipBottomSheet';
 import { GlobalTooltipProvider } from './GlobalTooltipContext';
@@ -77,5 +78,25 @@ describe('Tooltip', () => {
     }).toThrow();
 
     console.error = originalError;
+  });
+});
+
+describe('TooltipTrigger prop forwarding', () => {
+  it('forwards ref, lx and element props', () => {
+    const ref = createRef<View>();
+    const { getByTestId } = render(
+      <TestWrapper>
+        <Tooltip>
+          <TooltipTrigger ref={ref} testID='trigger' lx={{ padding: 's8' }}>
+            <Text>Press me</Text>
+          </TooltipTrigger>
+          <TooltipContent content={<Text>Info</Text>} />
+        </Tooltip>
+      </TestWrapper>,
+    );
+
+    const trigger = getByTestId('trigger');
+    expect(ref.current).not.toBeNull();
+    expect(StyleSheet.flatten(trigger.props.style).padding).toBe(8);
   });
 });

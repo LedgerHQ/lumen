@@ -2,6 +2,7 @@ import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import type { RenderOptions } from '@testing-library/react-native';
 import { fireEvent, render, within } from '@testing-library/react-native';
+import { createRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import { BottomSheet as BottomSheetComponent } from './BottomSheet';
@@ -706,5 +707,37 @@ describe('createHeaderSlot', () => {
     removeHost();
     expect(slot.hasHost()).toBe(false);
     expect(listener).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('BottomSheet prop forwarding', () => {
+  it('forwards ref, lx and element props to BottomSheetFooter', () => {
+    const { BottomSheet } = require('./BottomSheet');
+    const ref = createRef<View>();
+    const { getByTestId } = renderWithTheme(
+      <BottomSheet testID='bottom-sheet'>
+        <BottomSheetFooter ref={ref} testID='footer' lx={{ marginTop: 's8' }}>
+          <Text>Footer content</Text>
+        </BottomSheetFooter>
+      </BottomSheet>,
+    );
+
+    const footer = getByTestId('footer');
+    expect(ref.current).not.toBeNull();
+    expect(StyleSheet.flatten(footer.props.style).marginTop).toBe(8);
+  });
+
+  it('applies lx on BottomSheetView over its default padding', () => {
+    const { BottomSheet } = require('./BottomSheet');
+    const { getByTestId } = renderWithTheme(
+      <BottomSheet testID='bottom-sheet'>
+        <BottomSheetView testID='view' lx={{ paddingHorizontal: 's8' }}>
+          <Text>Content</Text>
+        </BottomSheetView>
+      </BottomSheet>,
+    );
+
+    const view = getByTestId('view');
+    expect(StyleSheet.flatten(view.props.style).paddingHorizontal).toBe(8);
   });
 });

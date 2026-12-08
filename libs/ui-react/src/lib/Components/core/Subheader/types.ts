@@ -1,4 +1,9 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type {
+  ComponentPropsWithRef,
+  HTMLAttributes,
+  ReactNode,
+  Ref,
+} from 'react';
 import type { InteractiveIconProps } from '../InteractiveIcon';
 
 export type SubheaderProps = {
@@ -6,7 +11,7 @@ export type SubheaderProps = {
    * The children of the subheader, which should include SubheaderRow, SubheaderTitle, SubheaderDescription, etc.
    */
   children?: ReactNode;
-} & Omit<HTMLAttributes<HTMLDivElement>, 'children'>;
+} & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 export type SubheaderRowProps = {
   /**
@@ -17,7 +22,9 @@ export type SubheaderRowProps = {
    * Optional click handler to make the row interactive.
    */
   onClick?: () => void;
-} & Omit<HTMLAttributes<HTMLElement>, 'children' | 'onClick'>;
+} & Omit<HTMLAttributes<HTMLElement>, 'children' | 'onClick'> & {
+    ref?: Ref<HTMLElement>;
+  };
 
 export type SubheaderTitleProps = {
   /**
@@ -33,7 +40,9 @@ export type SubheaderTitleProps = {
     HTMLElementTagNameMap,
     'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div' | 'span'
   >;
-} & Omit<HTMLAttributes<HTMLHeadingElement>, 'children'>;
+} & Omit<HTMLAttributes<HTMLElement>, 'children'> & {
+    ref?: Ref<HTMLElement>;
+  };
 
 export type SubheaderCountProps = {
   /**
@@ -45,7 +54,7 @@ export type SubheaderCountProps = {
    * Defaults to (n) => `(${n})`
    */
   format?: (value: number) => string;
-} & Omit<HTMLAttributes<HTMLSpanElement>, 'children'>;
+} & Omit<ComponentPropsWithRef<'span'>, 'children'>;
 
 export type SubheaderInfoProps = Omit<
   InteractiveIconProps,
@@ -63,9 +72,9 @@ export type SubheaderDescriptionProps = {
    * The description text to display below the title row.
    */
   children: ReactNode;
-} & Omit<HTMLAttributes<HTMLParagraphElement>, 'children'>;
+} & Omit<ComponentPropsWithRef<'p'>, 'children'>;
 
 export type SubheaderShowMoreProps = Omit<
-  HTMLAttributes<HTMLSpanElement>,
+  ComponentPropsWithRef<'span'>,
   'children'
 >;

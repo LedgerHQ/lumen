@@ -1,6 +1,7 @@
 import { cssVar } from '@ledgerhq/lumen-design-core';
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 
 import { Legend } from './Legend';
@@ -89,5 +90,24 @@ describe('Legend', () => {
   it('merges consumer classes into the root', () => {
     render(<Legend series={sampleItems} className='max-w-176' />);
     expect(screen.getByRole('list')).toHaveClass('max-w-176');
+  });
+});
+
+describe('Legend prop forwarding', () => {
+  it('forwards ref, className and element props to the list', () => {
+    const ref = createRef<HTMLUListElement>();
+
+    render(
+      <Legend
+        ref={ref}
+        series={sampleItems}
+        className='mt-8'
+        data-testid='legend'
+      />,
+    );
+
+    expect(ref.current).toBe(screen.getByTestId('legend'));
+    expect(ref.current?.tagName).toBe('UL');
+    expect(ref.current).toHaveClass('mt-8');
   });
 });

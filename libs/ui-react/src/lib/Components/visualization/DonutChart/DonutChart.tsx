@@ -15,6 +15,9 @@ import {
 } from './utils';
 
 export function DonutChart({
+  ref,
+  className,
+  style,
   series: seriesProp,
   size = 'md',
   ariaLabel,
@@ -25,6 +28,9 @@ export function DonutChart({
   renderCenter,
   renderCenterActive,
   enableColorContrast = false,
+  onMouseLeave,
+  onBlur,
+  ...props
 }: DonutChartProps) {
   const { t } = useCommonTranslation();
   const geometry = DONUT_GEOMETRY[size];
@@ -76,15 +82,25 @@ export function DonutChart({
 
   return (
     <div
-      role='presentation'
       data-testid='donut-chart'
+      {...props}
+      ref={ref}
+      role='presentation'
+      className={className}
       style={{
+        ...style,
         position: 'relative',
         width: geometry.box,
         height: geometry.box,
       }}
-      onMouseLeave={resetActiveId}
-      onBlur={handleRingBlur}
+      onMouseLeave={(event) => {
+        resetActiveId();
+        onMouseLeave?.(event);
+      }}
+      onBlur={(event) => {
+        handleRingBlur(event);
+        onBlur?.(event);
+      }}
     >
       <DonutRing
         segments={segments}

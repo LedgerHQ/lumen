@@ -161,9 +161,7 @@ export const NavBarTrailing = ({
   children,
   className,
   ...props
-}: NavBarTrailingProps & {
-  ref?: React.Ref<HTMLDivElement>;
-}) => {
+}: NavBarTrailingProps) => {
   return (
     <div
       ref={ref}

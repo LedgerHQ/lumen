@@ -1,8 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
-import { View, type LayoutChangeEvent } from 'react-native';
+import type { LayoutChangeEvent } from 'react-native';
 import { Svg } from 'react-native-svg';
 
 import { useCommonTranslation } from '../../../../translations';
+import { Box } from '../../primitives/Box';
 import { MagneticPointsProvider } from '../Point/pointContext';
 import { ScrubberProvider } from '../Scrubber/ScrubberProvider';
 import { CartesianChartProvider, useBuildChartContext } from './context';
@@ -17,6 +18,8 @@ import {
 } from './utils';
 
 export function CartesianChart({
+  ref,
+  style,
   series,
   xAxis,
   yAxis,
@@ -32,6 +35,8 @@ export function CartesianChart({
   onScrubberPositionChange,
   animate = true,
   magnetRadius,
+  onLayout,
+  ...props
 }: Readonly<CartesianChartProps>) {
   const { t } = useCommonTranslation();
   const [measuredWidth, setMeasuredWidth] = useState<number | undefined>(width);
@@ -42,8 +47,9 @@ export function CartesianChart({
       if (needsMeasurement) {
         setMeasuredWidth(e.nativeEvent.layout.width);
       }
+      onLayout?.(e);
     },
-    [needsMeasurement],
+    [needsMeasurement, onLayout],
   );
 
   const resolvedWidth = width ?? measuredWidth ?? 0;
@@ -75,17 +81,22 @@ export function CartesianChart({
   });
 
   return (
-    <View
+    <Box
       testID='chart-container'
-      onLayout={needsMeasurement ? handleLayout : undefined}
+      {...props}
+      ref={ref}
+      onLayout={handleLayout}
       accessibilityRole='image'
       accessibilityLabel={ariaLabel || t('components.chart.defaultAriaLabel')}
       accessibilityState={{ busy: ariaBusy }}
-      style={{
-        width: needsMeasurement ? undefined : resolvedWidth,
-        height,
-        overflow: 'visible',
-      }}
+      style={[
+        style,
+        {
+          width: needsMeasurement ? undefined : resolvedWidth,
+          height,
+          overflow: 'visible',
+        },
+      ]}
     >
       {resolvedWidth > 0 && (
         <>
@@ -119,6 +130,6 @@ export function CartesianChart({
           {overlay}
         </>
       )}
-    </View>
+    </Box>
   );
 }

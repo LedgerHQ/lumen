@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useId } from 'react';
-import { Pressable } from 'react-native';
 import { useControllableState } from '../../../utils';
 import { SlotPressable } from '../../internal/Slot';
+import { Pressable } from '../../primitives';
 import { useTooltipActions } from './GlobalTooltipContext';
 import type { TooltipContentData } from './TooltipContext';
 import {
@@ -80,7 +80,6 @@ export const Tooltip = ({ children, onOpenChange }: TooltipProps) => {
 export const TooltipTrigger = ({
   children,
   asChild = false,
-  style,
   ...props
 }: TooltipTriggerProps) => {
   const { tooltipId, setOpen, contentData } = useTooltipSafeContext({
@@ -108,7 +107,7 @@ export const TooltipTrigger = ({
   const Comp = asChild ? SlotPressable : Pressable;
 
   return (
-    <Comp {...props} style={style} onPress={handlePress}>
+    <Comp {...props} onPress={handlePress}>
       {children}
     </Comp>
   );

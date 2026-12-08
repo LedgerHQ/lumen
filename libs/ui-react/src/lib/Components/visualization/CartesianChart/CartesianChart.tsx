@@ -1,3 +1,4 @@
+import { useMergedRef } from '@ledgerhq/lumen-utils-shared';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { useCommonTranslation } from '../../../../translations';
@@ -10,6 +11,9 @@ import type { CartesianChartProps } from './types';
 import { resolveAxisPadding, resolveInset } from './utils';
 
 export function CartesianChart({
+  ref,
+  className,
+  style,
   series,
   xAxis,
   yAxis,
@@ -25,9 +29,11 @@ export function CartesianChart({
   animate = true,
   magnetRadius,
   children,
+  ...props
 }: CartesianChartProps) {
   const { t } = useCommonTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
+  const mergedContainerRef = useMergedRef(containerRef, ref);
   const svgRef = useRef<SVGSVGElement>(null);
   const [measuredWidth, setMeasuredWidth] = useState<number | undefined>(
     typeof width === 'number' ? width : undefined,
@@ -79,9 +85,12 @@ export function CartesianChart({
 
   return (
     <div
-      ref={needsMeasurement ? containerRef : undefined}
       data-testid='chart-container'
+      {...props}
+      ref={needsMeasurement ? mergedContainerRef : ref}
+      className={className}
       style={{
+        ...style,
         width: needsMeasurement ? width : resolvedWidth,
         height,
         overflow: 'visible',

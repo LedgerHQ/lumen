@@ -57,7 +57,7 @@ export type DialogTriggerProps = {
    * Additional custom CSS classes to apply. Do not use this prop to modify the component's core appearance.
    */
   className?: string;
-};
+} & ComponentPropsWithRef<'button'>;
 
 export type DialogOverlayProps = {
   /**
@@ -104,7 +104,7 @@ export type DialogContentProps = {
    * Can be prevented by calling `event.preventDefault()`.
    */
   onInteractOutside?: (event: CustomEvent) => void;
-};
+} & ComponentPropsWithRef<'div'>;
 
 export type DialogHeaderProps = {
   /**

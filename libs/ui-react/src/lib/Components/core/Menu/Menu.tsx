@@ -128,13 +128,24 @@ const MenuSubTrigger = ({
   </MenuPrimitive.SubmenuTrigger>
 );
 
-const MenuSubContent = ({ className, children }: MenuSubContentProps) => (
+const MenuSubContent = ({
+  ref,
+  className,
+  children,
+  onClick,
+  ...props
+}: MenuSubContentProps) => (
   <MenuPrimitive.Portal>
     <MenuPrimitive.Positioner className='z-menu' side='right' sideOffset={4}>
       <MenuPrimitive.Popup
+        ref={ref}
         data-slot='menu-sub-content'
         className={cn(contentStyles, className)}
-        onClick={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          onClick?.(e);
+        }}
+        {...props}
       >
         {children}
       </MenuPrimitive.Popup>
@@ -143,6 +154,7 @@ const MenuSubContent = ({ className, children }: MenuSubContentProps) => (
 );
 
 const MenuContent = ({
+  ref,
   side = 'bottom',
   sideOffset = 4,
   align = 'start',
@@ -150,6 +162,8 @@ const MenuContent = ({
   sticky = true,
   className,
   children,
+  onClick,
+  ...props
 }: MenuContentProps) => (
   <MenuPrimitive.Portal>
     <MenuPrimitive.Positioner
@@ -161,9 +175,14 @@ const MenuContent = ({
       sticky={sticky}
     >
       <MenuPrimitive.Popup
+        ref={ref}
         data-slot='menu-content'
         className={cn(contentStyles, className)}
-        onClick={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          onClick?.(e);
+        }}
+        {...props}
       >
         {children}
       </MenuPrimitive.Popup>
