@@ -1,0 +1,96 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as SliderStories from './Slider.stories';
+import { CustomTabs, Tab } from '../../../../../.storybook/components';
+
+<Meta title='Core/Slider' of={SliderStories} />
+
+# Slider
+
+<CustomTabs>
+  <Tab label="Overview">
+
+## Introduction
+
+Sliders let users pick a single value from a range by dragging a thumb along a track.
+
+> View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=19742-581).
+
+## Anatomy
+
+<Canvas of={SliderStories.Base} />
+
+- **Track**: The full range, from `min` to `max`.
+- **Fill**: The part of the track before the thumb.
+- **Thumb**: The draggable part. It stretches while pressed.
+- **Value label** (optional): A tooltip above the thumb, shown while it is pressed.
+- **Marks** (optional): Dots on the track, with an optional label under each.
+
+The title and the current value are not part of the component: compose them around it.
+
+## Properties
+
+### Overview
+
+<Canvas of={SliderStories.Base} />
+<Controls of={SliderStories.Base} />
+
+### States
+
+<Canvas of={SliderStories.StatesShowcase} />
+
+### Steps
+
+`marks` set to `true` puts a dot on every step.
+
+<Canvas of={SliderStories.WithSteps} />
+
+### Custom marks
+
+With `step={null}`, only the values of `marks` can be picked, even when they are unevenly spaced.
+
+<Canvas of={SliderStories.WithCustomMarks} />
+
+### Min and max labels
+
+<Canvas of={SliderStories.WithMinMaxLabels} />
+
+## Accessibility
+
+- The slider has the `slider` role (adjustable on iOS) and exposes its min, max and current value.
+- Give it a name with `accessibilityLabel`.
+- `valueLabelFormat` also sets the value text, so screen readers read `1%`, not `1`.
+- Screen reader users swipe up and down to move by one step, or to the next mark with `step={null}`.
+- A light haptic plays when the thumb lands on a mark.
+
+</Tab>
+<Tab label="Implementation">
+
+```bash
+npm install @ledgerhq/lumen-ui-rnative
+```
+
+Dragging needs `react-native-gesture-handler`, with a `GestureHandlerRootView` at the root of the app.
+
+## Basic Usage
+
+```tsx
+import { Slider } from '@ledgerhq/lumen-ui-rnative';
+
+<Slider accessibilityLabel='Volume' defaultValue={40} />;
+```
+
+## Live and committed values
+
+- `onLiveChange` fires on every change while dragging. Use it for UI updates.
+- `onValueChange` fires once, on release or screen reader swipe, and only if the value changed. Use it for API calls, saving or analytics.
+
+When controlled, update `value` from `onLiveChange`, or the thumb won't follow the drag.
+
+<Source of={SliderStories.WithCommittedValue} />
+
+## Custom marks
+
+<Source of={SliderStories.WithCustomMarks} />
+
+</Tab>
+</CustomTabs>

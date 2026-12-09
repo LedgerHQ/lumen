@@ -1,0 +1,175 @@
+export type SliderMark = {
+  /**
+   * The position of the mark, between `min` and `max`.
+   */
+  value: number;
+  /**
+   * The text shown under the mark. Without it, only the dot is shown.
+   */
+  label?: string;
+};
+
+/** Clamped to the track, and 0 for an empty range (`min === max`). */
+export const sliderValueToPercent = (
+  value: number,
+  min: number,
+  max: number,
+): number => {
+  if (max <= min) return 0;
+  return Math.min(Math.max(((value - min) / (max - min)) * 100, 0), 100);
+};
+
+const getDecimalPrecision = (value: number): number => {
+  if (!Number.isFinite(value) || Number.isInteger(value)) return 0;
+  const [mantissa, exponent] = value.toExponential().split('e');
+  return Math.max(0, (mantissa.split('.')[1] ?? '').length - Number(exponent));
+};
+
+const trimToStepPrecision = (
+  value: number,
+  step: number,
+  min: number,
+): number =>
+  Number(
+    value.toFixed(
+      Math.max(getDecimalPrecision(step), getDecimalPrecision(min)),
+    ),
+  );
+
+// The epsilon absorbs float noise: `0.3 / 0.1` is 2.9999999999999996.
+const getSliderStepCount = (min: number, max: number, step: number): number =>
+  Math.floor((max - min) / step + 1e-9);
+
+const isValidStep = (step: number | null): step is number =>
+  step !== null && step > 0;
+
+/** `true` puts a mark on every step, so it yields none with `step={null}`. */
+export const getSliderMarks = (
+  marks: boolean | SliderMark[] | undefined,
+  min: number,
+  max: number,
+  step: number | null,
+): SliderMark[] => {
+  if (Array.isArray(marks)) {
+    return [...marks].sort((a, b) => a.value - b.value);
+  }
+  if (!marks || !isValidStep(step)) {
+    return [];
+  }
+  return Array.from(
+    { length: getSliderStepCount(min, max, step) + 1 },
+    (_, i) => ({
+      value: trimToStepPrecision(min + i * step, step, min),
+    }),
+  );
+};
+
+export const getNearestSliderMark = (
+  value: number,
+  marks: SliderMark[],
+): number =>
+  marks.reduce(
+    (nearest, mark) =>
+      Math.abs(mark.value - value) < Math.abs(nearest - value)
+        ? mark.value
+        : nearest,
+    marks[0].value,
+  );
+
+export const clampSliderValue = (
+  value: number,
+  min: number,
+  max: number,
+): number => Math.min(Math.max(value, min), max);
+
+/** Rounds to the step, counted from `min`. */
+export const roundSliderValueToStep = (
+  value: number,
+  step: number,
+  min: number,
+): number =>
+  trimToStepPrecision(Math.round((value - min) / step) * step + min, step, min);
+
+/** Percent of the track a label can use: half the gap to each neighbor, so labels never overlap. */
+export const getSliderMarkLabelRoom = (
+  labeledMarks: SliderMark[],
+  index: number,
+  min: number,
+  max: number,
+): number => {
+  const position = sliderValueToPercent(labeledMarks[index].value, min, max);
+  const previous = labeledMarks[index - 1];
+  const next = labeledMarks[index + 1];
+  return Math.min(
+    previous ? position - sliderValueToPercent(previous.value, min, max) : 100,
+    next ? sliderValueToPercent(next.value, min, max) - position : 100,
+  );
+};
+
+export type SliderConfig = {
+  min: number;
+  max: number;
+  /** `null` only allows the values of `marks`. */
+  step: number | null;
+  /** Already resolved with `getSliderMarks`. */
+  marks: SliderMark[];
+};
+
+export const snapsToSliderMarks = ({ step, marks }: SliderConfig): boolean =>
+  step === null && marks.length > 0;
+
+/** Clamps, then snaps to the step or nearest mark, never past the last step before `max`. */
+export const normalizeSliderValue = (
+  raw: number,
+  config: SliderConfig,
+): number => {
+  const { min, max, step } = config;
+  const clamped = clampSliderValue(raw, min, max);
+  if (snapsToSliderMarks(config)) {
+    return getNearestSliderMark(clamped, config.marks);
+  }
+  if (!isValidStep(step)) return clamped;
+  const lastStep = trimToStepPrecision(
+    min + getSliderStepCount(min, max, step) * step,
+    step,
+    min,
+  );
+  return Math.min(roundSliderValueToStep(clamped, step, min), lastStep);
+};
+
+export const getSliderDefaultValue = (
+  defaultValue: number | undefined,
+  config: SliderConfig,
+): number =>
+  normalizeSliderValue(
+    defaultValue ??
+      (snapsToSliderMarks(config) ? config.marks[0].value : config.min),
+    config,
+  );
+
+/** `ratio` is the position along the track, from 0 (start) to 1 (end). */
+export const getSliderValueFromRatio = (
+  ratio: number,
+  config: SliderConfig,
+): number =>
+  normalizeSliderValue(
+    config.min + clampSliderValue(ratio, 0, 1) * (config.max - config.min),
+    config,
+  );
+
+export type SliderDirection = 1 | -1;
+
+/** Moves one step, or one mark with `step={null}`. */
+export const stepSliderValue = (
+  value: number,
+  direction: SliderDirection,
+  config: SliderConfig,
+): number => {
+  if (snapsToSliderMarks(config)) {
+    const values = config.marks.map((mark) => mark.value);
+    const index = values.indexOf(getNearestSliderMark(value, config.marks));
+    return values[clampSliderValue(index + direction, 0, values.length - 1)];
+  }
+  if (!isValidStep(config.step)) return value;
+  return normalizeSliderValue(value + direction * config.step, config);
+};
