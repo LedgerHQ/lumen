@@ -638,6 +638,85 @@ export const WithScrollbar: Story = {
   ),
 };
 
+export const ScrollbarLayoutShift: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Test bench for the body scrollbar. Toggle the item count to cross the overflow threshold, `scrollbarWidth` between `auto` and `none`, and `scrollbar-gutter-stable` on or off. With classic scrollbars (Windows, Linux, or macOS with "Always show scroll bars") the full-width bar narrows when the scrollbar appears unless the gutter is stable. Overlay scrollbars (default macOS) show no difference.',
+      },
+    },
+  },
+  render: () => {
+    const Demo = () => {
+      const [count, setCount] = useState(3);
+      const [stableGutter, setStableGutter] = useState(false);
+      const [scrollbarWidth, setScrollbarWidth] = useState<'auto' | 'none'>(
+        'auto',
+      );
+      return (
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button appearance='base'>Open Dialog</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader
+              density='compact'
+              title='Scrollbar layout shift'
+              description={`scrollbarWidth='${scrollbarWidth}' · ${stableGutter ? 'with' : 'without'} stable gutter · ${count} items`}
+            />
+            <DialogBody
+              scrollbarWidth={scrollbarWidth}
+              className={stableGutter ? 'scrollbar-gutter-stable' : undefined}
+            >
+              <div className='flex flex-col gap-12'>
+                <div className='flex gap-8'>
+                  <Button
+                    size='sm'
+                    appearance='gray'
+                    onClick={() => setCount((c) => (c > 3 ? 3 : 14))}
+                  >
+                    {count > 3 ? 'Remove items' : 'Add items'}
+                  </Button>
+                  <Button
+                    size='sm'
+                    appearance='gray'
+                    onClick={() => setStableGutter((v) => !v)}
+                  >
+                    Toggle stable gutter
+                  </Button>
+                  <Button
+                    size='sm'
+                    appearance='gray'
+                    onClick={() =>
+                      setScrollbarWidth((w) => (w === 'auto' ? 'none' : 'auto'))
+                    }
+                  >
+                    Toggle scrollbarWidth
+                  </Button>
+                </div>
+                <div className='h-8 w-full rounded-full bg-accent' />
+                {Array.from({ length: count }).map((_, i) => (
+                  <ListItem key={i}>
+                    <ListItemLeading>
+                      <Spot icon={Chart1} />
+                      <ListItemContent>
+                        <ListItemTitle>Content item</ListItemTitle>
+                        <ListItemDescription>{`item ${i + 1}.`}</ListItemDescription>
+                      </ListItemContent>
+                    </ListItemLeading>
+                  </ListItem>
+                ))}
+              </div>
+            </DialogBody>
+          </DialogContent>
+        </Dialog>
+      );
+    };
+    return <Demo />;
+  },
+};
+
 export const InfoStateVariants: Story = {
   render: () => {
     return (
