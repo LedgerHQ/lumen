@@ -37,6 +37,7 @@
   --color-light-grey-075-0: #fcfcfc00;
   --color-light-grey-075: #fcfcfc;
   --color-light-grey-100-0: #f7f7f700;
+  --color-light-grey-100-60: #f7f7f799;
   --color-light-grey-200-0: #f1f1f100;
   --color-light-grey-300-50: #e8e8e880;
   --color-light-grey-600-0: #76767600;
@@ -413,6 +414,7 @@
   --color-dark-grey-075-0: #0d0d0d00;
   --color-dark-grey-075: #0d0d0d;
   --color-dark-grey-100-0: #15151500;
+  --color-dark-grey-100-60: #15151599;
   --color-dark-grey-200-0: #1f1f1f00;
   --color-dark-grey-300-50: #3c3c3c80;
   --color-dark-grey-500-0: #71707000;
@@ -781,7 +783,10 @@
   --spacing-112: 112px;
   --spacing-128: 128px;
   --spacing-144: 144px;
-  --spacing-160: 160px;
+  --spacing-176: 176px;
+  --spacing-192: 192px;
+  --spacing-208: 208px;
+  --spacing-224: 224px;
   --spacing-256: 256px;
   --icon-width-12: 12px;
   --icon-width-16: 16px;
@@ -863,12 +868,19 @@
   --size-192: 192px;
   --size-208: 208px;
   --size-224: 224px;
-  --size-256: 256px;
-  --size-288: 288px;
-  --size-320: 320px;
-  --size-400: 400px;
-  --size-480: 480px;
-  --size-560: 560px;
+  --size-3xs: 256px;
+  --size-2xs: 288px;
+  --size-xs: 320px;
+  --size-sm: 384px;
+  --size-md: 448px;
+  --size-lg: 512px;
+  --size-xl: 576px;
+  --size-2xl: 672px;
+  --size-3xl: 768px;
+  --size-4xl: 896px;
+  --size-5xl: 1024px;
+  --size-6xl: 1152px;
+  --size-7xl: 1280px;
   --border-radius-none: 0px;
   --border-radius-xxs: 2px;
   --border-radius-xs: 4px;
@@ -1427,7 +1439,12 @@
   --color-background-canvas-sheet-transparent: var(--color-light-grey-050-0);
   --color-background-canvas-overlay: var(--color-light-grey-950-60);
   --color-background-canvas-overlay-subtle: var(--color-light-grey-950-10);
-  --color-background-canvas-overlay-chart: var(--color-light-grey-050-60);
+  --color-background-canvas-overlay-chart-canvas: var(
+    --color-light-grey-050-60
+  );
+  --color-background-canvas-overlay-chart-surface: var(
+    --color-light-grey-100-60
+  );
   --color-background-white: var(--color-light-constant-050);
   --color-background-grey: var(--color-light-constant-200);
   --color-background-black: var(--color-light-constant-950);
@@ -1674,6 +1691,16 @@
   --color-border-success: var(--color-light-green-700);
   --color-border-success-transparent: var(--color-light-green-600-50);
   --color-border-icon: var(--color-light-grey-950-5);
+  --color-border-decorative-orange: var(--color-light-decorative-orange-500);
+  --color-border-decorative-green: var(--color-light-decorative-green-500);
+  --color-border-decorative-blue: var(--color-light-decorative-blue-500);
+  --color-border-decorative-purple: var(--color-light-decorative-purple-500);
+  --color-border-decorative-red: var(--color-light-decorative-red-500);
+  --color-border-decorative-yellow: var(--color-light-decorative-yellow-600);
+  --color-border-decorative-turquoise: var(
+    --color-light-decorative-turquoise-500
+  );
+  --color-border-decorative-pink: var(--color-light-decorative-pink-500);
   --color-crypto-aion: var(--color-light-crypto-aion);
   --color-crypto-aion-0: var(--color-light-crypto-aion-0);
   --color-crypto-algorand: var(--color-light-crypto-algorand);
@@ -1846,8 +1873,11 @@
   --background-canvas-overlay-subtle: var(
     --color-background-canvas-overlay-subtle
   );
-  --background-canvas-overlay-chart: var(
-    --color-background-canvas-overlay-chart
+  --background-canvas-overlay-chart-canvas: var(
+    --color-background-canvas-overlay-chart-canvas
+  );
+  --background-canvas-overlay-chart-surface: var(
+    --color-background-canvas-overlay-chart-surface
   );
   --background-white: var(--color-background-white);
   --background-grey: var(--color-background-grey);
@@ -2069,6 +2099,14 @@
   --border-active-pressed: var(--color-border-active-ledger-live-pressed);
   --border-focus: var(--color-border-focus-ledger-live);
   --border-icon: var(--color-border-icon);
+  --border-decorative-orange: var(--color-border-decorative-orange);
+  --border-decorative-green: var(--color-border-decorative-green);
+  --border-decorative-blue: var(--color-border-decorative-blue);
+  --border-decorative-purple: var(--color-border-decorative-purple);
+  --border-decorative-red: var(--color-border-decorative-red);
+  --border-decorative-yellow: var(--color-border-decorative-yellow);
+  --border-decorative-turquoise: var(--color-border-decorative-turquoise);
+  --border-decorative-pink: var(--color-border-decorative-pink);
   --border-width: var(--stroke-1);
   --border-width-active: var(--stroke-2);
   --border-width-focus: var(--stroke-2);
@@ -2082,7 +2120,10 @@
   --color-background-canvas-sheet-transparent: var(--color-dark-grey-075-0);
   --color-background-canvas-overlay: var(--color-dark-grey-050-60);
   --color-background-canvas-overlay-subtle: var(--color-dark-grey-050-30);
-  --color-background-canvas-overlay-chart: var(--color-dark-grey-050-60);
+  --color-background-canvas-overlay-chart-canvas: var(--color-dark-grey-050-60);
+  --color-background-canvas-overlay-chart-surface: var(
+    --color-dark-grey-100-60
+  );
   --color-background-white: var(--color-dark-constant-050);
   --color-background-grey: var(--color-dark-constant-200);
   --color-background-black: var(--color-dark-constant-950);
@@ -2315,6 +2356,16 @@
   --color-border-success: var(--color-dark-green-600);
   --color-border-success-transparent: var(--color-dark-green-600-50);
   --color-border-icon: var(--color-dark-grey-950-10);
+  --color-border-decorative-orange: var(--color-dark-decorative-orange-500);
+  --color-border-decorative-green: var(--color-dark-decorative-green-500);
+  --color-border-decorative-blue: var(--color-dark-decorative-blue-500);
+  --color-border-decorative-purple: var(--color-dark-decorative-purple-500);
+  --color-border-decorative-red: var(--color-dark-decorative-red-400);
+  --color-border-decorative-yellow: var(--color-dark-decorative-yellow-500);
+  --color-border-decorative-turquoise: var(
+    --color-dark-decorative-turquoise-500
+  );
+  --color-border-decorative-pink: var(--color-dark-decorative-pink-500);
   --color-crypto-aion: var(--color-dark-crypto-aion);
   --color-crypto-aion-0: var(--color-dark-crypto-aion-0);
   --color-crypto-algorand: var(--color-dark-crypto-algorand);
@@ -2487,8 +2538,11 @@
   --background-canvas-overlay-subtle: var(
     --color-background-canvas-overlay-subtle
   );
-  --background-canvas-overlay-chart: var(
-    --color-background-canvas-overlay-chart
+  --background-canvas-overlay-chart-canvas: var(
+    --color-background-canvas-overlay-chart-canvas
+  );
+  --background-canvas-overlay-chart-surface: var(
+    --color-background-canvas-overlay-chart-surface
   );
   --background-white: var(--color-background-white);
   --background-grey: var(--color-background-grey);
@@ -2710,6 +2764,14 @@
   --border-active-pressed: var(--color-border-active-ledger-live-pressed);
   --border-focus: var(--color-border-focus-ledger-live);
   --border-icon: var(--color-border-icon);
+  --border-decorative-orange: var(--color-border-decorative-orange);
+  --border-decorative-green: var(--color-border-decorative-green);
+  --border-decorative-blue: var(--color-border-decorative-blue);
+  --border-decorative-purple: var(--color-border-decorative-purple);
+  --border-decorative-red: var(--color-border-decorative-red);
+  --border-decorative-yellow: var(--color-border-decorative-yellow);
+  --border-decorative-turquoise: var(--color-border-decorative-turquoise);
+  --border-decorative-pink: var(--color-border-decorative-pink);
   --border-width: var(--stroke-1);
   --border-width-active: var(--stroke-2);
   --border-width-focus: var(--stroke-2);

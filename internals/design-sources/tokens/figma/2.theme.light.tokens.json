@@ -68,9 +68,20 @@
             }
           }
         },
-        "overlay-chart": {
+        "overlay-chart-canvas": {
           "$type": "color",
           "$value": "{color.light.grey.050-60%}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": true,
+              "scopes": []
+            }
+          }
+        },
+        "overlay-chart-surface": {
+          "$type": "color",
+          "$value": "{color.light.grey.100-60%}",
           "$description": "",
           "$extensions": {
             "com.figma": {
@@ -2504,6 +2515,112 @@
             "com.figma": {
               "hiddenFromPublishing": true,
               "scopes": []
+            }
+          }
+        }
+      },
+      "decorative": {
+        "orange": {
+          "$type": "color",
+          "$value": "{color.light.decorative.orange.500}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": true,
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "green": {
+          "$type": "color",
+          "$value": "{color.light.decorative.green.500}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": true,
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "blue": {
+          "$type": "color",
+          "$value": "{color.light.decorative.blue.500}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": true,
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "purple": {
+          "$type": "color",
+          "$value": "{color.light.decorative.purple.500}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": true,
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "red": {
+          "$type": "color",
+          "$value": "{color.light.decorative.red.500}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": true,
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "yellow": {
+          "$type": "color",
+          "$value": "{color.light.decorative.yellow.600}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": true,
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "turquoise": {
+          "$type": "color",
+          "$value": "{color.light.decorative.turquoise.500}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": true,
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "pink": {
+          "$type": "color",
+          "$value": "{color.light.decorative.pink.500}",
+          "$description": "",
+          "$extensions": {
+            "com.figma": {
+              "hiddenFromPublishing": true,
+              "scopes": [
+                "STROKE_COLOR"
+              ]
             }
           }
         }

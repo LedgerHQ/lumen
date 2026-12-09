@@ -1,24 +1,24 @@
 {
   "duration": {
-    "75": {
+    "0": {
       "$value": {
-        "value": 75,
+        "value": 0,
         "unit": "ms"
       }
     },
-    "100": {
+    "250": {
       "$value": {
-        "value": 100,
+        "value": 250,
         "unit": "ms"
       }
     },
-    "700": {
+    "2000": {
       "$value": {
-        "value": 700,
+        "value": 2000,
         "unit": "ms"
       }
     },
     "$type": "duration",
-    "$description": "Durations components use that the Figma motion collection does not have yet."
+    "$description": "Durations components use that the Figma animation collection does not have."
   }
 }
