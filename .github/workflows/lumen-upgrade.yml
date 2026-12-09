@@ -29,6 +29,47 @@ jobs:
       !contains(github.event.workflow_run.display_title, '(dry-run)'))
     runs-on: public-ledgerhq-shared-small
     steps:
+      # Consumers install from registry.npmjs.org, but the release publishes to
+      # JFrog first, which syncs to npm later. Sending the event before then made
+      # a consumer's `pnpm install` 404 on a tarball published minutes earlier.
+      - name: Checkout main
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Wait for npm to serve the published tarballs
+        run: |
+          set -euo pipefail
+          urls=()
+          for manifest in libs/*/package.json; do
+            if [ "$(jq -r '.private // false' "$manifest")" = "false" ]; then
+              name=$(jq -r .name "$manifest")
+              version=$(jq -r .version "$manifest")
+              urls+=("https://registry.npmjs.org/${name}/-/${name##*/}-${version}.tgz")
+            fi
+          done
+
+          deadline=$((SECONDS + 1200))
+          delay=10
+          while true; do
+            missing=()
+            for url in "${urls[@]}"; do
+              curl -sfIo /dev/null "$url" || missing+=("$url")
+            done
+            if [ "${#missing[@]}" -eq 0 ]; then
+              echo "All ${#urls[@]} tarballs are on npm"
+              break
+            fi
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              printf '::error::Not on npm after 20 minutes: %s\n' "${missing[@]}"
+              exit 1
+            fi
+            echo "Waiting ${delay}s for ${#missing[@]} tarball(s): ${missing[*]}"
+            sleep "$delay"
+            delay=$((delay < 60 ? delay * 2 : 60))
+          done
+
       - name: Create GitHub App token
         id: app-token
         uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
