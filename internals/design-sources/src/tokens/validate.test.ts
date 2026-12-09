@@ -155,6 +155,31 @@ describe('validateSources', () => {
     ]);
   });
 
+  it('only warns when Figma takes over a code token with the same value', () => {
+    const ms = (value: number) => ({ value, unit: 'ms' as const });
+    const { errors, warnings } = validateSources([
+      source(
+        '7.animation.tokens.json',
+        { duration: { 75: { $type: 'duration', $value: ms(75) } } },
+        { collection: 'duration' },
+      ),
+      {
+        ...source(
+          'duration.tokens.json',
+          { duration: { 75: { $type: 'duration', $value: ms(75) } } },
+          { collection: 'duration' },
+        ),
+        file: 'code/duration.tokens.json',
+        origin: 'code',
+      },
+    ]);
+
+    expect(errors).toEqual([]);
+    expect(warnings).toEqual([
+      '7.animation.tokens.json: duration.75: also defined, with the same value, in code/duration.tokens.json; keep it in one collection',
+    ]);
+  });
+
   it('rejects a reference to a later collection', () => {
     const { errors } = validateSources([
       source('1.primitives.tokens.json', {

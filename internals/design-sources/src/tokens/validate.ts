@@ -111,18 +111,25 @@ export const validateSources = (sources: SourceFile[]): ValidationReport => {
 
   // Modes of one collection share their ids; two collections never do. When a
   // Figma export starts defining a token a code file already holds, the later
-  // file would otherwise win without anyone noticing.
+  // file would otherwise win without anyone noticing. Designers adding a
+  // code-only token to Figma with the same value is the expected way such a
+  // token graduates, so that only warns: it must not block the sync.
   const owner = ({ source }: Token): string =>
     `${source.origin}/${source.collection}`;
+  const definition = ({ $type, $value }: Token): string =>
+    JSON.stringify([$type, $value]);
   for (const [id, tokens] of byId) {
-    const files = [
-      ...new Set(
-        tokens
-          .filter((token) => owner(token) !== owner(tokens[0]))
-          .map(({ source }) => source.file),
-      ),
-    ];
-    if (files.length) {
+    const others = tokens.filter((token) => owner(token) !== owner(tokens[0]));
+    if (!others.length) continue;
+    const files = [...new Set(others.map(({ source }) => source.file))];
+    const identical = tokens.every(
+      (token) => definition(token) === definition(tokens[0]),
+    );
+    if (identical) {
+      warnings.push(
+        `${tokens[0].source.file}: ${id}: also defined, with the same value, in ${files.join(', ')}; keep it in one collection`,
+      );
+    } else {
       errors.push(
         `${tokens[0].source.file}: ${id}: also defined in ${files.join(', ')}; a token belongs to one collection`,
       );
