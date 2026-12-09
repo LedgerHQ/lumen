@@ -1,5 +1,6 @@
+import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createIconModel, validateIcons } from './model.js';
+import { createIconModel, ICONS_DIR, validateIcons } from './model.js';
 
 const svg = (body = '<path fill="black"/>', viewBox = ' viewBox="0 0 16 16"') =>
   `<svg width="16" height="16"${viewBox} fill="none">${body}</svg>`;
@@ -55,9 +56,16 @@ describe('createIconModel', () => {
   it('loads every committed icon and the export manifest', () => {
     const model = createIconModel();
 
-    expect(model.icons).toHaveLength(308);
+    // Derived from disk so a Figma sync that adds or removes icons doesn't break it.
+    const files = readdirSync(ICONS_DIR)
+      .filter((file) => file.endsWith('.svg'))
+      .sort();
+
+    expect(model.icons.map(({ name }) => `${name}.svg`)).toEqual(files);
     // Icons added by hand, outside a Figma export, aren't in the manifest yet.
     expect(model.manifest.componentIds.length).toBeGreaterThan(0);
-    expect(model.warnings).toHaveLength(5);
+    for (const warning of model.warnings) {
+      expect(files).toContain(warning.slice(0, warning.indexOf(':')));
+    }
   });
 });

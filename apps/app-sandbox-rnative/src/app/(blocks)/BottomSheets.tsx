@@ -16,6 +16,7 @@ import {
   Text,
   useBottomSheetRef,
 } from '@ledgerhq/lumen-ui-rnative';
+import { useState } from 'react';
 
 const BottomSheetFlatLists = ({ ref, ...props }: BottomSheetProps) => {
   const data = Array.from({ length: 100 }, (_, i) => ({
@@ -169,6 +170,163 @@ const BottomSheetDynamicSize = ({ ref, ...props }: BottomSheetProps) => {
   );
 };
 
+const BottomSheetStickyHeader = ({ ref, ...props }: BottomSheetProps) => {
+  const data = Array.from({ length: 30 }, (_, i) => ({
+    id: i.toString(),
+    title: `Item ${i + 1}`,
+    description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit.',
+  }));
+
+  return (
+    <BottomSheet
+      {...props}
+      ref={ref}
+      snapPoints={['50%']}
+      backdropPressBehavior='close'
+    >
+      <BottomSheetScrollView>
+        <BottomSheetHeader
+          sticky
+          title='Sticky Header'
+          density='compact'
+          description='The header stays in place while the ScrollView scrolls'
+        />
+        {data.map((item) => (
+          <Box
+            key={item.id}
+            lx={{
+              flexDirection: 'column',
+              gap: 's4',
+              borderBottomWidth: 's1',
+              borderColor: 'base',
+              paddingVertical: 's12',
+            }}
+          >
+            <Text typography='body2SemiBold' lx={{ color: 'base' }}>
+              {item.title}
+            </Text>
+            <Text typography='body3' lx={{ color: 'muted' }}>
+              {item.description}
+            </Text>
+          </Box>
+        ))}
+      </BottomSheetScrollView>
+    </BottomSheet>
+  );
+};
+
+// A consumer-side wrapper: `sticky` doesn't need the header to be a direct child.
+const SheetTitle = ({ sticky }: { sticky: boolean }) => (
+  <BottomSheetHeader
+    sticky={sticky}
+    title={sticky ? 'Sticky' : 'Not sticky'}
+    density='compact'
+    description={
+      sticky
+        ? 'Scroll: the header stays in place'
+        : 'Scroll: the header leaves with the content'
+    }
+  />
+);
+
+const BottomSheetStickyHeaderToggle = ({ ref, ...props }: BottomSheetProps) => {
+  const [sticky, setSticky] = useState(true);
+  const data = Array.from({ length: 30 }, (_, i) => ({
+    id: i.toString(),
+    title: `Item ${i + 1}`,
+  }));
+
+  return (
+    <BottomSheet
+      {...props}
+      ref={ref}
+      snapPoints={['50%']}
+      backdropPressBehavior='close'
+    >
+      <BottomSheetScrollView>
+        <SheetTitle sticky={sticky} />
+        <Button
+          appearance='gray'
+          size='sm'
+          onPress={() => setSticky((value) => !value)}
+        >
+          {sticky ? 'Turn sticky off' : 'Turn sticky on'}
+        </Button>
+        {data.map((item) => (
+          <Box
+            key={item.id}
+            lx={{
+              borderBottomWidth: 's1',
+              borderColor: 'base',
+              paddingVertical: 's12',
+            }}
+          >
+            <Text typography='body2SemiBold' lx={{ color: 'base' }}>
+              {item.title}
+            </Text>
+          </Box>
+        ))}
+      </BottomSheetScrollView>
+    </BottomSheet>
+  );
+};
+
+const BottomSheetStickyHeaderFlatList = ({
+  ref,
+  ...props
+}: BottomSheetProps) => {
+  const data = Array.from({ length: 15 }, (_, i) => ({
+    id: i.toString(),
+    title: `Item ${i + 1}`,
+    description:
+      i === 14 ? 'Last item, fully visible' : 'Scrolls under the header',
+  }));
+  type Data = (typeof data)[number];
+
+  return (
+    <BottomSheet
+      {...props}
+      ref={ref}
+      snapPoints={null}
+      enableDynamicSizing
+      maxDynamicContentSize='fullWithOffset'
+      backdropPressBehavior='close'
+      backgroundComponent={GradientBackground}
+    >
+      <BottomSheetFlatList
+        data={data}
+        keyExtractor={(item: Data) => item.id}
+        ListHeaderComponent={
+          <BottomSheetHeader
+            sticky
+            title='Sticky in a FlatList'
+            density='compact'
+            description='Dynamic sizing counts the header; the gradient shows through'
+          />
+        }
+        renderItem={({ item }: { item: Data }) => (
+          <Box
+            lx={{
+              flexDirection: 'column',
+              gap: 's4',
+              borderBottomWidth: 's1',
+              borderColor: 'base',
+              paddingVertical: 's12',
+            }}
+          >
+            <Text typography='body2SemiBold' lx={{ color: 'base' }}>
+              {item.title}
+            </Text>
+            <Text typography='body3' lx={{ color: 'muted' }}>
+              {item.description}
+            </Text>
+          </Box>
+        )}
+      />
+    </BottomSheet>
+  );
+};
+
 const BottomSheetWithFooter = ({ ref, ...props }: BottomSheetProps) => {
   return (
     <BottomSheet
@@ -290,6 +448,9 @@ export default function BottomSheets() {
   const flatListsRef = useBottomSheetRef();
   const dynamicSizeRef = useBottomSheetRef();
   const gradientRef = useBottomSheetRef();
+  const stickyHeaderRef = useBottomSheetRef();
+  const stickyToggleRef = useBottomSheetRef();
+  const stickyFlatListRef = useBottomSheetRef();
   const withFooterRef = useBottomSheetRef();
   const footerFlatListRef = useBottomSheetRef();
   const footerDynamicRef = useBottomSheetRef();
@@ -307,6 +468,24 @@ export default function BottomSheets() {
       </Button>
       <Button appearance='base' onPress={() => gradientRef.current?.present()}>
         Gradient Background
+      </Button>
+      <Button
+        appearance='base'
+        onPress={() => stickyHeaderRef.current?.present()}
+      >
+        Sticky Header (ScrollView)
+      </Button>
+      <Button
+        appearance='base'
+        onPress={() => stickyToggleRef.current?.present()}
+      >
+        Sticky Header Toggle
+      </Button>
+      <Button
+        appearance='base'
+        onPress={() => stickyFlatListRef.current?.present()}
+      >
+        Sticky Header in FlatList
       </Button>
       <Button
         appearance='base'
@@ -329,6 +508,9 @@ export default function BottomSheets() {
       <BottomSheetFlatLists ref={flatListsRef} />
       <BottomSheetDynamicSize ref={dynamicSizeRef} />
       <BottomSheetWithGradient ref={gradientRef} />
+      <BottomSheetStickyHeader ref={stickyHeaderRef} />
+      <BottomSheetStickyHeaderToggle ref={stickyToggleRef} />
+      <BottomSheetStickyHeaderFlatList ref={stickyFlatListRef} />
       <BottomSheetWithFooter ref={withFooterRef} />
       <BottomSheetFooterWithFlatList ref={footerFlatListRef} />
       <BottomSheetFooterWithDynamicSize ref={footerDynamicRef} />

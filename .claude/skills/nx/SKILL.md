@@ -5,7 +5,7 @@ description: Nx workspace commands and guidelines for running tasks, generators,
 
 # Nx
 
-This is an **Nx 22.5.3** monorepo using **npm**. Prefer the **Nx MCP server** over
+This is an **Nx 22.7.10** monorepo using **npm**. Prefer the **Nx MCP server** over
 guessing about the workspace — it reflects the live project graph and config.
 
 ## Use the MCP server first

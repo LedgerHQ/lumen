@@ -24,6 +24,8 @@ export type PrConventions = {
 };
 
 export type ConsumerEntry = {
+  /** Human-readable name of the consumer. */
+  name?: string;
   repo: string;
   status: ConsumerStatus;
   priority?: ConsumerPriority;
@@ -46,6 +48,7 @@ export type ConsumerEntry = {
 };
 
 const ENTRY_KEYS = [
+  'name',
   'repo',
   'status',
   'priority',
@@ -149,6 +152,9 @@ function validateEntry(entry: unknown): string[] {
     .filter((key) => !ENTRY_KEYS.includes(key))
     .map((key) => `unknown key "${key}"`);
 
+  if (entry.name !== undefined && !isNonEmptyString(entry.name)) {
+    errors.push('"name" must be a non-empty string');
+  }
   if (typeof entry.repo !== 'string' || !REPO_PATTERN.test(entry.repo)) {
     errors.push('"repo" must look like "Org/name"');
   }

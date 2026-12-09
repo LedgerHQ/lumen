@@ -1,0 +1,99 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as SliderStories from './Slider.stories';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
+
+<Meta title='Core/Slider' of={SliderStories} />
+
+# Slider
+
+<CustomTabs>
+  <Tab label="Overview">
+
+## Introduction
+
+Sliders let users pick a single value from a range by dragging a thumb along a track.
+
+> View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=19742-581).
+
+## Anatomy
+
+<Canvas of={SliderStories.Base} />
+
+- **Track**: The full range, from `min` to `max`.
+- **Fill**: The part of the track before the thumb.
+- **Thumb**: The draggable part. It stretches when hovered and pressed.
+- **Value label** (optional): A tooltip above the thumb, shown while it is hovered, dragged or focused with the keyboard.
+- **Marks** (optional): Dots on the track, with an optional label under each.
+
+The title and the current value are not part of the component: compose them around it.
+
+## Properties
+
+### Overview
+
+<Canvas of={SliderStories.Base} />
+<Controls of={SliderStories.Base} />
+
+### States
+
+<Canvas of={SliderStories.StatesShowcase} />
+
+### Steps
+
+`marks` set to `true` puts a dot on every step.
+
+<Canvas of={SliderStories.WithSteps} />
+
+### Custom marks
+
+With `step={null}`, only the values of `marks` can be picked, even when they are unevenly spaced.
+
+<Canvas of={SliderStories.WithCustomMarks} />
+
+### Min and max labels
+
+<Canvas of={SliderStories.WithMinMaxLabels} />
+
+## Accessibility
+
+- The thumb holds a native `input type="range"`, which exposes `role="slider"` with its min, max and current value.
+- Give it a name with `aria-label`, or `aria-labelledby` pointing to the visible title.
+- `valueLabelFormat` also sets `aria-valuetext`, so screen readers read `1%`, not `1`.
+- Keyboard: arrows move by one step, Shift + arrows and Page Up / Page Down by 10, Home / End to the min and max. With `step={null}`, arrows, Shift + arrows and Page Up / Page Down move to the next mark, and Home / End to the first and last mark.
+
+</Tab>
+<Tab label="Implementation">
+
+```bash
+npm install @ledgerhq/lumen-ui-react
+```
+
+<SetupNote />
+
+## Basic Usage
+
+```tsx
+import { Slider } from '@ledgerhq/lumen-ui-react';
+
+<Slider aria-label='Volume' defaultValue={40} />;
+```
+
+## Live and committed values
+
+- `onLiveChange` fires on every change while dragging. Use it for UI updates.
+- `onValueChange` fires once, on release or key press, and only if the value changed. Use it for API calls, saving or analytics.
+
+When controlled, update `value` from `onLiveChange`, or the thumb won't follow the drag.
+
+<Source of={SliderStories.WithCommittedValue} />
+
+## Custom marks
+
+<Source of={SliderStories.WithCustomMarks} />
+
+</Tab>
+</CustomTabs>

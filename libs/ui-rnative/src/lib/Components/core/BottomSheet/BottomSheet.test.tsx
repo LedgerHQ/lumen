@@ -1,13 +1,14 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import type { RenderOptions } from '@testing-library/react-native';
-import { fireEvent, render } from '@testing-library/react-native';
-import { Text, View } from 'react-native';
+import { fireEvent, render, within } from '@testing-library/react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import { BottomSheet as BottomSheetComponent } from './BottomSheet';
 import { BottomSheetContent } from './BottomSheetContent';
 import { BottomSheetFooter } from './BottomSheetFooter';
 import { BottomSheetHeader } from './BottomSheetHeader';
+import { createHeaderSlot } from './BottomSheetHeaderSlot';
 import { BottomSheetView } from './Scrollables';
 // Mock react-native-gesture-handler which is used by @gorhom/bottom-sheet
 jest.mock('react-native-gesture-handler', () => ({}));
@@ -535,5 +536,175 @@ describe('BottomSheetView', () => {
         </BottomSheet>,
       ),
     ).not.toThrow();
+  });
+});
+
+describe('BottomSheetHeader sticky', () => {
+  const renderSheet = (
+    ui: React.ReactElement,
+    props: Record<string, unknown> = {},
+  ) => {
+    const { BottomSheet } = require('./BottomSheet');
+    return renderWithTheme(
+      <BottomSheet testID='bottom-sheet' {...props}>
+        {ui}
+      </BottomSheet>,
+    );
+  };
+
+  it('should render a sticky header in the handle, out of the content', () => {
+    const { getByTestId } = renderSheet(
+      <View testID='content'>
+        <BottomSheetHeader sticky title='Title' testID='header' />
+      </View>,
+    );
+
+    expect(getByTestId('header')).toBeTruthy();
+    expect(within(getByTestId('content')).queryByTestId('header')).toBeNull();
+  });
+
+  it('should render a header without sticky in place', () => {
+    const { getByTestId } = renderSheet(
+      <View testID='content'>
+        <BottomSheetHeader title='Title' testID='header' />
+      </View>,
+    );
+
+    expect(within(getByTestId('content')).getByTestId('header')).toBeTruthy();
+  });
+
+  it('should keep a sticky header when the handle is hidden', () => {
+    const { getByTestId } = renderSheet(
+      <BottomSheetHeader sticky title='Title' testID='header' />,
+      { hideHandle: true },
+    );
+
+    expect(getByTestId('bottom-sheet-handle-hidden')).toBeTruthy();
+    expect(getByTestId('header')).toBeTruthy();
+  });
+
+  it('should add horizontal spacing to a sticky header', () => {
+    const { getByTestId } = renderSheet(
+      <BottomSheetHeader sticky title='Title' testID='header' />,
+    );
+
+    expect(
+      StyleSheet.flatten(getByTestId('header').props.style).paddingHorizontal,
+    ).toBeGreaterThan(0);
+  });
+
+  it('should update a sticky header when its props change', () => {
+    const { getByText, rerender } = renderSheet(
+      <BottomSheetHeader sticky title='Before' />,
+    );
+    const { BottomSheet } = require('./BottomSheet');
+
+    rerender(
+      <TestWrapper>
+        <BottomSheet testID='bottom-sheet'>
+          <BottomSheetHeader sticky title='After' />
+        </BottomSheet>
+      </TestWrapper>,
+    );
+
+    expect(getByText('After')).toBeTruthy();
+  });
+
+  it('should remove a sticky header when it unmounts', () => {
+    const { queryByTestId, rerender } = renderSheet(
+      <BottomSheetHeader sticky title='Title' testID='header' />,
+    );
+    const { BottomSheet } = require('./BottomSheet');
+
+    rerender(
+      <TestWrapper>
+        <BottomSheet testID='bottom-sheet'>
+          <Text>Content</Text>
+        </BottomSheet>
+      </TestWrapper>,
+    );
+
+    expect(queryByTestId('header')).toBeNull();
+  });
+
+  it('should move the header back in place when sticky is turned off', () => {
+    const { BottomSheet } = require('./BottomSheet');
+    const renderWithSticky = (sticky: boolean) => (
+      <TestWrapper>
+        <BottomSheet testID='bottom-sheet'>
+          <View testID='content'>
+            <BottomSheetHeader sticky={sticky} title='Title' testID='header' />
+          </View>
+        </BottomSheet>
+      </TestWrapper>
+    );
+    const { getAllByTestId, getByTestId, rerender } = render(
+      renderWithSticky(true),
+    );
+    expect(within(getByTestId('content')).queryByTestId('header')).toBeNull();
+
+    rerender(renderWithSticky(false));
+
+    expect(getAllByTestId('header')).toHaveLength(1);
+    expect(within(getByTestId('content')).getByTestId('header')).toBeTruthy();
+  });
+
+  it('should call onHeaderClosePressed from a sticky header', () => {
+    const onHeaderClosePressed = jest.fn();
+    const { getByTestId } = renderSheet(
+      <BottomSheetHeader sticky title='Title' />,
+      { onHeaderClosePressed },
+    );
+
+    fireEvent.press(getByTestId('bottom-sheet-header-close-button'));
+
+    expect(onHeaderClosePressed).toHaveBeenCalledTimes(1);
+  });
+
+  it('should render a sticky header in place when no handle is mounted', () => {
+    const { BottomSheetProvider } = require('./BottomSheet');
+    const { getByTestId } = renderWithTheme(
+      <BottomSheetProvider
+        value={{
+          hideCloseButton: false,
+          hasFooter: false,
+          setHasFooter: jest.fn(),
+          headerSlot: createHeaderSlot(),
+        }}
+      >
+        <BottomSheetHeader sticky title='Title' testID='header' />
+      </BottomSheetProvider>,
+    );
+
+    expect(getByTestId('header')).toBeTruthy();
+  });
+});
+
+describe('createHeaderSlot', () => {
+  it('should keep the header of a newer owner when an older one clears', () => {
+    const slot = createHeaderSlot();
+    const first = {};
+    const second = {};
+
+    slot.setHeader(first, 'first');
+    slot.setHeader(second, 'second');
+    slot.clearHeader(first);
+    expect(slot.getHeader()).toBe('second');
+
+    slot.clearHeader(second);
+    expect(slot.getHeader()).toBeNull();
+  });
+
+  it('should report a host while one is registered', () => {
+    const slot = createHeaderSlot();
+    const listener = jest.fn();
+    slot.subscribe(listener);
+
+    const removeHost = slot.addHost();
+    expect(slot.hasHost()).toBe(true);
+
+    removeHost();
+    expect(slot.hasHost()).toBe(false);
+    expect(listener).toHaveBeenCalledTimes(2);
   });
 });
