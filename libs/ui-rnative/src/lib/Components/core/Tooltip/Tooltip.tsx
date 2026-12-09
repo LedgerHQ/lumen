@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, useId } from 'react';
-import type { GestureResponderEvent, PressableProps } from 'react-native';
-import { useResolveViewStyle } from '../../../../styles';
+import type { GestureResponderEvent } from 'react-native';
 import { useControllableState } from '../../../utils';
 import { SlotPressable } from '../../internal/Slot';
 import { Pressable } from '../../primitives';
@@ -82,8 +81,6 @@ export const Tooltip = ({ children, onOpenChange }: TooltipProps) => {
 export const TooltipTrigger = ({
   children,
   asChild = false,
-  lx = {},
-  style,
   onPress,
   ...props
 }: TooltipTriggerProps) => {
@@ -96,8 +93,6 @@ export const TooltipTrigger = ({
    * This prevents re-renders when other tooltips open/close
    */
   const { showTooltip } = useTooltipActions();
-
-  const lxStyle = useResolveViewStyle(lx);
 
   const handlePress = (e: GestureResponderEvent): void => {
     if (contentData) {
@@ -112,24 +107,12 @@ export const TooltipTrigger = ({
     onPress?.(e);
   };
 
-  if (asChild) {
-    // The slot child may not read `lx`, so it gets the resolved style instead.
-    const slotStyle: PressableProps['style'] =
-      typeof style === 'function'
-        ? (state) => [style(state), lxStyle]
-        : [style, lxStyle];
-
-    return (
-      <SlotPressable {...props} style={slotStyle} onPress={handlePress}>
-        {children}
-      </SlotPressable>
-    );
-  }
+  const Comp = asChild ? SlotPressable : Pressable;
 
   return (
-    <Pressable {...props} lx={lx} style={style} onPress={handlePress}>
+    <Comp {...props} onPress={handlePress}>
       {children}
-    </Pressable>
+    </Comp>
   );
 };
 
