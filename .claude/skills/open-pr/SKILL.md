@@ -155,7 +155,7 @@ With screenshots, `gh pr create` can't upload files, so create the PR first
 
 ```bash
 cd "$TMPDIR/pr-shots"   # the body's ./name.png paths resolve from here
-gh pr edit <n> --body-file body.md \
+gh pr edit <PR_URL> --body-file body.md \
   --attach button-loading-before.png --attach button-loading-after.png
 ```
 
