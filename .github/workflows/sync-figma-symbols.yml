@@ -29,12 +29,6 @@ on:
     secrets:
       FIGMA_API_TOKEN:
         required: true
-      # Only the pull-request job reads them, which a caller that opens its own
-      # PR skips (open-pull-request: false).
-      LUMEN_RELEASE_APP_ID:
-        required: false
-      LUMEN_RELEASE_APP_KEY:
-        required: false
     outputs:
       changed:
         description: 'Whether the export changed any committed file'
@@ -117,26 +111,14 @@ jobs:
     needs: symbols
     if: ${{ inputs.open-pull-request && needs.symbols.outputs.changed == 'true' }}
     runs-on: ubuntu-latest
-    # The push and the PR use the app token, so GITHUB_TOKEN stays read-only.
     permissions:
-      contents: read
+      contents: write # push the branch
+      pull-requests: write # open the PR
     steps:
-      # Opened as the Lumen release app: GITHUB_TOKEN events trigger no workflow,
-      # so the PR checks (output check, removal gate) would not run on the bot PR.
-      - name: Get a GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
-        with:
-          app-id: ${{ secrets.LUMEN_RELEASE_APP_ID }}
-          private-key: ${{ secrets.LUMEN_RELEASE_APP_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           fetch-depth: 0
-          token: ${{ steps.app-token.outputs.token }}
           persist-credentials: true # create-pull-request pushes with it
 
       - name: Download the changes
@@ -171,5 +153,4 @@ jobs:
           commit-message: '💄 (figma): Sync Figma Symbols'
           title: '💄 (figma): Sync Figma Symbols'
           body-path: ${{ runner.temp }}/report/symbols.md
-          token: ${{ steps.app-token.outputs.token }}
           branch: sync-figma-symbols
