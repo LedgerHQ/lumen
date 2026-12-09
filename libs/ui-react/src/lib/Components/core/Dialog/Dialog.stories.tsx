@@ -606,7 +606,7 @@ export const WithStickyBodyContent: Story = {
   ),
 };
 
-export const WithScrollbar: Story = {
+export const WithoutScrollbar: Story = {
   render: () => (
     <Dialog height='fixed'>
       <DialogTrigger asChild>
@@ -615,10 +615,10 @@ export const WithScrollbar: Story = {
       <DialogContent>
         <DialogHeader
           density='compact'
-          title='Custom Scrollbar'
-          description='Fixed height with styled scrollbar'
+          title='Hidden Scrollbar'
+          description='Fixed height with the scrollbar hidden'
         />
-        <DialogBody scrollbarWidth='auto'>
+        <DialogBody scrollbarWidth='none'>
           <div className='-mx-8 flex flex-col gap-4'>
             {Array.from({ length: 10 }).map((_, i) => (
               <ListItem key={i}>

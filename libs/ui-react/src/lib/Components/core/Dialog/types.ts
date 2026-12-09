@@ -156,8 +156,8 @@ export type DialogBodyProps = {
   className?: string;
   /**
    * The width of the scrollbar
-   * 'none' will keep the same DialogBody width and hide the scrollbar.
-   * @default 'none'
+   * 'none' keeps the DialogBody width and hides the scrollbar.
+   * @default 'auto'
    */
   scrollbarWidth?: 'none' | 'auto';
 } & ComponentPropsWithRef<'div'>;
