@@ -54,7 +54,7 @@
     },
     "icon-radius-square": {
       "$type": "dimension",
-      "$value": "{border-radius.lg}",
+      "$value": "{border-radius.xl}",
       "$description": "",
       "$extensions": {
         "com.figma": {

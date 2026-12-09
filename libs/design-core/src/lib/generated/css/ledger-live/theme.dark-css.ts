@@ -11,10 +11,7 @@ export const tokens = {
       'var(--color-dark-grey-075-0)',
     '--color-background-canvas-overlay': 'var(--color-dark-grey-050-60)',
     '--color-background-canvas-overlay-subtle': 'var(--color-dark-grey-050-30)',
-    '--color-background-canvas-overlay-chart-canvas':
-      'var(--color-dark-grey-050-60)',
-    '--color-background-canvas-overlay-chart-surface':
-      'var(--color-dark-grey-100-60)',
+    '--color-background-canvas-overlay-chart': 'var(--color-dark-grey-050-60)',
     '--color-background-white': 'var(--color-dark-constant-050)',
     '--color-background-grey': 'var(--color-dark-constant-200)',
     '--color-background-black': 'var(--color-dark-constant-950)',
@@ -264,18 +261,6 @@ export const tokens = {
     '--color-border-success': 'var(--color-dark-green-600)',
     '--color-border-success-transparent': 'var(--color-dark-green-600-50)',
     '--color-border-icon': 'var(--color-dark-grey-950-10)',
-    '--color-border-decorative-orange':
-      'var(--color-dark-decorative-orange-500)',
-    '--color-border-decorative-green': 'var(--color-dark-decorative-green-500)',
-    '--color-border-decorative-blue': 'var(--color-dark-decorative-blue-500)',
-    '--color-border-decorative-purple':
-      'var(--color-dark-decorative-purple-500)',
-    '--color-border-decorative-red': 'var(--color-dark-decorative-red-400)',
-    '--color-border-decorative-yellow':
-      'var(--color-dark-decorative-yellow-500)',
-    '--color-border-decorative-turquoise':
-      'var(--color-dark-decorative-turquoise-500)',
-    '--color-border-decorative-pink': 'var(--color-dark-decorative-pink-500)',
     '--color-crypto-aion': 'var(--color-dark-crypto-aion)',
     '--color-crypto-aion-0': 'var(--color-dark-crypto-aion-0)',
     '--color-crypto-algorand': 'var(--color-dark-crypto-algorand)',
@@ -449,10 +434,8 @@ export const tokens = {
     '--background-canvas-overlay': 'var(--color-background-canvas-overlay)',
     '--background-canvas-overlay-subtle':
       'var(--color-background-canvas-overlay-subtle)',
-    '--background-canvas-overlay-chart-canvas':
-      'var(--color-background-canvas-overlay-chart-canvas)',
-    '--background-canvas-overlay-chart-surface':
-      'var(--color-background-canvas-overlay-chart-surface)',
+    '--background-canvas-overlay-chart':
+      'var(--color-background-canvas-overlay-chart)',
     '--background-white': 'var(--color-background-white)',
     '--background-grey': 'var(--color-background-grey)',
     '--background-black': 'var(--color-background-black)',
@@ -667,14 +650,6 @@ export const tokens = {
     '--border-active-pressed': 'var(--color-border-active-ledger-live-pressed)',
     '--border-focus': 'var(--color-border-focus-ledger-live)',
     '--border-icon': 'var(--color-border-icon)',
-    '--border-decorative-orange': 'var(--color-border-decorative-orange)',
-    '--border-decorative-green': 'var(--color-border-decorative-green)',
-    '--border-decorative-blue': 'var(--color-border-decorative-blue)',
-    '--border-decorative-purple': 'var(--color-border-decorative-purple)',
-    '--border-decorative-red': 'var(--color-border-decorative-red)',
-    '--border-decorative-yellow': 'var(--color-border-decorative-yellow)',
-    '--border-decorative-turquoise': 'var(--color-border-decorative-turquoise)',
-    '--border-decorative-pink': 'var(--color-border-decorative-pink)',
     '--border-width': 'var(--stroke-1)',
     '--border-width-active': 'var(--stroke-2)',
     '--border-width-focus': 'var(--stroke-2)',

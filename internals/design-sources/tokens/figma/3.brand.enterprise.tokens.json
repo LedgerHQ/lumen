@@ -83,27 +83,13 @@
           }
         }
       },
-      "overlay-chart-canvas": {
+      "overlay-chart": {
         "$type": "color",
-        "$value": "{color.background.canvas.overlay-chart-canvas}",
+        "$value": "{color.background.canvas.overlay-chart}",
         "$description": "",
         "$extensions": {
           "com.figma": {
-            "hiddenFromPublishing": false,
-            "scopes": [
-              "FRAME_FILL",
-              "SHAPE_FILL"
-            ]
-          }
-        }
-      },
-      "overlay-chart-surface": {
-        "$type": "color",
-        "$value": "{color.background.canvas.overlay-chart-surface}",
-        "$description": "",
-        "$extensions": {
-          "com.figma": {
-            "hiddenFromPublishing": false,
+            "hiddenFromPublishing": true,
             "scopes": [
               "FRAME_FILL",
               "SHAPE_FILL"
@@ -2533,128 +2519,6 @@
           "com.figma": {
             "hiddenFromPublishing": false,
             "scopes": [
-              "STROKE_COLOR"
-            ]
-          }
-        }
-      }
-    },
-    "decorative": {
-      "orange": {
-        "$type": "color",
-        "$value": "{color.border.decorative.orange}",
-        "$description": "",
-        "$extensions": {
-          "com.figma": {
-            "hiddenFromPublishing": false,
-            "scopes": [
-              "SHAPE_FILL",
-              "TEXT_FILL",
-              "STROKE_COLOR"
-            ]
-          }
-        }
-      },
-      "green": {
-        "$type": "color",
-        "$value": "{color.border.decorative.green}",
-        "$description": "",
-        "$extensions": {
-          "com.figma": {
-            "hiddenFromPublishing": false,
-            "scopes": [
-              "SHAPE_FILL",
-              "TEXT_FILL",
-              "STROKE_COLOR"
-            ]
-          }
-        }
-      },
-      "blue": {
-        "$type": "color",
-        "$value": "{color.border.decorative.blue}",
-        "$description": "",
-        "$extensions": {
-          "com.figma": {
-            "hiddenFromPublishing": false,
-            "scopes": [
-              "SHAPE_FILL",
-              "TEXT_FILL",
-              "STROKE_COLOR"
-            ]
-          }
-        }
-      },
-      "purple": {
-        "$type": "color",
-        "$value": "{color.border.decorative.purple}",
-        "$description": "",
-        "$extensions": {
-          "com.figma": {
-            "hiddenFromPublishing": false,
-            "scopes": [
-              "SHAPE_FILL",
-              "TEXT_FILL",
-              "STROKE_COLOR"
-            ]
-          }
-        }
-      },
-      "red": {
-        "$type": "color",
-        "$value": "{color.border.decorative.red}",
-        "$description": "",
-        "$extensions": {
-          "com.figma": {
-            "hiddenFromPublishing": false,
-            "scopes": [
-              "SHAPE_FILL",
-              "TEXT_FILL",
-              "STROKE_COLOR"
-            ]
-          }
-        }
-      },
-      "yellow": {
-        "$type": "color",
-        "$value": "{color.border.decorative.yellow}",
-        "$description": "",
-        "$extensions": {
-          "com.figma": {
-            "hiddenFromPublishing": false,
-            "scopes": [
-              "SHAPE_FILL",
-              "TEXT_FILL",
-              "STROKE_COLOR"
-            ]
-          }
-        }
-      },
-      "turquoise": {
-        "$type": "color",
-        "$value": "{color.border.decorative.turquoise}",
-        "$description": "",
-        "$extensions": {
-          "com.figma": {
-            "hiddenFromPublishing": false,
-            "scopes": [
-              "SHAPE_FILL",
-              "TEXT_FILL",
-              "STROKE_COLOR"
-            ]
-          }
-        }
-      },
-      "pink": {
-        "$type": "color",
-        "$value": "{color.border.decorative.pink}",
-        "$description": "",
-        "$extensions": {
-          "com.figma": {
-            "hiddenFromPublishing": false,
-            "scopes": [
-              "SHAPE_FILL",
-              "TEXT_FILL",
               "STROKE_COLOR"
             ]
           }

@@ -626,26 +626,6 @@
             }
           }
         },
-        "100-60%": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.9686,
-              0.9686,
-              0.9686
-            ],
-            "alpha": 0.6,
-            "hex": "#f7f7f7"
-          },
-          "$description": "",
-          "$extensions": {
-            "com.figma": {
-              "hiddenFromPublishing": true,
-              "scopes": []
-            }
-          }
-        },
         "200-0%": {
           "$type": "color",
           "$value": {
@@ -8105,26 +8085,6 @@
             }
           }
         },
-        "100-60%": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.0824,
-              0.0824,
-              0.0824
-            ],
-            "alpha": 0.6,
-            "hex": "#151515"
-          },
-          "$description": "",
-          "$extensions": {
-            "com.figma": {
-              "hiddenFromPublishing": true,
-              "scopes": []
-            }
-          }
-        },
         "200-0%": {
           "$type": "color",
           "$value": {
@@ -15366,58 +15326,10 @@
         }
       }
     },
-    "176": {
+    "160": {
       "$type": "dimension",
       "$value": {
-        "value": 176,
-        "unit": "px"
-      },
-      "$description": "",
-      "$extensions": {
-        "com.figma": {
-          "hiddenFromPublishing": false,
-          "scopes": [
-            "GAP"
-          ]
-        }
-      }
-    },
-    "192": {
-      "$type": "dimension",
-      "$value": {
-        "value": 192,
-        "unit": "px"
-      },
-      "$description": "",
-      "$extensions": {
-        "com.figma": {
-          "hiddenFromPublishing": false,
-          "scopes": [
-            "GAP"
-          ]
-        }
-      }
-    },
-    "208": {
-      "$type": "dimension",
-      "$value": {
-        "value": 208,
-        "unit": "px"
-      },
-      "$description": "",
-      "$extensions": {
-        "com.figma": {
-          "hiddenFromPublishing": false,
-          "scopes": [
-            "GAP"
-          ]
-        }
-      }
-    },
-    "224": {
-      "$type": "dimension",
-      "$value": {
-        "value": 224,
+        "value": 160,
         "unit": "px"
       },
       "$description": "",
@@ -16154,7 +16066,9 @@
       "$extensions": {
         "com.figma": {
           "hiddenFromPublishing": true,
-          "scopes": []
+          "scopes": [
+            "ALL_SCOPES"
+          ]
         }
       }
     }
@@ -16640,7 +16554,7 @@
         }
       }
     },
-    "3xs": {
+    "256": {
       "$type": "dimension",
       "$value": {
         "value": 256,
@@ -16656,7 +16570,7 @@
         }
       }
     },
-    "2xs": {
+    "288": {
       "$type": "dimension",
       "$value": {
         "value": 288,
@@ -16672,7 +16586,7 @@
         }
       }
     },
-    "xs": {
+    "320": {
       "$type": "dimension",
       "$value": {
         "value": 320,
@@ -16688,10 +16602,10 @@
         }
       }
     },
-    "sm": {
+    "400": {
       "$type": "dimension",
       "$value": {
-        "value": 384,
+        "value": 400,
         "unit": "px"
       },
       "$description": "",
@@ -16704,10 +16618,10 @@
         }
       }
     },
-    "md": {
+    "480": {
       "$type": "dimension",
       "$value": {
-        "value": 448,
+        "value": 480,
         "unit": "px"
       },
       "$description": "",
@@ -16720,122 +16634,10 @@
         }
       }
     },
-    "lg": {
+    "560": {
       "$type": "dimension",
       "$value": {
-        "value": 512,
-        "unit": "px"
-      },
-      "$description": "",
-      "$extensions": {
-        "com.figma": {
-          "hiddenFromPublishing": false,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
-        }
-      }
-    },
-    "xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 576,
-        "unit": "px"
-      },
-      "$description": "",
-      "$extensions": {
-        "com.figma": {
-          "hiddenFromPublishing": false,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
-        }
-      }
-    },
-    "2xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 672,
-        "unit": "px"
-      },
-      "$description": "",
-      "$extensions": {
-        "com.figma": {
-          "hiddenFromPublishing": false,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
-        }
-      }
-    },
-    "3xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 768,
-        "unit": "px"
-      },
-      "$description": "",
-      "$extensions": {
-        "com.figma": {
-          "hiddenFromPublishing": false,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
-        }
-      }
-    },
-    "4xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 896,
-        "unit": "px"
-      },
-      "$description": "",
-      "$extensions": {
-        "com.figma": {
-          "hiddenFromPublishing": false,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
-        }
-      }
-    },
-    "5xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 1024,
-        "unit": "px"
-      },
-      "$description": "",
-      "$extensions": {
-        "com.figma": {
-          "hiddenFromPublishing": false,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
-        }
-      }
-    },
-    "6xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 1152,
-        "unit": "px"
-      },
-      "$description": "",
-      "$extensions": {
-        "com.figma": {
-          "hiddenFromPublishing": false,
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ]
-        }
-      }
-    },
-    "7xl": {
-      "$type": "dimension",
-      "$value": {
-        "value": 1280,
+        "value": 560,
         "unit": "px"
       },
       "$description": "",
