@@ -63,7 +63,7 @@ Use `BottomSheetFlatList` for efficiently rendering large lists (100+ items) wit
 
 #### Sticky Header Content
 
-You can set up a sticky header content in a `BottomSheetFlatList` or `BottomSheetScrollView` by using the `stickyHeaderIndices` prop.
+To keep a `BottomSheetHeader` in place while the content scrolls, pass `sticky`. It works wherever the header sits in the sheet and with every scrollable, and `enableDynamicSizing` still counts it. For other content, such as a search input, use the `stickyHeaderIndices` prop of `BottomSheetFlatList` or `BottomSheetScrollView`.
 
 <Canvas of={BottomSheetStories.StickyHeaderContent} />
 
@@ -400,6 +400,7 @@ function MyComponent() {
 ### Important Notes
 
 - **Dynamic Sizing**: When using `enableDynamicSizing`, do not define `snapPoints`
+- **Sticky Header**: `<BottomSheetHeader sticky />` is rendered in the sheet's handle area, above the content, so it doesn't follow the scroll or its bounce. It adds its own horizontal spacing. A sheet shows one sticky header: the last one rendered. A jest mock of gorhom that doesn't render `handleComponent` (gorhom's own mock) gets the header rendered in place instead.
 - **Header Spacing**: Use `spacing` prop on `BottomSheetHeader` when using FlatList/VirtualizedList or when the footer is a sibling of a list-based scrollable
 - **SectionList**: Not compatible with react-native-web. See [Gorhom documentation](https://gorhom.dev/react-native-bottom-sheet/components/bottomsheetsectionlist).
 - **FlashList**: Requires `@shopify/flash-list` package. See [Gorhom docs](https://gorhom.dev/react-native-bottom-sheet/components/bottomsheetflashlist)

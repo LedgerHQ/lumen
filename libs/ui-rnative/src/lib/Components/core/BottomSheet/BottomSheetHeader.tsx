@@ -1,12 +1,18 @@
 import { useBottomSheet } from '@gorhom/bottom-sheet';
-import { useCallback } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { StyleSheet } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
 import { useCommonTranslation } from '../../../../translations';
 import { Box, Text } from '../../primitives';
 import { ArrowLeft, Close } from '../../symbols';
 import { IconButton } from '../IconButton';
-import { useBottomSheetContext } from './BottomSheet';
+import { BottomSheetProvider, useBottomSheetContext } from './BottomSheet';
 import type { BottomSheetHeaderProps } from './types';
 
 type DensityValue = NonNullable<BottomSheetHeaderProps['density']>;
@@ -86,7 +92,9 @@ const useStyles = ({
   );
 };
 
-export const BottomSheetHeader = ({
+type BottomSheetHeaderContentProps = Omit<BottomSheetHeaderProps, 'sticky'>;
+
+const BottomSheetHeaderContent = ({
   lx,
   style,
   title,
@@ -94,7 +102,7 @@ export const BottomSheetHeader = ({
   density = 'compact',
   spacing = false,
   ...props
-}: BottomSheetHeaderProps) => {
+}: BottomSheetHeaderContentProps) => {
   const { t } = useCommonTranslation();
   const { close } = useBottomSheet();
   const { onBack, hideCloseButton, onHeaderClosePressed } =
@@ -173,4 +181,54 @@ export const BottomSheetHeader = ({
       {density === 'expanded' && titleComponent}
     </Box>
   );
+};
+
+export const BottomSheetHeader = ({
+  sticky = false,
+  ...props
+}: BottomSheetHeaderProps) => {
+  const context = useBottomSheetContext({
+    consumerName: 'BottomSheetHeader',
+    contextRequired: true,
+  });
+  const { headerSlot } = context;
+  const [owner] = useState(() => ({}));
+  const hasHost = useSyncExternalStore(
+    headerSlot.subscribe,
+    headerSlot.hasHost,
+    headerSlot.hasHost,
+  );
+  const [hasMounted, setHasMounted] = useState(false);
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  // The handle mounts in the same commit as the content, after it, so until
+  // the first effects run, a handle is assumed and the header never shows in
+  // the content first. Without one (gorhom's jest mock renders none), the
+  // header falls back to rendering in place.
+  const inHandle = sticky && (hasHost || !hasMounted);
+
+  useLayoutEffect(() => {
+    if (!inHandle) {
+      return;
+    }
+    // The handle is outside BottomSheetProvider, so the header takes it along.
+    // Content containers pad their children; the handle doesn't, hence `spacing`.
+    headerSlot.setHeader(
+      owner,
+      <BottomSheetProvider value={context}>
+        <BottomSheetHeaderContent {...props} spacing />
+      </BottomSheetProvider>,
+    );
+  });
+
+  useLayoutEffect(() => {
+    if (!inHandle) {
+      return;
+    }
+    return () => headerSlot.clearHeader(owner);
+  }, [inHandle, headerSlot, owner]);
+
+  return inHandle ? null : <BottomSheetHeaderContent {...props} />;
 };

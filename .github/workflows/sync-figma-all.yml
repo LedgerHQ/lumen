@@ -25,9 +25,10 @@ jobs:
     name: Tokens
     uses: ./.github/workflows/sync-figma-tokens.yml
     # A called workflow can't request more than its caller grants, even for a
-    # job it skips (its own pull-request job, read-only too).
+    # job it skips: its pull-request job needs write.
     permissions:
-      contents: read
+      contents: write
+      pull-requests: write
     with:
       figma_foundations_file_key: ${{ inputs.figma_foundations_file_key }}
       open-pull-request: false
@@ -38,7 +39,8 @@ jobs:
     name: Symbols
     uses: ./.github/workflows/sync-figma-symbols.yml
     permissions:
-      contents: read
+      contents: write
+      pull-requests: write
     with:
       figma_symbols_file_key: ${{ inputs.figma_symbols_file_key }}
       figma_icons_canvas: ${{ inputs.figma_icons_canvas }}
@@ -51,26 +53,14 @@ jobs:
     needs: [tokens, symbols]
     if: ${{ needs.tokens.outputs.changed == 'true' || needs.symbols.outputs.changed == 'true' }}
     runs-on: ubuntu-latest
-    # The push and the PR use the app token, so GITHUB_TOKEN stays read-only.
     permissions:
-      contents: read
+      contents: write # push the branch
+      pull-requests: write # open the PR
     steps:
-      # Opened as the Lumen release app: GITHUB_TOKEN events trigger no workflow,
-      # so the PR checks (output check, removal gate) would not run on the bot PR.
-      - name: Get a GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
-        with:
-          app-id: ${{ secrets.LUMEN_RELEASE_APP_ID }}
-          private-key: ${{ secrets.LUMEN_RELEASE_APP_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           fetch-depth: 0
-          token: ${{ steps.app-token.outputs.token }}
           persist-credentials: true # create-pull-request pushes with it
 
       - name: Download the changes
@@ -123,5 +113,4 @@ jobs:
           commit-message: '💄 (figma): Sync Figma Design Tokens & Symbols'
           title: '💄 (figma): Sync Figma Design Tokens & Symbols'
           body-path: ${{ runner.temp }}/report/all.md
-          token: ${{ steps.app-token.outputs.token }}
           branch: sync-figma
