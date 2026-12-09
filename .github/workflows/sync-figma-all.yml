@@ -25,9 +25,10 @@ jobs:
     name: Tokens
     uses: ./.github/workflows/sync-figma-tokens.yml
     # A called workflow can't request more than its caller grants, even for a
-    # job it skips (its own pull-request job, read-only too).
+    # job it skips: its pull-request job needs write.
     permissions:
-      contents: read
+      contents: write
+      pull-requests: write
     with:
       figma_foundations_file_key: ${{ inputs.figma_foundations_file_key }}
       open-pull-request: false
@@ -38,7 +39,8 @@ jobs:
     name: Symbols
     uses: ./.github/workflows/sync-figma-symbols.yml
     permissions:
-      contents: read
+      contents: write
+      pull-requests: write
     with:
       figma_symbols_file_key: ${{ inputs.figma_symbols_file_key }}
       figma_icons_canvas: ${{ inputs.figma_icons_canvas }}
