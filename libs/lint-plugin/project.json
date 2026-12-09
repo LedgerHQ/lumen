@@ -4,7 +4,7 @@
   "sourceRoot": "libs/lint-plugin/src",
   "projectType": "library",
   "tags": ["scope:shared", "type:tooling"],
-  "implicitDependencies": ["!@ledgerhq/lumen-ui-react"],
+  "implicitDependencies": ["!@ledgerhq/lumen-ui-react", "!@ledgerhq/lumen-design-core"],
   "targets": {
     "build": {
       "executor": "nx:run-commands",

@@ -35,30 +35,10 @@ export const CurveDown = createIcon(
   >
     <path
       stroke='currentColor'
-      strokeDasharray='1 2.2'
       strokeLinecap='round'
       strokeLinejoin='round'
-      d='M1.52 11.793H10.2'
+      d='M1.52 11.793h.452m8.227 0h-.452m-5.786 0h.904m1.989 0h.904M13.235 11.793h.399m1.994 0h-.4M2.264 2.099C2.156 3.302 2.711 5.404 5.5 6.03c2.719.611 5.44 1.397 5.912 4.106'
     />
-    <path
-      stroke='currentColor'
-      strokeDasharray='1 2'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      d='M13.235 11.793h2.393'
-    />
-    <path
-      stroke='currentColor'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      d='M2.264 2.099C2.156 3.302 2.711 5.404 5.5 6.03c2.719.611 5.44 1.397 5.912 4.106'
-    />
-    <circle
-      cx={2.108}
-      cy={2.108}
-      r={1.458}
-      stroke='currentColor'
-      transform='matrix(1 0 0 -1 9.601 13.901)'
-    />
+    <circle cx={11.71} cy={11.793} r={1.458} stroke='currentColor' />
   </svg>,
 );

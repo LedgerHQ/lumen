@@ -47,6 +47,7 @@ export const blocks: BlockMeta[] = [
   { slug: 'SegmentedControls', title: 'SegmentedControl' },
   { slug: 'SelectLists', title: 'SelectList' },
   { slug: 'Skeletons', title: 'Skeleton' },
+  { slug: 'Sliders', title: 'Slider' },
   { slug: 'Spots', title: 'Spot' },
   { slug: 'Steppers', title: 'Stepper' },
   { slug: 'Subheaders', title: 'Subheader' },

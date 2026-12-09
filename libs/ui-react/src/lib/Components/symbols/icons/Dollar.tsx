@@ -37,7 +37,7 @@ export const Dollar = createIcon(
       stroke='currentColor'
       strokeLinecap='round'
       strokeLinejoin='round'
-      d='M3.522 3.515a6.333 6.333 0 1 1 8.956 8.957 6.333 6.333 0 0 1-8.956-8.957'
+      d='M8 1.66a6.333 6.333 0 1 0 0 12.667A6.333 6.333 0 0 0 8 1.66'
     />
     <path
       stroke='currentColor'

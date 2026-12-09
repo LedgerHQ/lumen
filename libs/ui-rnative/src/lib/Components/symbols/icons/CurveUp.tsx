@@ -36,23 +36,9 @@ export const CurveUp = createIcon(
   <Svg width={24} height={24} fill='currentColor' viewBox='0 0 17 16'>
     <Path
       stroke='currentColor'
-      strokeDasharray='1 2.2'
       strokeLinecap='round'
       strokeLinejoin='round'
-      d='M1.52 4.208H10.2'
-    />
-    <Path
-      stroke='currentColor'
-      strokeDasharray='1 2'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      d='M13.235 4.207h2.393'
-    />
-    <Path
-      stroke='currentColor'
-      strokeLinecap='round'
-      strokeLinejoin='round'
-      d='M2.264 13.901c-.108-1.203.447-3.305 3.236-3.932 2.719-.611 5.44-1.397 5.912-4.106'
+      d='M1.52 4.208h.452m8.227 0h-.452m-5.786 0h.904m1.989 0h.904M13.235 4.207h.399m1.994 0h-.4M2.264 13.901c-.108-1.203.447-3.305 3.236-3.932 2.719-.611 5.44-1.397 5.912-4.106'
     />
     <Circle cx={11.71} cy={4.207} r={1.458} stroke='currentColor' />
   </Svg>,
