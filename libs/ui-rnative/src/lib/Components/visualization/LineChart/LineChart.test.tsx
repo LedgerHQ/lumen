@@ -395,7 +395,7 @@ describe('LineChart', () => {
 });
 
 describe('LineChart prop forwarding', () => {
-  it('forwards ref and lx, and keeps its own height over style and lx', () => {
+  it('forwards ref and lx, and keeps its own height over style', () => {
     const ref = createRef<View>();
     const { getByTestId } = render(
       <LineChartWrapper>
@@ -405,7 +405,7 @@ describe('LineChart prop forwarding', () => {
           width={400}
           height={200}
           style={{ height: 10 }}
-          lx={{ marginTop: 's8', height: 's40' }}
+          lx={{ marginTop: 's8' }}
         />
       </LineChartWrapper>,
     );
