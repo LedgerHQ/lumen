@@ -55,7 +55,7 @@ jobs:
           while true; do
             missing=()
             for url in "${urls[@]}"; do
-              curl -sfIo /dev/null "$url" || missing+=("$url")
+              curl -sfIo /dev/null --connect-timeout 10 --max-time 30 "$url" || missing+=("$url")
             done
             if [ "${#missing[@]}" -eq 0 ]; then
               echo "All ${#urls[@]} tarballs are on npm"
