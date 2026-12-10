@@ -94,7 +94,8 @@ export const LottieView = ({
     [play, pause],
   );
 
-  const sourceKey = typeof source === 'object' ? source.uri : String(source);
+  const sourceKey =
+    typeof source === 'object' && 'uri' in source ? source.uri : String(source);
   useEffect(() => {
     hasCompletedRef.current = false;
     isPlayingRef.current = false;

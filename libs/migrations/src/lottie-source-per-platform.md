@@ -12,7 +12,7 @@ changes:
     surface: export
     ref: '@ledgerhq/lumen-utils-shared#LottieViewSharedProps'
     signal: loud
-  - change: changed
+  - change: removed
     surface: export
     ref: '@ledgerhq/lumen-symbols/lotties/types#LottieSource'
     signal: loud
@@ -36,7 +36,8 @@ also takes a `require`d asset (`number`) or `{ uri }`. `LottieAnimation` and
 `LottieViewSharedProps` in `utils-shared` take that source as a type argument;
 import the platform's `LottieAnimation` instead. A web source that was a
 `number` or `{ uri }` never rendered: pass the URL string. The `symbols`
-animations are URL strings, playable on both platforms.
+animations are now typed `LottieAsset`, an opaque type playable on both
+platforms: pass them to `LottieView` rather than reading them.
 
 ## Verify
 

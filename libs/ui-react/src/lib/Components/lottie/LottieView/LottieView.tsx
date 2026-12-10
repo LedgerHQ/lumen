@@ -41,7 +41,10 @@ export const LottieView = ({
   const wasPausedRef = useRef(paused);
   const pendingPlayRef = useRef<boolean | null>(null);
 
-  const src = resolveLottieSource(animation, colorScheme ?? themeColorScheme);
+  const src = resolveLottieSource(
+    animation,
+    colorScheme ?? themeColorScheme,
+  ) as string;
 
   const control = useCallback(
     (action: 'play' | 'pause' | 'stop'): void => {

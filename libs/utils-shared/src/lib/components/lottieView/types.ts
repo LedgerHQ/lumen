@@ -1,3 +1,5 @@
+export type LottieAsset = { readonly __brand: 'LottieAsset' };
+
 export type LottieColorScheme = 'light' | 'dark';
 
 export type LottieAnimation<TSource> = Record<LottieColorScheme, TSource>;
