@@ -49,7 +49,9 @@ Generated files are never edited by hand: change the source or the target.
    plan per changed package. If the build fails, the PR opens as a draft with
    the error (an open one turns into a draft): fix it on that branch. A later
    passing sync doesn't mark it ready: do that once the fix is reviewed.
-4. Review the PR: the checks below, and Chromatic for visual changes.
+4. Close and reopen the PR to start its checks: it is opened with
+   `GITHUB_TOKEN`, whose events trigger no workflow. Then review it: the
+   checks below, and Chromatic for visual changes.
 5. After merging a tokens sync, [upload the code syntax](#publish-the-names-to-dev-mode).
 
 ## Add a hand-written token

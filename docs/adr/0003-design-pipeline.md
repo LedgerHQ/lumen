@@ -549,9 +549,10 @@ Make drift impossible to merge, and token or symbol changes easy to review.
 - A multi-mode collection no output builds fails the build, unless it is
   listed with the reason (`icon` and `spot` are Figma component size modes
   whose values point at built primitives).
-- The sync workflows hand the changes to the PR step as a git patch, and open
-  the PR with a token from the Lumen release GitHub App, which the release
-  workflow already uses: PRs opened with `GITHUB_TOKEN` don't trigger CI.
+- The sync workflow hands the changes to the PR step as a git patch, and
+  opens the PR with `GITHUB_TOKEN`: the Lumen release GitHub App has no
+  pull-requests write permission (#1035). Events from `GITHUB_TOKEN` trigger
+  no workflow, so the PR checks start once someone closes and reopens it.
 - `code-syntax` output from ③ for web, iOS and Android (the CSS variable, and
   the `t.*` theme path), uploaded to Figma by ①.
 - READMEs for the three projects; update the `figma-to-code` and

@@ -38,6 +38,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.patch.outputs.changed }}
+      tokens-changed: ${{ steps.patch.outputs.tokens-changed }}
+      symbols-changed: ${{ steps.patch.outputs.symbols-changed }}
       build-failed: ${{ steps.build.outcome == 'failure' }}
     steps:
       - name: Checkout repository
@@ -119,13 +121,20 @@ jobs:
       # copying folders over a fresh checkout would bring back.
       # An unchanged export gives an empty patch, which `git apply` rejects, so
       # the pull-request job only runs when `changed` is true.
+      # `kind: all` can still change only one side: the release plans follow
+      # what changed, not what was exported.
       - name: Record the changes as a patch
         id: patch
         shell: bash
         run: |
           git add -A
           git diff --cached --binary > "$RUNNER_TEMP/changes.patch"
-          echo "changed=$([ -s "$RUNNER_TEMP/changes.patch" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          changed_in() { git diff --cached --quiet -- "$1" && echo false || echo true; }
+          {
+            echo "changed=$([ -s "$RUNNER_TEMP/changes.patch" ] && echo true || echo false)"
+            echo "tokens-changed=$(changed_in internals/design-sources/tokens)"
+            echo "symbols-changed=$(changed_in libs/design-core/symbols/icons)"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Upload the changes
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
@@ -159,27 +168,35 @@ jobs:
       - name: Apply the changes
         run: git apply --index "$RUNNER_TEMP/export/changes.patch"
 
-      # One plan per package, in the format of the release-plan skill: tokens
-      # ship in design-core, icons in design-core and both UI libs.
+      # One plan per changed package, in the format of the release-plan skill:
+      # tokens ship in design-core, icons in design-core, both UI libs and symbols.
       - name: Add release plans
         id: plans
         shell: bash
+        env:
+          TOKENS_CHANGED: ${{ needs.export.outputs.tokens-changed }}
+          SYMBOLS_CHANGED: ${{ needs.export.outputs.symbols-changed }}
         run: |
           mkdir -p .nx/version-plans
           TIMESTAMP=$(node -e "console.log(Date.now())")
           packages="design-core"
-          if [ "$SYMBOLS" = true ]; then packages="$packages ui-react ui-rnative symbols"; fi
-          case "${{ inputs.kind }}" in
-            tokens) synced="design tokens"; title="Design Tokens" ;;
-            symbols) synced="symbols"; title="Symbols" ;;
-            *) synced="design tokens and symbols"; title="Design Tokens & Symbols" ;;
-          esac
+          if [ "$SYMBOLS_CHANGED" = true ]; then packages="$packages ui-react ui-rnative symbols"; fi
+          if [ "$TOKENS_CHANGED" = true ] && [ "$SYMBOLS_CHANGED" = true ]; then
+            synced="design tokens and symbols"; title="Design Tokens & Symbols"
+          elif [ "$SYMBOLS_CHANGED" = true ]; then
+            synced="symbols"; title="Symbols"
+          else
+            synced="design tokens"; title="Design Tokens"
+          fi
           for slug in $packages; do
             printf -- "---\n'@ledgerhq/lumen-%s': patch\n---\n\nfeat(figma): sync %s from Figma\n" "$slug" "$synced" \
               > ".nx/version-plans/version-plan-$TIMESTAMP-$slug.md"
           done
           echo "title=💄 (figma): Sync Figma $title" >> "$GITHUB_OUTPUT"
 
+      # Opened with GITHUB_TOKEN (the release app can't write pull requests),
+      # and GitHub starts no workflow from that token's events: the PR checks
+      # only run once someone closes and reopens the PR, or pushes to it.
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
         with:
