@@ -27,14 +27,12 @@ const sectionHeaderVariants = cva('flex w-full min-w-0 items-center gap-4', {
  * </SectionHeaderLeading>
  */
 export const SectionHeaderLeading = ({
-  ref,
   children,
   className,
   ...props
 }: SectionHeaderLeadingProps) => {
   return (
     <span
-      ref={ref}
       className={cn('inline-flex shrink-0 items-center', className)}
       {...props}
     >
@@ -50,14 +48,12 @@ export const SectionHeaderLeading = ({
  * <SectionHeaderTitle>Label</SectionHeaderTitle>
  */
 export const SectionHeaderTitle = ({
-  ref,
   children,
   className,
   ...props
 }: SectionHeaderTitleProps) => {
   return (
     <span
-      ref={ref}
       className={cn(
         'min-w-0 shrink truncate body-2-semi-bold text-muted',
         className,
@@ -84,7 +80,6 @@ export const SectionHeaderTitle = ({
  * </SectionHeader>
  */
 export const SectionHeader = ({
-  ref,
   appearance = 'no-background',
   className,
   children,
@@ -92,7 +87,6 @@ export const SectionHeader = ({
 }: SectionHeaderProps) => {
   return (
     <div
-      ref={ref}
       className={cn(sectionHeaderVariants({ appearance }), className)}
       {...props}
     >

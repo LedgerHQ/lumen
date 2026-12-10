@@ -24,7 +24,6 @@ const descriptionVariants = cva('min-w-0 text-muted', {
 });
 
 export const DonutChartDescription = ({
-  ref,
   children,
   className,
   style,
@@ -39,7 +38,6 @@ export const DonutChartDescription = ({
 
   return (
     <div
-      ref={ref}
       style={{
         maxWidth: getCenterMaxWidth(donutSize),
         paddingInline: inset,

@@ -24,12 +24,10 @@ import type { DividerProps } from './types';
 export const Divider = ({
   lx = {},
   orientation = 'horizontal',
-  ref,
   ...props
 }: DividerProps) => {
   return (
     <Box
-      ref={ref}
       accessibilityRole='none'
       lx={{
         ...(orientation === 'horizontal'

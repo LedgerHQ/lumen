@@ -97,7 +97,6 @@ export const MenuListItem = ({
   accessibilityState,
   lx,
   style,
-  ref,
   ...props
 }: MenuListItemProps) => {
   const disabled = useDisabledContext({
@@ -110,7 +109,6 @@ export const MenuListItem = ({
 
   return (
     <Pressable
-      ref={ref}
       lx={lx}
       style={style}
       onPress={onPress}
@@ -178,7 +176,6 @@ export const MenuListSwitchItem = ({
   accessibilityState,
   lx,
   style,
-  ref,
   ...props
 }: MenuListSwitchItemProps) => {
   const disabled = useDisabledContext({
@@ -200,7 +197,6 @@ export const MenuListSwitchItem = ({
 
   return (
     <Pressable
-      ref={ref}
       lx={lx}
       style={style}
       onPress={() => onCheckedChange(!checked)}

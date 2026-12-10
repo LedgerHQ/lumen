@@ -90,7 +90,6 @@ const sideBarVariants = {
  * </SideBar>
  */
 export const SideBar = <T extends SideBarValue = SideBarValue>({
-  ref,
   collapsed: controlledCollapsed,
   defaultCollapsed = false,
   onCollapsedChange,
@@ -121,7 +120,6 @@ export const SideBar = <T extends SideBarValue = SideBarValue>({
       value={{ collapsed, setCollapsed, active, onActiveChange: setActive }}
     >
       <nav
-        ref={ref}
         className={cn(sideBarVariants.root({ collapsed }), className)}
         aria-label={t('components.sideBar.navigationAriaLabel')}
         {...props}
@@ -137,17 +135,12 @@ export const SideBar = <T extends SideBarValue = SideBarValue>({
  * Typically contains the main navigation items.
  */
 export const SideBarLeading = ({
-  ref,
   children,
   className,
   ...props
 }: SideBarLeadingProps) => {
   return (
-    <div
-      ref={ref}
-      className={cn(sideBarVariants.section(), className)}
-      {...props}
-    >
+    <div className={cn(sideBarVariants.section(), className)} {...props}>
       {children}
     </div>
   );
@@ -159,14 +152,12 @@ export const SideBarLeading = ({
  * Uses `mt-auto` to push itself and the footer to the bottom.
  */
 export const SideBarTrailing = ({
-  ref,
   children,
   className,
   ...props
 }: SideBarTrailingProps) => {
   return (
     <div
-      ref={ref}
       className={cn('mt-auto', sideBarVariants.section(), className)}
       {...props}
     >
@@ -198,7 +189,6 @@ export const SideBarTrailing = ({
  * />
  */
 export const SideBarItem = <T extends SideBarValue = SideBarValue>({
-  ref,
   value,
   icon: Icon,
   activeIcon: ActiveIcon,
@@ -240,7 +230,6 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
 
   const item = (
     <button
-      ref={ref}
       type='button'
       disabled={disabled}
       onClick={handleClick}

@@ -60,7 +60,6 @@ export const createStyledPressable = (Component: typeof Pressable) => {
   const StyledComponent = memo(
     ({
       lx = {},
-      ref,
       style,
       hapticFeedback,
       onPressIn,
@@ -82,7 +81,6 @@ export const createStyledPressable = (Component: typeof Pressable) => {
         ]);
         return (
           <Component
-            ref={ref}
             {...props}
             {...(handlePressIn !== undefined && { onPressIn: handlePressIn })}
             style={finalStyle}
@@ -97,7 +95,6 @@ export const createStyledPressable = (Component: typeof Pressable) => {
 
       return (
         <Component
-          ref={ref}
           {...props}
           {...(handlePressIn !== undefined && { onPressIn: handlePressIn })}
           style={mergedStyle}

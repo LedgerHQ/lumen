@@ -294,23 +294,12 @@ const TimelineRail = ({ status }: { status?: TimelineItemStatus }) => {
  *   </TimelineItem>
  * </Timeline>
  */
-export const Timeline = ({
-  ref,
-  children,
-  lx,
-  style,
-  ...props
-}: TimelineProps) => {
+export const Timeline = ({ children, lx, style, ...props }: TimelineProps) => {
   const styles = useTimelineStyles();
   const items = flattenTimelineChildren(children);
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.root, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.root, style])} {...props}>
       {items.map(({ key, node }, index) => (
         <TimelinePositionProvider
           key={key}
@@ -331,7 +320,6 @@ export const Timeline = ({
  * to the neighboring items.
  */
 export const TimelineItem = ({
-  ref,
   status,
   children,
   lx,
@@ -343,7 +331,6 @@ export const TimelineItem = ({
   return (
     <TimelineItemProvider value={{ status }}>
       <Box
-        ref={ref}
         lx={lx}
         style={StyleSheet.flatten([styles.item, style])}
         testID='timeline-item'
@@ -359,7 +346,6 @@ export const TimelineItem = ({
  * Row beside the indicator. Holds the leading column and the trailing slot.
  */
 export const TimelineItemHeader = ({
-  ref,
   children,
   lx,
   style,
@@ -372,12 +358,7 @@ export const TimelineItemHeader = ({
   });
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.header, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.header, style])} {...props}>
       <TimelineRail status={status} />
       {children}
     </Box>
@@ -388,7 +369,6 @@ export const TimelineItemHeader = ({
  * Caption, title, and description column.
  */
 export const TimelineItemLeading = ({
-  ref,
   children,
   lx,
   style,
@@ -397,12 +377,7 @@ export const TimelineItemLeading = ({
   const styles = useTimelineStyles();
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.leading, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.leading, style])} {...props}>
       {children}
     </Box>
   );
@@ -412,7 +387,6 @@ export const TimelineItemLeading = ({
  * Horizontal row for a title or description beside a tag.
  */
 export const TimelineItemLeadingRow = ({
-  ref,
   children,
   lx,
   style,
@@ -422,7 +396,6 @@ export const TimelineItemLeadingRow = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.leadingRow, style])}
       {...props}
@@ -436,7 +409,6 @@ export const TimelineItemLeadingRow = ({
  * Overline above the title.
  */
 export const TimelineItemCaption = ({
-  ref,
   children,
   lx,
   style,
@@ -446,7 +418,6 @@ export const TimelineItemCaption = ({
 
   return (
     <Text
-      ref={ref}
       allowFontScaling={false}
       ellipsizeMode='tail'
       lx={lx}
@@ -463,7 +434,6 @@ export const TimelineItemCaption = ({
  * Title. An `idle` item uses the muted tone.
  */
 export const TimelineItemTitle = ({
-  ref,
   children,
   lx,
   style,
@@ -477,7 +447,6 @@ export const TimelineItemTitle = ({
 
   return (
     <Text
-      ref={ref}
       allowFontScaling={false}
       ellipsizeMode='tail'
       lx={lx}
@@ -494,7 +463,6 @@ export const TimelineItemTitle = ({
  * Description under the title.
  */
 export const TimelineItemDescription = ({
-  ref,
   children,
   lx,
   style,
@@ -504,7 +472,6 @@ export const TimelineItemDescription = ({
 
   return (
     <Text
-      ref={ref}
       allowFontScaling={false}
       ellipsizeMode='tail'
       lx={lx}
@@ -521,7 +488,6 @@ export const TimelineItemDescription = ({
  * End-aligned slot in the header.
  */
 export const TimelineItemTrailing = ({
-  ref,
   children,
   lx,
   style,
@@ -531,7 +497,6 @@ export const TimelineItemTrailing = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.trailing, style])}
       {...props}
@@ -545,7 +510,6 @@ export const TimelineItemTrailing = ({
  * Block under the header, aligned with the header text.
  */
 export const TimelineItemBody = ({
-  ref,
   children,
   lx,
   style,
@@ -558,12 +522,7 @@ export const TimelineItemBody = ({
   });
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.body, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.body, style])} {...props}>
       <Box
         accessibilityElementsHidden
         importantForAccessibility='no-hide-descendants'

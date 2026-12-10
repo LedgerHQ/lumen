@@ -53,17 +53,12 @@ const GradientOverlays = () => {
 };
 
 export const MediaCardTitle = ({
-  ref,
   className,
   children,
   ...props
 }: MediaCardTitleProps) => {
   return (
-    <div
-      ref={ref}
-      className={cn(mediaCardVariants.title(), className)}
-      {...props}
-    >
+    <div className={cn(mediaCardVariants.title(), className)} {...props}>
       {children}
     </div>
   );
@@ -93,7 +88,6 @@ export const MediaCardTitle = ({
  * </MediaCard>
  */
 export const MediaCard = ({
-  ref,
   imageUrl,
   children,
   onClick,
@@ -117,7 +111,6 @@ export const MediaCard = ({
         mediaCardVariants.root({ interactive: !!onClick }),
         className,
       )}
-      ref={ref}
       {...props}
     >
       {showImage && (

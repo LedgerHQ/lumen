@@ -68,7 +68,6 @@ export const BottomSheetFlatList = <T,>({
   children,
   style,
   lx = {},
-  ref,
   ...props
 }: BottomSheetFlatListProps<T>) => {
   const styles = useScrollableStyles();
@@ -76,7 +75,6 @@ export const BottomSheetFlatList = <T,>({
 
   return (
     <GorhomBottomSheetFlatList<T>
-      ref={ref}
       style={[styles.container, style, lxStyle]}
       {...props}
     >
@@ -89,7 +87,6 @@ export const BottomSheetSectionList = <ItemT, SectionT = DefaultSectionT>({
   children,
   style,
   lx = {},
-  ref,
   ...props
 }: BottomSheetSectionListProps<ItemT, SectionT>) => {
   const styles = useScrollableStyles();
@@ -97,7 +94,6 @@ export const BottomSheetSectionList = <ItemT, SectionT = DefaultSectionT>({
 
   return (
     <GorhomBottomSheetSectionList<ItemT, SectionT>
-      ref={ref}
       style={[styles.container, style, lxStyle]}
       {...props}
     >
@@ -110,7 +106,6 @@ export const BottomSheetScrollView = ({
   children,
   style,
   lx = {},
-  ref,
   ...props
 }: BottomSheetScrollViewProps) => {
   const styles = useScrollableStyles();
@@ -118,7 +113,6 @@ export const BottomSheetScrollView = ({
 
   return (
     <GorhomBottomSheetScrollView
-      ref={ref}
       style={[styles.container, style, lxStyle]}
       {...props}
     >
@@ -131,7 +125,6 @@ export const BottomSheetVirtualizedList = <T,>({
   children,
   style,
   lx = {},
-  ref,
   ...props
 }: BottomSheetVirtualizedListProps<T>) => {
   const styles = useScrollableStyles();
@@ -139,7 +132,6 @@ export const BottomSheetVirtualizedList = <T,>({
 
   return (
     <GorhomBottomSheetVirtualizedList<T>
-      ref={ref}
       style={[styles.container, style, lxStyle]}
       {...props}
     >

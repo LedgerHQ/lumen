@@ -119,7 +119,6 @@ export const DotIcon = ({
   disabled: disabledProp = false,
   lx = {},
   style,
-  ref,
   ...rest
 }: DotIconProps) => {
   const disabled = useDisabledContext({
@@ -131,7 +130,6 @@ export const DotIcon = ({
   return (
     <DisabledProvider value={{ disabled: false }}>
       <Box
-        ref={ref}
         lx={lx}
         style={[styles.root, style]}
         accessibilityState={{ disabled }}

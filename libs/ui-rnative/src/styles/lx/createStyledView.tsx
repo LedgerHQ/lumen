@@ -15,11 +15,11 @@ import { useResolveViewStyle } from './resolveStyle';
  */
 export const createStyledView = (Component: typeof View) => {
   const StyledComponent = memo(
-    ({ lx = {}, ref, style, ...props }: StyledViewProps) => {
+    ({ lx = {}, style, ...props }: StyledViewProps) => {
       const resolvedStyle = useResolveViewStyle(lx);
       const finalStyle = StyleSheet.flatten([style, resolvedStyle]);
 
-      return <Component ref={ref} {...props} style={finalStyle} />;
+      return <Component {...props} style={finalStyle} />;
     },
     areLxPropsEqual,
   );

@@ -18,7 +18,6 @@ import {
 } from './utils';
 
 export function CartesianChart({
-  ref,
   style,
   series,
   xAxis,
@@ -84,7 +83,6 @@ export function CartesianChart({
     <Box
       testID='chart-container'
       {...props}
-      ref={ref}
       onLayout={handleLayout}
       accessibilityRole='image'
       accessibilityLabel={ariaLabel || t('components.chart.defaultAriaLabel')}

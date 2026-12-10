@@ -43,7 +43,6 @@ const [DescriptionItemPriorityProvider, useDescriptionItemPriorityContext] =
  * </DescriptionItem>
  */
 export const DescriptionItem = ({
-  ref,
   children,
   className,
   size = 'md',
@@ -54,7 +53,6 @@ export const DescriptionItem = ({
     <DescriptionItemSizeProvider value={{ size }}>
       <DescriptionItemPriorityProvider value={{ priority }}>
         <div
-          ref={ref}
           className={cn(
             'flex w-full items-start gap-12 overflow-hidden',
             className,
@@ -73,7 +71,6 @@ export const DescriptionItem = ({
  * Contains DescriptionItemLabel and an optional info icon sibling.
  */
 export const DescriptionItemLeading = ({
-  ref,
   children,
   className,
   ...props
@@ -85,7 +82,6 @@ export const DescriptionItemLeading = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'flex min-w-0 grow items-center gap-4',
         priority === 'end' ? 'shrink' : 'shrink-0',
@@ -105,7 +101,6 @@ export const DescriptionItemLeading = ({
  * even when children is a custom ReactNode.
  */
 export const DescriptionItemLabel = ({
-  ref,
   children,
   className,
   ...props
@@ -117,7 +112,6 @@ export const DescriptionItemLabel = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'line-clamp-2 min-w-0 wrap-break-word text-ellipsis text-muted',
         size === 'md' ? 'body-2' : 'body-3',
@@ -135,7 +129,6 @@ export const DescriptionItemLabel = ({
  * Accepts DescriptionItemValue, Tag, Link, CryptoIcon, or any custom content.
  */
 export const DescriptionItemTrailing = ({
-  ref,
   children,
   className,
   ...props
@@ -147,7 +140,6 @@ export const DescriptionItemTrailing = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'flex max-w-4/5 items-center gap-4',
         priority === 'start' ? 'min-w-0 shrink' : 'shrink-0',
@@ -167,7 +159,6 @@ export const DescriptionItemTrailing = ({
  * place them directly in DescriptionItemTrailing with an explicit size prop.
  */
 export const DescriptionItemValue = ({
-  ref,
   children,
   className,
   ...props
@@ -179,7 +170,6 @@ export const DescriptionItemValue = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'min-w-0 truncate text-base',
         size === 'md' ? 'body-2-semi-bold' : 'body-3-semi-bold',

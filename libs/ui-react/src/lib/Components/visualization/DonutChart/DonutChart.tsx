@@ -15,7 +15,6 @@ import {
 } from './utils';
 
 export function DonutChart({
-  ref,
   className,
   style,
   series: seriesProp,
@@ -84,7 +83,6 @@ export function DonutChart({
     <div
       data-testid='donut-chart'
       {...props}
-      ref={ref}
       role='presentation'
       className={className}
       style={{

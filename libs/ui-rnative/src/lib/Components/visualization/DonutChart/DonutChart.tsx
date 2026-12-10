@@ -21,7 +21,6 @@ import {
 } from './utils';
 
 export function DonutChart({
-  ref,
   style,
   series: seriesProp,
   size = 'md',
@@ -114,7 +113,6 @@ export function DonutChart({
     <Box
       testID='donut-chart'
       {...props}
-      ref={ref}
       style={[style, { width: geometry.box, height: geometry.box }]}
     >
       <DonutRing

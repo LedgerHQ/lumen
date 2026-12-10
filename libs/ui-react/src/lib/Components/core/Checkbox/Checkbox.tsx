@@ -61,7 +61,6 @@ const checkboxStyles = cn(
  * <Checkbox className="mr-8" />
  */
 export const Checkbox = ({
-  ref,
   className,
   checked: checkedProp,
   defaultChecked = false,
@@ -92,7 +91,6 @@ export const Checkbox = ({
     <span ref={wrapperRef} className={cn(wrapperStyles, className)}>
       <input
         {...props}
-        ref={ref}
         type='checkbox'
         checked={checked}
         disabled={disabled}

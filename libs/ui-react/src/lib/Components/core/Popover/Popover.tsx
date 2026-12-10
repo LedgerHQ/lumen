@@ -117,7 +117,6 @@ const PopoverTrigger = <Payload,>({
  * @see {@link https://ldls.vercel.app/?path=/docs/react-popover--docs Storybook}
  */
 const PopoverContent = ({
-  ref,
   side = 'bottom',
   sideOffset = 8,
   align = 'start',
@@ -148,7 +147,6 @@ const PopoverContent = ({
         align={align}
       >
         <PopoverPrimitive.Popup
-          ref={ref}
           data-slot='popover-content'
           initialFocus={initialFocus}
           className={cn(popoverContentStyles({ width }), className)}

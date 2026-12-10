@@ -4,7 +4,6 @@ import { LegendItem } from './LegendItem';
 import type { LegendProps } from './types';
 
 export function Legend({
-  ref,
   series,
   ariaLabel,
   className,
@@ -16,7 +15,6 @@ export function Legend({
 
   return (
     <ul
-      ref={ref}
       aria-label={ariaLabel}
       className={cn(
         'm-0 flex list-none flex-wrap gap-x-16 gap-y-6 p-0',

@@ -14,7 +14,6 @@ export const AddressInput = ({
   onQrCodeClick,
   disabled: disabledProp,
   multiline = false,
-  ref,
   ...props
 }: AddressInputProps) => {
   const disabled = useDisabledContext({
@@ -44,7 +43,6 @@ export const AddressInput = ({
 
   return (
     <BaseInput
-      ref={ref}
       prefix={actualPrefix}
       suffix={actualSuffix}
       disabled={disabledProp}

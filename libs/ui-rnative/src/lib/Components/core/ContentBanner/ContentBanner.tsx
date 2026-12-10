@@ -19,7 +19,6 @@ export const ContentBannerContent = ({
   children,
   lx = {},
   style,
-  ref,
   ...viewProps
 }: ContentBannerContentProps) => {
   const styles = useStyleSheet(
@@ -36,7 +35,6 @@ export const ContentBannerContent = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.content, style])}
       {...viewProps}
@@ -159,7 +157,6 @@ export const ContentBanner = ({
   style,
   onClose,
   closeAccessibilityLabel,
-  ref,
   ...viewProps
 }: ContentBannerProps) => {
   const { t } = useCommonTranslation();
@@ -189,7 +186,6 @@ export const ContentBanner = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([
         styles.root,

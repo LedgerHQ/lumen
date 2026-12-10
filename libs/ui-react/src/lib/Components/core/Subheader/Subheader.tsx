@@ -80,7 +80,6 @@ export const SubheaderRow = ({
  * Count component for the Subheader. Displays a formatted number.
  */
 export const SubheaderCount = ({
-  ref,
   value,
   format,
   className,
@@ -89,7 +88,6 @@ export const SubheaderCount = ({
   const formatted = format ? format(value) : `(${value})`;
   return (
     <span
-      ref={ref}
       className={cn('shrink-0 ps-2 body-2 text-muted', className)}
       {...props}
     >
@@ -102,7 +100,6 @@ export const SubheaderCount = ({
  * Info component for the Subheader. Displays an information icon that can be wrapped in a Tooltip.
  */
 export const SubheaderInfo = ({
-  ref,
   iconType = 'stroked',
   className,
   ...props
@@ -111,7 +108,6 @@ export const SubheaderInfo = ({
   return (
     <span className='flex shrink-0 items-center'>
       <InteractiveIcon
-        ref={ref}
         iconType={iconType}
         icon={Information}
         size={16}
@@ -128,13 +124,11 @@ export const SubheaderInfo = ({
  * Position this after SubheaderCount and before other elements.
  */
 export const SubheaderShowMore = ({
-  ref,
   className,
   ...props
 }: SubheaderShowMoreProps) => {
   return (
     <span
-      ref={ref}
       className={cn(
         'inline-flex size-fit items-center justify-center rounded-full bg-base-transparent text-muted transition-colors group-hover/row:bg-base-transparent-hover group-hover/row:text-muted-hover',
         '-ms-2',
@@ -151,13 +145,12 @@ export const SubheaderShowMore = ({
  * Description component for the Subheader. Displays descriptive text below the title row.
  */
 export const SubheaderDescription = ({
-  ref,
   children,
   className,
   ...props
 }: SubheaderDescriptionProps) => {
   return (
-    <p ref={ref} className={cn('body-3 text-muted', className)} {...props}>
+    <p className={cn('body-3 text-muted', className)} {...props}>
       {children}
     </p>
   );
@@ -205,13 +198,12 @@ export const SubheaderDescription = ({
  * </Subheader>
  */
 export const Subheader = ({
-  ref,
   className,
   children,
   ...props
 }: SubheaderProps) => {
   return (
-    <div ref={ref} className={cn('flex flex-col gap-4', className)} {...props}>
+    <div className={cn('flex flex-col gap-4', className)} {...props}>
       {children}
     </div>
   );

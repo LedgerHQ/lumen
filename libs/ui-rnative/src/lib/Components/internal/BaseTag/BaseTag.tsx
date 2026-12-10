@@ -121,7 +121,6 @@ export const BaseTag = ({
   disabled: disabledProp = false,
   lx = {},
   style,
-  ref,
   ...props
 }: BaseTagProps) => {
   const disabled = useDisabledContext({
@@ -136,12 +135,7 @@ export const BaseTag = ({
   });
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.root, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.root, style])} {...props}>
       {renderIcon?.(styles.icon)}
       <Text style={styles.text} numberOfLines={1}>
         {label}

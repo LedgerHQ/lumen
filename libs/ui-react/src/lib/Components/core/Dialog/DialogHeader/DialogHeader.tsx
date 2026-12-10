@@ -92,7 +92,6 @@ const DialogDescription: FC<
 };
 
 const DialogHeaderComponent = ({
-  ref,
   className,
   density = 'compact',
   title,
@@ -102,11 +101,7 @@ const DialogHeaderComponent = ({
   ...props
 }: DialogHeaderProps) => {
   return (
-    <div
-      ref={ref}
-      className={dialogHeaderVariants({ density, className })}
-      {...props}
-    >
+    <div className={dialogHeaderVariants({ density, className })} {...props}>
       {density === 'compact' && (
         <>
           {onBack && <BackButton onBack={onBack} />}
@@ -152,7 +147,6 @@ const DialogHeaderComponent = ({
 };
 
 export const DialogHeader = ({
-  ref,
   title = '',
   description,
   density = 'compact',
@@ -161,7 +155,6 @@ export const DialogHeader = ({
   return (
     <>
       <DialogHeaderComponent
-        ref={ref}
         title={title}
         description={description}
         density={density}
