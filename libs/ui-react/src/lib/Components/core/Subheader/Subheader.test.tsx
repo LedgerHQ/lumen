@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { Tooltip, TooltipTrigger, TooltipContent } from '../Tooltip/Tooltip';
 import {
@@ -257,5 +258,52 @@ describe('Subheader', () => {
       const title = screen.getByText('Span Title');
       expect(title.tagName).toBe('SPAN');
     });
+  });
+});
+
+describe('Subheader prop forwarding', () => {
+  it('forwards ref, className and element props to each part', () => {
+    const rootRef = createRef<HTMLDivElement>();
+    const rowRef = createRef<HTMLElement>();
+    const titleRef = createRef<HTMLElement>();
+    const countRef = createRef<HTMLSpanElement>();
+    const showMoreRef = createRef<HTMLSpanElement>();
+    const descriptionRef = createRef<HTMLParagraphElement>();
+
+    render(
+      <Subheader ref={rootRef} className='mt-8' data-testid='root'>
+        <SubheaderRow ref={rowRef} data-testid='row'>
+          <SubheaderTitle ref={titleRef} as='span' data-testid='title'>
+            Title
+          </SubheaderTitle>
+          <SubheaderCount ref={countRef} value={3} data-testid='count' />
+          <SubheaderShowMore ref={showMoreRef} data-testid='show-more' />
+        </SubheaderRow>
+        <SubheaderDescription ref={descriptionRef} data-testid='description'>
+          Description
+        </SubheaderDescription>
+      </Subheader>,
+    );
+
+    expect(rootRef.current).toBe(screen.getByTestId('root'));
+    expect(rootRef.current).toHaveClass('mt-8');
+    expect(rowRef.current).toBe(screen.getByTestId('row'));
+    expect(titleRef.current).toBe(screen.getByTestId('title'));
+    expect(titleRef.current?.tagName).toBe('SPAN');
+    expect(countRef.current).toBe(screen.getByTestId('count'));
+    expect(showMoreRef.current).toBe(screen.getByTestId('show-more'));
+    expect(descriptionRef.current).toBe(screen.getByTestId('description'));
+  });
+
+  it('forwards the ref to the button when the row is clickable', () => {
+    const rowRef = createRef<HTMLElement>();
+
+    render(
+      <SubheaderRow ref={rowRef} onClick={vi.fn()}>
+        <SubheaderTitle>Title</SubheaderTitle>
+      </SubheaderRow>,
+    );
+
+    expect(rowRef.current).toBe(screen.getByRole('button'));
   });
 });

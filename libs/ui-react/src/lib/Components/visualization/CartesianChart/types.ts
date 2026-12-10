@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 import type { BaseAxisProps } from '../Axis';
 import type {
@@ -97,7 +97,7 @@ export type CartesianChartProps = ScrubbingOptions & {
    * @default true
    */
   animate?: boolean;
-};
+} & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 export type CartesianChartContextValue = {
   /**

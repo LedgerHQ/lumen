@@ -1,4 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import {
   Menu,
@@ -257,5 +258,29 @@ describe('Menu', () => {
 
       expect(onValueChange).toHaveBeenCalledWith('option2');
     });
+  });
+});
+
+describe('Menu prop forwarding', () => {
+  it('forwards ref and element props to MenuContent and keeps clicks inside', () => {
+    const ref = createRef<HTMLDivElement>();
+    const onOutsideClick = vi.fn();
+
+    render(
+      <div onClick={onOutsideClick}>
+        <Menu open>
+          <MenuTrigger render={<button type='button'>Open Menu</button>} />
+          <MenuContent ref={ref} data-testid='content'>
+            <MenuItem>Item 1</MenuItem>
+          </MenuContent>
+        </Menu>
+      </div>,
+    );
+
+    const content = screen.getByTestId('content');
+    expect(ref.current).toBe(content);
+
+    fireEvent.click(content);
+    expect(onOutsideClick).not.toHaveBeenCalled();
   });
 });

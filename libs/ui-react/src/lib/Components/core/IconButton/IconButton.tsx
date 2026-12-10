@@ -4,7 +4,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip/Tooltip';
 import type { IconButtonProps } from './types';
 
 export const IconButton = ({
-  ref,
   className,
   icon,
   tooltip = false,
@@ -16,7 +15,6 @@ export const IconButton = ({
 }: IconButtonProps) => {
   const button = (
     <BaseButton
-      ref={ref}
       icon={icon}
       className={cn('shrink-0', className)}
       aria-label={ariaLabel}

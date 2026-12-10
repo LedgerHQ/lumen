@@ -270,7 +270,6 @@ const useHeaderStyles = ({ pressed }: { pressed: boolean }) => {
  * When the card `type` is `"expandable"`, the header becomes the press target.
  */
 export const CardHeader = ({
-  ref,
   children,
   lx = {},
   style,
@@ -292,7 +291,6 @@ export const CardHeader = ({
   if (headerPressable && onHeaderPress) {
     return (
       <Pressable
-        ref={ref}
         lx={lx}
         style={style as ViewStyle}
         onPress={onHeaderPress}
@@ -316,7 +314,7 @@ export const CardHeader = ({
   }
 
   return (
-    <Box ref={ref} lx={lx} style={style} {...props}>
+    <Box lx={lx} style={style} {...props}>
       <CardHeaderInner pressed={false}>{children}</CardHeaderInner>
     </Box>
   );
@@ -338,7 +336,6 @@ const CardHeaderInner = ({
  * Reusable inside both CardHeader and CardFooter.
  */
 export const CardLeading = ({
-  ref,
   children,
   lx = {},
   style,
@@ -359,7 +356,6 @@ export const CardLeading = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.container, style])}
       {...props}
@@ -374,7 +370,6 @@ export const CardLeading = ({
  * Supports right alignment via context when used inside CardTrailing.
  */
 export const CardContent = ({
-  ref,
   children,
   lx = {},
   style,
@@ -404,7 +399,6 @@ export const CardContent = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.container, style])}
       {...props}
@@ -419,7 +413,6 @@ export const CardContent = ({
  * alongside additional inline content (e.g. Tag) while preserving text truncation.
  */
 export const CardContentRow = ({
-  ref,
   children,
   lx = {},
   style,
@@ -449,7 +442,6 @@ export const CardContentRow = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.container, style])}
       {...props}
@@ -600,7 +592,6 @@ export const CardContentDescription = ({
  * Inherits the disabled state from the parent Card via context.
  */
 export const CardTrailing = ({
-  ref,
   children,
   lx = {},
   style,
@@ -620,7 +611,6 @@ export const CardTrailing = ({
   return (
     <CardContentAlignProvider value={{ align: 'right' }}>
       <Box
-        ref={ref}
         lx={lx}
         style={StyleSheet.flatten([styles.container, style])}
         {...props}
@@ -677,7 +667,6 @@ const useCardFooterAnimation = ({
  * when `footerExpanded` is `false` (only happens in `"expandable"` mode).
  */
 export const CardFooter = ({
-  ref,
   children,
   appearance = 'plain',
   lx = {},
@@ -724,7 +713,7 @@ export const CardFooter = ({
   return (
     <Animated.View style={[footerStyles.wrapper, animatedContainerStyle]}>
       <View onLayout={onContentLayout}>
-        <Box ref={ref} lx={lx} style={[footerStyles.content, style]} {...props}>
+        <Box lx={lx} style={[footerStyles.content, style]} {...props}>
           {children}
         </Box>
       </View>
@@ -736,7 +725,6 @@ export const CardFooter = ({
  * Horizontal row container for action buttons inside CardFooter.
  */
 export const CardFooterActions = ({
-  ref,
   children,
   lx = {},
   style,
@@ -755,7 +743,6 @@ export const CardFooterActions = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.container, style])}
       {...props}

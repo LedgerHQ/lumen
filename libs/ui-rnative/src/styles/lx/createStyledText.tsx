@@ -16,13 +16,7 @@ import { useResolveTextStyle } from './resolveStyle';
  */
 export const createStyledText = (Component: typeof Text) => {
   const StyledComponent = memo(
-    ({
-      typography = 'body3',
-      lx = {},
-      ref,
-      style,
-      ...props
-    }: StyledTextProps) => {
+    ({ typography = 'body3', lx = {}, style, ...props }: StyledTextProps) => {
       const { theme } = useTheme();
       const resolvedStyle = useResolveTextStyle(lx);
       const typographyStyle = theme.typographies[typography] as TextStyle;
@@ -33,7 +27,7 @@ export const createStyledText = (Component: typeof Text) => {
         resolvedStyle,
       ]);
 
-      return <Component ref={ref} {...props} style={finalStyle} />;
+      return <Component {...props} style={finalStyle} />;
     },
 
     areLxPropsEqual,

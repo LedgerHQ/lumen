@@ -7,7 +7,7 @@ import {
 } from '@gorhom/bottom-sheet';
 import { createContext, useContext } from 'react';
 import type { DefaultSectionT } from 'react-native';
-import { useStyleSheet } from '../../../../styles';
+import { useResolveViewStyle, useStyleSheet } from '../../../../styles';
 import { useBottomSheetContext } from './BottomSheet';
 import type {
   BottomSheetViewProps,
@@ -46,12 +46,17 @@ const useScrollableStyles = () => {
 export const BottomSheetView = ({
   children,
   style,
+  lx = {},
   ...props
 }: BottomSheetViewProps) => {
   const styles = useScrollableStyles();
+  const lxStyle = useResolveViewStyle(lx);
 
   return (
-    <GorhomBottomSheetView style={[styles.container, style]} {...props}>
+    <GorhomBottomSheetView
+      style={[styles.container, style, lxStyle]}
+      {...props}
+    >
       <BottomSheetScrollableViewContext.Provider value={true}>
         {children}
       </BottomSheetScrollableViewContext.Provider>
@@ -62,15 +67,15 @@ export const BottomSheetView = ({
 export const BottomSheetFlatList = <T,>({
   children,
   style,
-  ref,
+  lx = {},
   ...props
 }: BottomSheetFlatListProps<T>) => {
   const styles = useScrollableStyles();
+  const lxStyle = useResolveViewStyle(lx);
 
   return (
     <GorhomBottomSheetFlatList<T>
-      ref={ref}
-      style={[styles.container, style]}
+      style={[styles.container, style, lxStyle]}
       {...props}
     >
       {children}
@@ -81,15 +86,15 @@ export const BottomSheetFlatList = <T,>({
 export const BottomSheetSectionList = <ItemT, SectionT = DefaultSectionT>({
   children,
   style,
-  ref,
+  lx = {},
   ...props
 }: BottomSheetSectionListProps<ItemT, SectionT>) => {
   const styles = useScrollableStyles();
+  const lxStyle = useResolveViewStyle(lx);
 
   return (
     <GorhomBottomSheetSectionList<ItemT, SectionT>
-      ref={ref}
-      style={[styles.container, style]}
+      style={[styles.container, style, lxStyle]}
       {...props}
     >
       {children}
@@ -100,15 +105,15 @@ export const BottomSheetSectionList = <ItemT, SectionT = DefaultSectionT>({
 export const BottomSheetScrollView = ({
   children,
   style,
-  ref,
+  lx = {},
   ...props
 }: BottomSheetScrollViewProps) => {
   const styles = useScrollableStyles();
+  const lxStyle = useResolveViewStyle(lx);
 
   return (
     <GorhomBottomSheetScrollView
-      ref={ref}
-      style={[styles.container, style]}
+      style={[styles.container, style, lxStyle]}
       {...props}
     >
       {children}
@@ -119,15 +124,15 @@ export const BottomSheetScrollView = ({
 export const BottomSheetVirtualizedList = <T,>({
   children,
   style,
-  ref,
+  lx = {},
   ...props
 }: BottomSheetVirtualizedListProps<T>) => {
   const styles = useScrollableStyles();
+  const lxStyle = useResolveViewStyle(lx);
 
   return (
     <GorhomBottomSheetVirtualizedList<T>
-      ref={ref}
-      style={[styles.container, style]}
+      style={[styles.container, style, lxStyle]}
       {...props}
     >
       {children}

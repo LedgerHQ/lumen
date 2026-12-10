@@ -1,4 +1,5 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
+import type { Ref } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { ChevronRight, Information } from '../../symbols';
 import { InteractiveIcon } from '../InteractiveIcon';
@@ -24,6 +25,7 @@ import type {
  * <SubheaderTitle as="h3">Section Title</SubheaderTitle>
  */
 export const SubheaderTitle = ({
+  ref,
   children,
   as: Component = 'h2',
   className,
@@ -31,6 +33,8 @@ export const SubheaderTitle = ({
 }: SubheaderTitleProps) => {
   return (
     <Component
+      // The tag comes from `as`, so the ref is cast to fit any of them.
+      ref={ref as Ref<HTMLHeadingElement & HTMLDivElement & HTMLSpanElement>}
       className={cn(
         'min-w-0 truncate pe-1 heading-4-semi-bold text-base group-hover/row:text-base-hover',
         className,
@@ -47,6 +51,7 @@ export const SubheaderTitle = ({
  * Can optionally be interactive with an onClick handler.
  */
 export const SubheaderRow = ({
+  ref,
   children,
   onClick,
   className,
@@ -56,6 +61,8 @@ export const SubheaderRow = ({
 
   return (
     <Component
+      // The element is a button only when clickable; the ref type follows the div.
+      ref={ref as Ref<HTMLDivElement & HTMLButtonElement>}
       className={cn(
         'group/row flex items-center gap-4',
         onClick && 'cursor-pointer',
@@ -93,7 +100,6 @@ export const SubheaderCount = ({
  * Info component for the Subheader. Displays an information icon that can be wrapped in a Tooltip.
  */
 export const SubheaderInfo = ({
-  ref,
   iconType = 'stroked',
   className,
   ...props
@@ -102,7 +108,6 @@ export const SubheaderInfo = ({
   return (
     <span className='flex shrink-0 items-center'>
       <InteractiveIcon
-        ref={ref}
         iconType={iconType}
         icon={Information}
         size={16}

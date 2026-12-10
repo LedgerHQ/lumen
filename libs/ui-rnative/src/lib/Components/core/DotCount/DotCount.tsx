@@ -14,7 +14,6 @@ export function DotCount({
   style,
   children,
   accessibilityLabel,
-  ref,
   ...props
 }: DotCountProps) {
   const disabled = useDisabledContext({
@@ -33,7 +32,6 @@ export function DotCount({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([
         children ? { position: 'relative' } : undefined,

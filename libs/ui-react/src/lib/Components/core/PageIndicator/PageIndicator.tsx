@@ -92,7 +92,6 @@ const usePageIndicator = ({
  * edge dots shrink and the strip scrolls to keep the current page in view.
  */
 export const PageIndicator = ({
-  ref,
   currentPage,
   totalPages,
   className,
@@ -114,7 +113,6 @@ export const PageIndicator = ({
 
   return (
     <div
-      ref={ref}
       role='none'
       className={cn('flex items-center justify-center', className)}
       {...props}

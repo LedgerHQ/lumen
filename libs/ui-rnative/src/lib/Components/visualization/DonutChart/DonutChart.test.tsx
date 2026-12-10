@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { fireEvent, render } from '@testing-library/react-native';
+import { createRef } from 'react';
+import { StyleSheet, type View } from 'react-native';
 import { Text } from 'react-native';
 import { RuntimeConstants } from '../../../utils';
 import { ThemeProvider } from '../../core/ThemeProvider';
@@ -881,5 +883,35 @@ describe('DonutChart', () => {
         pointerEvents: 'auto',
       });
     });
+  });
+});
+
+describe('DonutChart prop forwarding', () => {
+  it('forwards ref and lx, and keeps its own size over style', () => {
+    const ref = createRef<View>();
+    const { getByTestId } = renderWithTheme(
+      <DonutChart
+        ref={ref}
+        series={sampleSeries}
+        style={{ width: 10 }}
+        lx={{ marginTop: 's8' }}
+      />,
+    );
+
+    const style = StyleSheet.flatten(getByTestId('donut-chart').props.style);
+    expect(ref.current).not.toBeNull();
+    expect(style.marginTop).toBe(8);
+    expect(style.width).toBe(DONUT_GEOMETRY.md.box);
+  });
+});
+
+describe('DonutChart test id', () => {
+  it('keeps a consumer testID over its default one', () => {
+    const { getByTestId, queryByTestId } = renderWithTheme(
+      <DonutChart series={sampleSeries} testID='portfolio-donut' />,
+    );
+
+    expect(getByTestId('portfolio-donut')).toBeTruthy();
+    expect(queryByTestId('donut-chart')).toBeNull();
   });
 });

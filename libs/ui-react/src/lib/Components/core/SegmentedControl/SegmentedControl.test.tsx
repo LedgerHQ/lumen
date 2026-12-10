@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest';
 import '@testing-library/jest-dom';
 
@@ -165,5 +166,32 @@ describe('SegmentedControl', () => {
 
       expect(onSelectedChange).toHaveBeenCalledWith('receive');
     });
+  });
+});
+
+describe('SegmentedControl prop forwarding', () => {
+  it('forwards ref and element props to the root and each button', () => {
+    const rootRef = createRef<HTMLDivElement>();
+    const buttonRef = createRef<HTMLButtonElement>();
+
+    render(
+      <SegmentedControl
+        ref={rootRef}
+        className='mt-8'
+        data-testid='root'
+        selectedValue='send'
+        onSelectedChange={vi.fn()}
+        aria-label='Transaction type'
+      >
+        <SegmentedControlButton ref={buttonRef} value='send'>
+          Send
+        </SegmentedControlButton>
+        <SegmentedControlButton value='receive'>Receive</SegmentedControlButton>
+      </SegmentedControl>,
+    );
+
+    expect(rootRef.current).toBe(screen.getByTestId('root'));
+    expect(rootRef.current).toHaveClass('mt-8');
+    expect(buttonRef.current).toBe(screen.getByRole('radio', { name: 'Send' }));
   });
 });

@@ -22,14 +22,12 @@ import type { DividerProps } from './types';
  * <Divider className="my-16" />
  */
 export const Divider = ({
-  ref,
   className,
   orientation = 'horizontal',
   ...props
 }: DividerProps) => {
   return (
     <div
-      ref={ref}
       role='separator'
       aria-orientation={orientation}
       className={cn(

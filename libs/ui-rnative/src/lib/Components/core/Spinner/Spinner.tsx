@@ -26,7 +26,6 @@ export const Spinner = ({
   size = 16,
   color,
   style,
-  ref,
   ...props
 }: SpinnerProps) => {
   const { t } = useCommonTranslation();
@@ -38,7 +37,7 @@ export const Spinner = ({
     resolvedColorStyle?.color ?? color ?? styleColor ?? theme.colors.text.base;
 
   return (
-    <Box ref={ref} lx={{ flexShrink: 0, ...lx }} style={style} {...props}>
+    <Box lx={{ flexShrink: 0, ...lx }} style={style} {...props}>
       <Spin>
         <Svg
           width={size}

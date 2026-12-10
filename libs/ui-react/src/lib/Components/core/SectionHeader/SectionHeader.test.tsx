@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, it, expect } from 'vitest';
 import {
   SectionHeader,
@@ -81,5 +82,29 @@ describe('SectionHeader', () => {
       'truncate',
     );
     expect(screen.getByTestId('leading-icon')).toBeInTheDocument();
+  });
+});
+
+describe('SectionHeader prop forwarding', () => {
+  it('forwards ref, className and element props to each part', () => {
+    const rootRef = createRef<HTMLDivElement>();
+    const leadingRef = createRef<HTMLSpanElement>();
+    const titleRef = createRef<HTMLSpanElement>();
+
+    render(
+      <SectionHeader ref={rootRef} className='mt-8' data-testid='root'>
+        <SectionHeaderLeading ref={leadingRef} data-testid='leading'>
+          *
+        </SectionHeaderLeading>
+        <SectionHeaderTitle ref={titleRef} data-testid='title'>
+          Label
+        </SectionHeaderTitle>
+      </SectionHeader>,
+    );
+
+    expect(rootRef.current).toBe(screen.getByTestId('root'));
+    expect(rootRef.current).toHaveClass('mt-8');
+    expect(leadingRef.current).toBe(screen.getByTestId('leading'));
+    expect(titleRef.current).toBe(screen.getByTestId('title'));
   });
 });

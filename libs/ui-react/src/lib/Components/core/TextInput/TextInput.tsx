@@ -55,6 +55,6 @@ import type { TextInputProps } from './types';
  *   }}
  * />
  */
-export const TextInput = ({ ref, ...props }: TextInputProps) => {
-  return <BaseInput ref={ref} {...props} />;
+export const TextInput = ({ ...props }: TextInputProps) => {
+  return <BaseInput {...props} />;
 };

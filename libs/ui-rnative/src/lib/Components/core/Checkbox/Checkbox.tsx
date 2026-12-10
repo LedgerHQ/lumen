@@ -39,7 +39,6 @@ export const Checkbox = ({
   defaultChecked = false,
   disabled: disabledProp = false,
   label,
-  ref,
   ...props
 }: CheckboxProps) => {
   const disabled = useDisabledContext({
@@ -56,7 +55,7 @@ export const Checkbox = ({
   const styles = useStyles({ disabled });
 
   return (
-    <Box ref={ref} lx={lx} style={[styles.root, style]} {...props}>
+    <Box lx={lx} style={[styles.root, style]} {...props}>
       <BaseCheckboxRoot
         disabled={disabled}
         checked={checked}

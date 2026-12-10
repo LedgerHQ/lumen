@@ -63,12 +63,10 @@ const ProgressTrack = ({
   value,
   appearance = 'base',
   className,
-  ref,
   ...props
 }: ProgressTrackProps) => (
   <div
     {...props}
-    ref={ref}
     role='progressbar'
     aria-valuemin={0}
     aria-valuemax={100}

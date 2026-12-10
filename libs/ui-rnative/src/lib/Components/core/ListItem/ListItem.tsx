@@ -109,7 +109,6 @@ export const ListItem = ({
   active = false,
   onPress,
   onLongPress,
-  ref,
   ...props
 }: ListItemProps) => {
   const disabled = useDisabledContext({
@@ -123,7 +122,6 @@ export const ListItem = ({
     return (
       <DisabledProvider value={{ disabled }}>
         <Pressable
-          ref={ref}
           lx={lx}
           style={style as ViewStyle}
           disabled={disabled}
@@ -152,7 +150,6 @@ export const ListItem = ({
   return (
     <DisabledProvider value={{ disabled }}>
       <Box
-        ref={ref}
         lx={lx}
         style={style}
         accessibilityState={{ disabled, selected: active }}
@@ -202,7 +199,6 @@ export const ListItemLeading = ({
   children,
   lx = {},
   style,
-  ref,
   ...props
 }: ListItemLeadingProps & { ref?: Ref<View> }) => {
   const { priority } = useListItemPriorityContext({
@@ -225,12 +221,7 @@ export const ListItemLeading = ({
   );
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.leading, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.leading, style])} {...props}>
       {children}
     </Box>
   );
@@ -243,7 +234,6 @@ export const ListItemContent = ({
   children,
   lx = {},
   style,
-  ref,
   ...props
 }: ListItemContentProps & { ref?: Ref<View> }) => {
   const { isInTrailing } = useListItemTrailingContext({
@@ -270,12 +260,7 @@ export const ListItemContent = ({
   );
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.content, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.content, style])} {...props}>
       {children}
     </Box>
   );
@@ -289,7 +274,6 @@ export const ListItemContentRow = ({
   children,
   lx = {},
   style,
-  ref,
   ...props
 }: ListItemContentRowProps & { ref?: Ref<View> }) => {
   const styles = useStyleSheet(
@@ -305,12 +289,7 @@ export const ListItemContentRow = ({
   );
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.row, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.row, style])} {...props}>
       {children}
     </Box>
   );
@@ -323,7 +302,6 @@ export const ListItemTitle = ({
   children,
   lx = {},
   style,
-  ref,
   ...props
 }: ListItemTitleProps & { ref?: Ref<ComponentRef<typeof Text>> }) => {
   const disabled = useDisabledContext({
@@ -352,7 +330,6 @@ export const ListItemTitle = ({
 
   return (
     <Text
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.title, style])}
       numberOfLines={1}
@@ -373,7 +350,6 @@ export const ListItemDescription = ({
   children,
   lx = {},
   style,
-  ref,
   ...props
 }: ListItemDescriptionProps & { ref?: Ref<ComponentRef<typeof Text>> }) => {
   const disabled = useDisabledContext({
@@ -402,7 +378,6 @@ export const ListItemDescription = ({
 
   return (
     <Text
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.description, style])}
       numberOfLines={1}
@@ -423,7 +398,6 @@ export const ListItemTrailing = ({
   children,
   lx = {},
   style,
-  ref,
   ...props
 }: ListItemTrailingProps & { ref?: Ref<View> }) => {
   const { priority } = useListItemPriorityContext({
@@ -444,7 +418,6 @@ export const ListItemTrailing = ({
   return (
     <ListItemTrailingProvider value={{ isInTrailing: true }}>
       <Box
-        ref={ref}
         lx={lx}
         style={StyleSheet.flatten([styles.trailing, style])}
         {...props}

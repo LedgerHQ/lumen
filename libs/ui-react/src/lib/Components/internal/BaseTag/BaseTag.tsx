@@ -45,7 +45,6 @@ const baseTagVariants = cva(
 );
 
 export const BaseTag = ({
-  ref,
   className,
   appearance,
   size,
@@ -67,7 +66,6 @@ export const BaseTag = ({
         baseTagVariants({ appearance, size, variant, disabled: !!disabled }),
         className,
       )}
-      ref={ref}
       {...props}
     >
       {leadingContent}

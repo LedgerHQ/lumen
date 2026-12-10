@@ -153,7 +153,7 @@ export type PopoverContentProps = {
    * The content to display inside the popover panel.
    */
   children?: ReactNode;
-};
+} & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 /**
  * Internal context value passed from Popover root to PopoverContent.

@@ -53,7 +53,6 @@ export const RadialGradient = memo(
     stops,
     children,
     lx = {},
-    ref,
     ...props
   }: RadialGradientProps) => {
     const gradientId = useId();
@@ -71,7 +70,7 @@ export const RadialGradient = memo(
     }, [center]);
 
     return (
-      <Box ref={ref} lx={{ overflow: 'hidden', ...lx }} {...props}>
+      <Box lx={{ overflow: 'hidden', ...lx }} {...props}>
         <Svg style={styles.gradient} preserveAspectRatio='none'>
           <Defs>
             <SvgRadialGradient
