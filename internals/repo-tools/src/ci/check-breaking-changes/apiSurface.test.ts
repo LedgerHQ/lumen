@@ -34,6 +34,10 @@ beforeEach(() => {
       exports: {
         '.': { types: './dist/index.d.ts' },
         './symbols/*': './icons/*',
+        './glyphs/*': {
+          types: './dist/glyphs/*.d.ts',
+          default: './dist/glyphs/*.js',
+        },
         './tailwind.css': './tailwind.css',
         './package.json': './package.json',
       },
@@ -73,6 +77,8 @@ export {};
 `,
   );
   write('pkg/icons/apex.svg', '<svg/>');
+  write('pkg/dist/glyphs/apex.js', "export default '<svg/>';");
+  write('pkg/dist/glyphs/apex.d.ts', 'declare const svg: string;');
   write(
     'pkg/dist/tokens.css',
     ':root { --color-error: red; --text-: 0; }\n@utility scrollbar-none { scrollbar-width: none; }\n@utility tab-* { tab-size: --value(integer); }\n@custom-variant dark (&:is(.dark *));',
@@ -162,7 +168,11 @@ describe('readSurface', { timeout: 30_000 }, () => {
   it('reads served files, CSS tokens and peers', () => {
     const { files, tokens, peers, optionalPeers } = readSurface(root);
 
-    expect(files).toEqual(['./symbols/apex.svg', './tailwind.css']);
+    expect(files).toEqual([
+      './glyphs/apex',
+      './symbols/apex.svg',
+      './tailwind.css',
+    ]);
     expect(tokens).toEqual([
       '--color-error',
       '.scrollbar-none',
