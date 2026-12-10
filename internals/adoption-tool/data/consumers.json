@@ -115,8 +115,7 @@
     "priority": "P1",
     "packageJsonPath": "lib/package.json",
     "eligible": true,
-    "baseBranch": "main",
-    "slackChannels": ["#lumen-upgrade"]
+    "baseBranch": "main"
   },
   {
     "name": "Gravitee",
