@@ -1,4 +1,4 @@
-export type LottieSource = string | number | { uri: string };
+export type LottieSource = string;
 
 export type LottieAnimation = {
   light: LottieSource;

@@ -1,7 +1,4 @@
-import {
-  resolveLottieSource,
-  type LottieSource,
-} from '@ledgerhq/lumen-utils-shared';
+import { resolveLottieSource } from '@ledgerhq/lumen-utils-shared';
 import { DotLottieReact, type DotLottie } from '@lottiefiles/dotlottie-react';
 import {
   useCallback,
@@ -12,14 +9,6 @@ import {
 } from 'react';
 import { useTheme } from '../../core/ThemeProvider';
 import type { LottieViewProps } from './types';
-
-// Numeric sources are Metro asset ids, which only exist on React Native.
-const toWebSrc = (source: LottieSource): string | undefined => {
-  if (typeof source === 'number') {
-    return undefined;
-  }
-  return typeof source === 'string' ? source : source.uri;
-};
 
 /**
  * Plays a Lottie animation, picking the light or dark variant from the theme.
@@ -52,9 +41,7 @@ export const LottieView = ({
   const wasPausedRef = useRef(paused);
   const pendingPlayRef = useRef<boolean | null>(null);
 
-  const src = toWebSrc(
-    resolveLottieSource(animation, colorScheme ?? themeColorScheme),
-  );
+  const src = resolveLottieSource(animation, colorScheme ?? themeColorScheme);
 
   const control = useCallback(
     (action: 'play' | 'pause' | 'stop'): void => {
