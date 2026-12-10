@@ -56,6 +56,41 @@ const mapTo = (keys: string[], variablePrefix: string): Declarations =>
  * are written once. Wiring with no design value lives in the hand-written
  * `lumen.css`.
  */
+/**
+ * Each group's variables fill the Tailwind namespaces its row in GROUPS names;
+ * color namespaces also keep Tailwind's transparent, inherit and current.
+ */
+export const tailwindNamespaces = (
+  tokens: Token[],
+): Map<string, Declarations> => {
+  const namespaces = new Map<string, Declarations>();
+  for (const token of tokens) {
+    const { key: row, group } = groupOf(token);
+    if (!group.tailwind) continue;
+    const name = cssVariableName(token.path);
+    const prefix = cssVariableName(parseGroupKey(row).prefix);
+    const key = `${group.tailwindPrefix ?? ''}${name.slice(prefix.length + 1)}`;
+    const value = `var(${name})`;
+    for (const ns of group.tailwind) {
+      const values = namespaces.get(ns) ?? {};
+      // Two tokens on one class would leave only the last one's value.
+      if (values[key] !== undefined && values[key] !== value) {
+        throw new Error(
+          `${value} and ${values[key]} both build to the Tailwind key ${ns}-${key}: rename one in Figma`,
+        );
+      }
+      values[key] = value;
+      if (token.$type === 'color') {
+        for (const [fallback, color] of Object.entries(FALLBACK_COLORS)) {
+          values[fallback] ??= color;
+        }
+      }
+      namespaces.set(ns, values);
+    }
+  }
+  return namespaces;
+};
+
 export const tailwindTarget = (
   outDir: string,
   cssThemesImport: string,
@@ -80,14 +115,18 @@ export const tailwindTarget = (
       ]),
     );
     const { durations, easings } = motion(coreTokens, resolveCore);
-    const duration = (key: string): string => {
-      if (!durations[key]) {
-        throw new Error(
-          `An animation needs duration.${key}, which is gone from the sources`,
-        );
-      }
-      return durations[key];
-    };
+    const required =
+      (values: Record<string, string>, group: string) =>
+      (key: string): string => {
+        if (!values[key]) {
+          throw new Error(
+            `An animation needs ${group}.${key}, which is gone from the sources`,
+          );
+        }
+        return values[key];
+      };
+    const duration = required(durations, 'duration');
+    const easing = required(easings, 'easing');
 
     const { primitives } = layers;
     // Every brand × theme has the same keys (validation enforces it), so the
@@ -95,26 +134,10 @@ export const tailwindTarget = (
     const semantic = layers.themes[0].declarations;
     const crypto = keysWithPrefix(semantic, '--color-crypto-');
 
-    // Each group's variables fill the Tailwind namespaces its row in GROUPS
-    // names; color namespaces also keep Tailwind's transparent and current.
-    const groupNamespaces = new Map<string, Declarations>();
-    const tokens = [
+    const groupNamespaces = tailwindNamespaces([
       ...model.tokens(model.select(['primitives', 'shadow'])),
       ...layerTokens(model, themeLayers(model)[0]),
-    ];
-    for (const token of tokens) {
-      const { key: row, group } = groupOf(token);
-      if (!group.tailwind) continue;
-      const name = cssVariableName(token.path);
-      const prefix = cssVariableName(parseGroupKey(row).prefix);
-      const key = `${group.tailwindPrefix ?? ''}${name.slice(prefix.length + 1)}`;
-      for (const ns of group.tailwind) {
-        const values = groupNamespaces.get(ns) ?? {};
-        values[key] = `var(${name})`;
-        if (token.$type === 'color') Object.assign(values, FALLBACK_COLORS);
-        groupNamespaces.set(ns, values);
-      }
-    }
+    ]);
 
     const sizes = keysWithPrefix(primitives, '--size-');
     const spacing = keysWithPrefix(primitives, '--spacing-');
@@ -140,7 +163,7 @@ export const tailwindTarget = (
           ],
         ]),
       ),
-      'translate-from-right': `translate-from-right ${duration('250')} ${easings['ease-in-out']}`,
+      'translate-from-right': `translate-from-right ${duration('250')} ${easing('ease-in-out')}`,
     };
 
     const themeNamespaces: Declarations = {

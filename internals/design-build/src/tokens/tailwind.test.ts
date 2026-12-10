@@ -1,6 +1,7 @@
 import { createTokenModel } from '@lumen/design-sources';
 import { describe, expect, it } from 'vitest';
-import { tailwindTarget } from './tailwind.js';
+import { layerTokens, themeLayers } from './modes.js';
+import { tailwindNamespaces, tailwindTarget } from './tailwind.js';
 
 describe('tailwindTarget', () => {
   it('emits a shared theme and one small entry per brand plus all brands', async () => {
@@ -49,5 +50,31 @@ describe('tailwindTarget', () => {
     expect(target.owns?.('theme.css')).toBe(true);
     expect(target.owns?.('enterprise.css')).toBe(true);
     expect(target.owns?.('lumen.css')).toBe(false);
+  });
+});
+
+describe('tailwindNamespaces', () => {
+  const model = createTokenModel();
+  const tokens = [
+    ...model.tokens(model.select(['primitives', 'shadow'])),
+    ...layerTokens(model, themeLayers(model)[0]),
+  ];
+
+  it('fails when two tokens build to the same Tailwind key', () => {
+    const crypto = tokens.find(
+      ({ path }) => path.join('.') === 'color.crypto.aion',
+    );
+    if (!crypto) throw new Error('color.crypto.aion is gone from the sources');
+
+    // `color.crypto` prefixes its keys with `crypto-`, so a background token
+    // named `crypto-aion` lands on the same `bg-crypto-aion` class.
+    const background = { ...crypto, path: ['background', 'crypto-aion'] };
+    expect(() => tailwindNamespaces([crypto, background])).toThrow(
+      /both build to the Tailwind key/,
+    );
+  });
+
+  it('builds the committed sources without a clash', () => {
+    expect(() => tailwindNamespaces(tokens)).not.toThrow();
   });
 });
