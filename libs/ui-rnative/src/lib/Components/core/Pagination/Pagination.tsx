@@ -98,7 +98,6 @@ export const Pagination = ({
   density = 'expanded',
   lx,
   style,
-  ref,
   ...props
 }: PaginationProps) => {
   const { t } = useCommonTranslation();
@@ -118,7 +117,6 @@ export const Pagination = ({
 
   return (
     <Box
-      ref={ref}
       accessibilityLabel={t('components.pagination.navigationAriaLabel')}
       lx={lx}
       style={[styles.root, style]}

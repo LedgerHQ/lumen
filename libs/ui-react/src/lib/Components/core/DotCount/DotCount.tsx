@@ -73,7 +73,6 @@ export function DotCount({
   children,
   className,
   'aria-label': ariaLabel,
-  ref,
   ...props
 }: DotCountProps) {
   const disabled = useDisabledContext({
@@ -85,11 +84,7 @@ export function DotCount({
   const pinned = !!children;
 
   return (
-    <div
-      ref={ref}
-      className={cn(rootVariants({ pinned }), className)}
-      {...props}
-    >
+    <div className={cn(rootVariants({ pinned }), className)} {...props}>
       <div
         role='img'
         aria-label={ariaLabel}

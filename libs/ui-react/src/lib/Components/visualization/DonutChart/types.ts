@@ -167,7 +167,7 @@ export type DonutChartProps = {
   renderCenterActive?: (params: {
     activeSegment: DonutActiveSegment;
   }) => ReactNode;
-};
+} & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 export type DonutChartCenterProps = ComponentPropsWithRef<'div'>;
 

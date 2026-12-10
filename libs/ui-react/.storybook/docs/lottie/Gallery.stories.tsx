@@ -1,7 +1,9 @@
 /// <reference types="vite/client" />
-import type { LottieAnimation } from '@ledgerhq/lumen-utils-shared';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { LottieView } from '../../../src/lib/Components/lottie';
+import {
+  LottieView,
+  type LottieAnimation,
+} from '../../../src/lib/Components/lottie';
 import { SymbolGallery } from '../../components';
 
 // `@ledgerhq/lumen-symbols` has no index on purpose, so the gallery globs its

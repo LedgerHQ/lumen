@@ -151,6 +151,7 @@ export function LineChart({
   emptyLabel: emptyLabelProp,
   enableColorContrast = false,
   children,
+  ...props
 }: LineChartProps) {
   const { t } = useCommonTranslation();
   const { colorScheme } = useTheme();
@@ -207,6 +208,7 @@ export function LineChart({
 
   return (
     <CartesianChart
+      {...props}
       series={series ?? []}
       xAxis={xAxisConfig}
       yAxis={yAxisConfig}

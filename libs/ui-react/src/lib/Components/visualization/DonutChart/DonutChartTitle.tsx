@@ -28,7 +28,6 @@ const titleVariants = cva('min-w-0 truncate text-base', {
 });
 
 export const DonutChartTitle = ({
-  ref,
   children,
   className,
   size = 'md',
@@ -43,7 +42,6 @@ export const DonutChartTitle = ({
 
   return (
     <div
-      ref={ref}
       style={{
         maxWidth: getCenterMaxWidth(donutSize),
         paddingInline: inset,

@@ -35,7 +35,6 @@ export const Spot = ({
   disabled: disabledProp = false,
   size = 48,
   className,
-  ref,
   ...rest
 }: SpotProps) => {
   const disabled = useDisabledContext({
@@ -46,7 +45,6 @@ export const Spot = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         spotVariants({
           appearance,

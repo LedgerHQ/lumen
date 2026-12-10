@@ -1,8 +1,8 @@
 export { resolveLottieSource } from './resolveLottieSource';
 export type {
   LottieAnimation,
+  LottieAsset,
   LottieColorScheme,
-  LottieSource,
   LottieViewSharedProps,
   LottieViewRef,
 } from './types';

@@ -80,7 +80,6 @@ const linkVariants = cva(
  * // Icons and other Link props like 'icon' are ignored when asChild is true - handle these in the child if needed.
  */
 export const Link = ({
-  ref,
   className,
   children,
   appearance,
@@ -109,7 +108,6 @@ export const Link = ({
 
   return (
     <Comp
-      ref={ref}
       className={cn(
         linkVariants({
           appearance,

@@ -65,7 +65,6 @@ const mediaImageVariants = {
  * <MediaImage loading size={32} />
  */
 export const MediaImage = ({
-  ref,
   className,
   src,
   alt,
@@ -90,7 +89,6 @@ export const MediaImage = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         mediaImageVariants.root({ size, shape, disabled }),
         className,

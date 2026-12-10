@@ -249,7 +249,6 @@ export const TileTrailingContent = ({
  * </Tile>
  */
 export const TileSecondaryAction = ({
-  ref,
   onClick,
   icon,
   className,
@@ -286,7 +285,6 @@ export const TileSecondaryAction = ({
       size={24}
       onClick={handleClick}
       aria-label={ariaLabel}
-      ref={ref}
       {...props}
     />
   );

@@ -109,7 +109,6 @@ export const MediaImage = ({
   disabled: disabledProp = false,
   lx = {},
   style,
-  ref,
   ...props
 }: MediaImageProps) => {
   const [error, setError] = useState(false);
@@ -126,7 +125,6 @@ export const MediaImage = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.root, style])}
       accessibilityRole='image'

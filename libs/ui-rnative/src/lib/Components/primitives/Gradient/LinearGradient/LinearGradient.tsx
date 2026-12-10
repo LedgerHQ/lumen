@@ -85,7 +85,6 @@ export const LinearGradient = memo(
     stops,
     children,
     lx = {},
-    ref,
     ...props
   }: LinearGradientProps) => {
     const gradientId = useId();
@@ -104,7 +103,7 @@ export const LinearGradient = memo(
     );
 
     return (
-      <Box ref={ref} lx={{ overflow: 'hidden', ...lx }} {...props}>
+      <Box lx={{ overflow: 'hidden', ...lx }} {...props}>
         <Svg style={styles.gradient} preserveAspectRatio='none'>
           <Defs>
             <SvgLinearGradient id={gradientId} {...coordinates}>

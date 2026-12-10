@@ -13,14 +13,12 @@ import type {
  * Container for the text content (title and description) within the content banner.
  */
 export const ContentBannerContent = ({
-  ref,
   children,
   className,
   ...props
 }: ContentBannerContentProps) => {
   return (
     <div
-      ref={ref}
       className={cn('flex min-w-0 flex-1 flex-col gap-4', className)}
       {...props}
     >
@@ -33,14 +31,12 @@ export const ContentBannerContent = ({
  * The main title of the content banner.
  */
 export const ContentBannerTitle = ({
-  ref,
   children,
   className,
   ...props
 }: ContentBannerTitleProps) => {
   return (
     <div
-      ref={ref}
       className={cn('line-clamp-1 body-2-semi-bold text-base', className)}
       {...props}
     >
@@ -53,17 +49,12 @@ export const ContentBannerTitle = ({
  * Optional description text below the title.
  */
 export const ContentBannerDescription = ({
-  ref,
   children,
   className,
   ...props
 }: ContentBannerDescriptionProps) => {
   return (
-    <div
-      ref={ref}
-      className={cn('line-clamp-2 body-3 text-muted', className)}
-      {...props}
-    >
+    <div className={cn('line-clamp-2 body-3 text-muted', className)} {...props}>
       {children}
     </div>
   );
@@ -85,7 +76,6 @@ export const ContentBannerDescription = ({
  * </ContentBanner>
  */
 export const ContentBanner = ({
-  ref,
   children,
   className,
   onClose,
@@ -96,7 +86,6 @@ export const ContentBanner = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'relative flex w-full items-center gap-12 rounded-md bg-surface p-12',
         onClose && 'pe-48',

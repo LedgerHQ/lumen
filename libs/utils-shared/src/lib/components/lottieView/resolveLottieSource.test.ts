@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { resolveLottieSource } from './resolveLottieSource';
+import type { LottieAnimation } from './types';
 
 describe('resolveLottieSource', () => {
-  const animation = { light: 'light.lottie', dark: { uri: 'dark.lottie' } };
+  type Source = string | number | { uri: string };
+  const animation: LottieAnimation<Source> = {
+    light: 'light.lottie',
+    dark: { uri: 'dark.lottie' },
+  };
 
   it('should pick the variant matching the color scheme', () => {
     expect(resolveLottieSource(animation, 'light')).toBe(animation.light);

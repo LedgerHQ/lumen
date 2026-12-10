@@ -5,20 +5,18 @@ import type { SkeletonProps } from './types';
 type BaseSkeletonProps = React.ComponentProps<'div'>;
 
 /** Internal base skeleton element */
-const BaseSkeleton = ({ className, ref, ...props }: BaseSkeletonProps) => {
+const BaseSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
   return (
     <div
-      ref={ref}
       className={cn('animate-pulse rounded-md bg-muted-transparent', className)}
       {...props}
     />
   );
 };
 
-const ListItemSkeleton = ({ className, ref, ...props }: BaseSkeletonProps) => {
+const ListItemSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
   return (
     <div
-      ref={ref}
       data-slot='skeleton'
       className={cn('flex w-full items-center gap-16 py-8', className)}
       {...props}
@@ -32,10 +30,9 @@ const ListItemSkeleton = ({ className, ref, ...props }: BaseSkeletonProps) => {
   );
 };
 
-const TileSkeleton = ({ className, ref, ...props }: BaseSkeletonProps) => {
+const TileSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
   return (
     <div
-      ref={ref}
       data-slot='skeleton'
       className={cn(
         'flex w-112 flex-col items-center gap-12 rounded-md px-8 py-16',
@@ -52,10 +49,9 @@ const TileSkeleton = ({ className, ref, ...props }: BaseSkeletonProps) => {
   );
 };
 
-const TableSkeleton = ({ className, ref, ...props }: BaseSkeletonProps) => {
+const TableSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
   return (
     <div
-      ref={ref}
       data-slot='skeleton'
       className={cn('flex w-full flex-col', className)}
       {...props}
@@ -91,18 +87,17 @@ const componentsMap = {
   table: TableSkeleton,
 };
 
-const Skeleton = ({ className, component, ref, ...props }: SkeletonProps) => {
+const Skeleton = ({ className, component, ...props }: SkeletonProps) => {
   /**
    * Check if the component is a valid pre-built variant and return the corresponding component.
    */
   if (component && componentsMap[component]) {
     const Component = componentsMap[component];
-    return <Component {...props} ref={ref} className={className} />;
+    return <Component {...props} className={className} />;
   }
 
   return (
     <BaseSkeleton
-      ref={ref}
       data-testid='skeleton'
       className={className}
       data-slot='skeleton'

@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode, ComponentPropsWithoutRef } from 'react';
+import type { ComponentType, ReactNode, ComponentPropsWithRef } from 'react';
 import type { IconSize } from '../../symbols/Icon';
 
 export type SegmentedControlValue = string;
@@ -35,7 +35,7 @@ export type SegmentedControlProps<
    * Segment buttons (SegmentedControlButton).
    */
   children: ReactNode;
-} & Omit<ComponentPropsWithoutRef<'div'>, 'children'>;
+} & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 type IconComponent = ComponentType<{
   size?: IconSize;
@@ -61,4 +61,4 @@ export type SegmentedControlButtonProps<
    * Optional content shown to the right of the label (e.g. DotCount badge).
    */
   trailingContent?: ReactNode;
-} & Omit<ComponentPropsWithoutRef<'button'>, 'children'>;
+} & Omit<ComponentPropsWithRef<'button'>, 'children'>;

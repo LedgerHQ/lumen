@@ -57,14 +57,12 @@ export const MediaCardTitle = ({
   children,
   lx = {},
   style,
-  ref,
   ...props
 }: MediaCardTitleProps) => {
   const styles = useStyles();
 
   return (
     <Text
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.title, style])}
       numberOfLines={3}
@@ -126,7 +124,6 @@ const GradientOverlays = () => {
  * </MediaCard>
  */
 export const MediaCard = ({
-  ref,
   children,
   imageUrl,
   onPress,
@@ -144,7 +141,6 @@ export const MediaCard = ({
 
   return (
     <Pressable
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.root, style])}
       accessibilityRole={onPress ? 'button' : undefined}

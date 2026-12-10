@@ -73,7 +73,6 @@ const iconVariants = cva('shrink-0', {
  * </TileButton>
  */
 export const TileButton = ({
-  ref,
   icon: Icon,
   children,
   onClick,
@@ -104,7 +103,6 @@ export const TileButton = ({
 
   return (
     <Comp
-      ref={ref}
       type={asChild ? undefined : 'button'}
       className={cn(
         tileButtonVariants({ disabled, isFull, appearance }),

@@ -178,7 +178,6 @@ export const PageIndicator = ({
   currentPage,
   totalPages,
   lx = {},
-  ref,
   ...props
 }: PageIndicatorProps) => {
   const styles = usePageIndicatorStyles();
@@ -203,7 +202,6 @@ export const PageIndicator = ({
 
   return (
     <Box
-      ref={ref}
       accessibilityRole='none'
       lx={{ ...lx }}
       style={styles.container}

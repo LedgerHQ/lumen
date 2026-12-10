@@ -54,7 +54,6 @@ const buttonVariants = cva('', {
  *
  */
 export const Button = ({
-  ref,
   className,
   loading,
   disabled,
@@ -65,7 +64,6 @@ export const Button = ({
 }: ButtonProps) => {
   return (
     <BaseButton
-      ref={ref}
       size={size}
       disabled={disabled}
       icon={icon}

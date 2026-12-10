@@ -54,14 +54,12 @@ export const Icon = ({
   lx = {},
   children,
   viewBox,
-  ref,
   ...props
 }: IconProps) => {
   const styles = useStyles(lx, size, color);
 
   return (
     <Svg
-      ref={ref}
       width={styles.container.width}
       height={styles.container.height}
       strokeWidth={styles.container.strokeWidth}

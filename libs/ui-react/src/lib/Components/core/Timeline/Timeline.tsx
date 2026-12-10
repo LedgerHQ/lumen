@@ -94,18 +94,9 @@ const TimelineRail = ({ status }: { status?: TimelineItemStatus }) => {
  *   </TimelineItem>
  * </Timeline>
  */
-export const Timeline = ({
-  ref,
-  children,
-  className,
-  ...props
-}: TimelineProps) => {
+export const Timeline = ({ children, className, ...props }: TimelineProps) => {
   return (
-    <div
-      ref={ref}
-      className={cn('flex w-full min-w-0 flex-col', className)}
-      {...props}
-    >
+    <div className={cn('flex w-full min-w-0 flex-col', className)} {...props}>
       {children}
     </div>
   );
@@ -116,7 +107,6 @@ export const Timeline = ({
  * to the neighboring items.
  */
 export const TimelineItem = ({
-  ref,
   status,
   children,
   className,
@@ -125,7 +115,6 @@ export const TimelineItem = ({
   return (
     <TimelineItemProvider value={{ status }}>
       <div
-        ref={ref}
         data-testid='timeline-item'
         className={cn('group/item flex w-full min-w-0 flex-col', className)}
         {...props}
@@ -140,7 +129,6 @@ export const TimelineItem = ({
  * Row beside the indicator. Holds the leading column and the trailing slot.
  */
 export const TimelineItemHeader = ({
-  ref,
   children,
   className,
   ...props
@@ -152,7 +140,6 @@ export const TimelineItemHeader = ({
 
   return (
     <div
-      ref={ref}
       className={cn('flex w-full min-w-0 items-start gap-8 py-8', className)}
       {...props}
     >
@@ -166,14 +153,12 @@ export const TimelineItemHeader = ({
  * Caption, title, and description column.
  */
 export const TimelineItemLeading = ({
-  ref,
   children,
   className,
   ...props
 }: TimelineItemLeadingProps) => {
   return (
     <div
-      ref={ref}
       className={cn('flex min-w-0 flex-1 flex-col gap-2', className)}
       {...props}
     >
@@ -186,14 +171,12 @@ export const TimelineItemLeading = ({
  * Horizontal row for a title or description beside a tag.
  */
 export const TimelineItemLeadingRow = ({
-  ref,
   children,
   className,
   ...props
 }: TimelineItemLeadingRowProps) => {
   return (
     <div
-      ref={ref}
       className={cn('flex min-w-0 items-center gap-4', className)}
       {...props}
     >
@@ -206,14 +189,12 @@ export const TimelineItemLeadingRow = ({
  * Overline above the title.
  */
 export const TimelineItemCaption = ({
-  ref,
   children,
   className,
   ...props
 }: TimelineItemCaptionProps) => {
   return (
     <div
-      ref={ref}
       className={cn('min-w-0 truncate body-4 text-muted', className)}
       {...props}
     >
@@ -226,7 +207,6 @@ export const TimelineItemCaption = ({
  * Title. An `idle` item uses the muted tone.
  */
 export const TimelineItemTitle = ({
-  ref,
   children,
   className,
   ...props
@@ -238,7 +218,6 @@ export const TimelineItemTitle = ({
 
   return (
     <div
-      ref={ref}
       className={cn(titleVariants({ muted: status === 'idle' }), className)}
       {...props}
     >
@@ -251,14 +230,12 @@ export const TimelineItemTitle = ({
  * Description under the title.
  */
 export const TimelineItemDescription = ({
-  ref,
   children,
   className,
   ...props
 }: TimelineItemDescriptionProps) => {
   return (
     <div
-      ref={ref}
       className={cn('min-w-0 truncate body-3 text-muted', className)}
       {...props}
     >
@@ -271,14 +248,12 @@ export const TimelineItemDescription = ({
  * End-aligned slot in the header.
  */
 export const TimelineItemTrailing = ({
-  ref,
   children,
   className,
   ...props
 }: TimelineItemTrailingProps) => {
   return (
     <div
-      ref={ref}
       className={cn(
         'ms-auto flex shrink-0 flex-col items-end text-end body-2-semi-bold text-base',
         className,
@@ -294,14 +269,12 @@ export const TimelineItemTrailing = ({
  * Block under the header, aligned with the header text.
  */
 export const TimelineItemBody = ({
-  ref,
   children,
   className,
   ...props
 }: TimelineItemBodyProps) => {
   return (
     <div
-      ref={ref}
       className={cn('flex min-w-0 gap-8 body-3 text-muted', className)}
       {...props}
     >

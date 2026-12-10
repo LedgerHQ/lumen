@@ -1,3 +1,4 @@
+import type { BoxProps } from '../../primitives/Box';
 import type { XAxisProps } from '../Axis/XAxis';
 import type { YAxisProps } from '../Axis/YAxis';
 import type { CartesianChartProps } from '../CartesianChart/types';
@@ -74,7 +75,13 @@ export type LineChartProps = LineRenderOptions &
      * @default false
      */
     enableColorContrast?: boolean;
-  };
+  } & Omit<
+    BoxProps,
+    | 'children'
+    | 'accessibilityRole'
+    | 'accessibilityLabel'
+    | 'accessibilityState'
+  >;
 
 /**
  * Series-render fields shared by `LineChart` and its internal line
