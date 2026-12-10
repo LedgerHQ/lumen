@@ -155,8 +155,6 @@ export function ScrubberProvider({
         'worklet';
         scheduleOnRN(handlePositionChange, e.x);
       })
-      // A press canceled by movement hands over to the pan; resetting here
-      // would hide the scrubber and activate it a second time.
       .onEnd((_e, success) => {
         'worklet';
         if (success) resetScrubber();
