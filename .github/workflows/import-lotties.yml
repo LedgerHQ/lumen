@@ -1,0 +1,136 @@
+name: Import Lotties
+
+# Figma's API can't export Lottie files, so design commits them by hand: push
+# `<name>.light.lottie` / `<name>.dark.lottie` to `internals/design-sources/lotties/`
+# on a branch, then run this workflow on that branch. It validates them, moves
+# them to `@ledgerhq/lumen-symbols`, generates the modules and opens a PR.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NX_NO_CLOUD: true
+
+jobs:
+  import:
+    name: Validate and import the lotties
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
+      names: ${{ steps.patch.outputs.names }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
+          set-shas: 'false'
+
+      # Fails with every problem listed (missing theme, JSON export, name
+      # collision…); warnings, such as themes of different sizes, go to the PR.
+      - name: Import the lotties
+        shell: bash
+        run: npx nx run design-build:lotties 2>&1 | tee "$RUNNER_TEMP/import.log"
+
+      # An empty inbox gives an empty patch, which `git apply` rejects, so the
+      # pull-request job only runs when `changed` is true.
+      - name: Record the changes as a patch
+        id: patch
+        shell: bash
+        run: |
+          git add -A
+          git diff --cached --binary > "$RUNNER_TEMP/lotties.patch"
+          echo "changed=$([ -s "$RUNNER_TEMP/lotties.patch" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          names=$(git diff --cached --name-only -- libs/symbols/src/lotties/assets \
+            | sed -E 's#.*/(.+)\.(light|dark)\.lottie$#\1#' | sort -u | paste -sd, - | sed 's/,/, /g')
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+
+      - name: Write the pull request body
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/report"
+          {
+            echo '### Lotties'
+            echo
+            git diff --cached --no-renames --name-status -- libs/symbols/src/lotties/assets \
+              | sed -E 's#^A\t.*/#- added #; s#^M\t.*/#- updated #'
+            if grep -q '⚠️' "$RUNNER_TEMP/import.log"; then
+              echo
+              echo '### Warnings'
+              echo
+              grep '⚠️' "$RUNNER_TEMP/import.log" | sed 's/^/- /'
+            fi
+            echo
+            echo 'Check both themes in Storybook (**Lottie / Gallery**) before merging.'
+          } > "$RUNNER_TEMP/report/lotties.md"
+          cat "$RUNNER_TEMP/report/lotties.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the pull request body
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: lotties-report
+          path: ${{ runner.temp }}/report/lotties.md
+
+      - name: Upload the changes
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: lotties
+          path: ${{ runner.temp }}/lotties.patch
+
+  pull-request:
+    name: Open the lotties pull request
+    needs: import
+    if: ${{ needs.import.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the branch
+      pull-requests: write # open the PR
+    steps:
+      # The branch design pushed to: the patch deletes its inbox files.
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: true # create-pull-request pushes with it
+
+      - name: Download the changes
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: lotties
+          path: ${{ runner.temp }}/changes
+
+      - name: Apply the changes
+        run: git apply --index "$RUNNER_TEMP/changes/lotties.patch"
+
+      - name: Download the pull request body
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: lotties-report
+          # Outside the checkout, so the pull request doesn't commit it.
+          path: ${{ runner.temp }}/report
+
+      - name: Add a release plan
+        env:
+          NAMES: ${{ needs.import.outputs.names }}
+        run: |
+          mkdir -p .nx/version-plans
+          printf -- "---\n'@ledgerhq/lumen-symbols': patch\n---\n\nfeat(lotties): import %s\n" "$NAMES" \
+            > ".nx/version-plans/version-plan-$(node -e 'console.log(Date.now())')-symbols.md"
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
+        with:
+          base: main
+          branch: import-lotties/${{ github.ref_name }}
+          commit-message: '💫 (lotties): Import ${{ needs.import.outputs.names }}'
+          title: '💫 (lotties): Import ${{ needs.import.outputs.names }}'
+          body-path: ${{ runner.temp }}/report/lotties.md

@@ -1,7 +1,12 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import type { Target } from './target.js';
-import { ownedFiles, type RenderedFiles, WORKSPACE_ROOT } from './writer.js';
+import {
+  hasContents,
+  ownedFiles,
+  type RenderedFiles,
+  WORKSPACE_ROOT,
+} from './writer.js';
 
 export type CheckReport = {
   /** Committed, but different from what the target emits (hand edit or stale). */
@@ -23,7 +28,7 @@ export const checkRendered = <Model>(
   for (const [file, contents] of rendered) {
     const absolute = path.join(root, file);
     if (!existsSync(absolute)) missing.push(file);
-    else if (readFileSync(absolute, 'utf8') !== contents) changed.push(file);
+    else if (!hasContents(absolute, contents)) changed.push(file);
   }
   const extra = ownedFiles(target, root).filter((file) => !rendered.has(file));
   return { changed, missing, extra };

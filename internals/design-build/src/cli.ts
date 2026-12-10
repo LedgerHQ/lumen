@@ -1,14 +1,29 @@
-import { createIconModel, createTokenModel } from '@lumen/design-sources';
-import { iconTargets, tokenTargets } from './config.js';
+import { unlinkSync } from 'node:fs';
+import path from 'node:path';
+import {
+  createIconModel,
+  createLottieModel,
+  createTokenModel,
+  type LottieModel,
+  LottieValidationError,
+} from '@lumen/design-sources';
+import {
+  iconTargets,
+  lottieTargets,
+  outputPaths,
+  tokenTargets,
+} from './config.js';
 import { checkRendered, isClean } from './core/check.js';
 import { isBreaking, markdownReport } from './core/diffReport.js';
-import type { Target } from './core/target.js';
+import type { FileContents, Target } from './core/target.js';
 import { renderTarget, WORKSPACE_ROOT, writeRendered } from './core/writer.js';
 import { publicNamesDiff, sourcesDiff } from './report.js';
 import { assertEveryCollectionBuilt } from './tokens/selections.js';
 
 /**
  * `tokens` / `icons`: rebuild that kind's outputs from the committed sources.
+ * `lotties`: import the inbox into the published assets, regenerate the
+ * modules, then empty the inbox.
  * `check`: fail if any committed output differs from what the sources build
  * (a hand edit, or a source change without a rebuild). Writes nothing.
  * `report --before <dir> [--before-root <dir>] [--fail-on-removal]`: Markdown
@@ -19,19 +34,50 @@ import { assertEveryCollectionBuilt } from './tokens/selections.js';
 
 type Kind = {
   load(): { warnings: string[] };
-  targets: Target<never>[];
+  targets: Target<never, FileContents>[];
+  /** Runs once every target is written, never on `check`. */
+  afterWrite?(model: never): void;
 };
 
 const KINDS: Record<string, Kind> = {
   tokens: {
     load: () => assertEveryCollectionBuilt(createTokenModel()),
-    targets: tokenTargets as Target<never>[],
+    targets: tokenTargets as Target<never, FileContents>[],
   },
-  icons: { load: createIconModel, targets: iconTargets as Target<never>[] },
+  icons: {
+    load: createIconModel,
+    targets: iconTargets as Target<never, FileContents>[],
+  },
+  // The published assets are both an output and the source: an import only
+  // adds or replaces files, so the inbox can stay empty between imports.
+  lotties: {
+    load: () =>
+      createLottieModel({
+        assetsDir: path.join(WORKSPACE_ROOT, outputPaths.lottieAssets),
+      }),
+    targets: lottieTargets as Target<never, FileContents>[],
+    afterWrite: ({ imported }: LottieModel) => {
+      for (const file of imported) {
+        unlinkSync(file);
+        console.log(`📦 imported ${path.basename(file)}`);
+      }
+    },
+  },
+};
+
+/** Validation errors are for designers too: list them, no stack trace. */
+const load = (kind: Kind): { warnings: string[] } => {
+  try {
+    return kind.load();
+  } catch (error) {
+    if (!(error instanceof LottieValidationError)) throw error;
+    error.errors.forEach((message) => console.error(`❌ ${message}`));
+    process.exit(1);
+  }
 };
 
 const build = async (kind: Kind, check: boolean): Promise<boolean> => {
-  const model = kind.load();
+  const model = load(kind);
   model.warnings.forEach((warning) => console.warn(`⚠️ ${warning}`));
 
   let clean = true;
@@ -57,6 +103,7 @@ const build = async (kind: Kind, check: boolean): Promise<boolean> => {
     report.missing.forEach((file) => console.error(`  missing  ${file}`));
     report.extra.forEach((file) => console.error(`  extra    ${file}`));
   }
+  if (!check) kind.afterWrite?.(model as never);
   return clean;
 };
 
@@ -94,7 +141,7 @@ if (command === 'check') {
   }
   if (!clean) {
     console.error(
-      '\nRun `npx nx run design-build:tokens` / `:icons` and commit the result; never edit generated files by hand.',
+      '\nRun `npx nx run design-build:tokens` / `:icons` / `:lotties` and commit the result; never edit generated files by hand.',
     );
   }
   process.exit(clean ? 0 : 1);
@@ -102,7 +149,7 @@ if (command === 'check') {
 
 const kind = KINDS[command];
 if (!kind) {
-  console.error('Usage: cli.ts tokens | icons | check');
+  console.error('Usage: cli.ts tokens | icons | lotties | check');
   process.exit(1);
 }
 await build(kind, false);

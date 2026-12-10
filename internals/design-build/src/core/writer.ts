@@ -9,12 +9,24 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 import prettier from 'prettier';
-import type { Target } from './target.js';
+import type { FileContents, Target } from './target.js';
 
 export const WORKSPACE_ROOT = path.resolve(import.meta.dirname, '../../../..');
 
 /** A target's files after formatting, keyed by workspace-relative path. */
-export type RenderedFiles = Map<string, string>;
+export type RenderedFiles = Map<string, FileContents>;
+
+/** Whether a file on disk already holds these contents (false if absent). */
+export const hasContents = (
+  absolute: string,
+  contents: FileContents,
+): boolean => {
+  if (!existsSync(absolute)) return false;
+  if (typeof contents === 'string') {
+    return readFileSync(absolute, 'utf8') === contents;
+  }
+  return Buffer.from(contents).equals(readFileSync(absolute));
+};
 
 /** The files under `outDir` a target owns, workspace-relative. */
 export const ownedFiles = <Model>(
@@ -28,8 +40,11 @@ export const ownedFiles = <Model>(
 const FORMATTED = /\.(ts|tsx|js|mjs|json|css)$/;
 
 /** Formats like the repo does, so generated files never show lint noise. */
-const format = async (file: string, contents: string): Promise<string> => {
-  if (!FORMATTED.test(file)) return contents;
+const format = async (
+  file: string,
+  contents: FileContents,
+): Promise<FileContents> => {
+  if (typeof contents !== 'string' || !FORMATTED.test(file)) return contents;
   const absolute = path.join(WORKSPACE_ROOT, file);
   // Pass the file, not its directory: prettier searches config from the
   // argument's parent, so a directory would look one level too high.
@@ -38,7 +53,7 @@ const format = async (file: string, contents: string): Promise<string> => {
 };
 
 export const renderTarget = async <Model>(
-  target: Target<Model>,
+  target: Target<Model, FileContents>,
   model: Model,
   root: string = WORKSPACE_ROOT,
 ): Promise<RenderedFiles> => {
@@ -94,10 +109,7 @@ export const writeRendered = <Model>(
   const written: string[] = [];
   for (const [file, contents] of rendered) {
     const absolute = path.join(root, file);
-    const current = existsSync(absolute)
-      ? readFileSync(absolute, 'utf8')
-      : null;
-    if (current === contents) continue;
+    if (hasContents(absolute, contents)) continue;
     mkdirSync(path.dirname(absolute), { recursive: true });
     writeFileSync(absolute, contents);
     written.push(file);

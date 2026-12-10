@@ -51,3 +51,9 @@ export const toPascalCase = (name: string): string =>
     .filter(Boolean)
     .map((word) => word[0].toUpperCase() + word.slice(1).toLowerCase())
     .join('');
+
+/** `usb-bluetooth` → `usbBluetooth`. */
+export const toCamelCase = (name: string): string => {
+  const pascal = toPascalCase(name);
+  return pascal.charAt(0).toLowerCase() + pascal.slice(1);
+};
