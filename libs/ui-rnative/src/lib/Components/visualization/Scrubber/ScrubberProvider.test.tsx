@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
-import { fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
 import { Pressable, Text } from 'react-native';
@@ -300,6 +300,65 @@ describe('ScrubberProvider', () => {
       fireEvent.press(getByTestId('enter'));
 
       expect(impactAsyncMock).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('gesture handoff', () => {
+    const setup = () => {
+      const onScrubberPositionChange = jest.fn();
+      const { getByTestId } = render(
+        <Wrapper>
+          <CartesianChart
+            series={sampleSeries}
+            width={400}
+            height={200}
+            enableScrubbing={true}
+            onScrubberPositionChange={onScrubberPositionChange}
+          >
+            <Text>child</Text>
+          </CartesianChart>
+        </Wrapper>,
+      );
+      const overlay = getByTestId('scrubber-gesture-overlay');
+      const fire = (name: string, ...args: unknown[]) =>
+        act(() => overlay.props[name](...args));
+      return { onScrubberPositionChange, fire };
+    };
+
+    beforeEach(() => {
+      impactAsyncMock.mockClear();
+    });
+
+    it('keeps the scrubber active when the long press is canceled by the pan', () => {
+      const { onScrubberPositionChange, fire } = setup();
+
+      fire('onStart', { x: 50 });
+      fire('onEnd', {}, false);
+      fire('onUpdate', { x: 300 });
+
+      expect(onScrubberPositionChange).not.toHaveBeenCalledWith(undefined);
+      expect(impactAsyncMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('resets on pan finalize after the handoff', () => {
+      const { onScrubberPositionChange, fire } = setup();
+
+      fire('onStart', { x: 50 });
+      fire('onEnd', {}, false);
+      fire('onUpdate', { x: 300 });
+      fire('onFinalize');
+
+      expect(onScrubberPositionChange).toHaveBeenLastCalledWith(undefined);
+      expect(onScrubberPositionChange).toHaveBeenCalledTimes(3);
+    });
+
+    it('resets when the long press is released without moving', () => {
+      const { onScrubberPositionChange, fire } = setup();
+
+      fire('onStart', { x: 50 });
+      fire('onEnd', {}, true);
+
+      expect(onScrubberPositionChange).toHaveBeenLastCalledWith(undefined);
     });
   });
 });
