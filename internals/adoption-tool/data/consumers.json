@@ -68,7 +68,8 @@
     "baseBranch": "main",
     "upstreamPackages": [
       { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
-    ]
+    ],
+    "slackChannels": ["#ptx-borrow"]
   },
   {
     "name": "Earn",
