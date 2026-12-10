@@ -38,7 +38,6 @@ export const Switch = createIcon(
       strokeLinecap='round'
       strokeLinejoin='round'
       d='M4.6 4.8h6.8a3.2 3.2 0 0 1 0 6.4H4.6a3.2 3.2 0 0 1 0-6.4'
-      clipRule='evenodd'
     />
     <path
       fill='currentColor'

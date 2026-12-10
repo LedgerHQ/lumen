@@ -247,6 +247,35 @@ describe('Dialog', () => {
     expect(body).toHaveClass('basis-0');
   });
 
+  it.each([
+    [undefined, 'scrollbar-custom', 'scrollbar-none'],
+    ['auto', 'scrollbar-custom', 'scrollbar-none'],
+    ['none', 'scrollbar-none', 'scrollbar-custom'],
+  ] as const)(
+    'applies the expected scrollbar class when scrollbarWidth is %s',
+    async (scrollbarWidth, expected, notExpected) => {
+      const user = userEvent.setup();
+      render(
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button>Open Dialog</Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogBody scrollbarWidth={scrollbarWidth}>
+              <p>Body Content</p>
+            </DialogBody>
+          </DialogContent>
+        </Dialog>,
+      );
+
+      await user.click(screen.getByText('Open Dialog'));
+
+      const body = document.querySelector('[data-slot="dialog-body"]');
+      expect(body).toHaveClass(expected);
+      expect(body).not.toHaveClass(notExpected);
+    },
+  );
+
   it('renders DialogFooter with children', async () => {
     const user = userEvent.setup();
     render(

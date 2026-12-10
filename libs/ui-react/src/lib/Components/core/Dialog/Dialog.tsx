@@ -232,7 +232,7 @@ export function DialogContent({
 export const DialogBody = ({
   className,
   children,
-  scrollbarWidth = 'none',
+  scrollbarWidth = 'auto',
   style,
   ...props
 }: DialogBodyProps) => {

@@ -239,7 +239,10 @@ jest.mock('react-native-gesture-handler', () => {
         return composed;
       },
       Exclusive: makeGesture,
-      Race: makeGesture,
+      // Run both handlers, like Simultaneous: tests pick the winner through `success`.
+      Race(...gestures: any[]) {
+        return this.Simultaneous(...gestures);
+      },
     },
     State: {},
     GestureHandlerRootView: ({ children }: any) =>
