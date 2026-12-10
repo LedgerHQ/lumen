@@ -3,7 +3,7 @@ import { Box, Button, Switch, Text } from '@ledgerhq/lumen-ui-rnative';
 import {
   LottieView,
   type LottieViewRef,
-} from '@ledgerhq/lumen-ui-rnative/lottie';
+} from '@ledgerhq/lumen-ui-rnative/animations/lottie';
 import type { ReactNode } from 'react';
 import { useRef, useState } from 'react';
 

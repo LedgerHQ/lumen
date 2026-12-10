@@ -85,6 +85,7 @@ const preview: Preview = {
           'Symbols',
           'Core',
           'Visualization',
+          'Lottie',
         ],
       },
     },

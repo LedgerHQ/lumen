@@ -1,7 +1,4 @@
-import {
-  resolveLottieSource,
-  type LottieSource,
-} from '@ledgerhq/lumen-utils-shared';
+import { resolveLottieSource } from '@ledgerhq/lumen-utils-shared';
 import RNLottieView, {
   type LottieViewProps as RNLottieViewProps,
 } from 'lottie-react-native';
@@ -14,7 +11,7 @@ import {
 } from 'react';
 import { StyleSheet } from 'react-native';
 import { useResolveViewStyle, useTheme } from '../../../../styles';
-import type { LottieViewProps } from './types';
+import type { LottieSource, LottieViewProps } from './types';
 
 const toNativeSource = (source: LottieSource): LottieSource =>
   typeof source === 'string' && /^https?:\/\//i.test(source)
@@ -97,7 +94,8 @@ export const LottieView = ({
     [play, pause],
   );
 
-  const sourceKey = typeof source === 'object' ? source.uri : String(source);
+  const sourceKey =
+    typeof source === 'object' && 'uri' in source ? source.uri : String(source);
   useEffect(() => {
     hasCompletedRef.current = false;
     isPlayingRef.current = false;

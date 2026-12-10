@@ -1,12 +1,15 @@
-import type { LottieAnimation, LottieColorScheme, LottieSource } from './types';
+import type { LottieAnimation, LottieColorScheme } from './types';
 
-const isLottieAnimation = (
-  animation: LottieSource | LottieAnimation,
-): animation is LottieAnimation =>
-  typeof animation === 'object' && 'light' in animation && 'dark' in animation;
+const isLottieAnimation = <TSource>(
+  animation: TSource | LottieAnimation<TSource>,
+): animation is LottieAnimation<TSource> =>
+  typeof animation === 'object' &&
+  animation !== null &&
+  'light' in animation &&
+  'dark' in animation;
 
-export const resolveLottieSource = (
-  animation: LottieSource | LottieAnimation,
+export const resolveLottieSource = <TSource>(
+  animation: TSource | LottieAnimation<TSource>,
   colorScheme: LottieColorScheme,
-): LottieSource =>
+): TSource =>
   isLottieAnimation(animation) ? animation[colorScheme] : animation;
