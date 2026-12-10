@@ -168,7 +168,7 @@ jobs:
           mkdir -p .nx/version-plans
           TIMESTAMP=$(node -e "console.log(Date.now())")
           packages="design-core"
-          if [ "$SYMBOLS" = true ]; then packages="$packages ui-react ui-rnative"; fi
+          if [ "$SYMBOLS" = true ]; then packages="$packages ui-react ui-rnative symbols"; fi
           case "${{ inputs.kind }}" in
             tokens) synced="design tokens"; title="Design Tokens" ;;
             symbols) synced="symbols"; title="Symbols" ;;
