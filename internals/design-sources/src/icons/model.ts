@@ -63,7 +63,12 @@ export const validateIcons = (
     if (!/viewBox="[^"]+"/.test(svg)) {
       errors.push(`${name}.svg: no viewBox, so it can't scale`);
     }
-    if (!NAME.test(name)) {
+    if (!/^[a-z]/i.test(name.trim())) {
+      // It names a React component and a JS export, which can't start with one.
+      errors.push(
+        `${name}.svg: name must start with a letter, rename it in Figma`,
+      );
+    } else if (!NAME.test(name)) {
       warnings.push(`${name}.svg: name is not lowercase kebab-case`);
     }
     const colors = [

@@ -1,14 +1,6 @@
 import type { IconModel } from '@lumen/design-sources';
 import type { Target } from '../core/target.js';
-
-/** Published file name: `auto-Lock` → `auto-lock`, `ai bubble` → `ai-bubble`, `chart-5` stays. */
-export const toKebabCase = (name: string): string =>
-  name
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .split(/[-_ ]+/)
-    .filter(Boolean)
-    .join('-')
-    .toLowerCase();
+import { toExportName, toKebabCase } from './names.js';
 
 const BLACK = /^(black|#000|#000000)$/i;
 /** Masks and clip paths paint to cut shapes, so their colors are structure. */
@@ -33,13 +25,6 @@ export const withCurrentColor = (svg: string): string => {
   }
   return out + recolor(svg.slice(last));
 };
-
-/**
- * Export name: `arrow-left` → `arrowLeftIcon`. The suffix keeps names such as
- * `delete` and `switch` from being reserved words.
- */
-export const toExportName = (name: string): string =>
-  `${toKebabCase(name).replace(/-(\w)/g, (_, char: string) => char.toUpperCase())}Icon`;
 
 /**
  * Gives the root `<svg>` the classes `lumen-icon lumen-icon-<name>`: a string

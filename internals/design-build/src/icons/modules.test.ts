@@ -1,23 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   symbolModulesTarget,
-  toExportName,
-  toKebabCase,
   withCurrentColor,
   withIconClass,
 } from './modules.js';
-
-describe('toKebabCase', () => {
-  it.each([
-    ['arrow-up', 'arrow-up'],
-    ['auto-Lock', 'auto-lock'],
-    ['ai bubble', 'ai-bubble'],
-    [' nested', 'nested'],
-    ['chart-5-fill', 'chart-5-fill'],
-  ])('%s → %s', (name, expected) => {
-    expect(toKebabCase(name)).toBe(expected);
-  });
-});
 
 describe('withCurrentColor', () => {
   it('turns black fills and strokes into currentColor', () => {
@@ -104,16 +90,5 @@ describe('withIconClass', () => {
     ).toBe(
       '<svg class="lumen-icon lumen-icon-ai-bubble" viewBox="0 0 16 16"><svg/></svg>',
     );
-  });
-});
-
-describe('toExportName', () => {
-  it.each([
-    ['arrow-left', 'arrowLeftIcon'],
-    ['delete', 'deleteIcon'],
-    ['chart-5-fill', 'chart5FillIcon'],
-    ['ai bubble', 'aiBubbleIcon'],
-  ])('%s → %s', (name, expected) => {
-    expect(toExportName(name)).toBe(expected);
   });
 });

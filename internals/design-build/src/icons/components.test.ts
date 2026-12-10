@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { outputPaths } from '../config.js';
-import { toPascalCase } from '../tokens/naming.js';
 import { symbolComponentsTarget } from './components.js';
 
 const model = {
@@ -16,17 +15,6 @@ const model = {
   ],
   warnings: [],
 };
-
-describe('toPascalCase', () => {
-  it.each([
-    ['arrow-up', 'ArrowUp'],
-    ['auto-Lock', 'AutoLock'],
-    ['ai bubble', 'AiBubble'],
-    [' nested', 'Nested'],
-  ])('%s → %s', (name, expected) => {
-    expect(toPascalCase(name)).toBe(expected);
-  });
-});
 
 describe('symbolComponentsTarget', () => {
   const target = symbolComponentsTarget({

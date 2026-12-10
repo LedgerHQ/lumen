@@ -40,6 +40,12 @@ describe('validateIcons', () => {
     ]);
   });
 
+  it('fails on a name that does not start with a letter', () => {
+    expect(validateIcons([{ name: '1inch', svg: svg() }]).errors).toEqual([
+      '1inch.svg: name must start with a letter, rename it in Figma',
+    ]);
+  });
+
   it('warns on names and colors designers should fix', () => {
     expect(
       validateIcons([
