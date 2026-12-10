@@ -18,6 +18,8 @@ export default [
     // emitted `.d.ts` import from `d3-scale`, which ships no types.
     // `@types/d3-shape` is not in the public types, but dropping it from
     // `dependencies` would change the published manifest.
-    ignoredDependencies: ['@types/d3-scale', '@types/d3-shape'],
+    // `tailwindcss` is the peer for the shipped `tailwind.css`, which no
+    // TypeScript file imports.
+    ignoredDependencies: ['@types/d3-scale', '@types/d3-shape', 'tailwindcss'],
   }),
 ];
