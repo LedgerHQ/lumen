@@ -155,7 +155,12 @@ export function ScrubberProvider({
         'worklet';
         scheduleOnRN(handlePositionChange, e.x);
       })
-      .onEnd(resetScrubber);
+      // A press canceled by movement hands over to the pan; resetting here
+      // would hide the scrubber and activate it a second time.
+      .onEnd((_e, success) => {
+        'worklet';
+        if (success) resetScrubber();
+      });
 
     const pan = Gesture.Pan()
       .activeOffsetX([-PAN_AXIS_THRESHOLD_PX, PAN_AXIS_THRESHOLD_PX])
