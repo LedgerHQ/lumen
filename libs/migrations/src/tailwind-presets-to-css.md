@@ -16,6 +16,12 @@ changes:
     detect:
       - { pattern: '--tw-shadow-color', expect: review }
       - { pattern: '\bshadow-(current|inherit|transparent)\b', expect: review }
+  - change: required
+    surface: dependency
+    ref: 'tailwindcss'
+    signal: silent # npm installs a missing peer; pnpm, yarn and --legacy-peer-deps only warn
+    detect:
+      - { pattern: '"@ledgerhq/lumen-ui-react":', in: manifests, expect: review }
   - change: removed
     surface: token
     ref: 'tailwindcss#--color-*'
@@ -102,8 +108,10 @@ screen.
 - Point the Prettier Tailwind plugin (`tailwindStylesheet`) and
   `eslint-plugin-better-tailwindcss` (`entryPoint`) at the stylesheet instead
   of the config.
-- `tailwindcss` is now an optional peer of `@ledgerhq/lumen-design-core`: web
-  apps already install it, React Native apps don't need it.
+- `tailwindcss` is now an optional peer of `@ledgerhq/lumen-design-core`,
+  so React Native apps don't install it, and a peer (`^4.1.17`) of
+  `@ledgerhq/lumen-ui-react`. A web app that only got Tailwind through
+  design-core must declare it in its own `package.json`.
 - Lumen's theme removes Tailwind's default palette (`--color-*`), which is
   what keeps `bg-red-500` and the other palette classes out. The preset hid
   only the classes, so a plugin of the app's own that lists
