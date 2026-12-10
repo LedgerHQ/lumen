@@ -20,9 +20,7 @@ import {
 
 ## Introduction
 
-`LottieView` plays a Lottie animation. Give it an animation from `@ledgerhq/lumen-symbols` and it picks the light or dark variant from the current theme.
-
-To see every animation available, open the [Gallery](?path=/docs/react-lottie-gallery--docs). To learn how animations are made and shipped, read the [Introduction](?path=/docs/lottie-introduction--docs).
+`LottieView` plays an animation. Pick one in the [Gallery](?path=/docs/react-lottie-gallery--docs), pass it to `animation`, and give the view a size. It matches the light or dark theme on its own.
 
 <Canvas of={LottieViewStories.Base} />
 
@@ -30,50 +28,46 @@ To see every animation available, open the [Gallery](?path=/docs/react-lottie-ga
 
 <Controls of={LottieViewStories.Base} />
 
-`LottieView` renders a `div` and has no intrinsic size. Size it with `className` (for example `size-80`).
+`LottieView` has no size by default. Set one with `className`, for example `size-80`.
 
-## Theming
+## Light and dark
 
-The variant follows the `colorScheme` of the nearest `ThemeProvider`. Switch the theme in the Storybook toolbar and the animation swaps to the other variant and replays.
+Each animation has a light and a dark version. `LottieView` plays the one that matches the theme, and switches when the theme changes.
 
-Set `colorScheme` to force one variant, for example on a surface that always stays dark.
+To always play one version, set `colorScheme`, for example on a surface that stays dark.
 
 <Canvas of={LottieViewStories.ColorSchemeShowcase} />
 
 ## Playback
 
-The animation plays once as soon as it loads. Use `loop` to repeat it, `speed` to change its pace and `autoPlay={false}` to keep it on its first frame.
-
-Control it declaratively with `paused`, or imperatively with `ref` and its `play`, `pause` and `stop` methods.
+- It plays once, as soon as it loads.
+- `loop` repeats it, `speed` makes it faster or slower.
+- `autoPlay={false}` keeps it still on its first frame.
+- `paused` pauses and resumes it.
+- A `ref` gives you `play()`, `pause()` and `stop()`.
 
 <Canvas of={LottieViewStories.WithRef} />
 
 ## Accessibility
 
-- **Decorative animation**: hide it from assistive technologies with `aria-hidden`.
-- **Meaningful animation**: give it `role='img'` and an `aria-label` that says what it means, not how it moves.
-- **Reduced motion**: `LottieView` does not read the user's motion preference. When `prefers-reduced-motion` is set, pass `autoPlay={false}` so it shows its first frame, or don't render it.
+- **Decoration only**: add `aria-hidden`.
+- **Carries a meaning**: add `role='img'` and an `aria-label` that says what it means, like "Transaction sent".
+- **Reduced motion**: `LottieView` doesn't check it for you. Pass `autoPlay={false}` when the user asked for less motion (see Implementation).
 
 </Tab>
 <Tab label="Implementation">
 
 ## Setup
 
+<SetupNote />
+
+**1. Install** the packages. `@lottiefiles/dotlottie-react` is only needed if you use `LottieView`.
+
 ```bash
 npm install @ledgerhq/lumen-ui-react @ledgerhq/lumen-symbols @lottiefiles/dotlottie-react
 ```
 
-<SetupNote />
-
-`@lottiefiles/dotlottie-react` is an optional peer dependency: you only need it if you use `LottieView`. Import `LottieView` from its own subpath, not from the package root:
-
-```tsx
-import { LottieView } from '@ledgerhq/lumen-ui-react/animations/lottie';
-```
-
-### Bundler
-
-Animations are `.lottie` files imported as assets. Tell your bundler to emit them as files, including the ones in `node_modules/@ledgerhq/lumen-symbols`.
+**2. Let your bundler load `.lottie` files.** Animations are files, like images.
 
 ```ts
 // vite.config.ts
@@ -91,36 +85,32 @@ module.exports = {
 };
 ```
 
-### WebAssembly player
-
-The player loads a WebAssembly file from a CDN (jsDelivr, then unpkg). If your Content Security Policy blocks it, or the app must work offline, serve the file yourself and call `setLottieWasmUrl` once, before any animation loads:
+**3. Use it.** `LottieView` has its own import path, separate from the rest of the package:
 
 ```tsx
-import { setLottieWasmUrl } from '@ledgerhq/lumen-ui-react/animations/lottie';
-import wasmUrl from '@lottiefiles/dotlottie-web/dist/dotlottie-player.wasm?url';
+import { success } from '@ledgerhq/lumen-symbols/lotties/success';
+import { LottieView } from '@ledgerhq/lumen-ui-react/animations/lottie';
 
-setLottieWasmUrl(wasmUrl);
+<LottieView animation={success} className='size-80' />;
 ```
-
-The `?url` suffix is Vite syntax. With another bundler, copy `node_modules/@lottiefiles/dotlottie-web/dist/dotlottie-player.wasm` to your public folder and pass its path.
 
 ## Usage
 
-Import each animation from its own path:
+Each animation has its own import path, so your app only ships the ones it uses.
 
 <Source of={LottieViewStories.Base} />
 
-### Forcing a variant
+### Always light or always dark
 
 <Source of={LottieViewStories.ColorSchemeShowcase} />
 
-### Imperative control
+### Control it from code
 
 <Source of={LottieViewStories.WithRef} />
 
-### Your own animation
+### Your own file
 
-`animation` also takes a single URL, or a `{ light, dark }` pair of URLs. Both `.lottie` and `.json` files work.
+`animation` also takes a URL to a `.lottie` or `.json` file, or a `{ light, dark }` pair of URLs.
 
 ```tsx
 <LottieView animation='/animations/confetti.lottie' className='size-80' />
@@ -137,22 +127,33 @@ Import each animation from its own path:
 ### Reduced motion
 
 ```tsx
-const prefersReducedMotion = window.matchMedia(
+const reduceMotion = window.matchMedia(
   '(prefers-reduced-motion: reduce)',
 ).matches;
 
 <LottieView
   animation={success}
-  autoPlay={!prefersReducedMotion}
+  autoPlay={!reduceMotion}
   role='img'
   aria-label='Transaction sent'
   className='size-80'
 />;
 ```
 
-## Migrating from dotlottie-react
+### Offline apps and strict CSP
 
-`LottieView` wraps `DotLottieReact`. Replace the direct usage and map the props:
+The player downloads a small WebAssembly file from a CDN the first time it runs. If your app blocks CDNs or must work offline, host that file yourself and point to it once, at startup:
+
+```tsx
+import { setLottieWasmUrl } from '@ledgerhq/lumen-ui-react/animations/lottie';
+import wasmUrl from '@lottiefiles/dotlottie-web/dist/dotlottie-player.wasm?url';
+
+setLottieWasmUrl(wasmUrl);
+```
+
+`?url` is Vite syntax. With another bundler, copy `node_modules/@lottiefiles/dotlottie-web/dist/dotlottie-player.wasm` to your public folder and pass its path.
+
+## Coming from dotlottie-react
 
 <DocTable
   headers={['DotLottieReact', 'LottieView']}
@@ -162,44 +163,27 @@ const prefersReducedMotion = window.matchMedia(
     [
       <code>autoplay</code>,
       <span>
-        <code>autoPlay</code>, defaults to <code>true</code>
+        <code>autoPlay</code> (on by default)
       </span>,
     ],
     [<code>loop</code>, <code>loop</code>],
     [<code>speed</code>, <code>speed</code>],
     [
+      <code>dotLottieRefCallback</code>,
       <span>
-        <code>dotLottieRefCallback</code> + <code>play()</code>,{' '}
-        <code>pause()</code>, <code>stop()</code>
-      </span>,
-      <span>
-        <code>ref</code> with <code>play</code>, <code>pause</code>,{' '}
+        <code>ref</code>, with <code>play</code>, <code>pause</code>,{' '}
         <code>stop</code>
       </span>,
     ],
     [
       <span>
-        <code>addEventListener('load')</code>
+        <code>addEventListener</code> (<code>load</code>, <code>complete</code>,{' '}
+        <code>loop</code>, <code>loadError</code>)
       </span>,
-      <code>onLoad</code>,
-    ],
-    [
       <span>
-        <code>addEventListener('complete')</code>
+        <code>onLoad</code>, <code>onComplete</code>, <code>onLoop</code>,{' '}
+        <code>onError</code>
       </span>,
-      <code>onComplete</code>,
-    ],
-    [
-      <span>
-        <code>addEventListener('loop')</code>
-      </span>,
-      <code>onLoop</code>,
-    ],
-    [
-      <span>
-        <code>addEventListener('loadError')</code>
-      </span>,
-      <code>onError</code>,
     ],
     [<code>setWasmUrl</code>, <code>setLottieWasmUrl</code>],
   ]}
@@ -207,25 +191,13 @@ const prefersReducedMotion = window.matchMedia(
 
 ```tsx
 // Before
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
-
-<DotLottieReact
-  src={successUrl}
-  autoplay
-  loop
-  style={{ width: 80, height: 80 }}
-/>;
+<DotLottieReact src={successUrl} autoplay loop style={{ width: 80, height: 80 }} />
 
 // After
-import { success } from '@ledgerhq/lumen-symbols/lotties/success';
-import { LottieView } from '@ledgerhq/lumen-ui-react/animations/lottie';
-
-<LottieView animation={success} loop className='size-80' />;
+<LottieView animation={success} loop className='size-80' />
 ```
 
-If you used `lottie-web` or `lottie-react` with an `animationData` JSON object, pass the URL of the file instead. `LottieView` does not take a parsed JSON object.
-
-When the animation exists in `@ledgerhq/lumen-symbols`, use it instead of a local copy, so it gets both theme variants and stays in sync with design.
+`LottieView` doesn't take a parsed JSON object (`animationData`): pass the file's URL instead. If the animation is in `@ledgerhq/lumen-symbols`, use that one: it comes with both themes.
 
 ## Troubleshooting
 
@@ -234,12 +206,19 @@ When the animation exists in `@ledgerhq/lumen-symbols`, use it instead of a loca
   columnWidths={['50%']}
   rows={[
     [
+      'Nothing shows, no error',
+      <span>
+        Give it a size with <code>className</code>.
+      </span>,
+    ],
+    [
       <span>
         Vite: <code>Failed to parse source for import analysis</code> on a{' '}
         <code>.lottie</code> file
       </span>,
       <span>
-        Add <code>'**/*.lottie'</code> to <code>assetsInclude</code>.
+        Add <code>'**/*.lottie'</code> to <code>assetsInclude</code> (Setup,
+        step 2).
       </span>,
     ],
     [
@@ -247,26 +226,16 @@ When the animation exists in `@ledgerhq/lumen-symbols`, use it instead of a loca
         Webpack: <code>Module parse failed</code> on a <code>.lottie</code> file
       </span>,
       <span>
-        Add an <code>asset/resource</code> rule for <code>.lottie</code>.
+        Add the <code>asset/resource</code> rule (Setup, step 2).
       </span>,
     ],
     [
-      <span>
-        <code>Cannot find module '@lottiefiles/dotlottie-react'</code>
-      </span>,
-      'Install the peer dependency.',
+      <code>Cannot find module '@lottiefiles/dotlottie-react'</code>,
+      'Install it (Setup, step 1).',
     ],
     [
-      'Nothing shows and the console has a CSP error on the CDN',
-      <span>
-        Self-host the WebAssembly file with <code>setLottieWasmUrl</code>.
-      </span>,
-    ],
-    [
-      'Nothing shows and there is no error',
-      <span>
-        Give <code>LottieView</code> a size with <code>className</code>.
-      </span>,
+      'Nothing shows, the console has a CSP or network error',
+      'Host the WebAssembly file yourself (Offline apps and strict CSP).',
     ],
   ]}
 />

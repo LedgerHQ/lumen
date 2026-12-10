@@ -19,11 +19,9 @@ import {
 
 ## Introduction
 
-`LottieView` plays a Lottie animation. Give it an animation from `@ledgerhq/lumen-symbols` and it picks the light or dark variant from the current theme.
+`LottieView` plays an animation. Pick one in the [Gallery](?path=/docs/rnative-lottie-gallery--docs), pass it to `animation`, and give the view a size. It matches the light or dark theme on its own.
 
-To see every animation available, open the [Gallery](?path=/docs/rnative-lottie-gallery--docs). To learn how animations are made and shipped, read the [Introduction](?path=/docs/lottie-introduction--docs).
-
-> **Note**: this Storybook runs on the web, so it plays animations with the web player. On a device, `LottieView` uses `lottie-react-native`.
+> **Note**: this Storybook runs in a browser, so it uses the web player. On a phone, `LottieView` uses `lottie-react-native`.
 
 <Canvas of={LottieViewStories.Base} />
 
@@ -31,54 +29,47 @@ To see every animation available, open the [Gallery](?path=/docs/rnative-lottie-
 
 <Controls of={LottieViewStories.Base} />
 
-`LottieView` has no intrinsic size. Size it with `lx` (for example `{ width: 's80', height: 's80' }`) or `style`.
+`LottieView` has no size by default. Set one with `lx`, for example `{ width: 's80', height: 's80' }`, or with `style`.
 
-## Theming
+## Light and dark
 
-The variant follows the `colorScheme` of the nearest `ThemeProvider`. Switch the theme in the Storybook toolbar and the animation swaps to the other variant and replays.
+Each animation has a light and a dark version. `LottieView` plays the one that matches the theme, and switches when the theme changes.
 
-Set `colorScheme` to force one variant, for example on a surface that always stays dark.
+To always play one version, set `colorScheme`, for example on a surface that stays dark.
 
 <Canvas of={LottieViewStories.ColorSchemeShowcase} />
 
 ## Playback
 
-The animation plays once as soon as it loads. Use `loop` to repeat it, `speed` to change its pace and `autoPlay={false}` to keep it on its first frame.
-
-Control it declaratively with `paused`, or imperatively with `ref` and its `play`, `pause` and `stop` methods.
-
-Setting `onLoop` makes each loop replay from JS instead of natively, so only set it when you need it.
+- It plays once, as soon as it loads.
+- `loop` repeats it, `speed` makes it faster or slower.
+- `autoPlay={false}` keeps it still on its first frame.
+- `paused` pauses and resumes it.
+- A `ref` gives you `play()`, `pause()` and `stop()`.
+- `onLoop` is a bit slower than a plain `loop`, so only set it when you need it.
 
 <Canvas of={LottieViewStories.WithRef} />
 
 ## Accessibility
 
-- **Decorative animation**: hide it from screen readers with `accessibilityElementsHidden` (iOS) and `importantForAccessibility='no-hide-descendants'` (Android).
-- **Meaningful animation**: set `accessible`, `accessibilityRole='image'` and an `accessibilityLabel` that says what it means, not how it moves.
-- **Reduced motion**: `LottieView` does not read the system setting. When reduce motion is on, pass `autoPlay={false}` so it shows its first frame, or don't render it.
+- **Decoration only**: hide it with `accessibilityElementsHidden` (iOS) and `importantForAccessibility='no-hide-descendants'` (Android).
+- **Carries a meaning**: add `accessible`, `accessibilityRole='image'` and an `accessibilityLabel` that says what it means, like "Transaction sent".
+- **Reduced motion**: `LottieView` doesn't check it for you. Pass `autoPlay={false}` when the user turned on Reduce Motion (see Implementation).
 
 </Tab>
 <Tab label="Implementation">
 
 ## Setup
 
+<SetupNote />
+
+**1. Install** the packages. `lottie-react-native` is only needed if you use `LottieView`. It contains native code, so rebuild the app afterwards (`cd ios && pod install` on iOS).
+
 ```bash
 npm install @ledgerhq/lumen-ui-rnative @ledgerhq/lumen-symbols lottie-react-native
 ```
 
-<SetupNote />
-
-`lottie-react-native` is an optional peer dependency: you only need it if you use `LottieView`. It has native code, so rebuild the app after installing it (`cd ios && pod install` on iOS).
-
-Import `LottieView` from its own subpath, not from the package root:
-
-```tsx
-import { LottieView } from '@ledgerhq/lumen-ui-rnative/animations/lottie';
-```
-
-### Metro
-
-Animations are `.lottie` files imported as assets. Add the extension to `assetExts`:
+**2. Let Metro load `.lottie` files.** Animations are files, like images.
 
 ```js
 // metro.config.js
@@ -90,11 +81,20 @@ config.resolver.assetExts = [...config.resolver.assetExts, 'lottie'];
 module.exports = config;
 ```
 
-With Re.Pack, add `lottie` to the extensions handled by your asset rule. It must also match `node_modules/@ledgerhq/lumen-symbols`.
+With Re.Pack, add `lottie` to your asset rule, and make sure the rule also covers `node_modules/@ledgerhq/lumen-symbols`.
+
+**3. Use it.** `LottieView` has its own import path, separate from the rest of the package:
+
+```tsx
+import { success } from '@ledgerhq/lumen-symbols/lotties/success';
+import { LottieView } from '@ledgerhq/lumen-ui-rnative/animations/lottie';
+
+<LottieView animation={success} lx={{ width: 's80', height: 's80' }} />;
+```
 
 ### Jest
 
-Jest can't read `.lottie` files. Map them to a stub:
+Jest can't read `.lottie` files. Replace them with a stub:
 
 ```js
 // jest.config.js
@@ -112,21 +112,21 @@ module.exports = 1;
 
 ## Usage
 
-Import each animation from its own path:
+Each animation has its own import path, so your app only ships the ones it uses.
 
 <Source of={LottieViewStories.Base} />
 
-### Forcing a variant
+### Always light or always dark
 
 <Source of={LottieViewStories.ColorSchemeShowcase} />
 
-### Imperative control
+### Control it from code
 
 <Source of={LottieViewStories.WithRef} />
 
-### Your own animation
+### Your own file
 
-`animation` also takes a `require`d `.lottie` file, a URL, or a `{ light, dark }` pair of them. It does not take a JSON object, so convert `.json` files to `.lottie`, or load them from a URL.
+`animation` also takes a `require`d `.lottie` file, a URL, or a `{ light, dark }` pair of them. It doesn't take `.json` files: convert them to `.lottie` first, or load them from a URL.
 
 ```tsx
 <LottieView
@@ -160,9 +160,9 @@ const reduceMotion = useReducedMotion();
 />;
 ```
 
-## Migrating from lottie-react-native
+## Coming from lottie-react-native
 
-`LottieView` wraps the `lottie-react-native` component. Replace the direct usage and map the props. Watch the defaults: `LottieView` plays on load and does not loop, the opposite of `lottie-react-native`.
+Careful with two defaults: `LottieView` **plays on load** and **doesn't loop**. `lottie-react-native` does the opposite.
 
 <table style={{ width: '100%' }}>
   <thead>
@@ -182,18 +182,18 @@ const reduceMotion = useReducedMotion();
     </tr>
     <tr>
       <td>
-        <code>autoPlay</code> (defaults to <code>false</code>)
+        <code>autoPlay</code> (off by default)
       </td>
       <td>
-        <code>autoPlay</code> (defaults to <code>true</code>)
+        <code>autoPlay</code> (on by default)
       </td>
     </tr>
     <tr>
       <td>
-        <code>loop</code> (defaults to <code>true</code>)
+        <code>loop</code> (on by default)
       </td>
       <td>
-        <code>loop</code> (defaults to <code>false</code>)
+        <code>loop</code> (off by default)
       </td>
     </tr>
     <tr>
@@ -206,27 +206,11 @@ const reduceMotion = useReducedMotion();
     </tr>
     <tr>
       <td>
-        <code>onAnimationLoaded</code>
+        <code>onAnimationLoaded</code>, <code>onAnimationFinish</code>,{' '}
+        <code>onAnimationFailure</code>
       </td>
       <td>
-        <code>onLoad</code>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <code>onAnimationFinish</code>
-      </td>
-      <td>
-        <code>onComplete</code>, only called when the animation ends, not when
-        it's canceled
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <code>onAnimationFailure</code> (a string)
-      </td>
-      <td>
-        <code>onError</code> (an <code>Error</code>)
+        <code>onLoad</code>, <code>onComplete</code>, <code>onError</code>
       </td>
     </tr>
     <tr>
@@ -234,8 +218,7 @@ const reduceMotion = useReducedMotion();
         <code>ref.play()</code>, <code>ref.resume()</code>
       </td>
       <td>
-        <code>ref.play()</code>, which resumes, or replays once the animation
-        has ended
+        <code>ref.play()</code> (resumes, or starts over once finished)
       </td>
     </tr>
     <tr>
@@ -265,27 +248,15 @@ const reduceMotion = useReducedMotion();
   </tbody>
 </table>
 
-Other `lottie-react-native` props (`progress`, `colorFilters`, `resizeMode`, …) are not part of the `LottieView` API. A `require`d `.json` file is a JSON object, which `LottieView` does not take: use the animation from `@ledgerhq/lumen-symbols`, or convert the file to `.lottie`.
-
 ```tsx
 // Before
-import LottieView from 'lottie-react-native';
-
-<LottieView
-  source={require('./success.json')}
-  autoPlay
-  loop={false}
-  style={{ width: 80, height: 80 }}
-/>;
+<LottieView source={require('./success.json')} autoPlay loop={false} style={{ width: 80, height: 80 }} />
 
 // After
-import { success } from '@ledgerhq/lumen-symbols/lotties/success';
-import { LottieView } from '@ledgerhq/lumen-ui-rnative/animations/lottie';
-
-<LottieView animation={success} lx={{ width: 's80', height: 's80' }} />;
+<LottieView animation={success} lx={{ width: 's80', height: 's80' }} />
 ```
 
-When the animation exists in `@ledgerhq/lumen-symbols`, use it instead of a local copy, so it gets both theme variants and stays in sync with design.
+Other `lottie-react-native` props (`progress`, `colorFilters`, `resizeMode`, …) aren't available. If the animation is in `@ledgerhq/lumen-symbols`, use that one: it comes with both themes.
 
 ## Troubleshooting
 
@@ -298,27 +269,33 @@ When the animation exists in `@ledgerhq/lumen-symbols`, use it instead of a loca
   </thead>
   <tbody>
     <tr>
+      <td>Nothing shows, no error</td>
+      <td>
+        Give it a size with <code>lx</code> or <code>style</code>.
+      </td>
+    </tr>
+    <tr>
       <td>
         Metro: <code>Unable to resolve module</code> on a <code>.lottie</code>{' '}
         file
       </td>
       <td>
-        Add <code>lottie</code> to <code>resolver.assetExts</code> and restart
-        Metro with <code>--reset-cache</code>.
+        Add <code>lottie</code> to <code>assetExts</code> (Setup, step 2), then
+        restart Metro with <code>--reset-cache</code>.
       </td>
     </tr>
     <tr>
       <td>
         <code>Unable to resolve module lottie-react-native</code>
       </td>
-      <td>Install the peer dependency.</td>
+      <td>Install it (Setup, step 1).</td>
     </tr>
     <tr>
       <td>
-        The <code>LottieAnimationView</code> native component can't be found
+        <code>LottieAnimationView</code> native component not found
       </td>
       <td>
-        Rebuild the native app (<code>pod install</code> on iOS).
+        Rebuild the app (<code>pod install</code> on iOS).
       </td>
     </tr>
     <tr>
@@ -326,16 +303,7 @@ When the animation exists in `@ledgerhq/lumen-symbols`, use it instead of a loca
         Jest: <code>SyntaxError</code> when importing a <code>.lottie</code>{' '}
         file
       </td>
-      <td>
-        Map <code>.lottie</code> to a stub in <code>moduleNameMapper</code>.
-      </td>
-    </tr>
-    <tr>
-      <td>Nothing shows and there is no error</td>
-      <td>
-        Give <code>LottieView</code> a size with <code>lx</code> or{' '}
-        <code>style</code>.
-      </td>
+      <td>Add the Jest stub (Setup, Jest).</td>
     </tr>
   </tbody>
 </table>
