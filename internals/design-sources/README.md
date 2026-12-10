@@ -12,7 +12,9 @@ tokens/
 icons/
 ├─ *.svg                 written by sync-figma, never edited by hand
 └─ icons.json            the export manifest (Figma node ids, last modified)
+lotties/                 inbox: `.lottie` files design drops by hand, emptied by the import
 src/icons/model.ts       load and validate the icons
+src/lotties/model.ts     load and validate the lotties: inbox over the published assets
 src/tokens/
 ├─ load.ts       read and flatten the files
 ├─ validate.ts   types, references, cycles, modes, naming
@@ -41,6 +43,10 @@ read from these names, so a new mode in Figma is built without a code change.
 - **Icons:** a file that isn't an SVG or has no `viewBox` fails; a
   non-kebab-case name (`auto-Lock`) or a hard-coded color (`#D5D5D5` in the
   chevrons) is a warning for designers.
+- **Lotties:** both themes per animation, each a dotLottie archive (not JSON)
+  holding a Lottie animation, under a name that is a module name once
+  kebab-cased. Two files normalizing to the same name fail. Themes that differ
+  in size, frame rate or duration are a warning.
 - **The files are DTCG 2025.10**: colors are sRGB objects (with a `hex`
   fallback), dimensions and durations objects with a unit. `validate` parses
   them with [Terrazzo](https://terrazzo.app), the DTCG reference implementation,

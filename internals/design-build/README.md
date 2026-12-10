@@ -13,6 +13,10 @@ design-sources (model) ──► Target.emit(model) ──► writer (prettier, 
 - `npx nx run design-build:tokens` — rebuild every token output.
 - `npx nx run design-build:icons` — rebuild the published SVGs and the React
   and React Native symbol components.
+- `npx nx run design-build:lotties` — import the `.lottie` files dropped in
+  `internals/design-sources/lotties/` into `@ledgerhq/lumen-symbols`,
+  regenerate one module per animation, and empty the inbox. The
+  `import-lotties.yml` workflow runs it and opens the PR.
 - `npx nx run design-build:check` — fail if a committed output differs from
   what the sources build: a hand edit, or a source change without a rebuild.
   CI runs it on every PR (`pr.yml`).
@@ -34,6 +38,9 @@ design-sources (model) ──► Target.emit(model) ──► writer (prettier, 
   every asset kind.
 - `src/icons/` — the SVG, React and React Native symbol targets (svgr with
   each lib's own `icon-template.ts`).
+- `src/lotties/` — the `.lottie` assets (bytes, as exported) and the module
+  per animation. The published assets are also the source: an import adds to
+  them, so the inbox stays empty between imports.
 - `src/tokens/` — one target per output, each a plain function of the model
   (`design-sources` already resolves references and modes, so no token engine
   sits in between). `cssLayers.ts` builds the CSS declarations every CSS-shaped
