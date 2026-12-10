@@ -93,6 +93,26 @@ describe('writer and check', () => {
     ]);
   });
 
+  it('writes and checks binary files byte for byte', async () => {
+    const binary: Target<Uint8Array, Uint8Array> = {
+      name: 'binary',
+      outDir: 'out',
+      emit: (bytes) => [{ path: 'a.lottie', contents: bytes }],
+    };
+    const bytes = new Uint8Array([0x50, 0x4b, 0xff, 0x00]);
+    const rendered = await renderTarget(binary, bytes, root);
+    writeRendered(binary, rendered, root);
+
+    expect(readFileSync(path.join(root, 'out/a.lottie'))).toEqual(
+      Buffer.from(bytes),
+    );
+    expect(writeRendered(binary, rendered, root).written).toEqual([]);
+    writeFileSync(path.join(root, 'out/a.lottie'), new Uint8Array([0x50]));
+    expect(checkRendered(binary, rendered, root).changed).toEqual([
+      'out/a.lottie',
+    ]);
+  });
+
   it('refuses a target that emits the same file twice', async () => {
     await expect(renderTarget(target, ['a.ts', 'a.ts'], root)).rejects.toThrow(
       'emits out/a.ts twice',
