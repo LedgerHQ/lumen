@@ -69,7 +69,7 @@
     "upstreamPackages": [
       { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
     ],
-    "slackChannels": ["#ptx-borrow"]
+    "slackChannels": ["#borrow-pr-reviews"]
   },
   {
     "name": "Earn",
