@@ -12,9 +12,7 @@ npm install @ledgerhq/lumen-symbols
 
 ## How the package works
 
-- **One import path per asset.** There is no index on purpose: some React Native bundlers (Re.Pack) can't drop unused exports from one, and would ship every asset.
-- **Assets are files.** Your bundler must know how to load each module's file type, including from `node_modules/@ledgerhq/lumen-symbols`. Each module below says which.
-- **Same import on both platforms.** The bundler turns the file into what the platform needs.
+Every asset has its own import path and there is no index on purpose, because some React Native bundlers (Re.Pack) can't drop unused exports from one and would end up shipping every asset. Assets are imported as files, so your bundler must know how to load each module's file type, including from `node_modules/@ledgerhq/lumen-symbols`; each module below says which. The import is the same on web and React Native, and the bundler turns the file into what each platform needs.
 
 ### Adding a new module
 
@@ -38,9 +36,7 @@ import { LottieView } from '@ledgerhq/lumen-ui-react/animations/lottie'; // or @
 <LottieView animation={success} />;
 ```
 
-- Each animation has a light and a dark version. `LottieView` picks the right one for the theme.
-- Pass the animation straight to `LottieView`: it's a file reference, not something to read.
-- Your bundler must load `.lottie` files: add `lottie` to `resolver.assetExts` on Metro, or `'**/*.lottie'` to `assetsInclude` on Vite. The `LottieView` docs have the full setup.
+Each animation has a light and a dark version, and `LottieView` picks the one that matches the theme. Pass the animation straight to `LottieView` rather than reading it, since it's a file reference that becomes a URL on web and a number on React Native. Your bundler must load `.lottie` files, which means adding `lottie` to `resolver.assetExts` on Metro or `'**/*.lottie'` to `assetsInclude` on Vite; the `LottieView` docs have the full setup.
 
 ### Adding or updating an animation
 

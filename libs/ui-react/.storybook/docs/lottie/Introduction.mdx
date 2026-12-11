@@ -14,13 +14,11 @@ import { CustomTabs, Tab, DocTable } from '../../components';
 
 ## What is Lottie
 
-Lottie is an animation format. One file plays the same on web, iOS and Android, stays sharp at any size, and is much lighter than a video or a GIF.
-
-Lumen uses `.lottie` files, a compressed version of the format.
+Lottie is an animation format: one file plays the same way on web, iOS and Android, stays sharp at any size and weighs much less than a video or a GIF. Lumen ships its animations as `.lottie` files, a compressed version of the format.
 
 ## How to use it
 
-Pick an animation, pass it to `LottieView`. That's it.
+Import an animation from `@ledgerhq/lumen-symbols` and pass it to `LottieView`, which takes care of the rest:
 
 ```tsx
 import { success } from '@ledgerhq/lumen-symbols/lotties/success';
@@ -29,9 +27,7 @@ import { LottieView } from '@ledgerhq/lumen-ui-react/animations/lottie';
 <LottieView animation={success} className='size-80' />;
 ```
 
-- **Every animation comes in light and dark.** `LottieView` plays the one that matches the theme.
-- **Each animation has its own import path**, so your app only ships the ones it uses.
-- **Same API on web and React Native.**
+Every animation comes in a light and a dark version, and `LottieView` plays the one that matches the current theme. Each animation has its own import path, so an app only ships the ones it uses, and the component has the same API on web and React Native.
 
 <DocTable
   headers={['Package', 'What it gives you']}
@@ -55,7 +51,7 @@ import { LottieView } from '@ledgerhq/lumen-ui-react/animations/lottie';
 
 ## Where animations come from
 
-Design makes them and exports the `.lottie` files. Those files, in `@ledgerhq/lumen-symbols`, are the source of truth. Nobody edits them by hand: to change an animation, design exports it again.
+Design creates the animations and exports them as `.lottie` files, and those files in `@ledgerhq/lumen-symbols` are the source of truth for code. Nobody edits them by hand: to change an animation, design exports it again and the files are replaced.
 
 ## Next steps
 
@@ -69,40 +65,30 @@ Design makes them and exports the `.lottie` files. Those files, in `@ledgerhq/lu
 
 ## Export
 
-Export each animation as a `.lottie` file, with the LottieFiles plugin for After Effects or Figma. If your tool only exports JSON, convert it on LottieFiles.
+Export each animation as a `.lottie` file with the LottieFiles plugin, from After Effects or Figma, and if your tool only exports JSON, convert the file on LottieFiles.
 
 ## Naming
 
-One file per theme, same name, theme at the end:
+Export one file per theme, with the same name and the theme at the end:
 
 ```text
 <name>.light.lottie
 <name>.dark.lottie
 ```
 
-- Use kebab-case, and name what it means, not how it looks: `transaction-success`, not `green-check-bounce`.
-- If one file works on both backgrounds, export a single `<name>.lottie` and say so in the handoff.
+Write the name in kebab-case and describe what the animation means rather than how it looks, so `transaction-success` rather than `green-check-bounce`. If one file works on both backgrounds, export a single `<name>.lottie` and mention it in the handoff.
 
 ## Light and dark must match
 
-The two files are the same animation in different colors. Keep these identical:
-
-- canvas size
-- frame rate
-- duration
-- layers, their order and their timing
-
-When the theme changes, the app swaps files and restarts the animation. Anything other than color that differs shows as a jump.
+The two files must be the same animation in different colors, with the same canvas size, frame rate, duration, layers, layer order and timing. When the theme changes, the app swaps one file for the other and restarts the animation, so any difference other than color shows up as a jump.
 
 ## Canvas
 
-- Transparent background.
-- Content centered, with the same space on every side.
-- The first frame must look good on its own: it's what people see before it plays, and all they see with reduced motion on.
+Keep the background transparent, since the animation sits on the app's own surface, and center the content with the same space on every side. Make the first frame work as a still image: it's what people see before the animation plays, and all they see when reduced motion is on.
 
 ## Avoid
 
-The players don't support everything After Effects does. These may not show, or look different on each platform:
+The players behind `LottieView` don't support everything After Effects can do, and the following features may not render at all or may look different on each platform:
 
 - expressions
 - effects (blur, glow, drop shadow, …) and layer styles
@@ -112,15 +98,11 @@ The players don't support everything After Effects does. These may not show, or 
 - blending modes
 - merge paths
 
-Stick to shape layers, use masks and mattes sparingly, and delete hidden or unused layers.
+Stick to shape layers, use masks and mattes sparingly, and delete hidden or unused layers before exporting.
 
 ## Before handing off
 
-- Preview both files on LottieFiles, on a light and a dark background.
-- Check them on a phone too (LottieFiles app): iOS and Android use a different player than the web.
-- Keep them small: a simple animation weighs a few dozen KB.
-
-Then send the files to the Lumen team, with the name, whether it loops, and where it's used.
+Preview both files on LottieFiles against a light and a dark background, and check them on a phone with the LottieFiles app too, since iOS and Android use a different player than the web. A simple animation should weigh a few dozen KB. Then send the files to the Lumen team, along with the name, whether the animation loops and where it's used.
 
 </Tab>
 </CustomTabs>

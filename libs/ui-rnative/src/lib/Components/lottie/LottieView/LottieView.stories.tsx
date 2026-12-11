@@ -1,16 +1,42 @@
+/// <reference types="vite/client" />
 import { success } from '@ledgerhq/lumen-symbols/lotties/success';
 import type { LottieViewRef } from '@ledgerhq/lumen-utils-shared';
-import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
+import type {
+  Meta,
+  StoryContext,
+  StoryObj,
+} from '@storybook/react-native-web-vite';
 import { useRef, useState } from 'react';
 import { Button } from '../../core/Button';
 import { Box, Text } from '../../primitives';
 import { LottieView } from './LottieView';
+import type { LottieAnimation } from './types';
+
+const animations: Record<string, LottieAnimation> = Object.fromEntries(
+  Object.values(
+    import.meta.glob<Record<string, LottieAnimation>>(
+      [
+        '../../../../../../symbols/src/lotties/*.ts',
+        '!**/types.ts',
+        '!**/*.d.ts',
+      ],
+      { eager: true },
+    ),
+  ).flatMap((exports) => Object.entries(exports)),
+);
 
 const meta = {
   id: 'rnative-lottieview',
   title: 'Lottie/LottieView',
   tags: ['experimental'],
   component: LottieView,
+  argTypes: {
+    animation: {
+      control: 'select',
+      options: Object.keys(animations),
+      mapping: animations,
+    },
+  },
   parameters: {
     layout: 'centered',
     backgrounds: { default: 'light' },
@@ -27,13 +53,16 @@ export const Base: Story = {
     docs: {
       source: {
         type: 'dynamic',
-        transform: (code: string): string =>
-          code.replace(/animation=\{\{[\s\S]*?\}\}/, 'animation={success}'),
+        transform: (code: string, { unmappedArgs }: StoryContext): string =>
+          code.replace(
+            /animation=\{\{[\s\S]*?\}\}/,
+            `animation={${String(unmappedArgs.animation)}}`,
+          ),
       },
     },
   },
   args: {
-    animation: success,
+    animation: 'success' as unknown as LottieAnimation,
     loop: true,
     lx: { width: 's80', height: 's80' },
   },
