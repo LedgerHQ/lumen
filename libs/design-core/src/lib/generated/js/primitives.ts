@@ -2239,7 +2239,7 @@ export const coreTokens = {
         offsetY: 25,
         blurRadius: 50,
         spreadDistance: -12,
-        color: '#00000040',
+        color: '#00000033',
       },
     ],
   },
