@@ -11,7 +11,8 @@ export default defineConfig({
       reporter: ['lcov', 'json-summary'],
       // Count every file, not only the ones a test imports.
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['**/*.test.{ts,tsx}'],
+      // Generated code is checked by design-build:check, not unit-tested.
+      exclude: ['**/*.test.{ts,tsx}', '**/testing/**', 'src/lib/generated/**'],
       thresholds: { lines: 80, statements: 80, functions: 80, branches: 80 },
     },
   },

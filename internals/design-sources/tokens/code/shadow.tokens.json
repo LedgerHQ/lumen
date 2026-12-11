@@ -173,16 +173,7 @@
     "2xl": {
       "$value": [
         {
-          "color": {
-            "colorSpace": "srgb",
-            "components": [
-              0,
-              0,
-              0
-            ],
-            "alpha": 0.251,
-            "hex": "#000000"
-          },
+          "color": "{color.dark.grey.050-20%}",
           "offsetX": {
             "value": 0,
             "unit": "px"

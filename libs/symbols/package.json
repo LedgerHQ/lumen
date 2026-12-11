@@ -19,6 +19,11 @@
     "!**/*.tsbuildinfo"
   ],
   "exports": {
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "import": "./dist/icons/*.js",
+      "default": "./dist/icons/*.js"
+    },
     "./lotties/*": {
       "types": "./dist/lotties/*.d.ts",
       "import": "./dist/lotties/*.js",

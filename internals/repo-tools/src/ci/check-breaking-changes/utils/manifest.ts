@@ -67,14 +67,26 @@ function wildcardSubpaths(root: string, key: string, target: string): string[] {
     );
 }
 
-/** Subpaths served by wildcard exports (`./symbols/apex.svg`). */
+/** The runtime path of an `exports` target, plain or conditional. */
+function runtimePath(target: unknown): string | undefined {
+  if (typeof target === 'string') return target;
+  if (typeof target !== 'object' || target === null) return undefined;
+  const { default: fallback, import: esm } = target as Record<string, unknown>;
+  const path = fallback ?? esm;
+  return typeof path === 'string' ? path : undefined;
+}
+
+/** Subpaths served by wildcard exports (`./symbols/apex.svg`, `./icons/apex`). */
 function wildcardFiles(
   exports: Record<string, unknown>,
   root: string,
 ): string[] {
-  return Object.entries(exports)
-    .filter(([key, target]) => key.includes('*') && typeof target === 'string')
-    .flatMap(([key, target]) => wildcardSubpaths(root, key, target as string));
+  return Object.entries(exports).flatMap(([key, target]) => {
+    const path = runtimePath(target);
+    return key.includes('*') && path !== undefined
+      ? wildcardSubpaths(root, key, path)
+      : [];
+  });
 }
 
 /** Plain export paths without types (`./tailwind.css`), `./package.json` excluded. */
