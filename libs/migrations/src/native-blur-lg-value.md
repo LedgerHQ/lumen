@@ -15,20 +15,19 @@ changes:
 ```
 
 ```tsx after
-// An intensity from 0 to 100, not the pixel radius the `blur` tokens hold.
-const BLUR_INTENSITY = 64;
-
-<BlurView blurAmount={BLUR_INTENSITY} blurType='light' style={styles.blur} />;
+// Unchanged: theme.blur.lg is now 16, so the blur is lighter.
+<BlurView blurAmount={theme.blur.lg} blurType='light' style={styles.blur} />
 ```
 
 ## Decide
 
 `theme.blur.lg` now matches the design token, as it already did on the web:
-16, the token's pixel radius, instead of 64. A `blur.lg` passed to
-`BlurView`'s `blurAmount`, an intensity from 0 to 100, now blurs much less: to
-keep the look, replace it with your own constant `64`. A `blur.lg` used as a
-radius needs no change.
+16 instead of 64. Keep using the `theme.blur.*` values: nothing to change in
+code, a `BlurView` fed `blur.lg` just blurs less. For a stronger blur, pick a
+higher step (`blur.xl` is 24). The values are pixel radii, while `blurAmount`
+is an intensity from 0 to 100, so check the result on screen.
 
 ## Verify
 
-Screens with a `BlurView` look as before. Each `detect` hit is reviewed.
+Each `BlurView` fed a `theme.blur.*` value has the intended look. Each
+`detect` hit is reviewed.
