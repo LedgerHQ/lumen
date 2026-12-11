@@ -11,7 +11,7 @@ import { DonutChartCenter } from './DonutChartCenter';
 import { DonutChartDescription } from './DonutChartDescription';
 import { DonutChartTitle } from './DonutChartTitle';
 import { DonutSizeProvider } from './donutSizeContext';
-import type { DonutSegment } from './types';
+import type { DonutChartProps, DonutSegment } from './types';
 import { getCenterContentInset } from './utils';
 
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -363,6 +363,107 @@ describe('DonutChart', () => {
       expect(segment.style.transform).toBe('translate(0px, 0px)');
       expect(segment.style.transition).toBe('');
       expect(Number(segment.style.opacity)).toBe(1);
+    });
+  });
+
+  describe('enableInteraction={false}', () => {
+    it('renders a single labeled image with plain segment paths', () => {
+      const { getByTestId, getAllByTestId } = render(
+        <DonutChart
+          series={sampleSeries}
+          ariaLabel='Portfolio'
+          enableInteraction={false}
+        />,
+        { wrapper },
+      );
+
+      const ring = getByTestId('donut-ring');
+      expect(ring).toHaveAttribute('role', 'img');
+      expect(ring).toHaveAttribute('aria-label', 'Portfolio');
+
+      const segments = getAllByTestId('donut-segment');
+      expect(segments).toHaveLength(3);
+      segments.forEach((segment) => {
+        expect(segment).not.toHaveAttribute('role');
+        expect(segment).not.toHaveAttribute('tabindex');
+        expect(segment).not.toHaveAttribute('aria-pressed');
+        expect(segment).not.toHaveAttribute('aria-label');
+        expect(segment.style.cursor).toBe('');
+      });
+    });
+
+    it('does not dim or pop segments on hover or focus', () => {
+      const { getAllByTestId } = render(
+        <DonutChart series={sampleSeries} enableInteraction={false} />,
+        { wrapper },
+      );
+
+      const [first] = getAllByTestId('donut-segment');
+      fireEvent.mouseEnter(first);
+      fireEvent.focus(first);
+
+      getAllByTestId('donut-segment').forEach((segment) => {
+        expect(segment.style.opacity).toBe('');
+        expect(segment.style.transform).toBe('');
+      });
+    });
+
+    it('calls renderCenter with activeSegment=null after hovering a segment', () => {
+      const renderCenter = vi.fn<NonNullable<DonutChartProps['renderCenter']>>(
+        () => null,
+      );
+      const { getAllByTestId } = render(
+        <DonutChart
+          series={sampleSeries}
+          enableInteraction={false}
+          renderCenter={renderCenter}
+        />,
+        { wrapper },
+      );
+
+      fireEvent.mouseEnter(getAllByTestId('donut-segment')[0]);
+
+      expect(renderCenter).toHaveBeenCalled();
+      renderCenter.mock.calls.forEach(([params]) => {
+        expect(params).toEqual({ activeSegment: null, series: sampleSeries });
+      });
+    });
+
+    it('still forwards consumer mouseleave and blur handlers', () => {
+      const onMouseLeave = vi.fn();
+      const onBlur = vi.fn();
+      const { getByTestId } = render(
+        <DonutChart
+          series={sampleSeries}
+          enableInteraction={false}
+          onMouseLeave={onMouseLeave}
+          onBlur={onBlur}
+        />,
+        { wrapper },
+      );
+
+      const root = getByTestId('donut-chart');
+      fireEvent.mouseLeave(root);
+      fireEvent.blur(root);
+
+      expect(onMouseLeave).toHaveBeenCalledTimes(1);
+      expect(onBlur).toHaveBeenCalledTimes(1);
+    });
+
+    it('rejects the active-segment props at the type level', () => {
+      // @ts-expect-error activeId requires interaction
+      const withActiveId: DonutChartProps = {
+        series: sampleSeries,
+        enableInteraction: false,
+        activeId: 'bitcoin',
+      };
+      // @ts-expect-error renderCenterActive requires interaction
+      const withActiveCenter: DonutChartProps = {
+        series: sampleSeries,
+        enableInteraction: false,
+        renderCenterActive: () => null,
+      };
+      expect([withActiveId, withActiveCenter]).toHaveLength(2);
     });
   });
 
