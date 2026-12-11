@@ -44,7 +44,7 @@ export const DocTable: React.FC<DocTableProps> = ({
             <th
               key={index}
               style={{ width: columnWidths?.[index] }}
-              className='h-48 border-b border-muted bg-muted px-12 py-8 body-2-semi-bold text-base'
+              className='h-48 border-b border-muted bg-muted px-12 py-8 text-base'
             >
               {header}
             </th>
@@ -57,7 +57,7 @@ export const DocTable: React.FC<DocTableProps> = ({
             {row.map((cell, cellIndex) => (
               <td
                 key={cellIndex}
-                className='border-b border-muted px-12 py-8 body-2 text-muted'
+                className='border-b border-muted px-12 py-8 text-muted'
               >
                 {cell}
               </td>

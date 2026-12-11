@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
 import { useState } from 'react';
+import { SymbolGallery } from '../../../../../.storybook/components';
 import { useTheme } from '../../../../styles';
-import { SearchInput } from '../../core/SearchInput/SearchInput';
 import { Box, Text, Pressable } from '../../primitives';
 import * as Icons from '../../symbols';
 import type { IconSize } from './types';
@@ -173,133 +173,21 @@ export const Gallery: StoryObj = {
   parameters: { layout: 'fullscreen' },
   render: () => {
     const { theme } = useTheme();
-    const [searchTerm, setSearchTerm] = useState('');
-    const [copiedName, setCopiedName] = useState<string | null>(null);
-
-    // Filter icons based on search term
-    const filteredIcons = Object.entries(Icons).filter(([name]) =>
-      name.toLowerCase().includes(searchTerm.toLowerCase()),
-    );
 
     return (
-      <Box
-        lx={{
-          width: 'full',
-          flexDirection: 'column',
-          alignItems: 'stretch',
-          padding: 's8',
-        }}
-      >
-        {/* Search bar */}
-        <Box lx={{ marginBottom: 's32' }}>
-          <Box lx={{ marginBottom: 's8', maxWidth: 's320' }}>
-            <SearchInput
-              placeholder='Search icons...'
-              value={searchTerm}
-              onChangeText={setSearchTerm}
+      <SymbolGallery
+        label='icons'
+        items={Object.entries(Icons).map(([name, IconComponent]) => ({
+          name,
+          preview: (
+            <IconComponent
+              size={24}
+              style={{ color: theme.colors.text.base }}
             />
-          </Box>
-
-          {/* Results count */}
-          <Box lx={{ marginBottom: 's4' }}>
-            <Text typography='body3' lx={{ marginLeft: 's8', color: 'muted' }}>
-              {filteredIcons.length} of {Object.keys(Icons).length} icons
-              {searchTerm && ` matching "${searchTerm}"`}
-            </Text>
-          </Box>
-        </Box>
-
-        <Box lx={{ flexDirection: 'row', flexWrap: 'wrap', gap: 's8' }}>
-          {filteredIcons.map(([name]) => {
-            const IconComponent = Icons[name as IconName];
-
-            return (
-              <Pressable
-                key={name}
-                onPress={async () => {
-                  try {
-                    await navigator.clipboard.writeText(name);
-                    setCopiedName(name);
-                    setTimeout(() => setCopiedName(null), 1500);
-                  } catch (err) {
-                    console.error('Failed to copy:', err);
-                  }
-                }}
-                lx={{
-                  position: 'relative',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: 's8',
-                  borderRadius: 'sm',
-                  padding: 's16',
-                  width: 's96',
-                }}
-                style={({ pressed }) => ({
-                  backgroundColor: pressed
-                    ? theme.colors.bg.mutedPressed
-                    : 'transparent',
-                })}
-              >
-                <IconComponent
-                  size={24}
-                  style={{ color: theme.colors.text.base }}
-                />
-                <Text typography='body4' lx={{ color: 'muted' }}>
-                  {name}
-                </Text>
-                {copiedName === name && (
-                  <Box
-                    lx={{
-                      position: 'absolute',
-                      top: 's0',
-                      left: 's0',
-                      right: 's0',
-                      bottom: 's0',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      borderRadius: 'sm',
-                      backgroundColor: 'muted',
-                    }}
-                  >
-                    <Text typography='body4' lx={{ color: 'onAccent' }}>
-                      Copied!
-                    </Text>
-                  </Box>
-                )}
-              </Pressable>
-            );
-          })}
-        </Box>
-
-        {/* No results message */}
-        {filteredIcons.length === 0 && searchTerm && (
-          <Box
-            lx={{
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              paddingVertical: 's16',
-            }}
-          >
-            <Text typography='body2' lx={{ color: 'muted' }}>
-              No icons found matching "{searchTerm}"
-            </Text>
-            <Pressable
-              onPress={() => setSearchTerm('')}
-              style={({ pressed }) => ({
-                marginTop: 16,
-                color: pressed
-                  ? theme.colors.text.interactivePressed
-                  : theme.colors.text.interactive,
-              })}
-            >
-              <Text typography='body2' lx={{ color: 'interactive' }}>
-                Clear search
-              </Text>
-            </Pressable>
-          </Box>
-        )}
-      </Box>
+          ),
+          copyValue: name,
+        }))}
+      />
     );
   },
 };

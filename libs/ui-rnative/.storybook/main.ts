@@ -56,6 +56,7 @@ const config: StorybookConfig = {
 
     return mergeConfig(config, {
       plugins: [nxViteTsPaths()],
+      assetsInclude: ['**/*.lottie'],
     });
   },
 

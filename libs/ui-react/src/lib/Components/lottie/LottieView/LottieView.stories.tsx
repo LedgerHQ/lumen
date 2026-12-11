@@ -1,14 +1,37 @@
+/// <reference types="vite/client" />
 import { success } from '@ledgerhq/lumen-symbols/lotties/success';
 import type { LottieViewRef } from '@ledgerhq/lumen-utils-shared';
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
 import { useRef, useState } from 'react';
 import { Button } from '../../core/Button';
 import { LottieView } from './LottieView';
+import type { LottieAnimation } from './types';
+
+const animations: Record<string, LottieAnimation> = Object.fromEntries(
+  Object.values(
+    import.meta.glob<Record<string, LottieAnimation>>(
+      [
+        '../../../../../../symbols/src/lotties/*.ts',
+        '!**/types.ts',
+        '!**/*.d.ts',
+      ],
+      { eager: true },
+    ),
+  ).flatMap((exports) => Object.entries(exports)),
+);
 
 const meta = {
   id: 'react-lottieview',
   title: 'Lottie/LottieView',
+  tags: ['experimental'],
   component: LottieView,
+  argTypes: {
+    animation: {
+      control: 'select',
+      options: Object.keys(animations),
+      mapping: animations,
+    },
+  },
   parameters: {
     layout: 'centered',
     backgrounds: { default: 'light' },
@@ -22,13 +45,47 @@ type Story = StoryObj<typeof LottieView>;
 
 export const Base: Story = {
   parameters: {
-    docs: { source: { type: 'dynamic' } },
+    docs: {
+      source: {
+        type: 'dynamic',
+        transform: (code: string, { unmappedArgs }: StoryContext): string =>
+          code.replace(
+            /animation=\{\{[\s\S]*?\}\}/,
+            `animation={${String(unmappedArgs.animation)}}`,
+          ),
+      },
+    },
   },
   args: {
-    animation: success,
+    animation: 'success' as unknown as LottieAnimation,
     loop: true,
     className: 'size-80',
   },
+};
+
+export const ColorSchemeShowcase: Story = {
+  render: () => (
+    <div className='flex gap-24'>
+      <div className='flex flex-col items-center gap-8'>
+        <LottieView
+          animation={success}
+          colorScheme='light'
+          loop
+          className='size-80'
+        />
+        <span className='body-3 text-muted'>light</span>
+      </div>
+      <div className='flex flex-col items-center gap-8'>
+        <LottieView
+          animation={success}
+          colorScheme='dark'
+          loop
+          className='size-80'
+        />
+        <span className='body-3 text-muted'>dark</span>
+      </div>
+    </div>
+  ),
 };
 
 export const WithRef: Story = {

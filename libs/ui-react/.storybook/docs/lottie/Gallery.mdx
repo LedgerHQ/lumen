@@ -1,0 +1,16 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as GalleryStories from './Gallery.stories';
+
+<Meta of={GalleryStories} />
+
+# Lottie Gallery
+
+> 🧪 **Experimental**
+>
+> Lottie support is new. The API and the set of animations may change in a future release.
+
+Every animation in `@ledgerhq/lumen-symbols`. Each one follows the theme: switch it in the toolbar to see the other variant. Click an animation to copy its import.
+
+Play them with `LottieView`, on [web](?path=/docs/react-lottieview--docs) or [React Native](https://ldls-react-native.vercel.app/?path=/docs/rnative-lottieview--docs). To learn how animations are made and shipped, read the [Introduction](?path=/docs/lottie-introduction--docs).
+
+<Canvas of={GalleryStories.Gallery} sourceState='none' />

@@ -2,4 +2,4 @@
 '@ledgerhq/lumen-ui-rnative': patch
 ---
 
-refactor(LottieView)!: move the React Native LottieView export to `/animations/lottie`
+refactor(LottieView)!: move the subpath from `/lottie` to `/animations/lottie`
