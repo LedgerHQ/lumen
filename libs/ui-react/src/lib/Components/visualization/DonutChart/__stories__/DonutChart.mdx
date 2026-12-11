@@ -117,6 +117,16 @@ legend or center slot reacts to the same active segment as the ring.
 
 <Canvas of={DonutChartStories.Controlled} />
 
+### Static
+
+Set `enableInteraction={false}` when the donut only represents data. Segments
+no longer react to hover or focus, nothing dims or pops out, and the ring is
+announced as a single image through `ariaLabel`. Only `renderCenter` is used,
+always with `activeSegment: null`; `activeId`, `defaultActiveId`,
+`onActiveIdChange` and `renderCenterActive` are rejected by the types.
+
+<Canvas of={DonutChartStories.Static} />
+
 ## With Legend
 
 Place a `Legend` beside the ring and pass it the same `series`. The legend is
