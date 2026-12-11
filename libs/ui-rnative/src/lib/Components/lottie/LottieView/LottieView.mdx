@@ -4,6 +4,7 @@ import {
   CustomTabs,
   Tab,
   SetupNote,
+  DocTable,
 } from '../../../../../.storybook/components';
 
 <Meta title='Lottie/LottieView' of={LottieViewStories} />
@@ -29,7 +30,7 @@ import {
 
 <Controls of={LottieViewStories.Base} />
 
-`LottieView` has no size of its own, so set one with `lx`, for example `{ width: 's80', height: 's80' }`, or with `style`, or it will render with nothing to show.
+`LottieView` has no size of its own, so set one with `lx`, for example `{ width: 's80', height: 's80' }`, or with `style`.
 
 ## Light and dark
 
@@ -39,7 +40,7 @@ Every animation ships in a light and a dark version, and `LottieView` follows th
 
 ## Playback
 
-An animation plays once as soon as it loads. Use `loop` to repeat it and `speed` to make it faster or slower, or set `autoPlay={false}` to keep it on its first frame until you start it. You can drive it with the `paused` prop, or from code through a `ref` that exposes `play()`, `pause()` and `stop()`. Only set `onLoop` when you need it: to call it, each loop restarts from JavaScript instead of looping natively.
+An animation plays once as soon as it loads. Use `loop` to repeat it and `speed` to make it faster or slower, or set `autoPlay={false}` to keep it on its first frame until you start it. You can drive it with the `paused` prop, or from code through a `ref` that exposes controls like `play()`, `pause()` and `stop()`. Only set `onLoop` when you need it: to call it, each loop restarts from JavaScript instead of looping natively.
 
 <Canvas of={LottieViewStories.WithRef} />
 
@@ -157,89 +158,55 @@ const reduceMotion = useReducedMotion();
 
 Watch the two defaults when you switch: `LottieView` **plays on load** and **doesn't loop**, which is the opposite of `lottie-react-native`.
 
-<table style={{ width: '100%' }}>
-  <thead>
-    <tr>
-      <th style={{ textAlign: 'left' }}>lottie-react-native</th>
-      <th style={{ textAlign: 'left' }}>LottieView</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <code>source</code>
-      </td>
-      <td>
-        <code>animation</code>
-      </td>
-    </tr>
-    <tr>
-      <td>
+<DocTable
+  headers={['lottie-react-native', 'LottieView']}
+  columnWidths={['50%']}
+  rows={[
+    [<code>source</code>, <code>animation</code>],
+    [
+      <>
         <code>autoPlay</code> (off by default)
-      </td>
-      <td>
+      </>,
+      <>
         <code>autoPlay</code> (on by default)
-      </td>
-    </tr>
-    <tr>
-      <td>
+      </>,
+    ],
+    [
+      <>
         <code>loop</code> (on by default)
-      </td>
-      <td>
+      </>,
+      <>
         <code>loop</code> (off by default)
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <code>speed</code>
-      </td>
-      <td>
-        <code>speed</code>
-      </td>
-    </tr>
-    <tr>
-      <td>
+      </>,
+    ],
+    [<code>speed</code>, <code>speed</code>],
+    [
+      <>
         <code>onAnimationLoaded</code>, <code>onAnimationFinish</code>,{' '}
         <code>onAnimationFailure</code>
-      </td>
-      <td>
+      </>,
+      <>
         <code>onLoad</code>, <code>onComplete</code>, <code>onError</code>
-      </td>
-    </tr>
-    <tr>
-      <td>
+      </>,
+    ],
+    [
+      <>
         <code>ref.play()</code>, <code>ref.resume()</code>
-      </td>
-      <td>
+      </>,
+      <>
         <code>ref.play()</code> (resumes, or starts over once finished)
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <code>ref.pause()</code>
-      </td>
-      <td>
-        <code>ref.pause()</code>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <code>ref.reset()</code>
-      </td>
-      <td>
-        <code>ref.stop()</code>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <code>style</code>
-      </td>
-      <td>
+      </>,
+    ],
+    [<code>ref.pause()</code>, <code>ref.pause()</code>],
+    [<code>ref.reset()</code>, <code>ref.stop()</code>],
+    [
+      <code>style</code>,
+      <>
         <code>lx</code> or <code>style</code>
-      </td>
-    </tr>
-  </tbody>
-</table>
+      </>,
+    ],
+  ]}
+/>
 
 ```tsx
 // Before
@@ -253,53 +220,47 @@ Other `lottie-react-native` props, such as `progress`, `colorFilters` or `resize
 
 ## Troubleshooting
 
-<table style={{ width: '100%' }}>
-  <thead>
-    <tr>
-      <th style={{ textAlign: 'left' }}>Problem</th>
-      <th style={{ textAlign: 'left' }}>Fix</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Nothing shows, no error</td>
-      <td>
+<DocTable
+  headers={['Problem', 'Fix']}
+  columnWidths={['50%']}
+  rows={[
+    [
+      'Nothing shows, no error',
+      <>
         Give it a size with <code>lx</code> or <code>style</code>.
-      </td>
-    </tr>
-    <tr>
-      <td>
+      </>,
+    ],
+    [
+      <>
         Metro: <code>Unable to resolve module</code> on a <code>.lottie</code>{' '}
         file
-      </td>
-      <td>
+      </>,
+      <>
         Add <code>lottie</code> to <code>assetExts</code> (Setup, step 2), then
         restart Metro with <code>--reset-cache</code>.
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <code>Unable to resolve module lottie-react-native</code>
-      </td>
-      <td>Install it (Setup, step 1).</td>
-    </tr>
-    <tr>
-      <td>
+      </>,
+    ],
+    [
+      <code>Unable to resolve module lottie-react-native</code>,
+      'Install it (Setup, step 1).',
+    ],
+    [
+      <>
         <code>LottieAnimationView</code> native component not found
-      </td>
-      <td>
+      </>,
+      <>
         Rebuild the app (<code>pod install</code> on iOS).
-      </td>
-    </tr>
-    <tr>
-      <td>
+      </>,
+    ],
+    [
+      <>
         Jest: <code>SyntaxError</code> when importing a <code>.lottie</code>{' '}
         file
-      </td>
-      <td>Add the Jest stub (Setup, Jest).</td>
-    </tr>
-  </tbody>
-</table>
+      </>,
+      'Add the Jest stub (Setup, Jest).',
+    ],
+  ]}
+/>
 
 </Tab>
 </CustomTabs>

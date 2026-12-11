@@ -28,7 +28,7 @@ import {
 
 <Controls of={LottieViewStories.Base} />
 
-`LottieView` has no size of its own, so set one with `className`, for example `size-80`, or it will render with nothing to show.
+`LottieView` has no size of its own, so set one with `className`, for example `size-80`.
 
 ## Light and dark
 
@@ -38,7 +38,7 @@ Every animation ships in a light and a dark version, and `LottieView` follows th
 
 ## Playback
 
-An animation plays once as soon as it loads. Use `loop` to repeat it and `speed` to make it faster or slower, or set `autoPlay={false}` to keep it on its first frame until you start it. You can drive it with the `paused` prop, or from code through a `ref` that exposes `play()`, `pause()` and `stop()`.
+An animation plays once as soon as it loads. Use `loop` to repeat it and `speed` to make it faster or slower, or set `autoPlay={false}` to keep it on its first frame until you start it. You can drive it with the `paused` prop, or from code through a `ref` that exposes controls like `play()`, `pause()` and `stop()`.
 
 <Canvas of={LottieViewStories.WithRef} />
 
@@ -160,28 +160,28 @@ If your Content Security Policy sets `script-src`, it also needs `'wasm-unsafe-e
     [<code>src</code>, <code>animation</code>],
     [
       <code>autoplay</code>,
-      <span>
+      <>
         <code>autoPlay</code> (on by default)
-      </span>,
+      </>,
     ],
     [<code>loop</code>, <code>loop</code>],
     [<code>speed</code>, <code>speed</code>],
     [
       <code>dotLottieRefCallback</code>,
-      <span>
+      <>
         <code>ref</code>, with <code>play</code>, <code>pause</code>,{' '}
         <code>stop</code>
-      </span>,
+      </>,
     ],
     [
-      <span>
+      <>
         <code>addEventListener</code> (<code>load</code>, <code>complete</code>,{' '}
         <code>loop</code>, <code>loadError</code>)
-      </span>,
-      <span>
+      </>,
+      <>
         <code>onLoad</code>, <code>onComplete</code>, <code>onLoop</code>,{' '}
         <code>onError</code>
-      </span>,
+      </>,
     ],
     [<code>setWasmUrl</code>, <code>setLottieWasmUrl</code>],
   ]}
@@ -205,27 +205,27 @@ If your Content Security Policy sets `script-src`, it also needs `'wasm-unsafe-e
   rows={[
     [
       'Nothing shows, no error',
-      <span>
+      <>
         Give it a size with <code>className</code>.
-      </span>,
+      </>,
     ],
     [
-      <span>
+      <>
         Vite: <code>Failed to parse source for import analysis</code> on a{' '}
         <code>.lottie</code> file
-      </span>,
-      <span>
+      </>,
+      <>
         Add <code>'**/*.lottie'</code> to <code>assetsInclude</code> (Setup,
         step 2).
-      </span>,
+      </>,
     ],
     [
-      <span>
+      <>
         Webpack: <code>Module parse failed</code> on a <code>.lottie</code> file
-      </span>,
-      <span>
+      </>,
+      <>
         Add the <code>asset/resource</code> rule (Setup, step 2).
-      </span>,
+      </>,
     ],
     [
       <code>Cannot find module '@lottiefiles/dotlottie-react'</code>,
@@ -237,10 +237,10 @@ If your Content Security Policy sets `script-src`, it also needs `'wasm-unsafe-e
     ],
     [
       'Nothing shows, the console has a CSP error about WebAssembly compilation',
-      <span>
+      <>
         Add <code>'wasm-unsafe-eval'</code> to <code>script-src</code> in your
         CSP.
-      </span>,
+      </>,
     ],
   ]}
 />

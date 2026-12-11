@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { CustomTabs, Tab } from '../../components';
+import { CustomTabs, Tab, DocTable } from '../../components';
 
 <Meta title='Lottie/Introduction' />
 
@@ -29,38 +29,25 @@ import { LottieView } from '@ledgerhq/lumen-ui-rnative/animations/lottie';
 
 Every animation comes in a light and a dark version, and `LottieView` plays the one that matches the current theme. Each animation has its own import path, so an app only ships the ones it uses, and the component has the same API on React Native and web.
 
-<table style={{ width: '100%' }}>
-  <thead>
-    <tr>
-      <th style={{ textAlign: 'left' }}>Package</th>
-      <th style={{ textAlign: 'left' }}>What it gives you</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <code>@ledgerhq/lumen-symbols</code>
-      </td>
-      <td>The animations.</td>
-    </tr>
-    <tr>
-      <td>
-        <code>@ledgerhq/lumen-ui-rnative/animations/lottie</code>
-      </td>
-      <td>
+<DocTable
+  headers={['Package', 'What it gives you']}
+  columnWidths={['50%']}
+  rows={[
+    [<code>@ledgerhq/lumen-symbols</code>, 'The animations.'],
+    [
+      <code>@ledgerhq/lumen-ui-rnative/animations/lottie</code>,
+      <>
         <code>LottieView</code> for React Native.
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <code>@ledgerhq/lumen-ui-react/animations/lottie</code>
-      </td>
-      <td>
+      </>,
+    ],
+    [
+      <code>@ledgerhq/lumen-ui-react/animations/lottie</code>,
+      <>
         <code>LottieView</code> for web.
-      </td>
-    </tr>
-  </tbody>
-</table>
+      </>,
+    ],
+  ]}
+/>
 
 ## Where animations come from
 
