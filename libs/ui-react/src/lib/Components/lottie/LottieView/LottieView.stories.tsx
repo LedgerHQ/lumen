@@ -29,7 +29,6 @@ const meta = {
     animation: {
       control: 'select',
       options: Object.keys(animations),
-      mapping: animations,
     },
   },
   parameters: {
@@ -48,17 +47,32 @@ export const Base: Story = {
     docs: {
       source: {
         type: 'dynamic',
-        transform: (code: string, { unmappedArgs }: StoryContext): string =>
-          code.replace(
-            /animation=\{\{[\s\S]*?\}\}/,
-            `animation={${String(unmappedArgs.animation)}}`,
-          ),
+        transform: (code: string, { args }: StoryContext): string =>
+          code
+            .replace(/\s*key="[^"]*"/, '')
+            .replace(/\s*autoPlay(?=[\s/>])/, '')
+            .replace(/\s*paused=\{false\}/, '')
+            .replace(/\s*speed=\{1\}/, '')
+            .replace(
+              /animation=\{\{[\s\S]*?\}\}/,
+              `animation={${String(args.animation)}}`,
+            ),
       },
     },
   },
+  render: ({ animation, ...args }) => (
+    <LottieView
+      key={[animation, args.loop, args.speed, args.autoPlay].join()}
+      {...args}
+      animation={animations[String(animation)]}
+    />
+  ),
   args: {
-    animation: 'success' as unknown as LottieAnimation,
+    animation: 'success',
+    autoPlay: true,
     loop: true,
+    paused: false,
+    speed: 1,
     className: 'size-80',
   },
 };
