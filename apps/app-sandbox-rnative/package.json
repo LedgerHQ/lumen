@@ -23,7 +23,7 @@
     "expo-font": "~57.0.4",
     "expo-haptics": "~57.0.3",
     "expo-linking": "~57.0.13",
-    "expo-router": "~57.0.29",
+    "expo-router": "~58.0.35",
     "expo-status-bar": "~57.0.1",
     "intl-pluralrules": "^2.0.1",
     "lottie-react-native": "^7.3.8",
