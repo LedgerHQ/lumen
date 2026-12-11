@@ -138,7 +138,6 @@ export const WithTinyValues: Story = {
   render: (args) => (
     <DonutChart
       {...args}
-      enableInteraction
       series={tinyValueSegments}
       defaultActiveId='dust'
       renderCenter={({ activeSegment }) => (
@@ -186,7 +185,6 @@ export const Interactive: Story = {
 };
 
 export const Static: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
   render: (args) => (
     <div className='flex items-center gap-24'>
       <DonutChart
@@ -221,7 +219,6 @@ export const Controlled: Story = {
     return (
       <DonutChart
         {...args}
-        enableInteraction
         activeId={activeId}
         onActiveIdChange={setActiveId}
       />
@@ -236,7 +233,6 @@ export const WithCenter: Story = {
         <div key={size} className='flex flex-col items-center gap-8'>
           <DonutChart
             {...args}
-            enableInteraction
             size={size}
             defaultActiveId={null}
             renderCenter={({ series }) => (
@@ -270,7 +266,6 @@ export const WithCenterClickable: Story = {
       <div>
         <DonutChart
           {...args}
-          enableInteraction
           defaultActiveId='bitcoin'
           renderCenter={({ series }) => (
             <DonutChartCenter>
@@ -445,7 +440,6 @@ export const ResponsivenessShowcase: Story = {
   render: (args) => (
     <DonutChart
       {...args}
-      enableInteraction
       size='sm'
       series={longLabelSegments}
       defaultActiveId='bitcoin'
@@ -472,7 +466,6 @@ export const ResponsivenessShowcaseWithReactNode: Story = {
   render: (args) => (
     <DonutChart
       {...args}
-      enableInteraction
       series={longLabelSegments}
       defaultActiveId='bitcoin'
       renderCenter={() => (
@@ -527,7 +520,6 @@ export const LoadingToData: Story = {
       <div className='flex flex-col items-center gap-16'>
         <DonutChart
           {...args}
-          enableInteraction
           loading={loading}
           renderCenter={({ series }) =>
             loading ? null : (
