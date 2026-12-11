@@ -43,9 +43,15 @@ type RingSegmentProps = {
   segment: DonutRingSegment;
   defaultColor: string;
   activeId: string | null;
+  interactive: boolean;
 };
 
-const RingSegment = ({ segment, defaultColor, activeId }: RingSegmentProps) => {
+const RingSegment = ({
+  segment,
+  defaultColor,
+  activeId,
+  interactive,
+}: RingSegmentProps) => {
   const { t } = useCommonTranslation();
   const isActive = activeId === segment.id;
   const opacity = useSharedValue(1);
@@ -75,6 +81,12 @@ const RingSegment = ({ segment, defaultColor, activeId }: RingSegmentProps) => {
     });
   }, [opacity, targetOpacity, targetX, targetY, translateX, translateY]);
 
+  // react-native-svg forwards accessibilityLabel but drops accessibilityState,
+  // so the active state has to be part of the label.
+  const accessibilityLabel = isActive
+    ? t('components.chart.selectedSegmentAriaLabel', { label: segment.id })
+    : segment.id;
+
   const animatedProps = useAnimatedProps(() => ({
     opacity: opacity.value,
     matrix: [1, 0, 0, 1, translateX.value, translateY.value],
@@ -86,16 +98,9 @@ const RingSegment = ({ segment, defaultColor, activeId }: RingSegmentProps) => {
       id={segment.id}
       d={segment.path}
       fill={segment.color ?? defaultColor}
-      accessible
-      // react-native-svg forwards accessibilityLabel but drops accessibilityState,
-      // so the active state has to be part of the label.
-      accessibilityLabel={
-        isActive
-          ? t('components.chart.selectedSegmentAriaLabel', {
-              label: segment.id,
-            })
-          : segment.id
-      }
+      // A static ring is announced once, through the Svg's image label.
+      accessible={interactive}
+      accessibilityLabel={interactive ? accessibilityLabel : undefined}
       animatedProps={animatedProps}
     />
   );
@@ -191,6 +196,7 @@ type DonutRingProps = {
   accessibilityLabel?: string;
   activeId: string | null;
   loading?: boolean;
+  interactive?: boolean;
 };
 
 export const DonutRing = ({
@@ -199,6 +205,7 @@ export const DonutRing = ({
   accessibilityLabel,
   activeId,
   loading = false,
+  interactive = true,
 }: DonutRingProps) => {
   const tokens = useChartTokens();
   const { box } = geometry;
@@ -229,6 +236,7 @@ export const DonutRing = ({
               key={segment.id}
               segment={segment}
               activeId={activeId}
+              interactive={interactive}
               defaultColor={tokens.color.markFill}
             />
           ))

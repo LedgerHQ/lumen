@@ -108,6 +108,14 @@ export type DonutChartProps = {
    */
   loading?: boolean;
   /**
+   * Whether segments react to taps: the active segment pops out, the others
+   * dim, and the center can swap to `renderCenterActive`. Set to `false` for a
+   * static, display-only donut; `activeId`, `defaultActiveId`,
+   * `onActiveIdChange` and `renderCenterActive` are then ignored.
+   * @default true
+   */
+  enableInteraction?: boolean;
+  /**
    * Controlled active segment id. Active is data-driven, not a state variant.
    */
   activeId?: string | null;

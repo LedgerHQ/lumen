@@ -184,6 +184,25 @@ export const Interactive: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
 };
 
+export const Static: Story = {
+  render: (args) => (
+    <div className='flex items-center gap-24'>
+      <DonutChart
+        series={args.series}
+        size={args.size}
+        enableInteraction={false}
+        renderCenter={({ series }) => (
+          <DonutChartCenter>
+            <DonutChartTitle>{series.length}</DonutChartTitle>
+            <DonutChartDescription>Assets</DonutChartDescription>
+          </DonutChartCenter>
+        )}
+      />
+      <Legend series={args.series} className='max-w-176' />
+    </div>
+  ),
+};
+
 export const WithLegend: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: (args) => (

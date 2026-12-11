@@ -55,6 +55,15 @@ const RingSegment = ({
   );
 };
 
+const StaticRingSegment = ({ segment }: { segment: DonutRingSegment }) => (
+  <path
+    data-testid='donut-segment'
+    data-segment-id={segment.id}
+    d={segment.path}
+    fill={segment.color}
+  />
+);
+
 const EmptyRing = ({ geometry }: { geometry: DonutGeometry }) => {
   const segments = useMemo(
     () => buildPlaceholderSegments(geometry),
@@ -110,6 +119,7 @@ type DonutRingProps = {
   ariaLabel?: string;
   activeId: string | null;
   loading?: boolean;
+  interactive?: boolean;
   onSegmentEnter: (id: string) => void;
 };
 
@@ -130,6 +140,7 @@ export const DonutRing = ({
   ariaLabel,
   activeId,
   loading = false,
+  interactive = true,
   onSegmentEnter,
 }: DonutRingProps) => {
   const { box } = geometry;
@@ -144,7 +155,7 @@ export const DonutRing = ({
         width={box}
         height={box}
         viewBox={getDonutViewBox(geometry)}
-        role={loading || !hasSegments ? 'img' : 'group'}
+        role={loading || !hasSegments || !interactive ? 'img' : 'group'}
         aria-label={ariaLabel}
         aria-busy={loading || undefined}
         style={{ display: 'block', overflow: 'visible' }}
@@ -153,14 +164,18 @@ export const DonutRing = ({
           {loading ? (
             <LoadingRing geometry={geometry} />
           ) : hasSegments ? (
-            segments.map((segment) => (
-              <RingSegment
-                key={segment.id}
-                segment={segment}
-                activeId={activeId}
-                onSegmentEnter={onSegmentEnter}
-              />
-            ))
+            segments.map((segment) =>
+              interactive ? (
+                <RingSegment
+                  key={segment.id}
+                  segment={segment}
+                  activeId={activeId}
+                  onSegmentEnter={onSegmentEnter}
+                />
+              ) : (
+                <StaticRingSegment key={segment.id} segment={segment} />
+              ),
+            )
           ) : (
             <EmptyRing geometry={geometry} />
           )}

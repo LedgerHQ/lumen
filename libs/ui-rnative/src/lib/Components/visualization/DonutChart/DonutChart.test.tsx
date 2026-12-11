@@ -355,6 +355,57 @@ describe('DonutChart', () => {
     });
   });
 
+  describe('enableInteraction={false}', () => {
+    it('does not mount the tap gesture overlay', () => {
+      const { queryByTestId } = renderDonut({ enableInteraction: false });
+      expect(queryByTestId('donut-gesture-overlay')).toBeNull();
+    });
+
+    it('keeps the ring a single labeled image with non-accessible segments', () => {
+      const { getByTestId, getAllByTestId } = renderDonut({
+        enableInteraction: false,
+        accessibilityLabel: 'Portfolio breakdown',
+      });
+
+      const ring = getByTestId('donut-ring');
+      expect(ring.props.accessibilityRole).toBe('image');
+      expect(ring.props.accessibilityLabel).toBe('Portfolio breakdown');
+
+      const segments = getAllByTestId('donut-segment');
+      expect(segments).toHaveLength(3);
+      segments.forEach((segment) => {
+        expect(segment.props.accessible).toBe(false);
+        expect(segment.props.accessibilityLabel).toBeUndefined();
+      });
+    });
+
+    it('calls renderCenter with activeSegment=null', () => {
+      const renderCenter = jest.fn(() => null);
+      renderDonut({ enableInteraction: false, renderCenter });
+
+      expect(renderCenter).toHaveBeenCalled();
+      renderCenter.mock.calls.forEach((call) => {
+        expect(call).toEqual([{ activeSegment: null, series: sampleSeries }]);
+      });
+    });
+
+    it('ignores activeId and renderCenterActive', () => {
+      const renderCenter = jest.fn(() => null);
+      const renderCenterActive = jest.fn(() => null);
+      renderDonut({
+        enableInteraction: false,
+        activeId: 'bitcoin',
+        renderCenter,
+        renderCenterActive,
+      });
+
+      expect(renderCenterActive).not.toHaveBeenCalled();
+      renderCenter.mock.calls.forEach((call) => {
+        expect(call).toEqual([{ activeSegment: null, series: sampleSeries }]);
+      });
+    });
+  });
+
   describe('DonutRing', () => {
     it('uses the default mark fill color when a segment has no color override', () => {
       const { getAllByTestId } = renderDonut({});
