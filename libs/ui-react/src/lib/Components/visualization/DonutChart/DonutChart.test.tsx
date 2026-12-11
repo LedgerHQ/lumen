@@ -450,20 +450,30 @@ describe('DonutChart', () => {
       expect(onBlur).toHaveBeenCalledTimes(1);
     });
 
-    it('rejects the active-segment props at the type level', () => {
-      // @ts-expect-error activeId requires interaction
-      const withActiveId: DonutChartProps = {
+    it('ignores activeId and renderCenterActive', () => {
+      const renderCenter = vi.fn<NonNullable<DonutChartProps['renderCenter']>>(
+        () => null,
+      );
+      const renderCenterActive = vi.fn(() => null);
+      const { getAllByTestId } = render(
+        <DonutChart
+          series={sampleSeries}
+          enableInteraction={false}
+          activeId='bitcoin'
+          renderCenter={renderCenter}
+          renderCenterActive={renderCenterActive}
+        />,
+        { wrapper },
+      );
+
+      getAllByTestId('donut-segment').forEach((segment) => {
+        expect(segment.style.opacity).toBe('');
+      });
+      expect(renderCenterActive).not.toHaveBeenCalled();
+      expect(renderCenter).toHaveBeenCalledWith({
+        activeSegment: null,
         series: sampleSeries,
-        enableInteraction: false,
-        activeId: 'bitcoin',
-      };
-      // @ts-expect-error renderCenterActive requires interaction
-      const withActiveCenter: DonutChartProps = {
-        series: sampleSeries,
-        enableInteraction: false,
-        renderCenterActive: () => null,
-      };
-      expect([withActiveId, withActiveCenter]).toHaveLength(2);
+      });
     });
   });
 

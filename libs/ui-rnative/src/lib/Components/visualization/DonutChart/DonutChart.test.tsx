@@ -389,20 +389,20 @@ describe('DonutChart', () => {
       });
     });
 
-    it('rejects the active-segment props at the type level', () => {
-      // @ts-expect-error activeId requires interaction
-      const withActiveId: React.ComponentProps<typeof DonutChart> = {
-        series: sampleSeries,
+    it('ignores activeId and renderCenterActive', () => {
+      const renderCenter = jest.fn(() => null);
+      const renderCenterActive = jest.fn(() => null);
+      renderDonut({
         enableInteraction: false,
         activeId: 'bitcoin',
-      };
-      // @ts-expect-error onActiveIdChange requires interaction
-      const withOnChange: React.ComponentProps<typeof DonutChart> = {
-        series: sampleSeries,
-        enableInteraction: false,
-        onActiveIdChange: () => undefined,
-      };
-      expect([withActiveId, withOnChange]).toHaveLength(2);
+        renderCenter,
+        renderCenterActive,
+      });
+
+      expect(renderCenterActive).not.toHaveBeenCalled();
+      renderCenter.mock.calls.forEach((call) => {
+        expect(call).toEqual([{ activeSegment: null, series: sampleSeries }]);
+      });
     });
   });
 

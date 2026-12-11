@@ -86,7 +86,7 @@ export type DonutSeriesResult = {
   others: DonutSegment[];
 };
 
-type DonutChartBaseProps = {
+export type DonutChartProps = {
   /**
    * Part-to-whole segments, rendered in order.
    */
@@ -108,6 +108,22 @@ type DonutChartBaseProps = {
    */
   loading?: boolean;
   /**
+   * Whether segments react to taps: the active segment pops out, the others
+   * dim, and the center can swap to `renderCenterActive`. Set to `false` for a
+   * static, display-only donut; `activeId`, `defaultActiveId`,
+   * `onActiveIdChange` and `renderCenterActive` are then ignored.
+   * @default true
+   */
+  enableInteraction?: boolean;
+  /**
+   * Controlled active segment id. Active is data-driven, not a state variant.
+   */
+  activeId?: string | null;
+  /**
+   * Default active segment id for uncontrolled mode.
+   */
+  defaultActiveId?: string | null;
+  /**
    * When `true`, each segment's `color` is nudged so its HSL lightness differs
    * from the surface background by at least 20 units.
    *
@@ -116,6 +132,10 @@ type DonutChartBaseProps = {
    * @default false
    */
   enableColorContrast?: boolean;
+  /**
+   * Fired when the active segment changes (tap to select, tap again to deselect).
+   */
+  onActiveIdChange?: (id: string | null) => void;
   /**
    * Renders the resting center content. Return a top-level `DonutChartCenter`
    * wrapping `DonutChartTitle` and/or `DonutChartDescription`. Receives
@@ -126,50 +146,15 @@ type DonutChartBaseProps = {
     activeSegment: DonutActiveSegment | null;
     series: DonutSegment[];
   }) => ReactNode;
-};
-
-type DonutChartInteractionProps =
-  | {
-      /**
-       * Whether segments react to taps: the active segment pops out, the
-       * others dim, and the center can swap to `renderCenterActive`. Set to
-       * `false` for a static, display-only donut; the active-segment props are
-       * then rejected.
-       * @default true
-       */
-      enableInteraction?: true;
-      /**
-       * Controlled active segment id. Active is data-driven, not a state variant.
-       */
-      activeId?: string | null;
-      /**
-       * Default active segment id for uncontrolled mode.
-       */
-      defaultActiveId?: string | null;
-      /**
-       * Fired when the active segment changes (tap to select, tap again to deselect).
-       */
-      onActiveIdChange?: (id: string | null) => void;
-      /**
-       * Optional active center content on segment tap, wrapped in a top-level
-       * `DonutChartCenter`. When set, the chart crossfades between the resting
-       * slot (`renderCenter`, called with `activeSegment: null`) and this active slot.
-       */
-      renderCenterActive?: (params: {
-        activeSegment: DonutActiveSegment;
-      }) => ReactNode;
-    }
-  | {
-      enableInteraction: false;
-      activeId?: never;
-      defaultActiveId?: never;
-      onActiveIdChange?: never;
-      renderCenterActive?: never;
-    };
-
-export type DonutChartProps = DonutChartBaseProps &
-  DonutChartInteractionProps &
-  Omit<BoxProps, 'children'>;
+  /**
+   * Optional active center content on segment tap, wrapped in a top-level
+   * `DonutChartCenter`. When set, the chart crossfades between the resting
+   * slot (`renderCenter`, called with `activeSegment: null`) and this active slot.
+   */
+  renderCenterActive?: (params: {
+    activeSegment: DonutActiveSegment;
+  }) => ReactNode;
+} & Omit<BoxProps, 'children'>;
 
 export type DonutChartCenterProps = BoxProps;
 
