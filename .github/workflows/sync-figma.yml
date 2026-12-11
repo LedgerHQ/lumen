@@ -128,6 +128,11 @@ jobs:
         shell: bash
         run: |
           git add -A
+          # Every icon export rewrites the manifest's lastModified: with no
+          # SVG changed, that alone would open a PR bumping four packages.
+          if git diff --cached --quiet -- 'libs/design-core/symbols/icons/*.svg'; then
+            git restore --staged --worktree -- libs/design-core/symbols/icons
+          fi
           git diff --cached --binary > "$RUNNER_TEMP/changes.patch"
           changed_in() { git diff --cached --quiet -- "$1" && echo false || echo true; }
           {
