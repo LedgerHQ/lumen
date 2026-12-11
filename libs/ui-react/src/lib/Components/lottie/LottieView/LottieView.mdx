@@ -71,6 +71,8 @@ npm install @ledgerhq/lumen-ui-react @ledgerhq/lumen-symbols @lottiefiles/dotlot
 
 ```ts
 // vite.config.ts
+import { defineConfig } from 'vite';
+
 export default defineConfig({
   assetsInclude: ['**/*.lottie'],
 });
@@ -146,12 +148,14 @@ The player downloads a small WebAssembly file from a CDN the first time it runs.
 
 ```tsx
 import { setLottieWasmUrl } from '@ledgerhq/lumen-ui-react/animations/lottie';
-import wasmUrl from '@lottiefiles/dotlottie-web/dist/dotlottie-player.wasm?url';
+import wasmUrl from '@lottiefiles/dotlottie-web/dotlottie-player.wasm?url';
 
 setLottieWasmUrl(wasmUrl);
 ```
 
 `?url` is Vite syntax. With another bundler, copy `node_modules/@lottiefiles/dotlottie-web/dist/dotlottie-player.wasm` to your public folder and pass its path.
+
+If your Content Security Policy sets `script-src`, add `'wasm-unsafe-eval'` to it. Without it, the browser refuses to run the player, even when you host the file yourself.
 
 ## Coming from dotlottie-react
 
@@ -234,8 +238,15 @@ setLottieWasmUrl(wasmUrl);
       'Install it (Setup, step 1).',
     ],
     [
-      'Nothing shows, the console has a CSP or network error',
-      'Host the WebAssembly file yourself (Offline apps and strict CSP).',
+      'Nothing shows, the console has a network or CSP error loading the WebAssembly file',
+      'Host the file yourself (Offline apps and strict CSP).',
+    ],
+    [
+      'Nothing shows, the console has a CSP error about WebAssembly compilation',
+      <span>
+        Add <code>'wasm-unsafe-eval'</code> to <code>script-src</code> in your
+        CSP.
+      </span>,
     ],
   ]}
 />
