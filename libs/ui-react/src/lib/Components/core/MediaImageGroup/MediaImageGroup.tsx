@@ -125,7 +125,6 @@ const OverflowBadge = ({
  * />
  */
 export function MediaImageGroup<T = MediaImageGroupItem>({
-  ref,
   data,
   renderItem,
   size = 32,
@@ -152,7 +151,6 @@ export function MediaImageGroup<T = MediaImageGroupItem>({
 
   return (
     <div
-      ref={ref}
       role='group'
       className={cn('inline-flex items-center', className)}
       {...props}

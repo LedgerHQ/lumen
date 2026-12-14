@@ -126,7 +126,6 @@ const cardVariants = cva(
  * </Card>
  */
 export const Card = ({
-  ref,
   className,
   type = 'interactive',
   expanded,
@@ -151,7 +150,6 @@ export const Card = ({
     <CardProvider value={innerContext}>
       <DisabledProvider value={{ disabled }}>
         <div
-          ref={ref}
           {...(innerContext.cardClickable &&
             getButtonA11yProps({ onClick, disabled }))}
           className={cn(
@@ -182,7 +180,6 @@ export const Card = ({
  * When the card `type` is `"expandable"`, the header becomes the click target with hover/pressed states.
  */
 export const CardHeader = ({
-  ref,
   children,
   className,
   ...props
@@ -195,7 +192,6 @@ export const CardHeader = ({
 
   return (
     <div
-      ref={ref}
       aria-expanded={onHeaderClick ? footerExpanded : undefined}
       {...getButtonA11yProps({ onClick: onHeaderClick, disabled })}
       className={cn(
@@ -223,14 +219,12 @@ export const CardHeader = ({
  * Reusable inside both CardHeader and CardFooter.
  */
 export const CardLeading = ({
-  ref,
   children,
   className,
   ...props
 }: CardLeadingProps) => {
   return (
     <div
-      ref={ref}
       className={cn('flex min-w-0 flex-1 items-center gap-12', className)}
       {...props}
     >
@@ -244,7 +238,6 @@ export const CardLeading = ({
  * Supports right alignment via the `align` prop for trailing value displays.
  */
 export const CardContent = ({
-  ref,
   children,
   className,
   ...props
@@ -255,7 +248,6 @@ export const CardContent = ({
   });
   return (
     <div
-      ref={ref}
       className={cn(
         'flex min-w-0 flex-1 flex-col gap-4',
         align === 'right' && 'items-end text-end',
@@ -273,7 +265,6 @@ export const CardContent = ({
  * alongside additional inline content (e.g. Tag) while preserving text truncation.
  */
 export const CardContentRow = ({
-  ref,
   children,
   className,
   ...props
@@ -285,7 +276,6 @@ export const CardContentRow = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'flex min-w-0 items-center gap-8',
         align === 'right' && 'justify-end',
@@ -302,7 +292,6 @@ export const CardContentRow = ({
  * Primary text of the card. Inherits the disabled state from the parent Card via context.
  */
 export const CardContentTitle = ({
-  ref,
   children,
   className,
   numberOfLines = 1,
@@ -315,7 +304,6 @@ export const CardContentTitle = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         getNumberOfLinesClass(numberOfLines),
         'body-2-semi-bold',
@@ -333,7 +321,6 @@ export const CardContentTitle = ({
  * Secondary text of the card. Inherits the disabled state from the parent Card via context.
  */
 export const CardContentDescription = ({
-  ref,
   children,
   className,
   numberOfLines = 1,
@@ -346,7 +333,6 @@ export const CardContentDescription = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         getNumberOfLinesClass(numberOfLines),
         'body-3',
@@ -365,7 +351,6 @@ export const CardContentDescription = ({
  * Inherits the disabled state from the parent Card via context.
  */
 export const CardTrailing = ({
-  ref,
   children,
   className,
   ...props
@@ -378,7 +363,6 @@ export const CardTrailing = ({
   return (
     <CardContentAlignProvider value={{ align: 'right' }}>
       <div
-        ref={ref}
         className={cn(
           'flex shrink-0 items-center gap-12',
           disabled && 'text-disabled',
@@ -412,7 +396,6 @@ const cardFooterVariants = cva(
  * when `footerExpanded` is `false` (only happens in `"expandable"` mode).
  */
 export const CardFooter = ({
-  ref,
   children,
   className,
   appearance = 'plain',
@@ -432,7 +415,6 @@ export const CardFooter = ({
     >
       <div className='overflow-hidden'>
         <div
-          ref={ref}
           className={cn(
             'flex w-full flex-col gap-8 px-12 py-10',
             disabled && 'text-disabled',
@@ -451,16 +433,11 @@ export const CardFooter = ({
  * Horizontal row container for action buttons inside CardFooter.
  */
 export const CardFooterActions = ({
-  ref,
   children,
   className,
   ...props
 }: CardFooterActionsProps) => (
-  <div
-    ref={ref}
-    className={cn('flex flex-row justify-end gap-10', className)}
-    {...props}
-  >
+  <div className={cn('flex flex-row justify-end gap-10', className)} {...props}>
     {children}
   </div>
 );

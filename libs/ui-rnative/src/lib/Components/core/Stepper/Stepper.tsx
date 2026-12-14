@@ -69,7 +69,6 @@ export const Stepper = ({
   totalSteps,
   disabled: disabledProp = false,
   label,
-  ref,
   ...props
 }: StepperProps) => {
   const disabled = useDisabledContext({
@@ -118,7 +117,6 @@ export const Stepper = ({
 
   return (
     <Box
-      ref={ref}
       accessibilityRole='progressbar'
       accessibilityValue={{ text: displayLabel }}
       accessibilityLabel={

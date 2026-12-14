@@ -30,7 +30,6 @@ const mediaBannerVariants = cva(
  * @see {@link https://ldls.vercel.app/?path=/docs/react-mediabanner--docs Storybook}
  */
 export const MediaBanner = ({
-  ref,
   imageUrl,
   onClose,
   closeAriaLabel,
@@ -51,7 +50,6 @@ export const MediaBanner = ({
   return (
     <div className={cn('relative w-full', className)}>
       <div
-        ref={ref}
         {...getButtonA11yProps({ onClick })}
         className={mediaBannerVariants({ interactive: !!onClick })}
         {...props}
@@ -99,14 +97,12 @@ export const MediaBanner = ({
  * The title of the MediaBanner. Clamps at 1 line.
  */
 export const MediaBannerTitle = ({
-  ref,
   children,
   className,
   ...props
 }: MediaBannerTitleProps) => {
   return (
     <div
-      ref={ref}
       className={cn('line-clamp-1 body-2-semi-bold text-base', className)}
       {...props}
     >
@@ -119,17 +115,12 @@ export const MediaBannerTitle = ({
  * The description of the MediaBanner. Clamps at 2 lines.
  */
 export const MediaBannerDescription = ({
-  ref,
   children,
   className,
   ...props
 }: MediaBannerDescriptionProps) => {
   return (
-    <div
-      ref={ref}
-      className={cn('line-clamp-2 body-3 text-muted', className)}
-      {...props}
-    >
+    <div className={cn('line-clamp-2 body-3 text-muted', className)} {...props}>
       {children}
     </div>
   );

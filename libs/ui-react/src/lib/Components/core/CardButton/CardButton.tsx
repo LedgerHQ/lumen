@@ -50,7 +50,6 @@ const buttonVariants = cva(
  * />
  */
 export const CardButton = ({
-  ref,
   className,
   appearance,
   icon,
@@ -68,7 +67,6 @@ export const CardButton = ({
 
   return (
     <button
-      ref={ref}
       className={cn(
         buttonVariants({
           appearance,

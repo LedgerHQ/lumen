@@ -83,6 +83,12 @@ const preview: Preview = {
             'Width',
           ],
           'Symbols',
+          [
+            'Interface Icons',
+            'Crypto Icons',
+            'Lottie',
+            ['Introduction', 'Gallery', 'LottieView'],
+          ],
           'Core',
           'Visualization',
         ],

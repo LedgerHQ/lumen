@@ -42,6 +42,12 @@ const preview: Preview = {
           'Style System',
           ['Style System', 'useTheme', 'useStyleSheet', 'lx'],
           'Symbols',
+          [
+            'Interface Icons',
+            'Crypto Icons',
+            'Lottie',
+            ['Introduction', 'Gallery', 'LottieView'],
+          ],
           'Primitives',
           'Core',
           'Visualization',

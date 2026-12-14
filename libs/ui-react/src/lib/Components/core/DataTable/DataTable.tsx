@@ -83,7 +83,6 @@ export const DataTableRoot = <TData extends RowData = RowData>({
   horizontalLayout,
   children,
   className,
-  ref,
   ...props
 }: DataTableRootProps<TData>) => {
   return (
@@ -106,7 +105,7 @@ export const DataTableRoot = <TData extends RowData = RowData>({
         } as DataTableContextValue
       }
     >
-      <div ref={ref} className={cn('flex flex-col', className)} {...props}>
+      <div className={cn('flex flex-col', className)} {...props}>
         {children}
       </div>
     </DataTableProvider>
@@ -145,18 +144,14 @@ const DataTableColGroup = () => {
  * Internal component that auto-renders the table header groups
  * from the TanStack table instance in context.
  */
-const DataTableHeader = ({
-  className,
-  ref,
-  ...props
-}: DataTableHeaderProps) => {
+const DataTableHeader = ({ className, ...props }: DataTableHeaderProps) => {
   const { table, stickyHeader } = useDataTableContext({
     consumerName: 'DataTableHeader',
     contextRequired: true,
   });
 
   return (
-    <TableHeader ref={ref} className={className} {...props}>
+    <TableHeader className={className} {...props}>
       {table.getHeaderGroups().map((headerGroup) => (
         <TableHeaderRow key={headerGroup.id} stickyHeader={stickyHeader}>
           {headerGroup.headers.map((header) => {
@@ -208,7 +203,6 @@ const DataTableHeader = ({
 export const DataTable = ({
   className,
   children,
-  ref,
   ...props
 }: DataTableProps) => {
   const {
@@ -226,7 +220,6 @@ export const DataTable = ({
 
   return (
     <TableRoot
-      ref={ref}
       appearance={appearance}
       loading={loading}
       onScrollBottom={onScrollBottom}
@@ -271,14 +264,14 @@ const DataTableLoadingIndicator = () => {
  * Internal component that auto-renders the table body rows
  * from the TanStack table instance in context.
  */
-const DataTableBody = ({ className, ref, ...props }: DataTableBodyProps) => {
+const DataTableBody = ({ className, ...props }: DataTableBodyProps) => {
   const { table } = useDataTableContext({
     consumerName: 'DataTableBody',
     contextRequired: true,
   });
 
   return (
-    <TableBody ref={ref} className={className} {...props}>
+    <TableBody className={className} {...props}>
       {table.getRowModel().rows.map((row) => (
         <DataTableRow key={row.id} row={row} />
       ))}
@@ -321,11 +314,7 @@ const groupRows = <TData,>(
  * Internal component that renders table body rows with group separator headers.
  * Data must be pre-sorted by the grouping field.
  */
-const DataTableGroupedBody = ({
-  className,
-  ref,
-  ...props
-}: DataTableBodyProps) => {
+const DataTableGroupedBody = ({ className, ...props }: DataTableBodyProps) => {
   const { table, groupBy, renderGroupHeader } = useDataTableContext({
     consumerName: 'DataTableGroupedBody',
     contextRequired: true,
@@ -337,7 +326,7 @@ const DataTableGroupedBody = ({
   );
 
   return (
-    <TableBody ref={ref} className={className} {...props}>
+    <TableBody className={className} {...props}>
       {groups.map((group) => (
         <Fragment key={group.key}>
           <TableGroupHeaderRow colSpan={group.rows[0].getVisibleCells().length}>
@@ -470,6 +459,7 @@ export const DataTableShowMore = ({
   hasMore,
   children,
   className,
+  ...props
 }: DataTableShowMoreProps) => {
   const { t } = useCommonTranslation();
   const { table, loading } = useDataTableContext({
@@ -500,6 +490,7 @@ export const DataTableShowMore = ({
         'sticky start-0 flex w-full justify-center p-12',
         className,
       )}
+      {...props}
     >
       <Button
         type='button'

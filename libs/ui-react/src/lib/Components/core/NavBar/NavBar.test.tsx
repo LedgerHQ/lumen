@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
 
@@ -194,5 +195,20 @@ describe('NavBar with NavBarCoinCapsule', () => {
     expect(screen.getByText('BTC')).toBeInTheDocument();
     expect(screen.getByTestId('btc-icon')).toBeInTheDocument();
     expect(screen.getByRole('navigation')).toBeInTheDocument();
+  });
+});
+
+describe('NavBarTrailing prop forwarding', () => {
+  it('forwards ref, className and element props', () => {
+    const ref = createRef<HTMLDivElement>();
+
+    render(
+      <NavBarTrailing ref={ref} className='mt-8' data-testid='trailing'>
+        <button>Action</button>
+      </NavBarTrailing>,
+    );
+
+    expect(ref.current).toBe(screen.getByTestId('trailing'));
+    expect(ref.current).toHaveClass('mt-8');
   });
 });

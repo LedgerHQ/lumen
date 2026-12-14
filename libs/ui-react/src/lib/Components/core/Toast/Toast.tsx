@@ -44,7 +44,6 @@ const statusIconMap: Record<Exclude<ToastAppearance, 'info'>, ReactNode> = {
  * />
  */
 export const Toast = ({
-  ref,
   appearance = 'info',
   loading = false,
   title,
@@ -64,7 +63,6 @@ export const Toast = ({
 
   return (
     <div
-      ref={ref}
       role={resolvedRole}
       className={cn(toastVariants({ hasLeading }), className)}
       {...props}

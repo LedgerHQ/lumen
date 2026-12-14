@@ -25,7 +25,6 @@ import type { ClipboardInputProps } from './types';
  * />
  */
 export const ClipboardInput = ({
-  ref,
   className,
   label,
   icon: Icon,
@@ -39,7 +38,6 @@ export const ClipboardInput = ({
 
   return (
     <button
-      ref={ref}
       type='button'
       className={cn(
         'group flex min-h-48 w-full items-start gap-8 rounded-sm p-8 ps-16 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',

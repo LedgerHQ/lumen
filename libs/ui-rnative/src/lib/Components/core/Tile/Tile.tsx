@@ -114,7 +114,6 @@ export const Tile = ({
   disabled: disabledProp = false,
   centered = false,
   children,
-  ref,
   ...props
 }: TileProps) => {
   const disabled = useDisabledContext({
@@ -125,7 +124,6 @@ export const Tile = ({
   return (
     <DisabledProvider value={{ disabled }}>
       <Pressable
-        ref={ref}
         lx={lx}
         style={StyleSheet.flatten([
           { width: '100%', overflow: 'hidden' },

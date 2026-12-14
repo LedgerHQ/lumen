@@ -4,6 +4,7 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { scheduleOnRN } from 'react-native-worklets';
 import { useCommonTranslation } from '../../../../translations';
 import { useControllableState } from '../../../utils';
+import { Box } from '../../primitives/Box';
 import { DONUT_GEOMETRY } from '../config';
 import { toRingLocalPoint } from './constants';
 import { DonutChartAnimatedCenter } from './DonutChartAnimatedCenter';
@@ -20,6 +21,7 @@ import {
 } from './utils';
 
 export function DonutChart({
+  style,
   series: seriesProp,
   size = 'md',
   accessibilityLabel,
@@ -30,6 +32,7 @@ export function DonutChart({
   renderCenter,
   renderCenterActive,
   enableColorContrast = false,
+  ...props
 }: DonutChartProps) {
   const { t } = useCommonTranslation();
   const geometry = DONUT_GEOMETRY[size];
@@ -107,9 +110,10 @@ export function DonutChart({
   );
 
   return (
-    <View
+    <Box
       testID='donut-chart'
-      style={{ width: geometry.box, height: geometry.box }}
+      {...props}
+      style={[style, { width: geometry.box, height: geometry.box }]}
     >
       <DonutRing
         segments={segments}
@@ -148,6 +152,6 @@ export function DonutChart({
           </DonutSizeProvider>
         </View>
       )}
-    </View>
+    </Box>
   );
 }

@@ -146,7 +146,6 @@ export const ListItem = ({ onClick, ref, ...props }: ListItemProps) => {
  * Contains the visual element (Spot, Avatar, Icon) and the content (title + description).
  */
 export const ListItemLeading = ({
-  ref,
   children,
   className,
   ...props
@@ -158,7 +157,6 @@ export const ListItemLeading = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'flex min-w-0 grow items-center gap-12',
         priority === 'end' ? 'shrink' : 'shrink-0',
@@ -175,7 +173,6 @@ export const ListItemLeading = ({
  * Container for the text content (title and description) within the leading area.
  */
 export const ListItemContent = ({
-  ref,
   children,
   className,
   ...props
@@ -187,7 +184,6 @@ export const ListItemContent = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'flex min-w-0 flex-col gap-4',
         priority === 'start' ? 'shrink grow-0 basis-auto' : 'flex-1',
@@ -205,7 +201,6 @@ export const ListItemContent = ({
  * alongside additional inline content (e.g. Tag) while preserving text truncation.
  */
 export const ListItemContentRow = ({
-  ref,
   children,
   className,
   ...props
@@ -217,7 +212,6 @@ export const ListItemContentRow = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'flex min-w-0 items-center gap-8',
         isInTrailing && 'justify-end',
@@ -234,7 +228,6 @@ export const ListItemContentRow = ({
  * The main title of the list item.
  */
 export const ListItemTitle = ({
-  ref,
   children,
   className,
   ...props
@@ -250,7 +243,6 @@ export const ListItemTitle = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'min-w-0 truncate body-2-semi-bold',
         isInTrailing ? 'justify-end text-end' : 'justify-start text-start',
@@ -269,7 +261,6 @@ export const ListItemTitle = ({
  * Automatically applies disabled styling when the parent ListItem is disabled.
  */
 export const ListItemDescription = ({
-  ref,
   children,
   className,
   ...props
@@ -285,7 +276,6 @@ export const ListItemDescription = ({
 
   return (
     <div
-      ref={ref}
       className={cn(
         'min-w-0 items-center truncate body-3 text-muted',
         isInTrailing ? 'justify-end text-end' : 'justify-start text-start',
@@ -304,7 +294,6 @@ export const ListItemDescription = ({
  * Used for icons, switches, values, tags, chevrons, etc.
  */
 export const ListItemTrailing = ({
-  ref,
   children,
   className,
   ...props
@@ -321,7 +310,6 @@ export const ListItemTrailing = ({
   return (
     <ListItemTrailingProvider value={{ isInTrailing: true }}>
       <div
-        ref={ref}
         className={cn(
           'flex items-center',
           priority === 'start' ? 'min-w-0 shrink' : 'shrink-0',

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import type { BoxProps } from '../../primitives/Box';
+
 import type { BaseAxisProps } from '../Axis';
 import type {
   ChartInset,
@@ -95,7 +97,13 @@ export type CartesianChartProps = ScrubbingOptions & {
    * @default true
    */
   animate?: boolean;
-};
+} & Omit<
+    BoxProps,
+    | 'children'
+    | 'accessibilityRole'
+    | 'accessibilityLabel'
+    | 'accessibilityState'
+  >;
 
 export type CartesianChartContextValue = {
   /**

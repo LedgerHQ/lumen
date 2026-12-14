@@ -197,7 +197,6 @@ export function MediaImageGroup<T = MediaImageGroupItem>({
   overflowLabel,
   lx = {},
   style,
-  ref,
   ...props
 }: MediaImageGroupProps<T>) {
   const disabled = useDisabledContext({
@@ -216,12 +215,7 @@ export function MediaImageGroup<T = MediaImageGroupItem>({
   }
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.root, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.root, style])} {...props}>
       <DisabledProvider value={{ disabled }}>
         {renderItem
           ? data.slice(0, visibleItems.length).map((item, index) => (

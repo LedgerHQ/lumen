@@ -47,7 +47,7 @@ module.exports = {
       name: 'lottie-subpath-only',
       severity: 'error',
       comment:
-        'lottie is imported only via its own /lottie subpath.',
+        'lottie is imported only via its own /animations/lottie subpath.',
       from: { path: UI, pathNot: `${C}/lottie/` },
       to: { path: `${C}/lottie/` },
     },

@@ -154,7 +154,6 @@ export const BaseButton = ({
   loading = false,
   icon: IconProp,
   disabled: disabledProp = false,
-  ref,
   ...props
 }: BaseButtonProps) => {
   const disabled = useDisabledContext({
@@ -165,7 +164,6 @@ export const BaseButton = ({
 
   return (
     <Pressable
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([style, rootStyles.root])}
       disabled={disabled}

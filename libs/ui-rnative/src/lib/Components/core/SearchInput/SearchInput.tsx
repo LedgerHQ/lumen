@@ -10,7 +10,6 @@ export const SearchInput = ({
   containerStyle,
   inputStyle,
   disabled: disabledProp,
-  ref,
   ...props
 }: SearchInputProps) => {
   const disabled = useDisabledContext({
@@ -21,7 +20,6 @@ export const SearchInput = ({
 
   return (
     <BaseInput
-      ref={ref}
       prefix={
         <SearchIcon
           size={20}

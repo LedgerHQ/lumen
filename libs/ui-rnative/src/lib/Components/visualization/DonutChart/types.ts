@@ -146,7 +146,7 @@ export type DonutChartProps = {
   renderCenterActive?: (params: {
     activeSegment: DonutActiveSegment;
   }) => ReactNode;
-};
+} & Omit<BoxProps, 'children'>;
 
 export type DonutChartCenterProps = BoxProps;
 

@@ -18,7 +18,14 @@ import type {
 } from 'react-native';
 import type { AnimatedProps } from 'react-native-reanimated';
 
-import type { StyledViewProps } from '../../../../styles';
+import type { LumenViewStyle, StyledViewProps } from '../../../../styles';
+
+type BottomSheetScrollableLxProps = {
+  /**
+   * Support LX property - [see documentation](/?path=/docs/style-system-lx--docs).
+   */
+  lx?: LumenViewStyle;
+};
 export type BottomSheetProps = PropsWithChildren & {
   /**
    * Ref to the bottom sheet component.
@@ -195,7 +202,8 @@ export type BottomSheetHeaderProps = {
   sticky?: boolean;
 } & Omit<StyledViewProps, 'children'>;
 export type BottomSheetContentProps = StyledViewProps;
-export type BottomSheetViewProps = Parameters<typeof GorhomBottomSheetView>[0];
+export type BottomSheetViewProps = Parameters<typeof GorhomBottomSheetView>[0] &
+  BottomSheetScrollableLxProps;
 /*
  * The list props mirror gorhom's own list types instead of being derived
  * from its components: gorhom's generic list components resolve `item`
@@ -208,7 +216,8 @@ export type BottomSheetFlatListProps<T = unknown> = Omit<
   AnimatedProps<FlatListProps<T>>,
   GorhomListOmittedProps | 'onScroll'
 > &
-  BottomSheetScrollableProps & {
+  BottomSheetScrollableProps &
+  BottomSheetScrollableLxProps & {
     ref?: Ref<BottomSheetFlatListMethods>;
   };
 export type BottomSheetSectionListProps<
@@ -218,17 +227,20 @@ export type BottomSheetSectionListProps<
   AnimatedProps<SectionListProps<ItemT, SectionT>>,
   GorhomListOmittedProps
 > &
-  BottomSheetScrollableProps & {
+  BottomSheetScrollableProps &
+  BottomSheetScrollableLxProps & {
     ref?: Ref<BottomSheetSectionListMethods>;
   };
 export type BottomSheetScrollViewProps = Parameters<
   typeof GorhomBottomSheetScrollView
->[0];
+>[0] &
+  BottomSheetScrollableLxProps;
 export type BottomSheetVirtualizedListProps<T = unknown> = Omit<
   AnimatedProps<VirtualizedListProps<T>>,
   GorhomListOmittedProps
 > &
-  BottomSheetScrollableProps & {
+  BottomSheetScrollableProps &
+  BottomSheetScrollableLxProps & {
     ref?: Ref<BottomSheetVirtualizedListMethods>;
   };
 export type BottomSheetFooterProps = StyledViewProps;

@@ -1,4 +1,5 @@
 import { fireEvent, render } from '@testing-library/react';
+import { createRef } from 'react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../../core/ThemeProvider';
@@ -803,5 +804,58 @@ describe('DonutChart', () => {
       const revealWrapper = container.querySelector('.donut-ring-reveal');
       expect(revealWrapper?.contains(getByTestId('donut-ring'))).toBe(true);
     });
+  });
+});
+
+describe('DonutChart prop forwarding', () => {
+  it('forwards ref and className, and keeps its own size over style', () => {
+    const ref = createRef<HTMLDivElement>();
+    const { getByTestId } = render(
+      <DonutChart
+        ref={ref}
+        series={sampleSeries}
+        className='mt-8'
+        style={{ width: 10, margin: 4 }}
+      />,
+      { wrapper },
+    );
+
+    const root = getByTestId('donut-chart');
+    expect(ref.current).toBe(root);
+    expect(root.classList.contains('mt-8')).toBe(true);
+    expect(root.style.margin).toBe('4px');
+    expect(root.style.width).not.toBe('10px');
+  });
+
+  it('calls consumer handlers alongside its own', () => {
+    const onMouseLeave = vi.fn();
+    const onBlur = vi.fn();
+    const { getByTestId } = render(
+      <DonutChart
+        series={sampleSeries}
+        onMouseLeave={onMouseLeave}
+        onBlur={onBlur}
+      />,
+      { wrapper },
+    );
+
+    const root = getByTestId('donut-chart');
+    fireEvent.mouseLeave(root);
+    fireEvent.blur(root);
+
+    expect(onMouseLeave).toHaveBeenCalledTimes(1);
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('DonutChart test id', () => {
+  it('keeps a consumer data-testid over its default one', () => {
+    const { getByTestId, queryByTestId } = render(
+      <DonutChart series={sampleSeries} data-testid='portfolio-donut' />,
+      { wrapper },
+    );
+
+    expect(getByTestId('portfolio-donut')).toBeTruthy();
+    expect(queryByTestId('donut-chart')).toBeNull();
   });
 });

@@ -105,14 +105,12 @@ export const NavBarTitle = ({
  * <NavBarDescription>Page Description</NavBarDescription
  */
 export const NavBarDescription = ({
-  ref,
   children,
   className,
   ...props
 }: NavBarDescriptionProps) => {
   return (
     <div
-      ref={ref}
       className={cn('min-w-0 flex-1 truncate body-1 text-muted', className)}
       {...props}
     >
@@ -131,14 +129,12 @@ export const NavBarDescription = ({
  * </NavBarLeading>
  */
 export const NavBarLeading = ({
-  ref,
   children,
   className,
   ...props
 }: NavBarLeadingProps) => {
   return (
     <div
-      ref={ref}
       className={cn('flex min-w-0 flex-1 items-center gap-16', className)}
       data-slot='navbar-leading'
       {...props}
@@ -157,16 +153,12 @@ export const NavBarLeading = ({
  * </NavBarTrailing>
  */
 export const NavBarTrailing = ({
-  ref,
   children,
   className,
   ...props
-}: NavBarTrailingProps & {
-  ref?: React.Ref<HTMLDivElement>;
-}) => {
+}: NavBarTrailingProps) => {
   return (
     <div
-      ref={ref}
       className={cn('ms-auto flex shrink-0 items-center gap-4', className)}
       data-slot='navbar-trailing'
       {...props}
@@ -209,10 +201,9 @@ export const NavBarTrailing = ({
  *   </NavBarTrailing>
  * </NavBar>
  */
-export const NavBar = ({ ref, children, className, ...props }: NavBarProps) => {
+export const NavBar = ({ children, className, ...props }: NavBarProps) => {
   return (
     <nav
-      ref={ref}
       className={cn('flex items-center gap-4', className)}
       data-slot='navbar'
       {...props}

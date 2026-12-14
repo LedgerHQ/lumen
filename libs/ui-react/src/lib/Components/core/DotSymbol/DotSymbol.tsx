@@ -104,7 +104,6 @@ export const DotSymbol = ({
   imgLoading = 'eager',
   className,
   disabled: disabledProp = false,
-  ref,
   ...rest
 }: DotSymbolProps) => {
   const style = useMemo(() => getPinOffset(pin, size), [pin, size]);
@@ -120,11 +119,7 @@ export const DotSymbol = ({
 
   return (
     <DisabledProvider value={{ disabled: false }}>
-      <div
-        ref={ref}
-        className={cn(rootVariants({ disabled, className }))}
-        {...rest}
-      >
+      <div className={cn(rootVariants({ disabled, className }))} {...rest}>
         <div className='inline-flex'>{children}</div>
         <div className={dotVariants({ size, shape, pin })} style={style}>
           {!error && (

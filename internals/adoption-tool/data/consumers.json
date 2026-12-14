@@ -13,7 +13,8 @@
         "package": "@ledgerhq/ledger-wallet-provider",
         "repo": "LedgerHQ/ledger-button"
       }
-    ]
+    ],
+    "slackChannels": ["#team-agentic-core"]
   },
   {
     "name": "Ledger Live",
@@ -30,7 +31,8 @@
     "baseBranch": "develop",
     "upstreamPackages": [
       { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
-    ]
+    ],
+    "slackChannels": ["#team-platform"]
   },
   {
     "name": "Device SDK",
@@ -39,7 +41,8 @@
     "priority": "P1",
     "packageJsonPath": "apps/device-mock-server-ui/package.json",
     "eligible": true,
-    "baseBranch": "develop"
+    "baseBranch": "develop",
+    "slackChannels": ["#team-devices"]
   },
   {
     "name": "App OpenPGP",
@@ -65,7 +68,8 @@
     "baseBranch": "main",
     "upstreamPackages": [
       { "package": "@ledgerhq/crypto-icons", "repo": "LedgerHQ/crypto-icons" }
-    ]
+    ],
+    "slackChannels": ["#borrow-pr-reviews"]
   },
   {
     "name": "Earn",
@@ -111,8 +115,7 @@
     "priority": "P1",
     "packageJsonPath": "lib/package.json",
     "eligible": true,
-    "baseBranch": "main",
-    "slackChannels": ["#lumen-upgrade"]
+    "baseBranch": "main"
   },
   {
     "name": "Gravitee",

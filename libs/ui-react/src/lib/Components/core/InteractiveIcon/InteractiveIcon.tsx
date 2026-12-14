@@ -54,7 +54,6 @@ const buttonVariants = cva(
  * <InteractiveIcon iconType="stroked" icon={Settings} size={20} aria-label="Open settings" onClick={handleSettings} />
  */
 export const InteractiveIcon = ({
-  ref,
   className,
   iconType,
   icon: Icon,
@@ -71,7 +70,6 @@ export const InteractiveIcon = ({
   return (
     <button
       {...props}
-      ref={ref}
       disabled={disabled}
       className={cn(
         buttonVariants({ disabled, iconType, appearance }),

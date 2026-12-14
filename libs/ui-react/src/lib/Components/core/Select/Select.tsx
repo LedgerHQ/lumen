@@ -127,7 +127,6 @@ const labelStyles = cn(
 );
 
 const SelectInputTrigger = ({
-  ref,
   className,
   labelClassName,
   label,
@@ -141,7 +140,6 @@ const SelectInputTrigger = ({
 
   return (
     <Combobox.Trigger
-      ref={ref}
       data-slot='select-trigger'
       data-placeholder={hasValue ? undefined : ''}
       className={cn(triggerStyles, className)}
@@ -211,7 +209,6 @@ const contentStyles = cn(
 );
 
 const SelectContent = ({
-  ref,
   className,
   children,
   side = 'bottom',
@@ -229,7 +226,6 @@ const SelectContent = ({
       align={align}
     >
       <Combobox.Popup
-        ref={ref}
         data-slot='select-content'
         initialFocus={initialFocus}
         className={cn(contentStyles, className)}
@@ -245,7 +241,6 @@ const SelectList = <
   T extends SelectValue = SelectValue,
   TMeta extends MetaShape = MetaShape,
 >({
-  ref,
   className,
   renderItem,
   ...props
@@ -257,7 +252,6 @@ const SelectList = <
 
   return (
     <Combobox.List
-      ref={ref}
       data-slot='select-list'
       className={cn(
         'min-h-0 min-w-(--anchor-width) flex-1 overflow-y-auto p-8 group-data-empty/select-content:p-0 focus:ring-0 focus:outline-hidden',
@@ -282,9 +276,8 @@ const SelectList = <
   );
 };
 
-const SelectLabel = ({ ref, className, ...props }: SelectLabelProps) => (
+const SelectLabel = ({ className, ...props }: SelectLabelProps) => (
   <Combobox.GroupLabel
-    ref={ref}
     data-slot='select-label'
     className={cn('mb-4 px-8 pt-8 pb-0 body-3-semi-bold text-muted', className)}
     {...props}
@@ -302,13 +295,11 @@ const itemStyles = cn(
 );
 
 const SelectItem = <T extends SelectValue = SelectValue>({
-  ref,
   className,
   children,
   ...props
 }: SelectItemProps<T>) => (
   <Combobox.Item
-    ref={ref}
     data-slot='select-item'
     className={cn(itemStyles, className)}
     {...props}
@@ -320,17 +311,12 @@ const SelectItem = <T extends SelectValue = SelectValue>({
   </Combobox.Item>
 );
 
-const SelectSeparator = ({
-  ref,
-  className,
-  ...props
-}: SelectSeparatorProps) => (
-  <Divider ref={ref} className={cn('mx-8 my-4 w-auto', className)} {...props} />
+const SelectSeparator = ({ className, ...props }: SelectSeparatorProps) => (
+  <Divider className={cn('mx-8 my-4 w-auto', className)} {...props} />
 );
 
-const SelectItemText = ({ ref, className, ...props }: SelectItemTextProps) => (
+const SelectItemText = ({ className, ...props }: SelectItemTextProps) => (
   <span
-    ref={ref}
     data-slot='select-item-text'
     className={cn('truncate body-2', className)}
     {...props}
@@ -338,13 +324,11 @@ const SelectItemText = ({ ref, className, ...props }: SelectItemTextProps) => (
 );
 
 const SelectItemContent = ({
-  ref,
   className,
   children,
   ...props
 }: SelectItemContentProps) => (
   <div
-    ref={ref}
     data-slot='select-item-content'
     className={cn('flex min-w-0 flex-1 flex-col gap-4', className)}
     {...props}
@@ -354,13 +338,11 @@ const SelectItemContent = ({
 );
 
 const SelectItemDescription = ({
-  ref,
   className,
   children,
   ...props
 }: SelectItemDescriptionProps) => (
   <div
-    ref={ref}
     data-slot='select-item-description'
     className={cn(
       'truncate body-3 text-muted',
@@ -413,14 +395,12 @@ const SelectSearch = ({
 };
 
 const SelectEmptyState = ({
-  ref,
   className,
   title,
   description,
   ...props
 }: SelectEmptyStateProps) => (
   <Combobox.Empty
-    ref={ref}
     data-slot='select-empty-state'
     className={cn(
       'hidden w-full flex-col items-center gap-8 py-24',

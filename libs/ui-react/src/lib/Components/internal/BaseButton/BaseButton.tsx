@@ -81,7 +81,6 @@ const iconVariants = cva('shrink-0', {
 });
 
 export const BaseButton = ({
-  ref,
   className,
   appearance = 'base',
   size,
@@ -114,7 +113,6 @@ export const BaseButton = ({
         baseButtonVariants({ disabled, loading, appearance, size, isFull }),
         className,
       )}
-      ref={ref}
       data-disabled={disabled || undefined}
       disabled={disabled}
       onClick={onClick}

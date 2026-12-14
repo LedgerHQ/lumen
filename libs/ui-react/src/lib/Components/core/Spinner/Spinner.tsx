@@ -8,12 +8,7 @@ import type { SpinnerProps } from './types';
  * @example
  * <Spinner />
  */
-export const Spinner = ({
-  ref,
-  className,
-  size = 16,
-  ...props
-}: SpinnerProps) => {
+export const Spinner = ({ className, size = 16, ...props }: SpinnerProps) => {
   const { t } = useCommonTranslation();
   return (
     <svg
@@ -25,7 +20,6 @@ export const Spinner = ({
       fill='none'
       aria-label={t('components.spinner.loadingAriaLabel')}
       role='img'
-      ref={ref}
       {...props}
     >
       <path

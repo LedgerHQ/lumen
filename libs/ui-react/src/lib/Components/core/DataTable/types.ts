@@ -197,7 +197,7 @@ export type DataTableShowMoreProps = DataTableShowMoreModeProps & {
    * Custom className for the wrapper.
    */
   className?: string;
-};
+} & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 export type DataTableHeaderProps = {
   /**

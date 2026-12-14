@@ -2,8 +2,8 @@ import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import type {
+  ComponentPropsWithRef,
   ComponentType,
-  HTMLAttributes,
   ReactElement,
   ReactNode,
 } from 'react';
@@ -154,7 +154,7 @@ function SegmentedControlArrow({
   );
 }
 
-type SegmentedControlScrollAreaProps = HTMLAttributes<HTMLDivElement> & {
+type SegmentedControlScrollAreaProps = ComponentPropsWithRef<'div'> & {
   appearance: NonNullable<SegmentedControlProps['appearance']>;
   tabLayout: NonNullable<SegmentedControlProps['tabLayout']>;
   selectedIndex: number;

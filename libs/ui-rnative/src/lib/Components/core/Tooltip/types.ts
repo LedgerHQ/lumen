@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { PressableProps } from 'react-native';
+import type { StyledPressableProps } from '../../../../styles';
 
 export type TooltipProps = {
   /**
@@ -23,7 +23,7 @@ export type TooltipTriggerProps = {
    * @default false
    */
   asChild?: boolean;
-} & Omit<PressableProps, 'children'>;
+} & Omit<StyledPressableProps, 'children'>;
 
 export type TooltipContentProps = {
   /**

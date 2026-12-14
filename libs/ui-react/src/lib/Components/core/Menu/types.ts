@@ -1,9 +1,5 @@
 import type { Menu as MenuNamespace } from '@base-ui/react/menu';
-import type {
-  ComponentPropsWithRef,
-  ComponentPropsWithoutRef,
-  ReactNode,
-} from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 type MenuRootChangeEventDetails = MenuNamespace.Root.ChangeEventDetails;
 
@@ -111,7 +107,7 @@ export type MenuContentProps = {
    * @default true
    */
   sticky?: boolean;
-};
+} & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 /**
  * Props for a Menu item component.
@@ -269,7 +265,7 @@ export type MenuSeparatorProps = {
  *
  * Used to group multiple items together.
  */
-export type MenuGroupProps = ComponentPropsWithoutRef<'div'>;
+export type MenuGroupProps = ComponentPropsWithRef<'div'>;
 
 /**
  * Props for a Menu radio group component.
@@ -289,7 +285,7 @@ export type MenuRadioGroupProps<T extends MenuRadioValue = MenuRadioValue> = {
    * @param value - The value of the radio item that was selected
    */
   onValueChange?: (value: T) => void;
-} & ComponentPropsWithoutRef<'div'>;
+} & ComponentPropsWithRef<'div'>;
 
 /**
  * Props for a Menu sub component.
@@ -364,4 +360,4 @@ export type MenuSubContentProps = {
    * The content to display inside the submenu popup.
    */
   children?: ReactNode;
-};
+} & Omit<ComponentPropsWithRef<'div'>, 'children'>;

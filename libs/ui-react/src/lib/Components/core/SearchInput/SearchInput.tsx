@@ -85,7 +85,6 @@ const inputVariants = cva('', {
  * />
  */
 export const SearchInput = ({
-  ref,
   appearance = 'plain',
   className,
   inputClassName,
@@ -104,7 +103,6 @@ export const SearchInput = ({
 
   return (
     <BaseInput
-      ref={ref}
       prefix={searchIcon}
       className={className}
       containerClassName={cn(

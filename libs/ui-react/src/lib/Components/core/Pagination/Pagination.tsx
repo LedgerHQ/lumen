@@ -25,7 +25,6 @@ export const Pagination = ({
   siblingCount = 1,
   density = 'expanded',
   className,
-  ref,
   ...props
 }: PaginationProps) => {
   const { t } = useCommonTranslation();
@@ -42,7 +41,6 @@ export const Pagination = ({
 
   return (
     <nav
-      ref={ref}
       aria-label={t('components.pagination.navigationAriaLabel')}
       className={cn('flex items-center gap-8 overflow-x-auto p-4', className)}
       {...props}

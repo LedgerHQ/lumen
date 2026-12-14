@@ -3,7 +3,7 @@ import type { IconModel } from '@lumen/design-sources';
 import { type Config, transform } from '@svgr/core';
 import type { Target } from '../core/target.js';
 import { WORKSPACE_ROOT } from '../core/writer.js';
-import { toPascalCase } from '../tokens/naming.js';
+import { toPascalCase } from './names.js';
 
 const svgrConfig = (template: Config['template'], native: boolean): Config => ({
   template,

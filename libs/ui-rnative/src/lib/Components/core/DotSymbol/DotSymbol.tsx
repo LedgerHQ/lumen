@@ -111,7 +111,6 @@ export const DotSymbol = ({
   disabled: disabledProp = false,
   lx = {},
   style,
-  ref,
   ...rest
 }: DotSymbolProps) => {
   const [error, setError] = useState(false);
@@ -128,7 +127,6 @@ export const DotSymbol = ({
   return (
     <DisabledProvider value={{ disabled: false }}>
       <Box
-        ref={ref}
         lx={lx}
         style={[styles.root, style]}
         accessibilityRole='image'

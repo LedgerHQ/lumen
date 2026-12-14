@@ -92,7 +92,6 @@ const ProgressTrack = ({
   appearance = 'base',
   accessibilityLabel,
   style,
-  ref,
   ...props
 }: ProgressTrackProps) => {
   const styles = useTrackStyles({ appearance });
@@ -101,7 +100,6 @@ const ProgressTrack = ({
   return (
     <Box
       {...props}
-      ref={ref}
       style={StyleSheet.flatten([styles.track, style])}
       accessible
       accessibilityRole='progressbar'

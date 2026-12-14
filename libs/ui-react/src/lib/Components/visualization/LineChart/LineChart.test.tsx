@@ -1,4 +1,5 @@
 import { render } from '@testing-library/react';
+import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 import { ThemeProvider } from '../../core/ThemeProvider';
 
@@ -341,5 +342,26 @@ describe('LineChart', () => {
       expect(queryByTestId('chart-empty-state')).toBeNull();
       expect(queryByTestId('chart-empty-label')).toBeNull();
     });
+  });
+});
+
+describe('LineChart prop forwarding', () => {
+  it('forwards ref and className, and keeps its own height over style', () => {
+    const ref = createRef<HTMLDivElement>();
+    const { getByTestId } = render(
+      <LineChartWrapper
+        ref={ref}
+        series={sampleSeries}
+        height={120}
+        className='mt-8'
+        style={{ height: 10, margin: 4 }}
+      />,
+    );
+
+    const root = getByTestId('chart-container');
+    expect(ref.current).toBe(root);
+    expect(root.classList.contains('mt-8')).toBe(true);
+    expect(root.style.margin).toBe('4px');
+    expect(root.style.height).toBe('120px');
   });
 });

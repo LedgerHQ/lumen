@@ -1,5 +1,5 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
+import { createSafeContext, useMergedRef } from '@ledgerhq/lumen-utils-shared';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
@@ -142,10 +142,9 @@ function DialogPortal({
  * @example
  * <DialogOverlay className="bg-opacity-50" />
  */
-const DialogOverlay = ({ ref, className, ...props }: DialogOverlayProps) => {
+const DialogOverlay = ({ className, ...props }: DialogOverlayProps) => {
   return (
     <DialogPrimitive.Overlay
-      ref={ref}
       data-slot='dialog-overlay'
       className={cn(
         'fixed inset-0 z-dialog-overlay bg-canvas-overlay backdrop-blur-sm data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in',
@@ -183,6 +182,7 @@ const DialogOverlay = ({ ref, className, ...props }: DialogOverlayProps) => {
  * </DialogContent>
  */
 export function DialogContent({
+  ref,
   className,
   children,
   ...props
@@ -192,7 +192,7 @@ export function DialogContent({
     contextRequired: true,
   });
   const isAnimated = animated && height === 'fit';
-  const animatedRef = useAnimatedHeight(isAnimated);
+  const animatedRef = useMergedRef(ref, useAnimatedHeight(isAnimated));
 
   return (
     <DialogPortal data-slot='dialog-portal'>
@@ -230,7 +230,6 @@ export function DialogContent({
  * </DialogContent>
  */
 export const DialogBody = ({
-  ref,
   className,
   children,
   scrollbarWidth = 'auto',
@@ -243,7 +242,6 @@ export const DialogBody = ({
   });
   return (
     <div
-      ref={ref}
       data-slot='dialog-body'
       style={style}
       className={cn(
@@ -277,14 +275,12 @@ export const DialogBody = ({
  * </DialogBody>
  */
 export const DialogBodyStickyContent = ({
-  ref,
   className,
   children,
   ...props
 }: DialogBodyStickyContentProps) => {
   return (
     <div
-      ref={ref}
       data-slot='dialog-body-sticky-content'
       className={cn('sticky top-0 bg-canvas-sheet py-8', className)}
       {...props}
@@ -315,14 +311,12 @@ export const DialogBodyStickyContent = ({
  * </DialogContent>
  */
 export const DialogFooter = ({
-  ref,
   className,
   children,
   ...props
 }: DialogFooterProps) => {
   return (
     <div
-      ref={ref}
       data-slot='dialog-footer'
       className={cn('flex shrink-0 justify-end gap-8 px-24 pt-24', className)}
       {...props}

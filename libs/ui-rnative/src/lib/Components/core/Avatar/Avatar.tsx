@@ -168,7 +168,6 @@ export const Avatar = ({
   fallbackText,
   fallbackColor,
   appearance,
-  ref,
   ...props
 }: AvatarProps) => {
   const { t } = useCommonTranslation();
@@ -197,7 +196,6 @@ export const Avatar = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.root, style])}
       accessibilityRole='image'

@@ -48,7 +48,6 @@ export function DotIndicator({
   children,
   className,
   'aria-label': ariaLabel,
-  ref,
   ...props
 }: DotIndicatorProps) {
   const disabled = useDisabledContext({
@@ -59,11 +58,7 @@ export function DotIndicator({
   const pinned = !!children;
 
   return (
-    <div
-      ref={ref}
-      className={cn(rootVariants({ pinned }), className)}
-      {...props}
-    >
+    <div className={cn(rootVariants({ pinned }), className)} {...props}>
       <div
         aria-label={ariaLabel}
         aria-hidden={!ariaLabel || undefined}

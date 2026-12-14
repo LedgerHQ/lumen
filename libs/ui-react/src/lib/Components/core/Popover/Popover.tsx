@@ -124,6 +124,7 @@ const PopoverContent = ({
   initialFocus = false,
   className,
   children,
+  ...props
 }: PopoverContentProps) => {
   const { overlay } = usePopoverContext({
     consumerName: 'PopoverContent',
@@ -149,6 +150,7 @@ const PopoverContent = ({
           data-slot='popover-content'
           initialFocus={initialFocus}
           className={cn(popoverContentStyles({ width }), className)}
+          {...props}
         >
           {children}
         </PopoverPrimitive.Popup>

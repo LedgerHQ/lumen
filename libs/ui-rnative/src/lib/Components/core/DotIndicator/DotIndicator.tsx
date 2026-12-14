@@ -12,7 +12,6 @@ export function DotIndicator({
   style,
   children,
   accessibilityLabel,
-  ref,
   ...props
 }: DotIndicatorProps) {
   const disabled = useDisabledContext({
@@ -29,7 +28,6 @@ export function DotIndicator({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([
         children ? { position: 'relative' } : undefined,

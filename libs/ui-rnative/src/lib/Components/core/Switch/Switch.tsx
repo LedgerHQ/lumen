@@ -136,7 +136,6 @@ export const Switch = ({
   disabled: disabledProp,
   size = 'md',
   onPress: onPressProp,
-  ref,
   ...props
 }: SwitchProps) => {
   const disabled = useDisabledContext({
@@ -167,7 +166,6 @@ export const Switch = ({
 
   return (
     <Pressable
-      ref={ref}
       lx={lx}
       role='switch'
       aria-checked={checked}

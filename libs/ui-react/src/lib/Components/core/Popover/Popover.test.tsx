@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useRef } from 'react';
+import { createRef, useRef } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { Button } from '../Button/Button';
 import { DotIndicator } from '../DotIndicator';
@@ -373,5 +373,24 @@ describe('Popover', () => {
     await waitFor(() => {
       expect(screen.getByText('Opened by: external')).toBeInTheDocument();
     });
+  });
+});
+
+describe('PopoverContent prop forwarding', () => {
+  it('forwards ref and element props to the popup', () => {
+    const ref = createRef<HTMLDivElement>();
+
+    render(
+      <Popover open>
+        <PopoverTrigger
+          render={<Button appearance='gray'>Open Popover</Button>}
+        />
+        <PopoverContent ref={ref} data-testid='content'>
+          <p>Content</p>
+        </PopoverContent>
+      </Popover>,
+    );
+
+    expect(ref.current).toBe(screen.getByTestId('content'));
   });
 });

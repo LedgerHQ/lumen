@@ -83,7 +83,6 @@ const FallbackContent = ({
  * <Avatar src="https://example.com/photo.jpg" size="md" />
  */
 export const Avatar = ({
-  ref,
   className,
   src,
   alt,
@@ -107,7 +106,6 @@ export const Avatar = ({
 
   const avatarContent = (
     <div
-      ref={ref}
       className={cn(avatarVariants.root({ size }), className)}
       style={
         shouldFallback && fallbackColor

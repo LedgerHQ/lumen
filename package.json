@@ -27,6 +27,7 @@
     "@figma/rest-api-spec": "^0.28.0",
     "@gorhom/bottom-sheet": "^5.2.14",
     "@ledgerhq/crypto-icons": "^2.0.6",
+    "@lottiefiles/dotlottie-react": "^0.22.3",
     "@nx/eslint": "22.7.10",
     "@nx/eslint-plugin": "22.7.10",
     "@nx/jest": "22.7.10",

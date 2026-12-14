@@ -28,7 +28,6 @@ export const Label = ({
   children,
   onPress,
   onLongPress,
-  ref,
   ...props
 }: LabelProps) => {
   const disabled = useDisabledContext({
@@ -40,7 +39,6 @@ export const Label = ({
   return (
     <Text
       lx={lx}
-      ref={ref}
       style={[styles.label, style]}
       disabled={disabled}
       onPress={disabled ? undefined : onPress}

@@ -140,7 +140,6 @@ export const Banner = ({
   style,
   onClose,
   closeAriaLabel,
-  ref,
   ...props
 }: BannerProps) => {
   const { t } = useCommonTranslation();
@@ -149,12 +148,7 @@ export const Banner = ({
   const iconColor = iconColorMap[appearance];
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.root, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.root, style])} {...props}>
       <View style={styles.iconWrapper}>
         <Text style={styles.iconSpacer} />
         <IconComponent lx={{ color: iconColor }} />

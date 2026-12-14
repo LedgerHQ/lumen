@@ -1,7 +1,7 @@
 import type { ColumnDef, PaginationState, Row } from '@tanstack/react-table';
 import { getPaginationRowModel } from '@tanstack/react-table';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { useState } from 'react';
+import { createRef, useState } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
 import {
@@ -619,6 +619,16 @@ describe('DataTableShowMore', () => {
       </DataTableRoot>
     );
   };
+
+  it('forwards ref, className and element props to the wrapper', () => {
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <TestComponent ref={ref} className='mt-8' data-testid='show-more' />,
+    );
+
+    expect(ref.current).toBe(screen.getByTestId('show-more'));
+    expect(ref.current).toHaveClass('mt-8');
+  });
 
   it('should add the initial page size of rows on click', () => {
     render(<TestComponent />);

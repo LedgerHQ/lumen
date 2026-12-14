@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 
 export type SectionHeaderAppearance = 'no-background' | 'plain';
 
@@ -12,18 +12,18 @@ export type SectionHeaderProps = {
    * The children of the section header, typically SectionHeaderLeading and SectionHeaderTitle.
    */
   children?: ReactNode;
-} & Omit<HTMLAttributes<HTMLDivElement>, 'children'>;
+} & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 export type SectionHeaderLeadingProps = {
   /**
    * Optional leading content such as an icon.
    */
   children?: ReactNode;
-} & Omit<HTMLAttributes<HTMLSpanElement>, 'children'>;
+} & Omit<ComponentPropsWithRef<'span'>, 'children'>;
 
 export type SectionHeaderTitleProps = {
   /**
    * The label text of the section header.
    */
   children: string;
-} & Omit<HTMLAttributes<HTMLSpanElement>, 'children'>;
+} & Omit<ComponentPropsWithRef<'span'>, 'children'>;

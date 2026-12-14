@@ -9,13 +9,11 @@ import type { DonutChartCenterProps } from './types';
  * Use `className` to add custom styles.
  */
 export const DonutChartCenter = ({
-  ref,
   className,
   ...props
 }: DonutChartCenterProps) => {
   return (
     <div
-      ref={ref}
       className={cn(
         'pointer-events-auto flex min-w-0 flex-col items-center',
         className,

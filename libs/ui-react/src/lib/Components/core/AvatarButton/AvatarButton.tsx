@@ -7,7 +7,6 @@ import type { AvatarButtonProps } from './types';
  * An {@link Avatar} wrapped in a button, for use as an interactive trigger.
  */
 export const AvatarButton = ({
-  ref,
   className,
   src,
   alt,
@@ -26,7 +25,6 @@ export const AvatarButton = ({
 
   return (
     <button
-      ref={ref}
       type='button'
       disabled={disabled}
       className={cn(

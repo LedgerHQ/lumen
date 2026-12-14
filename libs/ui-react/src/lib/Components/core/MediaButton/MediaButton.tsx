@@ -113,7 +113,6 @@ const triggerVariants = cva('gap-8', {
  * <MediaButton>All accounts</MediaButton>
  */
 export const MediaButton = ({
-  ref,
   className,
   appearance = 'gray',
   size = 'md',
@@ -137,7 +136,6 @@ export const MediaButton = ({
 
   return (
     <Comp
-      ref={ref}
       className={cn(
         baseButtonVariants({
           appearance,

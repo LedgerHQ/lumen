@@ -60,7 +60,6 @@ const thumbVariants = cva(
  * <Switch size="sm" selected={selected} onChange={(selected) => setSelected(selected)} disabled={someCondition} />
  */
 export const Switch = ({
-  ref,
   className,
   selected,
   defaultSelected = false,
@@ -92,7 +91,6 @@ export const Switch = ({
     <span ref={wrapperRef} className={cn(wrapperVariants({ size }), className)}>
       <input
         {...props}
-        ref={ref}
         type='checkbox'
         role='switch'
         checked={checked}

@@ -1,3 +1,5 @@
+import type { ComponentPropsWithRef } from 'react';
+
 export type LegendItem = {
   /**
    * Stable identifier for the series or segment.
@@ -29,4 +31,4 @@ export type LegendProps = {
    * Additional custom CSS classes to apply to the root list.
    */
   className?: string;
-};
+} & Omit<ComponentPropsWithRef<'ul'>, 'children' | 'aria-label'>;

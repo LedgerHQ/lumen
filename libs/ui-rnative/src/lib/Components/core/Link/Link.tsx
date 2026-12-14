@@ -141,7 +141,6 @@ export const Link = ({
   hapticFeedback,
   numberOfLines = 1,
   suppressHighlighting = true,
-  ref,
   ...props
 }: LinkProps) => {
   const [pressed, setPressed] = useState(false);
@@ -175,7 +174,6 @@ export const Link = ({
 
   return (
     <Text
-      ref={ref}
       lx={lx}
       typography={typographyMap[size]}
       style={StyleSheet.flatten([styles.text, style])}

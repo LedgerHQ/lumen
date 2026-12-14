@@ -65,7 +65,6 @@ const bannerVariants = {
  * />
  */
 export const Banner = ({
-  ref,
   appearance = 'info',
   title,
   description,
@@ -81,7 +80,6 @@ export const Banner = ({
 
   return (
     <div
-      ref={ref}
       className={cn(bannerVariants.root({ appearance }), className)}
       {...props}
     >

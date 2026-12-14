@@ -60,7 +60,6 @@ import type { AddressInputProps } from './types';
  * />
  */
 export const AddressInput = ({
-  ref,
   prefix = 'To:',
   suffix,
   onQrCodeClick,
@@ -93,11 +92,6 @@ export const AddressInput = ({
     ));
 
   return (
-    <BaseInput
-      ref={ref}
-      prefix={effectivePrefix}
-      suffix={effectiveSuffix}
-      {...props}
-    />
+    <BaseInput prefix={effectivePrefix} suffix={effectiveSuffix} {...props} />
   );
 };

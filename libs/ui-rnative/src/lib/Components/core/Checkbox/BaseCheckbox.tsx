@@ -30,7 +30,6 @@ const BaseCheckboxRoot = ({
   checked,
   onCheckedChange,
   nativeID,
-  ref,
   ...props
 }: BaseCheckboxRootProps) => {
   return (
@@ -42,7 +41,7 @@ const BaseCheckboxRoot = ({
         nativeID,
       }}
     >
-      <BaseCheckboxTrigger ref={ref} {...props} />
+      <BaseCheckboxTrigger {...props} />
     </BaseCheckboxProvider>
   );
 };
@@ -50,7 +49,6 @@ const BaseCheckboxRoot = ({
 const BaseCheckboxTrigger = ({
   asChild,
   onPress: onPressProp,
-  ref,
   ...props
 }: SlottablePressableProps) => {
   const { disabled, checked, onCheckedChange, nativeID } =
@@ -74,7 +72,6 @@ const BaseCheckboxTrigger = ({
   const Component = asChild ? SlotPressable : Pressable;
   return (
     <Component
-      ref={ref}
       nativeID={nativeID}
       aria-disabled={disabled}
       role='checkbox'
@@ -95,7 +92,6 @@ type BaseCheckboxIndicatorProps = ForceMountable & SlottableViewProps;
 const BaseCheckboxIndicator = ({
   asChild,
   forceMount,
-  ref,
   ...props
 }: BaseCheckboxIndicatorProps) => {
   const { checked, disabled } = useBaseCheckboxContext({
@@ -115,7 +111,6 @@ const BaseCheckboxIndicator = ({
 
   return (
     <Component
-      ref={ref}
       style={styles.indicator}
       aria-disabled={disabled}
       aria-hidden={!(forceMount || checked)}

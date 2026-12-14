@@ -75,7 +75,7 @@ export type NavBarTrailingProps = {
    * Additional custom CSS classes to apply.
    */
   className?: string;
-};
+} & ComponentPropsWithRef<'div'>;
 
 /**
  * @internal

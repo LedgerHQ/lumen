@@ -4,7 +4,7 @@ import {
   type LottieModel,
 } from '@lumen/design-sources';
 import type { Target } from '../core/target.js';
-import { toCamelCase } from '../tokens/naming.js';
+import { toCamelCase } from '../icons/names.js';
 
 /**
  * The `.lottie` archives `@ledgerhq/lumen-symbols` ships, byte for byte as

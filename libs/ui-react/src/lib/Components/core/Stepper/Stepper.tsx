@@ -52,7 +52,6 @@ export const Stepper = ({
   totalSteps,
   disabled: disabledProp = false,
   label,
-  ref,
   ...props
 }: StepperProps) => {
   const disabled = useDisabledContext({
@@ -87,7 +86,6 @@ export const Stepper = ({
 
   return (
     <div
-      ref={ref}
       role='progressbar'
       aria-valuenow={currentStep}
       aria-valuemin={1}

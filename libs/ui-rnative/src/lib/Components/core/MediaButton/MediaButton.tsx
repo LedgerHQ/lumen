@@ -158,7 +158,6 @@ export const MediaButton = ({
   leadingContentShape = 'flat',
   hideChevron = false,
   children: label,
-  ref,
   ...props
 }: MediaButtonProps) => {
   const effectiveLeadingContentShape: LeadingContentShape = leadingContent
@@ -167,7 +166,6 @@ export const MediaButton = ({
 
   return (
     <Pressable
-      ref={ref}
       lx={lx}
       style={style}
       disabled={disabled}

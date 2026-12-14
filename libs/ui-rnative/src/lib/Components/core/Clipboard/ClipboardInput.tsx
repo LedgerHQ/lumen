@@ -80,7 +80,6 @@ const useStyles = ({
  * />
  */
 export const ClipboardInput = ({
-  ref,
   lx,
   style,
   label,
@@ -95,7 +94,6 @@ export const ClipboardInput = ({
 
   return (
     <Pressable
-      ref={ref}
       lx={lx}
       style={style}
       accessibilityRole='button'

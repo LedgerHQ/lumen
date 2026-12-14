@@ -176,10 +176,10 @@ jest.mock('@gorhom/bottom-sheet', () => {
     BottomSheetModalProvider: ({ children }: any) =>
       mockReact.createElement(mockRN.View, { children }),
     BottomSheetBackdrop: () => null,
-    BottomSheetScrollView: ({ children }: any) =>
-      mockReact.createElement(mockRN.ScrollView, { children }),
-    BottomSheetView: ({ children }: any) =>
-      mockReact.createElement(mockRN.View, { children }),
+    BottomSheetScrollView: (props: any) =>
+      mockReact.createElement(mockRN.ScrollView, props),
+    BottomSheetView: (props: any) =>
+      mockReact.createElement(mockRN.View, props),
     useBottomSheet: () => mockRef,
     SNAP_POINT_TYPE: { DYNAMIC: 0, PROVIDED: 1 },
   };

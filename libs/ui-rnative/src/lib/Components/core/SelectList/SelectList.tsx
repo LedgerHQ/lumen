@@ -104,7 +104,6 @@ export const SelectListContent = <
   renderItem,
   lx,
   style,
-  ref,
   ...props
 }: SelectListContentProps<T, TMeta>) => {
   const { selectedValue, isGrouped, groups, flatItems } = useSelectListContext({
@@ -120,7 +119,7 @@ export const SelectListContent = <
 
   if (isGrouped) {
     return (
-      <Box lx={lx} style={style} ref={ref} {...props}>
+      <Box lx={lx} style={style} {...props}>
         {groups.map((group, groupIndex) => (
           <Fragment key={group.label}>
             {groupIndex > 0 && (
@@ -137,7 +136,7 @@ export const SelectListContent = <
   }
 
   return (
-    <Box lx={lx} style={style} ref={ref} {...props}>
+    <Box lx={lx} style={style} {...props}>
       {flatItems.map((item) => (
         <Fragment key={item.value}>{renderItemWithState(item)}</Fragment>
       ))}
@@ -177,7 +176,6 @@ export const SelectListItem = <T extends SelectListValue = SelectListValue>({
   children,
   lx,
   style,
-  ref,
   ...props
 }: SelectListItemProps<T>) => {
   const { selectedValue, onValueChange } = useSelectListContext({
@@ -193,7 +191,6 @@ export const SelectListItem = <T extends SelectListValue = SelectListValue>({
   return (
     <DisabledProvider value={{ disabled }}>
       <Pressable
-        ref={ref}
         lx={lx}
         style={style}
         onPress={() => onValueChange(value)}
@@ -239,7 +236,6 @@ export const SelectListItemText = ({
   children,
   lx,
   style,
-  ref,
   ...props
 }: SelectListItemTextProps) => {
   const disabled = useDisabledContext({
@@ -261,7 +257,6 @@ export const SelectListItemText = ({
 
   return (
     <Text
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.text, style])}
       numberOfLines={1}
@@ -276,7 +271,6 @@ export const SelectListItemDescription = ({
   children,
   lx,
   style,
-  ref,
   ...props
 }: SelectListItemDescriptionProps) => {
   const disabled = useDisabledContext({
@@ -298,7 +292,6 @@ export const SelectListItemDescription = ({
 
   return (
     <Text
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.description, style])}
       numberOfLines={1}
@@ -313,7 +306,6 @@ export const SelectListItemContent = ({
   children,
   lx,
   style,
-  ref,
   ...props
 }: SelectListItemContentProps) => {
   const styles = useStyleSheet(
@@ -328,12 +320,7 @@ export const SelectListItemContent = ({
   );
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.content, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.content, style])} {...props}>
       {children}
     </Box>
   );
@@ -343,7 +330,6 @@ export const SelectListItemContentRow = ({
   children,
   lx,
   style,
-  ref,
   ...props
 }: SelectListItemContentRowProps) => {
   const styles = useStyleSheet(
@@ -359,12 +345,7 @@ export const SelectListItemContentRow = ({
   );
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.row, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.row, style])} {...props}>
       {children}
     </Box>
   );
@@ -374,7 +355,6 @@ export const SelectListItemLeading = ({
   children,
   lx,
   style,
-  ref,
   ...props
 }: SelectListItemLeadingProps) => {
   const styles = useStyleSheet(
@@ -389,12 +369,7 @@ export const SelectListItemLeading = ({
   );
 
   return (
-    <Box
-      ref={ref}
-      lx={lx}
-      style={StyleSheet.flatten([styles.leading, style])}
-      {...props}
-    >
+    <Box lx={lx} style={StyleSheet.flatten([styles.leading, style])} {...props}>
       {children}
     </Box>
   );
@@ -413,7 +388,7 @@ const SelectListLabel = ({ children }: SelectListLabelProps) => (
   </Text>
 );
 
-export const SelectListSearch = ({ ref, ...props }: SelectListSearchProps) => {
+export const SelectListSearch = ({ ...props }: SelectListSearchProps) => {
   const { resolvedSearchValue, handleSearchValueChange } = useSelectListContext(
     {
       consumerName: 'SelectListSearch',
@@ -423,7 +398,6 @@ export const SelectListSearch = ({ ref, ...props }: SelectListSearchProps) => {
 
   return (
     <SearchInput
-      ref={ref}
       value={resolvedSearchValue}
       onChangeText={handleSearchValueChange}
       lx={{ paddingBottom: 's8' }}
@@ -437,7 +411,6 @@ export const SelectListEmptyState = ({
   description,
   lx,
   style,
-  ref,
   ...props
 }: SelectListEmptyStateProps) => {
   const { isGrouped, groups, flatItems } = useSelectListContext({
@@ -474,7 +447,6 @@ export const SelectListEmptyState = ({
 
   return (
     <Box
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([styles.container, style])}
       {...props}
@@ -551,7 +523,6 @@ export const SelectListTrigger = ({
   children,
   lx,
   style,
-  ref,
   ...props
 }: SelectListTriggerProps) => {
   const disabled = useDisabledContext({
@@ -568,7 +539,6 @@ export const SelectListTrigger = ({
 
   return (
     <Pressable
-      ref={ref}
       lx={lx}
       style={[styles.trigger, style]}
       disabled={disabled}

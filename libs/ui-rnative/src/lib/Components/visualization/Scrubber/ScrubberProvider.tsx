@@ -155,7 +155,10 @@ export function ScrubberProvider({
         'worklet';
         scheduleOnRN(handlePositionChange, e.x);
       })
-      .onEnd(resetScrubber);
+      .onEnd((_e, success) => {
+        'worklet';
+        if (success) resetScrubber();
+      });
 
     const pan = Gesture.Pan()
       .activeOffsetX([-PAN_AXIS_THRESHOLD_PX, PAN_AXIS_THRESHOLD_PX])

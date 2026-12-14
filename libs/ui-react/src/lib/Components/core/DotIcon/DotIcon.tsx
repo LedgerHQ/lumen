@@ -95,7 +95,6 @@ export const DotIcon = ({
   shape = 'circle',
   className,
   disabled: disabledProp = false,
-  ref,
   ...rest
 }: DotIconProps) => {
   const style = useMemo(() => getPinOffset(pin), [pin]);
@@ -106,11 +105,7 @@ export const DotIcon = ({
 
   return (
     <DisabledProvider value={{ disabled: false }}>
-      <div
-        ref={ref}
-        className={cn(rootVariants({ disabled, className }))}
-        {...rest}
-      >
+      <div className={cn(rootVariants({ disabled, className }))} {...rest}>
         <div className='inline-flex'>{children}</div>
         <div
           className={cn(dotVariants({ size, shape, pin, appearance }))}

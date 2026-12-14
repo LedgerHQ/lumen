@@ -131,7 +131,6 @@ export const CardButton = ({
   description,
   hideChevron,
   disabled: disabledProp = false,
-  ref,
   ...props
 }: CardButtonProps) => {
   const disabled = useDisabledContext({
@@ -141,7 +140,6 @@ export const CardButton = ({
 
   return (
     <Pressable
-      ref={ref}
       lx={lx}
       style={StyleSheet.flatten([style, { flex: 1 }])}
       disabled={disabled}

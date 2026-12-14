@@ -2,7 +2,7 @@
 /**
  * React Native counterpart to the web `test:tree-shaking` fixture.
  *
- * `@ledgerhq/lumen-ui-rnative/visualization` and `/lottie` resolve through the
+ * `@ledgerhq/lumen-ui-rnative/visualization` and `/animations/lottie` resolve through the
  * `react-native` export condition, which points at `src/` — a path no other CI target
  * exercises. Typecheck only proves the `types` condition resolves; nothing
  * proved Metro can actually resolve the subpath, or that d3 (pure ESM, shipped
@@ -70,7 +70,7 @@ const REQUIRED = [
     name: 'lottie subpath (react-native condition → src/)',
     path: 'ui-rnative/src/lib/Components/lottie/',
   },
-  // Optional peer: only the /lottie subpath imports it.
+  // Optional peer: only the /animations/lottie subpath imports it.
   { name: 'lottie-react-native', path: 'node_modules/lottie-react-native' },
   { name: 'd3-scale', path: 'node_modules/d3-scale' },
   { name: 'd3-shape', path: 'node_modules/d3-shape' },
@@ -97,6 +97,6 @@ if (hasErrors) {
 }
 
 logger.info(
-  '✅ SUCCESS: the ./visualization and ./lottie subpaths bundle under Metro!',
+  '✅ SUCCESS: the ./visualization and ./animations/lottie subpaths bundle under Metro!',
 );
 process.exit(0);

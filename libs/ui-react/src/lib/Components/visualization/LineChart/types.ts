@@ -1,3 +1,4 @@
+import type { ComponentPropsWithRef } from 'react';
 import type { XAxisProps } from '../Axis/XAxis';
 import type { YAxisProps } from '../Axis/YAxis';
 import type { CartesianChartProps } from '../CartesianChart/types';
@@ -74,7 +75,7 @@ export type LineChartProps = LineRenderOptions &
      * @default false
      */
     enableColorContrast?: boolean;
-  };
+  } & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 /**
  * Series-render fields shared by `LineChart` and its internal line

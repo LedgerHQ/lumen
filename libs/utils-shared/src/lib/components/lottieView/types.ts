@@ -1,14 +1,18 @@
-export type LottieSource = string | number | { uri: string };
+export type LottieAsset = { readonly __brand: 'LottieAsset' };
 
 export type LottieColorScheme = 'light' | 'dark';
 
-export type LottieAnimation = Record<LottieColorScheme, LottieSource>;
+export type LottieAnimation<TSource> = Record<LottieColorScheme, TSource>;
 
-export type LottieViewSharedProps = {
+/**
+ * `TSource` is the platform's source format: web takes a URL, React Native
+ * also takes a bundled asset id or a `{ uri }`.
+ */
+export type LottieViewSharedProps<TSource> = {
   /**
    * The animation to play: a single source, or a variant per color scheme.
    */
-  animation: LottieSource | LottieAnimation;
+  animation: TSource | LottieAnimation<TSource>;
   /**
    * Forces the light or dark variant. Follows the theme by default.
    */
