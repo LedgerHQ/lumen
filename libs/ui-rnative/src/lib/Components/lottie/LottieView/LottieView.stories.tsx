@@ -27,7 +27,7 @@ const animations: Record<string, LottieAnimation> = Object.fromEntries(
 
 const meta = {
   id: 'rnative-lottieview',
-  title: 'Lottie/LottieView',
+  title: 'Symbols/Lottie/LottieView',
   tags: ['experimental'],
   component: LottieView,
   argTypes: {

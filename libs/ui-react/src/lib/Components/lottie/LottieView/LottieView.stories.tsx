@@ -22,7 +22,7 @@ const animations: Record<string, LottieAnimation> = Object.fromEntries(
 
 const meta = {
   id: 'react-lottieview',
-  title: 'Lottie/LottieView',
+  title: 'Symbols/Lottie/LottieView',
   tags: ['experimental'],
   component: LottieView,
   argTypes: {

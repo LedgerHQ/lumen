@@ -30,7 +30,7 @@ const animations = Object.entries(modules).flatMap(([path, exports]) => {
 
 const meta = {
   id: 'rnative-lottie-gallery',
-  title: 'Lottie/Gallery',
+  title: 'Symbols/Lottie/Gallery',
   parameters: {
     layout: 'fullscreen',
     docs: { source: { type: 'code' } },
