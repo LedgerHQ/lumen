@@ -43,7 +43,7 @@ permissions:
 
 jobs:
   deploy:
-    runs-on: ledgerhq-shared-small
+    runs-on: public-ledgerhq-shared-small
     timeout-minutes: 15
     concurrency:
       group: docs-deploy-${{ inputs.site }}

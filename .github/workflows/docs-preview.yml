@@ -31,7 +31,7 @@ jobs:
     name: preview (${{ matrix.site }})
     # PRs from this repo only (no OIDC/secrets for forks).
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ledgerhq-shared-medium
+    runs-on: public-ledgerhq-shared-small
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -87,7 +87,7 @@ jobs:
 
   comment:
     needs: build
-    runs-on: ledgerhq-shared-small
+    runs-on: public-ledgerhq-shared-small
     timeout-minutes: 5
     steps:
       # Label only after both images exist, so ArgoCD never starts a preview whose

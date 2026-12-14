@@ -27,7 +27,7 @@ env:
 jobs:
   build:
     name: build (${{ matrix.site }})
-    runs-on: ledgerhq-shared-medium
+    runs-on: public-ledgerhq-shared-small
     timeout-minutes: 45
     strategy:
       fail-fast: false
