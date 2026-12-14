@@ -1,0 +1,2 @@
+export const transferHorizontalIcon =
+  '<svg class="lumen-icon lumen-icon-transfer-horizontal" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">\n<path d="M5.33331 13.3333L3.33331 11.3333L5.33331 9.33331M3.33331 11.3333H12.6666M10.6666 2.66665L12.6666 4.66665L10.6666 6.66665M12.6666 4.66665L3.33331 4.66665" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>\n</svg>' as string;

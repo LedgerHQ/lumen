@@ -1,0 +1,2 @@
+export const transferVerticalIcon =
+  '<svg class="lumen-icon lumen-icon-transfer-vertical" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">\n<path d="M2.66681 5.33331L4.66681 3.33331L6.66681 5.33331M4.66681 3.33331V12.6666M13.3335 10.6666L11.3335 12.6666L9.33348 10.6666M11.3335 12.6666L11.3335 3.33331" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>\n</svg>' as string;

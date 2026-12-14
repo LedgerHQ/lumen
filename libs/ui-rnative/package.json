@@ -1,6 +1,6 @@
 {
   "name": "@ledgerhq/lumen-ui-rnative",
-  "version": "0.1.80",
+  "version": "0.1.81",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -71,14 +71,14 @@
     "!**/__fixtures__"
   ],
   "dependencies": {
-    "@ledgerhq/lumen-utils-shared": "0.1.22",
+    "@ledgerhq/lumen-utils-shared": "0.1.23",
     "@types/d3-scale": "^4.0.9",
     "@types/d3-shape": "^3.1.8",
     "d3-scale": "^4.0.2",
     "d3-shape": "^3.2.0"
   },
   "devDependencies": {
-    "@ledgerhq/lumen-symbols": "0.0.4",
+    "@ledgerhq/lumen-symbols": "0.0.5",
     "@types/react": "^19.0.0"
   },
   "peerDependencies": {
