@@ -79,7 +79,7 @@
       "pinVersion": "*"
     },
     {
-      "label": "ui-rnative peers on React 19 only: React Native 0.81 requires it, the web libs still support 18",
+      "label": "ui-rnative peers on React 19 only: React Native requires it, the web libs still support 18",
       "packages": ["@ledgerhq/lumen-ui-rnative"],
       "dependencies": ["react"],
       "dependencyTypes": ["peer"],

@@ -15,11 +15,7 @@ const DEFAULT_CENTER = { x: 0.5, y: 0.5 };
 
 const styles = StyleSheet.create({
   gradient: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+    ...StyleSheet.absoluteFill,
     width: '100%',
     height: '100%',
   },
