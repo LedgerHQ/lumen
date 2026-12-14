@@ -33,13 +33,15 @@ changes:
     ref: 'expo-clipboard'
     signal: silent # only a peer warning under pnpm, yarn or --legacy-peer-deps
     detect:
-      - { pattern: '"expo-clipboard":\s*"[~^>=\s]*(8|5[56])\.', in: manifests }
+      - { pattern: '"expo-clipboard":\s*"[~^>=\s]*(8|5[56])\b', in: manifests }
+      - { pattern: '"expo-clipboard":\s*"catalog:', in: manifests, expect: review }
   - change: changed
     surface: dependency
     ref: 'expo-haptics'
     signal: silent # only a peer warning under pnpm, yarn or --legacy-peer-deps
     detect:
-      - { pattern: '"expo-haptics":\s*"[~^>=\s]*(1[45]|5[56])\.', in: manifests }
+      - { pattern: '"expo-haptics":\s*"[~^>=\s]*(1[45]|5[56])\b', in: manifests }
+      - { pattern: '"expo-haptics":\s*"catalog:', in: manifests, expect: review }
 ---
 
 ## Before → after
