@@ -3,7 +3,9 @@ changes:
   - change: changed
     surface: member
     ref: '@ledgerhq/lumen-ui-react#SideBarItem.onClick'
-    signal: loud # a handler typed MouseEvent<HTMLButtonElement> no longer typechecks
+    signal: silent # typed MouseEventHandler<HTMLElement>; a handler typed for a button still compiles
+    detect:
+      - { pattern: '<SideBarItem\b[^>]*\bonClick=', expect: review }
   - change: changed
     surface: member
     ref: '@ledgerhq/lumen-ui-react#SideBarItem.ref'
@@ -48,7 +50,7 @@ changes:
 
 ## Decide
 
-`SideBarItem` now renders a root `<div>`; `ref`, `className`, `data-*` and `aria-*` land on it. For each hit, keep the prop if it targets the whole item (type a ref as `HTMLDivElement`), or move it to `render={<button … />}` if it targets the button. Move `type`, `name` and `form*` there too, and widen handlers typed `HTMLButtonElement` to `HTMLElement`.
+`SideBarItem` now renders a root `<div>`; `ref`, `className`, `data-*` and `aria-*` land on it. For each hit, keep the prop if it targets the whole item (type a ref as `HTMLDivElement`), or move it to `render={<button … />}` if it targets the button. Move `type`, `name` and `form*` there too, and check that `onClick` handlers relying on a button still get one.
 
 ## Verify
 

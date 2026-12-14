@@ -242,6 +242,7 @@ export function SideBarCollapseToggle({
   if (collapseMode === 'hidden') {
     return (
       <InteractiveIcon
+        type='button'
         iconType='stroked'
         icon={ExpandLeft}
         size={20}

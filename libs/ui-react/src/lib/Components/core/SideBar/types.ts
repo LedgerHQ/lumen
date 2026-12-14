@@ -2,8 +2,10 @@ import type { Density } from '@ledgerhq/lumen-utils-shared';
 import type {
   ComponentPropsWithRef,
   ComponentType,
+  HTMLAttributes,
   MouseEventHandler,
   ReactNode,
+  Ref,
 } from 'react';
 import type { RenderProp } from '../../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
@@ -319,7 +321,8 @@ export type SideBarSectionTitleProps = {
    * Additional CSS classes for the title.
    */
   className?: string;
-} & Omit<ComponentPropsWithRef<'button'>, 'children'>;
+  ref?: Ref<HTMLElement>;
+} & Omit<HTMLAttributes<HTMLElement>, 'children'>;
 
 /**
  * Props for the SideBarSectionTrailing component

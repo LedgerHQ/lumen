@@ -1,6 +1,6 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
-import type { ComponentPropsWithRef } from 'react';
+import type { Ref } from 'react';
 import { useCallback, useId } from 'react';
 import { ChevronDown } from '../../../symbols';
 import { Disclosure } from '../Disclosure/Disclosure';
@@ -112,7 +112,7 @@ export const SideBarSectionHeader = ({
 export const SideBarSectionTitle = ({
   children,
   className,
-  onClick,
+  ref,
   ...props
 }: SideBarSectionTitleProps) => {
   const { open, collapsible, titleId, contentId, toggle } =
@@ -124,7 +124,8 @@ export const SideBarSectionTitle = ({
   if (!collapsible) {
     return (
       <div
-        {...(props as ComponentPropsWithRef<'div'>)}
+        {...props}
+        ref={ref as Ref<HTMLDivElement>}
         id={titleId}
         className={cn(
           sideBarVariants.sectionTitle({ collapsible: false }),
@@ -138,19 +139,20 @@ export const SideBarSectionTitle = ({
 
   return (
     <button
+      {...props}
+      ref={ref as Ref<HTMLButtonElement>}
       type='button'
       id={titleId}
       aria-expanded={open}
       aria-controls={contentId}
       onClick={(event) => {
-        onClick?.(event);
+        props.onClick?.(event);
         toggle();
       }}
       className={cn(
         sideBarVariants.sectionTitle({ collapsible: true }),
         className,
       )}
-      {...props}
     >
       <span className='truncate'>{children}</span>
       <ChevronDown

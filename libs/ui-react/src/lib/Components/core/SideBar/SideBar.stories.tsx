@@ -569,7 +569,7 @@ export const DensityShowcase: Story = {
           <div className='mb-8 body-3 text-muted'>{density}</div>
           <SideBar
             density={density}
-            size={density === 'compact' ? 'lg' : 'md'}
+            width={density === 'compact' ? 256 : 208}
             appearance={density === 'compact' ? 'transparent' : 'surface'}
             defaultActive='wallet'
             aria-label={`${density} navigation`}

@@ -326,6 +326,7 @@ describe('SideBar Component', () => {
         'components.sideBar.collapseAriaLabel',
       );
       expect(toggle).not.toHaveClass('p-12');
+      expect(toggle).toHaveAttribute('type', 'button');
     });
 
     it('should reopen a hidden sidebar from outside when controlled', () => {
@@ -1348,6 +1349,50 @@ describe('SideBar Component', () => {
       );
 
       expect(screen.getByTestId('title')).toHaveTextContent('Recents');
+    });
+
+    it('should call onClick on a title that is not collapsible', () => {
+      const handleClick = vi.fn();
+      render(
+        <SideBar>
+          <SideBarLeading>
+            <SideBarSection value='recents' collapsible={false}>
+              <SideBarSectionHeader>
+                <SideBarSectionTitle onClick={handleClick}>
+                  Recents
+                </SideBarSectionTitle>
+              </SideBarSectionHeader>
+              <SideBarSectionContent>
+                <SideBarItem value='install' label='Install' />
+              </SideBarSectionContent>
+            </SideBarSection>
+          </SideBarLeading>
+        </SideBar>,
+      );
+
+      fireEvent.click(screen.getByText('Recents'));
+      expect(handleClick).toHaveBeenCalledTimes(1);
+    });
+
+    it('should keep the section labelled when the title has its own id', () => {
+      render(
+        <SideBar defaultExpanded={['recents']}>
+          <SideBarLeading>
+            <SideBarSection value='recents'>
+              <SideBarSectionHeader>
+                <SideBarSectionTitle id='custom'>Recents</SideBarSectionTitle>
+              </SideBarSectionHeader>
+              <SideBarSectionContent>
+                <SideBarItem value='install' label='Install' />
+              </SideBarSectionContent>
+            </SideBarSection>
+          </SideBarLeading>
+        </SideBar>,
+      );
+
+      expect(
+        screen.getByRole('group', { name: 'Recents' }),
+      ).toBeInTheDocument();
     });
   });
 

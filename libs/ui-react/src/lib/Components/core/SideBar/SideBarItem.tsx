@@ -1,6 +1,6 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
-import type { MouseEvent } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { useCallback, useId } from 'react';
 import { useRender } from '../../../../utils/useRender';
 import { ChevronRight } from '../../symbols';
@@ -16,6 +16,80 @@ import type { SideBarItemProps, SideBarValue } from './types';
 
 // Figma draws three levels; deeper ones keep the third level's indent.
 const MAX_INDENT_DEPTH = 2;
+
+type SideBarItemContentProps = {
+  leading: ReactNode;
+  label: ReactNode;
+  labelId: string;
+  trailing: ReactNode;
+  rail: boolean;
+};
+
+const SideBarItemContent = ({
+  leading,
+  label,
+  labelId,
+  trailing,
+  rail,
+}: SideBarItemContentProps) => (
+  <>
+    {leading}
+    {label != null && (
+      <span id={labelId} className='min-w-0 flex-1 truncate'>
+        {label}
+      </span>
+    )}
+    {trailing != null && (
+      <span className={cn('flex shrink-0 items-center', rail && 'hidden')}>
+        {trailing}
+      </span>
+    )}
+  </>
+);
+
+type SideBarItemChevronProps = {
+  isGroup: boolean;
+  expanded: boolean;
+  disabled: boolean;
+  panelId: string;
+  labelledBy: string | undefined;
+  rail: boolean;
+  onToggle: () => void;
+};
+
+const SideBarItemChevron = ({
+  isGroup,
+  expanded,
+  disabled,
+  panelId,
+  labelledBy,
+  rail,
+  onToggle,
+}: SideBarItemChevronProps) => {
+  if (!isGroup) {
+    return (
+      <span aria-hidden className={cn('size-20 shrink-0', rail && 'hidden')} />
+    );
+  }
+  return (
+    <InteractiveIcon
+      type='button'
+      iconType='stroked'
+      appearance='muted'
+      icon={ChevronRight}
+      size={16}
+      disabled={disabled}
+      aria-expanded={expanded}
+      aria-controls={panelId}
+      aria-labelledby={labelledBy}
+      onClick={onToggle}
+      className={cn(
+        sideBarVariants.chevron({ open: expanded }),
+        rail && 'hidden',
+      )}
+    />
+  );
+};
 
 /**
  * A navigation item within the sidebar.
@@ -78,6 +152,7 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
   });
   const panelId = useId();
   const labelId = useId();
+  const labelledBy = label == null ? undefined : labelId;
 
   const isGroup = children != null;
   if (isGroup) registerGroup(value, parent);
@@ -121,51 +196,19 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
         standalone: !isGroup && !inTree,
       }),
       children: (
-        <>
-          {leadingContent ??
-            (IconComponent && <IconComponent size={20} className='shrink-0' />)}
-          {label != null && (
-            <span id={labelId} className='min-w-0 flex-1 truncate'>
-              {label}
-            </span>
-          )}
-          {trailingContent != null && (
-            <span
-              className={cn('flex shrink-0 items-center', rail && 'hidden')}
-            >
-              {trailingContent}
-            </span>
-          )}
-        </>
+        <SideBarItemContent
+          leading={
+            leadingContent ??
+            (IconComponent && <IconComponent size={20} className='shrink-0' />)
+          }
+          label={label}
+          labelId={labelId}
+          trailing={trailingContent}
+          rail={rail}
+        />
       ),
     },
   });
-
-  let chevronSlot = null;
-  if (isGroup) {
-    chevronSlot = (
-      <InteractiveIcon
-        type='button'
-        iconType='stroked'
-        appearance='muted'
-        icon={ChevronRight}
-        size={16}
-        disabled={disabled}
-        aria-expanded={expanded}
-        aria-controls={panelId}
-        aria-labelledby={label == null ? undefined : labelId}
-        onClick={handleToggle}
-        className={cn(
-          sideBarVariants.chevron({ open: expanded }),
-          rail && 'hidden',
-        )}
-      />
-    );
-  } else if (inTree) {
-    chevronSlot = (
-      <span aria-hidden className={cn('size-20 shrink-0', rail && 'hidden')} />
-    );
-  }
 
   return (
     <div
@@ -189,7 +232,17 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
           }),
         )}
       >
-        {chevronSlot}
+        {(isGroup || inTree) && (
+          <SideBarItemChevron
+            isGroup={isGroup}
+            expanded={expanded}
+            disabled={disabled}
+            panelId={panelId}
+            labelledBy={labelledBy}
+            rail={rail}
+            onToggle={handleToggle}
+          />
+        )}
         <Tooltip open={rail ? undefined : false}>
           <TooltipTrigger asChild>{action}</TooltipTrigger>
           <TooltipContent side='right' sideOffset={8}>
@@ -203,7 +256,7 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
             value,
             expanded,
             panelId,
-            labelId: label == null ? undefined : labelId,
+            labelId: labelledBy,
             depth,
           }}
         >

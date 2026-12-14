@@ -28,6 +28,12 @@ export const sideBarVariants = {
       },
       compoundVariants: [
         { collapsed: true, collapseMode: 'rail', className: 'w-[76px]' },
+        {
+          collapsed: true,
+          collapseMode: 'rail',
+          density: 'compact',
+          className: 'px-16',
+        },
         { collapsed: true, collapseMode: 'hidden', className: 'w-0 px-0' },
       ],
       defaultVariants: {
