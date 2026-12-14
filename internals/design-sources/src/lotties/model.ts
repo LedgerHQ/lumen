@@ -95,7 +95,10 @@ export const readDotLottie = (
 ): { metadata: LottieMetadata; animationCount: number } => {
   let entries: Record<string, Uint8Array>;
   try {
-    entries = unzipSync(bytes);
+    entries = unzipSync(bytes, {
+      filter: ({ name }) =>
+        /^(manifest|(animations|a)\/[^/]+)\.json$/.test(name),
+    });
   } catch {
     throw new Error('not a dotLottie archive (zip)');
   }
@@ -200,8 +203,17 @@ const loadFolder = (
   return { files, errors, warnings };
 };
 
-/** The module is `<name>.ts` next to these, and the export a JS identifier. */
-const RESERVED_NAMES = new Set(['assets', 'index', 'types']);
+/**
+ * The module is `<name>.ts` next to the first three, and the export a camelCase
+ * identifier, so a reserved word would generate invalid syntax.
+ */
+const RESERVED_NAMES = new Set(
+  `assets index types arguments await break case catch class const continue
+  debugger default delete do else enum eval export extends false finally for
+  function if implements import in instanceof interface let new null package
+  private protected public return static super switch this throw true try
+  typeof var void while with yield`.split(/\s+/),
+);
 
 const describeMetadata = ({
   width,

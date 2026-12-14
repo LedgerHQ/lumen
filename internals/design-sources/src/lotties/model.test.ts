@@ -156,12 +156,15 @@ describe('createLottieModel', () => {
     write(inboxDir, 'types.dark.lottie', dotLottie());
     write(inboxDir, '3d.light.lottie', dotLottie());
     write(inboxDir, '3d.dark.lottie', dotLottie());
+    write(inboxDir, 'delete.light.lottie', dotLottie());
+    write(inboxDir, 'delete.dark.lottie', dotLottie());
 
     expect(errorsOf()).toEqual([
       'inbox/exports: folders are not read, drop the files directly',
       'inbox/star.json: not a .lottie file. Export the animation as dotLottie, not JSON',
       'inbox/star.lottie: name the file <name>.light.lottie or <name>.dark.lottie',
       '3d: not usable as a module name, rename the animation',
+      'delete: not usable as a module name, rename the animation',
       'types: not usable as a module name, rename the animation',
     ]);
   });

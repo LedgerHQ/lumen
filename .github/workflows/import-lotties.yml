@@ -41,14 +41,16 @@ jobs:
         shell: bash
         run: npx nx run design-build:lotties 2>&1 | tee "$RUNNER_TEMP/import.log"
 
-      # An empty inbox gives an empty patch, which `git apply` rejects, so the
-      # pull-request job only runs when `changed` is true.
+      # Only the outputs: the inbox files exist on the dispatch branch alone, so
+      # the patch can't touch them and still apply to `main`. An empty patch is
+      # rejected by `git apply`, so the pull-request job runs only when `changed`.
       - name: Record the changes as a patch
         id: patch
         shell: bash
         run: |
           git add -A
-          git diff --cached --binary > "$RUNNER_TEMP/lotties.patch"
+          git diff --cached --binary -- . ':!internals/design-sources/lotties' \
+            > "$RUNNER_TEMP/lotties.patch"
           echo "changed=$([ -s "$RUNNER_TEMP/lotties.patch" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           names=$(git diff --cached --name-only -- libs/symbols/src/lotties/assets \
             | sed -E 's#.*/(.+)\.(light|dark)\.lottie$#\1#' | sort -u | paste -sd, - | sed 's/,/, /g')
@@ -95,11 +97,10 @@ jobs:
       contents: write # push the branch
       pull-requests: write # open the PR
     steps:
-      # The branch design pushed to: the patch deletes its inbox files.
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          fetch-depth: 0
+          ref: main
           persist-credentials: true # create-pull-request pushes with it
 
       - name: Download the changes
