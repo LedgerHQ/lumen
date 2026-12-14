@@ -99,7 +99,7 @@ export const sideBarVariants = {
   ),
   itemAction: cva(
     [
-      'flex min-w-0 flex-1 cursor-pointer items-center self-stretch rounded-[inherit] text-start outline-none',
+      'flex min-w-0 flex-1 items-center self-stretch rounded-[inherit] text-start outline-none',
     ],
     {
       variants: {
@@ -109,7 +109,7 @@ export const sideBarVariants = {
         },
         disabled: {
           true: 'cursor-default',
-          false: '',
+          false: 'cursor-pointer',
         },
         standalone: {
           true: '',
