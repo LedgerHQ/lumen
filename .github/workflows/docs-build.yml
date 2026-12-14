@@ -1,7 +1,8 @@
 name: docs-build
 
 # After a merge to main: build both Storybooks, wrap each static site in an nginx
-# image and push it to JFrog. Deploying is docs-deploy.yml (manual).
+# image, push it to JFrog, then deploy both sites with docs-deploy.yml (the image
+# tag just built). docs-deploy.yml can also be run by hand to redeploy or roll back.
 #   react        -> infra-oci-web-apps-prod-green/lumen/react/prod:<version>
 #   react-native -> infra-oci-web-apps-prod-green/lumen/react-native/prod:<version>
 on:
@@ -10,7 +11,8 @@ on:
 
 concurrency:
   group: docs-build-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a run that may be in the middle of a deploy; a newer merge waits.
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -92,5 +94,20 @@ jobs:
           {
             echo "### Built ${{ matrix.site }}"
             echo "Image: \`${IMAGE}\`"
-            echo "Deploy with the **docs-deploy** workflow: site=${{ matrix.site }}, app_version=${{ steps.version.outputs.version }}"
+            echo "Deployed by the **deploy** job of this run. To redeploy or roll back, run **docs-deploy**: site=${{ matrix.site }}, app_version=${{ steps.version.outputs.version }}"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # Deploy both sites with the image tag just built (same expression as the
+  # "Image version" step above). Runs only when both builds succeeded.
+  deploy:
+    name: deploy (${{ matrix.site }})
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [react, react-native]
+    uses: ./.github/workflows/docs-deploy.yml
+    with:
+      site: ${{ matrix.site }}
+      app_version: ${{ github.run_number }}-${{ substr(github.sha, 0, 7) }}
+    secrets: inherit

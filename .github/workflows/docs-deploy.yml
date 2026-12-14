@@ -1,7 +1,8 @@
 name: docs-deploy
 
 # Deploy one docs site: sets the image tag + chart version on the ArgoCD
-# Application and syncs it. Manual only.
+# Application and syncs it. Called by docs-build.yml after every merge to main;
+# can also be run by hand (workflow_dispatch) to redeploy or roll back.
 # Requires secret ARGOCD_TOKEN (project developer role token) and var ARGOCD_SERVER:
 #   argocd proj role create-token lumen developer
 # ArgoCD Application names (must equal metadata.name exactly):
@@ -23,6 +24,18 @@ on:
         description: "web-app chart version (targetRevision)"
         type: string
         required: true
+        default: "0.1.4"
+  workflow_call:
+    inputs:
+      site:
+        type: string
+        required: true
+      app_version:
+        type: string
+        required: true
+      chart_version:
+        type: string
+        required: false
         default: "0.1.4"
 
 permissions:
