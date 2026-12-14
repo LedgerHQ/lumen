@@ -221,6 +221,7 @@ export { PlusCircleFill } from './icons/PlusCircleFill';
 export { Printer } from './icons/Printer';
 export { QrCode } from './icons/QrCode';
 export { QrCodeScanner } from './icons/QrCodeScanner';
+export { QrCodeScannerLock } from './icons/QrCodeScannerLock';
 export { Question } from './icons/Question';
 export { Range } from './icons/Range';
 export { Receive } from './icons/Receive';

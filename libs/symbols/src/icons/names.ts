@@ -222,6 +222,7 @@ export const iconNames = [
   'printer',
   'qr-code',
   'qr-code-scanner',
+  'qr-code-scanner-lock',
   'question',
   'range',
   'receive',
