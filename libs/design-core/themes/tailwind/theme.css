@@ -32,7 +32,10 @@
   --spacing-112: var(--spacing-112);
   --spacing-128: var(--spacing-128);
   --spacing-144: var(--spacing-144);
-  --spacing-160: var(--spacing-160);
+  --spacing-176: var(--spacing-176);
+  --spacing-192: var(--spacing-192);
+  --spacing-208: var(--spacing-208);
+  --spacing-224: var(--spacing-224);
   --spacing-256: var(--spacing-256);
   --width-*: initial;
   --width-0: var(--size-0);
@@ -65,12 +68,19 @@
   --width-192: var(--size-192);
   --width-208: var(--size-208);
   --width-224: var(--size-224);
-  --width-256: var(--size-256);
-  --width-288: var(--size-288);
-  --width-320: var(--size-320);
-  --width-400: var(--size-400);
-  --width-480: var(--size-480);
-  --width-560: var(--size-560);
+  --width-3xs: var(--size-3xs);
+  --width-2xs: var(--size-2xs);
+  --width-xs: var(--size-xs);
+  --width-sm: var(--size-sm);
+  --width-md: var(--size-md);
+  --width-lg: var(--size-lg);
+  --width-xl: var(--size-xl);
+  --width-2xl: var(--size-2xl);
+  --width-3xl: var(--size-3xl);
+  --width-4xl: var(--size-4xl);
+  --width-5xl: var(--size-5xl);
+  --width-6xl: var(--size-6xl);
+  --width-7xl: var(--size-7xl);
   --height-*: initial;
   --height-0: var(--size-0);
   --height-1: var(--size-1);
@@ -102,12 +112,19 @@
   --height-192: var(--size-192);
   --height-208: var(--size-208);
   --height-224: var(--size-224);
-  --height-256: var(--size-256);
-  --height-288: var(--size-288);
-  --height-320: var(--size-320);
-  --height-400: var(--size-400);
-  --height-480: var(--size-480);
-  --height-560: var(--size-560);
+  --height-3xs: var(--size-3xs);
+  --height-2xs: var(--size-2xs);
+  --height-xs: var(--size-xs);
+  --height-sm: var(--size-sm);
+  --height-md: var(--size-md);
+  --height-lg: var(--size-lg);
+  --height-xl: var(--size-xl);
+  --height-2xl: var(--size-2xl);
+  --height-3xl: var(--size-3xl);
+  --height-4xl: var(--size-4xl);
+  --height-5xl: var(--size-5xl);
+  --height-6xl: var(--size-6xl);
+  --height-7xl: var(--size-7xl);
   --size-*: initial;
   --size-0: var(--size-0);
   --size-1: var(--size-1);
@@ -139,12 +156,19 @@
   --size-192: var(--size-192);
   --size-208: var(--size-208);
   --size-224: var(--size-224);
-  --size-256: var(--size-256);
-  --size-288: var(--size-288);
-  --size-320: var(--size-320);
-  --size-400: var(--size-400);
-  --size-480: var(--size-480);
-  --size-560: var(--size-560);
+  --size-3xs: var(--size-3xs);
+  --size-2xs: var(--size-2xs);
+  --size-xs: var(--size-xs);
+  --size-sm: var(--size-sm);
+  --size-md: var(--size-md);
+  --size-lg: var(--size-lg);
+  --size-xl: var(--size-xl);
+  --size-2xl: var(--size-2xl);
+  --size-3xl: var(--size-3xl);
+  --size-4xl: var(--size-4xl);
+  --size-5xl: var(--size-5xl);
+  --size-6xl: var(--size-6xl);
+  --size-7xl: var(--size-7xl);
   --min-width-*: initial;
   --min-width-0: var(--size-0);
   --min-width-1: var(--size-1);
@@ -176,12 +200,19 @@
   --min-width-192: var(--size-192);
   --min-width-208: var(--size-208);
   --min-width-224: var(--size-224);
-  --min-width-256: var(--size-256);
-  --min-width-288: var(--size-288);
-  --min-width-320: var(--size-320);
-  --min-width-400: var(--size-400);
-  --min-width-480: var(--size-480);
-  --min-width-560: var(--size-560);
+  --min-width-3xs: var(--size-3xs);
+  --min-width-2xs: var(--size-2xs);
+  --min-width-xs: var(--size-xs);
+  --min-width-sm: var(--size-sm);
+  --min-width-md: var(--size-md);
+  --min-width-lg: var(--size-lg);
+  --min-width-xl: var(--size-xl);
+  --min-width-2xl: var(--size-2xl);
+  --min-width-3xl: var(--size-3xl);
+  --min-width-4xl: var(--size-4xl);
+  --min-width-5xl: var(--size-5xl);
+  --min-width-6xl: var(--size-6xl);
+  --min-width-7xl: var(--size-7xl);
   --min-height-*: initial;
   --min-height-0: var(--size-0);
   --min-height-1: var(--size-1);
@@ -213,12 +244,19 @@
   --min-height-192: var(--size-192);
   --min-height-208: var(--size-208);
   --min-height-224: var(--size-224);
-  --min-height-256: var(--size-256);
-  --min-height-288: var(--size-288);
-  --min-height-320: var(--size-320);
-  --min-height-400: var(--size-400);
-  --min-height-480: var(--size-480);
-  --min-height-560: var(--size-560);
+  --min-height-3xs: var(--size-3xs);
+  --min-height-2xs: var(--size-2xs);
+  --min-height-xs: var(--size-xs);
+  --min-height-sm: var(--size-sm);
+  --min-height-md: var(--size-md);
+  --min-height-lg: var(--size-lg);
+  --min-height-xl: var(--size-xl);
+  --min-height-2xl: var(--size-2xl);
+  --min-height-3xl: var(--size-3xl);
+  --min-height-4xl: var(--size-4xl);
+  --min-height-5xl: var(--size-5xl);
+  --min-height-6xl: var(--size-6xl);
+  --min-height-7xl: var(--size-7xl);
   --max-height-*: initial;
   --max-height-0: var(--size-0);
   --max-height-1: var(--size-1);
@@ -250,12 +288,19 @@
   --max-height-192: var(--size-192);
   --max-height-208: var(--size-208);
   --max-height-224: var(--size-224);
-  --max-height-256: var(--size-256);
-  --max-height-288: var(--size-288);
-  --max-height-320: var(--size-320);
-  --max-height-400: var(--size-400);
-  --max-height-480: var(--size-480);
-  --max-height-560: var(--size-560);
+  --max-height-3xs: var(--size-3xs);
+  --max-height-2xs: var(--size-2xs);
+  --max-height-xs: var(--size-xs);
+  --max-height-sm: var(--size-sm);
+  --max-height-md: var(--size-md);
+  --max-height-lg: var(--size-lg);
+  --max-height-xl: var(--size-xl);
+  --max-height-2xl: var(--size-2xl);
+  --max-height-3xl: var(--size-3xl);
+  --max-height-4xl: var(--size-4xl);
+  --max-height-5xl: var(--size-5xl);
+  --max-height-6xl: var(--size-6xl);
+  --max-height-7xl: var(--size-7xl);
   --columns-*: initial;
   --columns-0: var(--size-0);
   --columns-1: var(--size-1);
@@ -287,12 +332,19 @@
   --columns-192: var(--size-192);
   --columns-208: var(--size-208);
   --columns-224: var(--size-224);
-  --columns-256: var(--size-256);
-  --columns-288: var(--size-288);
-  --columns-320: var(--size-320);
-  --columns-400: var(--size-400);
-  --columns-480: var(--size-480);
-  --columns-560: var(--size-560);
+  --columns-3xs: var(--size-3xs);
+  --columns-2xs: var(--size-2xs);
+  --columns-xs: var(--size-xs);
+  --columns-sm: var(--size-sm);
+  --columns-md: var(--size-md);
+  --columns-lg: var(--size-lg);
+  --columns-xl: var(--size-xl);
+  --columns-2xl: var(--size-2xl);
+  --columns-3xl: var(--size-3xl);
+  --columns-4xl: var(--size-4xl);
+  --columns-5xl: var(--size-5xl);
+  --columns-6xl: var(--size-6xl);
+  --columns-7xl: var(--size-7xl);
   --radius-*: initial;
   --radius-none: var(--border-radius-none);
   --radius-xxs: var(--border-radius-xxs);
@@ -304,10 +356,13 @@
   --radius-2xl: var(--border-radius-2xl);
   --radius-full: var(--border-radius-full);
   --backdrop-blur-*: initial;
+  --backdrop-blur-xs: var(--backdrop-blur-xs);
   --backdrop-blur-sm: var(--backdrop-blur-sm);
   --backdrop-blur-md: var(--backdrop-blur-md);
   --backdrop-blur-lg: var(--backdrop-blur-lg);
   --backdrop-blur-xl: var(--backdrop-blur-xl);
+  --backdrop-blur-2xl: var(--backdrop-blur-2xl);
+  --backdrop-blur-3xl: var(--backdrop-blur-3xl);
   --shadow-*: initial;
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
@@ -498,8 +553,11 @@
   --background-color-canvas-overlay-subtle: var(
     --background-canvas-overlay-subtle
   );
-  --background-color-canvas-overlay-chart: var(
-    --background-canvas-overlay-chart
+  --background-color-canvas-overlay-chart-canvas: var(
+    --background-canvas-overlay-chart-canvas
+  );
+  --background-color-canvas-overlay-chart-surface: var(
+    --background-canvas-overlay-chart-surface
   );
   --background-color-white: var(--background-white);
   --background-color-grey: var(--background-grey);
@@ -531,6 +589,13 @@
   );
   --background-color-base-transparent-pressed: var(
     --background-base-transparent-pressed
+  );
+  --background-color-base-transparent-0: var(--background-base-transparent-0);
+  --background-color-base-transparent-0-hover: var(
+    --background-base-transparent-0-hover
+  );
+  --background-color-base-transparent-0-pressed: var(
+    --background-base-transparent-0-pressed
   );
   --background-color-disabled: var(--background-disabled);
   --background-color-disabled-strong: var(--background-disabled-strong);
@@ -810,7 +875,12 @@
   );
   --accent-color-canvas-overlay: var(--background-canvas-overlay);
   --accent-color-canvas-overlay-subtle: var(--background-canvas-overlay-subtle);
-  --accent-color-canvas-overlay-chart: var(--background-canvas-overlay-chart);
+  --accent-color-canvas-overlay-chart-canvas: var(
+    --background-canvas-overlay-chart-canvas
+  );
+  --accent-color-canvas-overlay-chart-surface: var(
+    --background-canvas-overlay-chart-surface
+  );
   --accent-color-white: var(--background-white);
   --accent-color-grey: var(--background-grey);
   --accent-color-black: var(--background-black);
@@ -839,6 +909,13 @@
   );
   --accent-color-base-transparent-pressed: var(
     --background-base-transparent-pressed
+  );
+  --accent-color-base-transparent-0: var(--background-base-transparent-0);
+  --accent-color-base-transparent-0-hover: var(
+    --background-base-transparent-0-hover
+  );
+  --accent-color-base-transparent-0-pressed: var(
+    --background-base-transparent-0-pressed
   );
   --accent-color-disabled: var(--background-disabled);
   --accent-color-disabled-strong: var(--background-disabled-strong);
@@ -1104,7 +1181,12 @@
   --fill-canvas-sheet-transparent: var(--background-canvas-sheet-transparent);
   --fill-canvas-overlay: var(--background-canvas-overlay);
   --fill-canvas-overlay-subtle: var(--background-canvas-overlay-subtle);
-  --fill-canvas-overlay-chart: var(--background-canvas-overlay-chart);
+  --fill-canvas-overlay-chart-canvas: var(
+    --background-canvas-overlay-chart-canvas
+  );
+  --fill-canvas-overlay-chart-surface: var(
+    --background-canvas-overlay-chart-surface
+  );
   --fill-white: var(--background-white);
   --fill-grey: var(--background-grey);
   --fill-black: var(--background-black);
@@ -1128,6 +1210,11 @@
   --fill-base-transparent: var(--background-base-transparent);
   --fill-base-transparent-hover: var(--background-base-transparent-hover);
   --fill-base-transparent-pressed: var(--background-base-transparent-pressed);
+  --fill-base-transparent-0: var(--background-base-transparent-0);
+  --fill-base-transparent-0-hover: var(--background-base-transparent-0-hover);
+  --fill-base-transparent-0-pressed: var(
+    --background-base-transparent-0-pressed
+  );
   --fill-disabled: var(--background-disabled);
   --fill-disabled-strong: var(--background-disabled-strong);
   --fill-muted: var(--background-muted);
@@ -1411,6 +1498,14 @@
   --border-color-active-pressed: var(--border-active-pressed);
   --border-color-focus: var(--border-focus);
   --border-color-icon: var(--border-icon);
+  --border-color-decorative-orange: var(--border-decorative-orange);
+  --border-color-decorative-green: var(--border-decorative-green);
+  --border-color-decorative-blue: var(--border-decorative-blue);
+  --border-color-decorative-purple: var(--border-decorative-purple);
+  --border-color-decorative-red: var(--border-decorative-red);
+  --border-color-decorative-yellow: var(--border-decorative-yellow);
+  --border-color-decorative-turquoise: var(--border-decorative-turquoise);
+  --border-color-decorative-pink: var(--border-decorative-pink);
   --stroke-*: initial;
   --stroke-black: var(--border-black);
   --stroke-transparent: transparent;
@@ -1442,6 +1537,14 @@
   --stroke-active-pressed: var(--border-active-pressed);
   --stroke-focus: var(--border-focus);
   --stroke-icon: var(--border-icon);
+  --stroke-decorative-orange: var(--border-decorative-orange);
+  --stroke-decorative-green: var(--border-decorative-green);
+  --stroke-decorative-blue: var(--border-decorative-blue);
+  --stroke-decorative-purple: var(--border-decorative-purple);
+  --stroke-decorative-red: var(--border-decorative-red);
+  --stroke-decorative-yellow: var(--border-decorative-yellow);
+  --stroke-decorative-turquoise: var(--border-decorative-turquoise);
+  --stroke-decorative-pink: var(--border-decorative-pink);
   --ring-color-*: initial;
   --ring-color-black: var(--border-black);
   --ring-color-transparent: transparent;
@@ -1473,6 +1576,14 @@
   --ring-color-active-pressed: var(--border-active-pressed);
   --ring-color-focus: var(--border-focus);
   --ring-color-icon: var(--border-icon);
+  --ring-color-decorative-orange: var(--border-decorative-orange);
+  --ring-color-decorative-green: var(--border-decorative-green);
+  --ring-color-decorative-blue: var(--border-decorative-blue);
+  --ring-color-decorative-purple: var(--border-decorative-purple);
+  --ring-color-decorative-red: var(--border-decorative-red);
+  --ring-color-decorative-yellow: var(--border-decorative-yellow);
+  --ring-color-decorative-turquoise: var(--border-decorative-turquoise);
+  --ring-color-decorative-pink: var(--border-decorative-pink);
   --outline-color-*: initial;
   --outline-color-black: var(--border-black);
   --outline-color-transparent: transparent;
@@ -1506,6 +1617,14 @@
   --outline-color-active-pressed: var(--border-active-pressed);
   --outline-color-focus: var(--border-focus);
   --outline-color-icon: var(--border-icon);
+  --outline-color-decorative-orange: var(--border-decorative-orange);
+  --outline-color-decorative-green: var(--border-decorative-green);
+  --outline-color-decorative-blue: var(--border-decorative-blue);
+  --outline-color-decorative-purple: var(--border-decorative-purple);
+  --outline-color-decorative-red: var(--border-decorative-red);
+  --outline-color-decorative-yellow: var(--border-decorative-yellow);
+  --outline-color-decorative-turquoise: var(--border-decorative-turquoise);
+  --outline-color-decorative-pink: var(--border-decorative-pink);
   --ring-offset-color-*: initial;
   --ring-offset-color-black: var(--border-black);
   --ring-offset-color-transparent: transparent;
@@ -1539,6 +1658,14 @@
   --ring-offset-color-active-pressed: var(--border-active-pressed);
   --ring-offset-color-focus: var(--border-focus);
   --ring-offset-color-icon: var(--border-icon);
+  --ring-offset-color-decorative-orange: var(--border-decorative-orange);
+  --ring-offset-color-decorative-green: var(--border-decorative-green);
+  --ring-offset-color-decorative-blue: var(--border-decorative-blue);
+  --ring-offset-color-decorative-purple: var(--border-decorative-purple);
+  --ring-offset-color-decorative-red: var(--border-decorative-red);
+  --ring-offset-color-decorative-yellow: var(--border-decorative-yellow);
+  --ring-offset-color-decorative-turquoise: var(--border-decorative-turquoise);
+  --ring-offset-color-decorative-pink: var(--border-decorative-pink);
   --text-decoration-color-*: initial;
   --text-decoration-color-black: var(--border-black);
   --text-decoration-color-transparent: transparent;
@@ -1576,35 +1703,53 @@
   --text-decoration-color-active-pressed: var(--border-active-pressed);
   --text-decoration-color-focus: var(--border-focus);
   --text-decoration-color-icon: var(--border-icon);
+  --text-decoration-color-decorative-orange: var(--border-decorative-orange);
+  --text-decoration-color-decorative-green: var(--border-decorative-green);
+  --text-decoration-color-decorative-blue: var(--border-decorative-blue);
+  --text-decoration-color-decorative-purple: var(--border-decorative-purple);
+  --text-decoration-color-decorative-red: var(--border-decorative-red);
+  --text-decoration-color-decorative-yellow: var(--border-decorative-yellow);
+  --text-decoration-color-decorative-turquoise: var(
+    --border-decorative-turquoise
+  );
+  --text-decoration-color-decorative-pink: var(--border-decorative-pink);
   --max-width-*: initial;
   --max-width-28: var(--size-28);
   --max-width-36: var(--size-36);
   --max-width-44: var(--size-44);
   --max-width-72: var(--size-72);
-  --max-width-176: var(--size-176);
-  --max-width-192: var(--size-192);
-  --max-width-208: var(--size-208);
-  --max-width-224: var(--size-224);
-  --max-width-288: var(--size-288);
-  --max-width-320: var(--size-320);
-  --max-width-400: var(--size-400);
-  --max-width-480: var(--size-480);
-  --max-width-560: var(--size-560);
+  --max-width-3xs: var(--size-3xs);
+  --max-width-2xs: var(--size-2xs);
+  --max-width-xs: var(--size-xs);
+  --max-width-sm: var(--size-sm);
+  --max-width-md: var(--size-md);
+  --max-width-lg: var(--size-lg);
+  --max-width-xl: var(--size-xl);
+  --max-width-2xl: var(--size-2xl);
+  --max-width-3xl: var(--size-3xl);
+  --max-width-4xl: var(--size-4xl);
+  --max-width-5xl: var(--size-5xl);
+  --max-width-6xl: var(--size-6xl);
+  --max-width-7xl: var(--size-7xl);
   --max-width-prose: 65ch;
   --flex-basis-*: initial;
   --flex-basis-28: var(--size-28);
   --flex-basis-36: var(--size-36);
   --flex-basis-44: var(--size-44);
   --flex-basis-72: var(--size-72);
-  --flex-basis-176: var(--size-176);
-  --flex-basis-192: var(--size-192);
-  --flex-basis-208: var(--size-208);
-  --flex-basis-224: var(--size-224);
-  --flex-basis-288: var(--size-288);
-  --flex-basis-320: var(--size-320);
-  --flex-basis-400: var(--size-400);
-  --flex-basis-480: var(--size-480);
-  --flex-basis-560: var(--size-560);
+  --flex-basis-3xs: var(--size-3xs);
+  --flex-basis-2xs: var(--size-2xs);
+  --flex-basis-xs: var(--size-xs);
+  --flex-basis-sm: var(--size-sm);
+  --flex-basis-md: var(--size-md);
+  --flex-basis-lg: var(--size-lg);
+  --flex-basis-xl: var(--size-xl);
+  --flex-basis-2xl: var(--size-2xl);
+  --flex-basis-3xl: var(--size-3xl);
+  --flex-basis-4xl: var(--size-4xl);
+  --flex-basis-5xl: var(--size-5xl);
+  --flex-basis-6xl: var(--size-6xl);
+  --flex-basis-7xl: var(--size-7xl);
   --animate-content-show: content-show 300ms ease-in;
   --animate-content-hide: content-hide 300ms ease-out;
   --animate-fade-in: fade-in 300ms ease-in;
