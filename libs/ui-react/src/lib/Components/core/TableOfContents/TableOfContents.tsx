@@ -3,7 +3,6 @@ import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import type { MouseEvent } from 'react';
 import { useId, useLayoutEffect } from 'react';
-import { useControllableState } from '../../../../utils/useControllableState';
 import { useRegisteredIds } from './hooks/useRegisteredIds';
 import { useRegisteredTitle } from './hooks/useRegisteredTitle';
 import { useScrollSpy } from './hooks/useScrollSpy';
@@ -107,7 +106,7 @@ const indicatorClassName = cn(
  * </TableOfContents>
  */
 export const TableOfContents = ({
-  value: valueProp,
+  value,
   onValueChange,
   offset = 0,
   scrollContainerRef,
@@ -119,20 +118,12 @@ export const TableOfContents = ({
   const titleId = useId();
   const [ids, register] = useRegisteredIds();
   const [hasTitle, registerTitle] = useRegisteredTitle();
-  const [value, setValue] = useControllableState<string | undefined>({
-    prop: valueProp,
-    defaultProp: undefined,
-    onChange: onValueChange
-      ? (next) => next !== undefined && onValueChange(next)
-      : undefined,
-  });
-
   const { activeId, scrollTo } = useScrollSpy({
     ids,
-    activeId: value,
+    shownId: value,
     offset,
     scrollContainerRef,
-    onActiveIdChange: setValue,
+    onActiveIdChange: onValueChange,
   });
 
   const navigate = (id: string): boolean => {

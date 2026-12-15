@@ -14,7 +14,7 @@ import { useNavigationLock } from './useNavigationLock';
  */
 export const useScrollSpy = ({
   ids,
-  activeId: shownId,
+  shownId,
   offset = 0,
   scrollContainerRef,
   onActiveIdChange,

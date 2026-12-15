@@ -104,7 +104,7 @@ describe('TableOfContents', () => {
       );
     });
 
-    it('should leave the nav unlabelled when there is no title', () => {
+    it('should leave the nav unlabeled when there is no title', () => {
       render(
         <TableOfContents>
           <TableOfContentsList>

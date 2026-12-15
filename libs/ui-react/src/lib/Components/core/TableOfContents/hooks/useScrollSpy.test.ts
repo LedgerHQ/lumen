@@ -270,7 +270,7 @@ describe('useScrollSpy', () => {
     it('should report the section in view when the shown id differs', () => {
       const onActiveIdChange = vi.fn();
       renderHook(() =>
-        useScrollSpy({ ids, activeId: 'setup', onActiveIdChange }),
+        useScrollSpy({ ids, shownId: 'setup', onActiveIdChange }),
       );
 
       scrollPage(10);
@@ -281,7 +281,7 @@ describe('useScrollSpy', () => {
     it('should report once when the caller keeps its shown id', () => {
       const onActiveIdChange = vi.fn();
       renderHook(() =>
-        useScrollSpy({ ids, activeId: 'setup', onActiveIdChange }),
+        useScrollSpy({ ids, shownId: 'setup', onActiveIdChange }),
       );
 
       scrollPage(10);

@@ -10,7 +10,7 @@ export type UseScrollSpyOptions = {
    * controlled value. The next measurement reports the section in view
    * whenever it differs from this id.
    */
-  activeId?: string;
+  shownId?: string;
   /**
    * Height in px of a fixed header covering the top of the scroll container.
    * Adds to each section's `scroll-margin-top`.
