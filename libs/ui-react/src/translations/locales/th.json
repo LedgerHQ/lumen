@@ -25,6 +25,10 @@
     "banner": {
       "closeAriaLabel": "ปิด"
     },
+    "breadcrumb": {
+      "navigationAriaLabel": "เส้นทางการนำทาง",
+      "showPathAriaLabel": "แสดงเส้นทาง"
+    },
     "link": {
       "opensInNewTabAriaLabel": "(เปิดในแท็บใหม่)"
     },

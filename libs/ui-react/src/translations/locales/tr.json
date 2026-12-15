@@ -25,6 +25,10 @@
     "banner": {
       "closeAriaLabel": "Kapat"
     },
+    "breadcrumb": {
+      "navigationAriaLabel": "Gezinti yolu",
+      "showPathAriaLabel": "Yolu göster"
+    },
     "link": {
       "opensInNewTabAriaLabel": "(yeni sekmede açılır)"
     },
