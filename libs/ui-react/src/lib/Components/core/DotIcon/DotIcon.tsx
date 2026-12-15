@@ -117,5 +117,3 @@ export const DotIcon = ({
     </DisabledProvider>
   );
 };
-
-DotIcon.displayName = 'DotIcon';

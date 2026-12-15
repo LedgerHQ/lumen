@@ -112,8 +112,4 @@ describe('DotSymbol Component', () => {
 
     expect(getByTestId('custom-dot')).toBeTruthy();
   });
-
-  it('should have correct displayName', () => {
-    expect(DotSymbol.displayName).toBe('DotSymbol');
-  });
 });

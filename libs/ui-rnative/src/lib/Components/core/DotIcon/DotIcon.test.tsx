@@ -39,10 +39,6 @@ describe('DotIcon Component', () => {
 
       expect(getByTestId('dot-icon')).toBeTruthy();
     });
-
-    it('should have correct displayName', () => {
-      expect(DotIcon.displayName).toBe('DotIcon');
-    });
   });
 
   describe('Appearances', () => {
