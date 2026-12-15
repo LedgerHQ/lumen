@@ -57,6 +57,12 @@ For hierarchical menu structures:
 
 <Canvas of={MenuStories.WithSubmenu} />
 
+### Link Items
+
+Use `MenuLinkItem` for items that navigate to another page. It renders a real `<a>`, so it keeps link semantics such as opening in a new tab. Pass `render` to swap it for a router link (`render={<RouterLink to='/settings' />}`). It closes the menu on click by default, for client-side navigation.
+
+<Canvas of={MenuStories.WithLinkItems} />
+
 ### Groups and Labels
 
 Organize related items:
@@ -339,6 +345,10 @@ function MyComponent() {
   );
 }
 ```
+
+### With Link Items
+
+<Source of={MenuStories.WithLinkItems} />
 
 ### With Groups and Labels
 

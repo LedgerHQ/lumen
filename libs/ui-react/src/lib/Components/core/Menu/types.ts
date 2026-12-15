@@ -150,6 +150,41 @@ export type MenuItemProps = {
 } & ComponentPropsWithRef<'div'>;
 
 /**
+ * Props for a Menu link item component.
+ *
+ * An item that navigates to another page. Renders a real `<a>` element, so it
+ * keeps link semantics (open in a new tab, copy link address).
+ */
+export type MenuLinkItemProps = {
+  /**
+   * Additional CSS class names to apply to the item.
+   */
+  className?: string;
+
+  /**
+   * Optional text used for typeahead purposes.
+   * By default, the typeahead behavior will use the `.textContent` of the item.
+   */
+  label?: string;
+
+  /**
+   * Whether the menu closes when this item is clicked. Keep it on for
+   * client-side navigation, where the page does not reload.
+   *
+   * @default true
+   */
+  closeOnClick?: boolean;
+
+  /**
+   * Replaces the rendered `<a>`, for example with a router link.
+   *
+   * @example render={<RouterLink to='/settings' />}
+   * @example render={(props) => <RouterLink {...props} to='/settings' />}
+   */
+  render?: MenuNamespace.LinkItem.Props['render'];
+} & Omit<ComponentPropsWithRef<'a'>, 'className'>;
+
+/**
  * Props for a Menu checkbox item component.
  *
  * An item that can be controlled and rendered like a checkbox.

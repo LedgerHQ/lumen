@@ -11,6 +11,7 @@ import {
   MenuTrigger,
   MenuContent,
   MenuItem,
+  MenuLinkItem,
   MenuCheckboxItem,
   MenuSwitchItem,
   MenuRadioItem,
@@ -31,6 +32,7 @@ const meta = {
     MenuTrigger,
     MenuContent,
     MenuItem,
+    MenuLinkItem,
     MenuCheckboxItem,
     MenuSwitchItem,
     MenuRadioItem,
@@ -245,6 +247,26 @@ export const WithSubmenu: Story = {
         </MenuSub>
         <MenuSeparator />
         <MenuItem>Print</MenuItem>
+      </MenuContent>
+    </Menu>
+  ),
+};
+
+export const WithLinkItems: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  render: () => (
+    <Menu>
+      <MenuTrigger
+        render={
+          <Button appearance='gray' size='md'>
+            Open Menu
+          </Button>
+        }
+      />
+      <MenuContent className='w-208'>
+        <MenuLinkItem href='#accounts'>Accounts</MenuLinkItem>
+        <MenuLinkItem href='#settings'>Settings</MenuLinkItem>
+        <MenuLinkItem href='#help'>Help center</MenuLinkItem>
       </MenuContent>
     </Menu>
   ),
