@@ -18,52 +18,56 @@ const TIMING_DEFAULTS: TimingTokens = {
   duration: 1000,
   easing: 'linear',
 };
-export const Pulse = memo(
-  ({ children, timing, animate, style, lx = {}, ...props }: PulseProps) => {
-    const sv = useSharedValue<number>(1);
-    const resolvedLxStyle = useResolveViewStyle(lx, style);
+export const Pulse = memo(function Pulse({
+  children,
+  timing,
+  animate,
+  style,
+  lx = {},
+  ...props
+}: PulseProps) {
+  const sv = useSharedValue<number>(1);
+  const resolvedLxStyle = useResolveViewStyle(lx, style);
 
-    const timingConfig = useTimingConfig({
-      duration: timing?.duration ?? TIMING_DEFAULTS.duration,
-      easing: timing?.easing ?? TIMING_DEFAULTS.easing,
-    });
+  const timingConfig = useTimingConfig({
+    duration: timing?.duration ?? TIMING_DEFAULTS.duration,
+    easing: timing?.easing ?? TIMING_DEFAULTS.easing,
+  });
 
-    useEffect(() => {
-      if (animate) {
-        sv.value = withRepeat(
-          withTiming(MIN_OPACITY, timingConfig),
-          -1,
-          true,
-          undefined,
-          ReduceMotion.System,
-        );
-      } else {
-        cancelAnimation(sv);
-        sv.value = withTiming(1, timingConfig);
-      }
+  useEffect(() => {
+    if (animate) {
+      sv.value = withRepeat(
+        withTiming(MIN_OPACITY, timingConfig),
+        -1,
+        true,
+        undefined,
+        ReduceMotion.System,
+      );
+    } else {
+      cancelAnimation(sv);
+      sv.value = withTiming(1, timingConfig);
+    }
 
-      return () => {
-        cancelAnimation(sv);
-        sv.value = 1;
-      };
-    }, [sv, animate, timingConfig]);
+    return () => {
+      cancelAnimation(sv);
+      sv.value = 1;
+    };
+  }, [sv, animate, timingConfig]);
 
-    const animatedStyle = useAnimatedStyle(
-      () => ({
-        opacity: sv.value,
-      }),
-      [sv],
-    );
+  const animatedStyle = useAnimatedStyle(
+    () => ({
+      opacity: sv.value,
+    }),
+    [sv],
+  );
 
-    return (
-      <Animated.View
-        {...props}
-        collapsable={false}
-        style={[resolvedLxStyle, animatedStyle]}
-      >
-        {children}
-      </Animated.View>
-    );
-  },
-);
-Pulse.displayName = 'Pulse';
+  return (
+    <Animated.View
+      {...props}
+      collapsable={false}
+      style={[resolvedLxStyle, animatedStyle]}
+    >
+      {children}
+    </Animated.View>
+  );
+});

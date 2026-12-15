@@ -75,56 +75,52 @@ const styles = StyleSheet.create({
  *   lx={{ height: 's200', borderRadius: 'lg' }}
  * />
  */
-export const LinearGradient = memo(
-  ({
-    direction = 'to-bottom',
-    stops,
-    children,
-    lx = {},
-    ...props
-  }: LinearGradientProps) => {
-    const gradientId = useId();
-    const { theme } = useTheme();
+export const LinearGradient = memo(function LinearGradient({
+  direction = 'to-bottom',
+  stops,
+  children,
+  lx = {},
+  ...props
+}: LinearGradientProps) {
+  const gradientId = useId();
+  const { theme } = useTheme();
 
-    const coordinates = useMemo(() => {
-      const isCustomAngle = typeof direction === 'number';
-      return isCustomAngle
-        ? angleToCoordinates(direction)
-        : DIRECTION_MAP[direction];
-    }, [direction]);
+  const coordinates = useMemo(() => {
+    const isCustomAngle = typeof direction === 'number';
+    return isCustomAngle
+      ? angleToCoordinates(direction)
+      : DIRECTION_MAP[direction];
+  }, [direction]);
 
-    const processedStops = useMemo(
-      () => processGradientStops(stops, theme.colors.bg),
-      [stops, theme.colors.bg],
-    );
+  const processedStops = useMemo(
+    () => processGradientStops(stops, theme.colors.bg),
+    [stops, theme.colors.bg],
+  );
 
-    return (
-      <Box lx={{ overflow: 'hidden', ...lx }} {...props}>
-        <Svg style={styles.gradient} preserveAspectRatio='none'>
-          <Defs>
-            <SvgLinearGradient id={gradientId} {...coordinates}>
-              {processedStops.map((stop, index) => (
-                <Stop
-                  key={index}
-                  offset={`${stop.offset * 100}%`}
-                  stopColor={stop.color}
-                  stopOpacity={stop.opacity}
-                />
-              ))}
-            </SvgLinearGradient>
-          </Defs>
-          <Rect
-            x='0'
-            y='0'
-            width='100%'
-            height='100%'
-            fill={`url(#${gradientId})`}
-          />
-        </Svg>
-        {children}
-      </Box>
-    );
-  },
-);
-
-LinearGradient.displayName = 'LinearGradient';
+  return (
+    <Box lx={{ overflow: 'hidden', ...lx }} {...props}>
+      <Svg style={styles.gradient} preserveAspectRatio='none'>
+        <Defs>
+          <SvgLinearGradient id={gradientId} {...coordinates}>
+            {processedStops.map((stop, index) => (
+              <Stop
+                key={index}
+                offset={`${stop.offset * 100}%`}
+                stopColor={stop.color}
+                stopOpacity={stop.opacity}
+              />
+            ))}
+          </SvgLinearGradient>
+        </Defs>
+        <Rect
+          x='0'
+          y='0'
+          width='100%'
+          height='100%'
+          fill={`url(#${gradientId})`}
+        />
+      </Svg>
+      {children}
+    </Box>
+  );
+});

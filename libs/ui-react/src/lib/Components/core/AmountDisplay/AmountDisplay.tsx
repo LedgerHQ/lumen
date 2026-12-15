@@ -74,7 +74,11 @@ const SIZE_CONFIG: Record<AmountDisplaySize, SizeConfig> = {
   },
 };
 
-const DigitStrip = memo(({ value, animate, widths }: DigitStripProps) => {
+const DigitStrip = memo(function DigitStrip({
+  value,
+  animate,
+  widths,
+}: DigitStripProps) {
   const width = widths[value];
 
   return (
@@ -104,27 +108,27 @@ const DigitStrip = memo(({ value, animate, widths }: DigitStripProps) => {
     </div>
   );
 });
-DigitStrip.displayName = 'DigitStrip';
 
-const DigitStripList = memo(
-  ({ items, widths, animate }: DigitStripListProps) => {
-    return items.map((item, index) => {
-      const key = items.length - index;
-      if (item.type === 'separator') {
-        return <span key={key}>{item.value}</span>;
-      }
-      return (
-        <DigitStrip
-          key={key}
-          value={Number(item.value) as DigitStripProps['value']}
-          animate={animate}
-          widths={widths}
-        />
-      );
-    });
-  },
-);
-DigitStripList.displayName = 'DigitStripList';
+const DigitStripList = memo(function DigitStripList({
+  items,
+  widths,
+  animate,
+}: DigitStripListProps) {
+  return items.map((item, index) => {
+    const key = items.length - index;
+    if (item.type === 'separator') {
+      return <span key={key}>{item.value}</span>;
+    }
+    return (
+      <DigitStrip
+        key={key}
+        value={Number(item.value) as DigitStripProps['value']}
+        animate={animate}
+        widths={widths}
+      />
+    );
+  });
+});
 
 /**
  * AmountDisplay - Renders formatted monetary amounts with flexible currency positioning and decimal formatting.

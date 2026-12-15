@@ -102,8 +102,4 @@ describe('DotIndicator', () => {
     render(<DotIndicator data-testid='dot-indicator' id='my-dot' />);
     expect(screen.getByTestId('dot-indicator')).toHaveAttribute('id', 'my-dot');
   });
-
-  it('should have correct displayName', () => {
-    expect(DotIndicator.displayName).toBe('DotIndicator');
-  });
 });
