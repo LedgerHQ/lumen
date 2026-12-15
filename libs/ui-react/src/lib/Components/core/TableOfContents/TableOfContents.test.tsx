@@ -269,10 +269,12 @@ describe('TableOfContents', () => {
     it('should report a click on the section the spy already tracks', () => {
       const onValueChange = vi.fn();
       render(<Example value='setup' onValueChange={onValueChange} />);
+      expect(onValueChange).toHaveBeenCalledExactlyOnceWith('intro');
+      onValueChange.mockClear();
 
       fireEvent.click(screen.getByRole('link', { name: 'Intro' }));
 
-      expect(onValueChange).toHaveBeenCalledWith('intro');
+      expect(onValueChange).toHaveBeenCalledExactlyOnceWith('intro');
     });
 
     it('should keep the controlled value on click and report the change', () => {
