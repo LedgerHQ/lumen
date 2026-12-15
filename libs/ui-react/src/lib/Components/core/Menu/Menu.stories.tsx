@@ -1,6 +1,7 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { withoutLinkNavigation } from '../../../../../.storybook/withoutLinkNavigation';
 import { Duplicate, PenEdit, Trash } from '../../symbols';
 import { MoreVertical } from '../../symbols/icons/MoreVertical';
 import { Button } from '../Button/Button';
@@ -28,6 +29,7 @@ const meta = {
   id: 'react-menu',
   title: 'Core/Menu',
   component: Menu,
+  decorators: [withoutLinkNavigation],
   subcomponents: {
     MenuTrigger,
     MenuContent,

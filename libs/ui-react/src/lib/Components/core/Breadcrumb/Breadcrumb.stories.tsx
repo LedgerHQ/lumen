@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { withoutLinkNavigation } from '../../../../../.storybook/withoutLinkNavigation';
 import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
 import { getBreadcrumbItems } from './getBreadcrumbItems';
 
@@ -17,6 +18,7 @@ const meta = {
   subcomponents: { BreadcrumbItem },
   id: 'react-breadcrumb',
   title: 'Core/Breadcrumb',
+  decorators: [withoutLinkNavigation],
   parameters: {
     layout: 'centered',
     backgrounds: { default: 'light' },
