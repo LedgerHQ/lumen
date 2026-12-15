@@ -25,12 +25,18 @@ export const useScrollSpy = ({
   onActiveIdChangeRef.current = onActiveIdChange;
   const { lock, release, isLocked } = useNavigationLock();
 
-  const commitActiveId = useCallback((id: string): void => {
-    if (id === activeIdRef.current) return;
+  const reportActiveId = useCallback((id: string): void => {
     activeIdRef.current = id;
     setActiveId(id);
     onActiveIdChangeRef.current?.(id);
   }, []);
+
+  const commitActiveId = useCallback(
+    (id: string): void => {
+      if (id !== activeIdRef.current) reportActiveId(id);
+    },
+    [reportActiveId],
+  );
 
   const idsKey = ids.join('\n');
 
@@ -59,9 +65,10 @@ export const useScrollSpy = ({
     release();
     const distance = scrollToSection(target, scrollRoot, offset);
     if (Math.abs(distance) >= 1) lock(scrollRoot ?? window);
-    commitActiveId(id);
+    reportActiveId(id);
     return true;
   };
 
-  return { activeId: activeId ?? ids[0], scrollTo };
+  const isTracked = activeId !== undefined && ids.includes(activeId);
+  return { activeId: isTracked ? activeId : ids[0], scrollTo };
 };

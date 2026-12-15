@@ -69,27 +69,17 @@ export const isScrolledToBottom = ({
 
 /**
  * Returns the index of the last position at or above `line`, or -1 when none
- * has reached it yet. `positions` must be sorted ascending (document order).
+ * has reached it yet. Positions are in document order but not always sorted:
+ * a larger `scroll-margin-top` can pull a later section above an earlier one.
  */
 export const findLastPassedIndex = (
   positions: readonly number[],
   line: number,
 ): number => {
-  let low = 0;
-  let high = positions.length - 1;
-  let found = -1;
-
-  while (low <= high) {
-    const middle = Math.floor((low + high) / 2);
-    if (positions[middle] <= line) {
-      found = middle;
-      low = middle + 1;
-    } else {
-      high = middle - 1;
-    }
+  for (let index = positions.length - 1; index >= 0; index--) {
+    if (positions[index] <= line) return index;
   }
-
-  return found;
+  return -1;
 };
 
 type SectionMeasures = {
@@ -98,25 +88,35 @@ type SectionMeasures = {
 };
 
 /**
+ * Sorts elements by their position in the document.
+ */
+const byDocumentOrder = (a: Element, b: Element): number =>
+  a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+
+/**
+ * The section elements of `ids` in document order, whatever the order the ids
+ * were registered in. Ids with no element are skipped.
+ */
+export const getSectionsInDocumentOrder = (ids: readonly string[]): Element[] =>
+  ids
+    .map((id) => document.getElementById(id))
+    .filter((element): element is HTMLElement => element !== null)
+    .sort(byDocumentOrder);
+
+/**
  * Where each section starts, in px from the top of the scroll root's visible
- * area. Sections already scrolled past are negative. Ids with no element are
- * skipped.
+ * area, in document order. Sections already scrolled past are negative.
  */
 export const measureSections = (
   ids: readonly string[],
   scrollRoot: HTMLElement | null,
 ): SectionMeasures => {
   const rootTop = getRootTop(scrollRoot);
-  const measures: SectionMeasures = { ids: [], positions: [] };
-
-  for (const id of ids) {
-    const element = document.getElementById(id);
-    if (!element) continue;
-    measures.ids.push(id);
-    measures.positions.push(getSectionTop(element, rootTop));
-  }
-
-  return measures;
+  const sections = getSectionsInDocumentOrder(ids);
+  return {
+    ids: sections.map((section) => section.id),
+    positions: sections.map((section) => getSectionTop(section, rootTop)),
+  };
 };
 
 /**
@@ -135,7 +135,7 @@ export const resolveActiveId = ({
   atBottom: boolean;
 }): string | undefined => {
   if (ids.length === 0) return undefined;
-  if (atBottom) return ids[ids.length - 1];
+  if (atBottom) return ids.at(-1);
 
   const index = findLastPassedIndex(positions, line);
   return ids[Math.max(index, 0)];
@@ -297,11 +297,17 @@ export const watchNavigation = (
 };
 
 /**
- * Sets the URL hash to `#id` without scrolling. Replaces the entry when the hash
- * is already there, so repeated clicks don't stack history.
+ * The URL fragment of a section id, encoded the way the browser stores it in
+ * `location.hash`.
+ */
+export const toHash = (id: string): string => `#${encodeURIComponent(id)}`;
+
+/**
+ * Sets the URL hash to the section without scrolling. Replaces the entry when
+ * the hash is already there, so repeated clicks don't stack history.
  */
 export const updateHash = (id: string, replace: boolean): void => {
-  const hash = `#${id}`;
+  const hash = toHash(id);
   if (replace || window.location.hash === hash) {
     window.history.replaceState(window.history.state, '', hash);
   } else {

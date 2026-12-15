@@ -185,6 +185,39 @@ describe('TableOfContents', () => {
       expect(pushState).toHaveBeenCalledTimes(1);
     });
 
+    it('should leave links with another target to the browser', () => {
+      const onValueChange = vi.fn();
+      render(
+        <TableOfContents onValueChange={onValueChange}>
+          <TableOfContentsList>
+            <TableOfContentsItem value='setup' target='_blank'>
+              Setup
+            </TableOfContentsItem>
+          </TableOfContentsList>
+        </TableOfContents>,
+      );
+
+      fireEvent.click(screen.getByRole('link', { name: 'Setup' }));
+
+      expect(window.scrollBy).not.toHaveBeenCalled();
+      expect(onValueChange).not.toHaveBeenCalled();
+    });
+
+    it('should encode the section id in the link', () => {
+      render(
+        <TableOfContents>
+          <TableOfContentsList>
+            <TableOfContentsItem value='résumé'>Résumé</TableOfContentsItem>
+          </TableOfContentsList>
+        </TableOfContents>,
+      );
+
+      expect(screen.getByRole('link', { name: 'Résumé' })).toHaveAttribute(
+        'href',
+        '#r%C3%A9sum%C3%A9',
+      );
+    });
+
     it('should leave modified clicks to the browser', () => {
       const onValueChange = vi.fn();
       render(<Example onValueChange={onValueChange} />);
@@ -229,6 +262,15 @@ describe('TableOfContents', () => {
         'aria-current',
         'location',
       );
+    });
+
+    it('should report a click on the section the spy already tracks', () => {
+      const onValueChange = vi.fn();
+      render(<Example value='setup' onValueChange={onValueChange} />);
+
+      fireEvent.click(screen.getByRole('link', { name: 'Intro' }));
+
+      expect(onValueChange).toHaveBeenCalledWith('intro');
     });
 
     it('should keep the controlled value on click and report the change', () => {

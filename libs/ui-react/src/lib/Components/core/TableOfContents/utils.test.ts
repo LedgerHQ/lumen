@@ -1,9 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   findLastPassedIndex,
   focusSection,
+  getSectionsInDocumentOrder,
   isScrolledToBottom,
   resolveActiveId,
+  updateHash,
 } from './utils';
 
 describe('findLastPassedIndex', () => {
@@ -26,6 +28,52 @@ describe('findLastPassedIndex', () => {
 
   it('should return the last of equal positions', () => {
     expect(findLastPassedIndex([0, 300, 300, 600], 300)).toBe(2);
+  });
+
+  it('should find the last passed section when a scroll margin unsorts positions', () => {
+    expect(findLastPassedIndex([0, 100, 76], 90)).toBe(2);
+  });
+});
+
+describe('getSectionsInDocumentOrder', () => {
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('should return sections in document order, not registration order', () => {
+    document.body.innerHTML =
+      '<h2 id="intro"></h2><h2 id="setup"></h2><h2 id="faq"></h2>';
+
+    const sections = getSectionsInDocumentOrder(['intro', 'faq', 'setup']);
+
+    expect(sections.map((section) => section.id)).toEqual([
+      'intro',
+      'setup',
+      'faq',
+    ]);
+  });
+
+  it('should skip ids with no element', () => {
+    document.body.innerHTML = '<h2 id="intro"></h2>';
+
+    expect(getSectionsInDocumentOrder(['intro', 'missing'])).toHaveLength(1);
+  });
+});
+
+describe('updateHash', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('should not stack history for an id with non-ASCII characters', () => {
+    const pushState = vi.spyOn(window.history, 'pushState');
+
+    updateHash('résumé', false);
+    updateHash('résumé', false);
+
+    expect(pushState).toHaveBeenCalledTimes(1);
+    expect(decodeURIComponent(window.location.hash)).toBe('#résumé');
   });
 });
 

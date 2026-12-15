@@ -3,8 +3,9 @@ import { useCallback, useState } from 'react';
 type UseRegisteredIdsReturn = [string[], (id: string) => () => void];
 
 /**
- * Collects the ids registered by child links, in registration order.
- * Siblings register in render order, which matches their document order.
+ * Collects the ids registered by child links, in registration order. An item
+ * mounted later lands at the end, so the scroll spy re-sorts the sections by
+ * document order when it measures them.
  *
  * @internal
  */

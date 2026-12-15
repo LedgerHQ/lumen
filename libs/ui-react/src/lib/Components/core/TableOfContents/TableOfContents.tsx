@@ -13,13 +13,16 @@ import type {
   TableOfContentsProps,
   TableOfContentsTitleProps,
 } from './types';
-import { focusSection, updateHash } from './utils';
+import { focusSection, toHash, updateHash } from './utils';
 
 const [TableOfContentsProvider, useTableOfContentsContext] =
   createSafeContext<TableOfContentsContextValue>('TableOfContents');
 
 const hasModifier = (event: MouseEvent): boolean =>
   event.metaKey || event.altKey || event.ctrlKey || event.shiftKey;
+
+const opensElsewhere = (target: string | undefined): boolean =>
+  target !== undefined && target !== '' && target !== '_self';
 
 const linkVariants = cva(
   [
@@ -71,8 +74,11 @@ const linkLabelVariants = cva(
  * Hidden without anchor positioning support, where the active link draws its
  * own border instead.
  */
-const indicatorClassName =
-  'pointer-events-none absolute hidden border-s border-base-hover supports-[anchor-name:--a]:block start-[anchor(--table-of-contents-active_start)] top-[anchor(--table-of-contents-active_top)] h-[anchor-size(--table-of-contents-active_height)] transition-[top,height] duration-200 ease-out motion-reduce:transition-none';
+const indicatorClassName = cn(
+  'pointer-events-none absolute hidden border-s border-base-hover supports-[anchor-name:--a]:block',
+  'start-[anchor(--table-of-contents-active_start)] top-[anchor(--table-of-contents-active_top)] h-[anchor-size(--table-of-contents-active_height)]',
+  'transition-[top,height] duration-200 ease-out motion-reduce:transition-none',
+);
 
 /**
  * A table of contents that marks the section currently in view, and scrolls to
@@ -198,6 +204,7 @@ export const TableOfContentsItem = ({
   level = 1,
   children,
   className,
+  target,
   onClick,
   ...props
 }: TableOfContentsItemProps) => {
@@ -213,6 +220,7 @@ export const TableOfContentsItem = ({
   const handleClick = (event: MouseEvent<HTMLAnchorElement>): void => {
     onClick?.(event);
     if (event.defaultPrevented || hasModifier(event)) return;
+    if (opensElsewhere(target)) return;
 
     if (navigate(value)) event.preventDefault();
   };
@@ -220,7 +228,8 @@ export const TableOfContentsItem = ({
   return (
     <li>
       <a
-        href={`#${value}`}
+        href={toHash(value)}
+        target={target}
         aria-current={active ? 'location' : undefined}
         className={cn(linkVariants({ active }), className)}
         onClick={handleClick}

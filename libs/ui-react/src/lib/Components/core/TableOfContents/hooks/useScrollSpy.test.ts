@@ -267,6 +267,30 @@ describe('useScrollSpy', () => {
       expect(result.current.activeId).toBe('setup');
     });
 
+    it('should follow document order when an item registers late', () => {
+      const { result } = renderHook(() =>
+        useScrollSpy({ ids: ['intro', 'faq', 'setup'] }),
+      );
+
+      scrollPage(500);
+      expect(result.current.activeId).toBe('setup');
+
+      scrollPage(700);
+      expect(result.current.activeId).toBe('setup');
+    });
+
+    it('should not return a section that is no longer tracked', () => {
+      const { result, rerender } = renderHook(
+        ({ trackedIds }) => useScrollSpy({ ids: trackedIds }),
+        { initialProps: { trackedIds: ids } },
+      );
+      scrollPage(500);
+
+      rerender({ trackedIds: [] });
+
+      expect(result.current.activeId).toBeUndefined();
+    });
+
     it('should update when the content resizes without scrolling', () => {
       let resize = (): void => undefined;
       vi.stubGlobal(
