@@ -10,8 +10,7 @@ tokens/
 └─ code/*.tokens.json    hand-written: values Figma variables can't hold
 src/tokens/              load, validate, Terrazzo conformance, model
 src/icons/model.ts       load and validate libs/design-core/symbols/icons/
-lotties/                 inbox: `.lottie` files design drops by hand, emptied by the import
-src/lotties/model.ts     load and validate the lotties: inbox over the published assets
+src/lotties/model.ts     load and validate libs/symbols/src/lotties/assets/
 ```
 
 A file is `<order>.<collection>[.<mode>].tokens.json` (`2.theme.dark`).
@@ -29,7 +28,9 @@ Validated by `npx nx run design-build:check`, as in CI. Tests:
 - **Errors name the file and token path** and fail the build. Naming issues
   and icon issues (non-kebab-case names, hard-coded colors) are warnings.
 - **It writes nothing and imports no other stage** (Nx tag `stage:sources`).
-- **Lotties:** both themes per animation, each a dotLottie archive (not JSON)
-  holding a Lottie animation, under a name that is a module name once
-  kebab-cased. Two files normalizing to the same name fail. Themes that differ
-  in size, frame rate or duration are a warning.
+- **Lotties:** the committed `.lottie` files in `libs/symbols` are the
+  source, since Figma can't export them. Both themes per animation, named
+  `<name>.<theme>.lottie` with a kebab-case `<name>` that is a module name
+  (a misnamed file fails with the name to rename it to), each a dotLottie
+  archive (not JSON) holding a Lottie animation. Themes that differ in size,
+  frame rate or duration are a warning.

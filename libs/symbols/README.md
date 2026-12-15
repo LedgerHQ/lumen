@@ -43,11 +43,16 @@ Each animation has a light and a dark version, and `LottieView` picks the one th
 
 Animations come from design as a light and a dark `.lottie` file. The design guidelines (export, naming, what to avoid) live in Storybook, under **Lottie / Introduction**.
 
-`src/lotties/` is generated: never add or edit files there by hand (`types.ts` and `assets.d.ts` excepted). Drop the light and dark `.lottie` exports in [`internals/design-sources/lotties/`](../../internals/design-sources/lotties/README.md) and run the **Import Lotties** workflow on that branch, or `npx nx run design-build:lotties` locally. It validates both files, moves them to `src/lotties/assets/` as `<name>.<theme>.lottie`, writes `src/lotties/<name>.ts` and empties the inbox. `design-build:check` fails a PR whose modules and assets disagree.
+The `.lottie` files in `src/lotties/assets/` are the source, and the modules next to them (`src/lotties/<name>.ts`) are generated from them. Don't write those modules by hand; `types.ts` and `assets.d.ts` are the only hand-written files.
 
-Then open **Lottie / Gallery** in Storybook (`npx nx run @ledgerhq/lumen-ui-react:serve:storybook`), check the animation in both themes, and add a version plan for `@ledgerhq/lumen-symbols` (see the `release-plan` skill).
+1. Add or replace both files in `src/lotties/assets/`, named `<name>.light.lottie` and `<name>.dark.lottie`, with `<name>` in kebab-case. To update an animation, keep its name.
+2. Run `npx nx run design-build:lotties`. It validates the files and writes `src/lotties/<name>.ts`, whose file name is the import path and whose export is the name in camelCase. A misnamed file fails with the name to rename it to, and a missing theme or a JSON export fails too. A warning means the two themes differ in size, frame rate or duration.
+3. Open **Lottie / Gallery** in Storybook (`npx nx run @ledgerhq/lumen-ui-react:serve:storybook`) and check the animation in both themes.
+4. Add a version plan for `@ledgerhq/lumen-symbols` (see the `release-plan` skill), for example `feat(lotties): add <name>` or `fix(lotties): update <name>`.
 
-Renaming or removing an animation changes the public API: delete its assets, run the import, and write a migration (`write-migration` skill).
+`npx nx run design-build:check` runs on every PR and fails if the assets are invalid or the modules don't match them.
+
+Renaming or removing an animation changes the public API: rename or delete its files, run `design-build:lotties` again (it deletes the old module) and write a migration (`write-migration` skill).
 
 ---
 

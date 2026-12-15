@@ -1,31 +1,22 @@
-import { unlinkSync } from 'node:fs';
-import path from 'node:path';
 import {
   checkDtcgStandard,
   createIconModel,
   createLottieModel,
   createTokenModel,
-  type LottieModel,
   LottieValidationError,
   loadTokenSources,
 } from '@lumen/design-sources';
-import {
-  iconTargets,
-  lottieTargets,
-  outputPaths,
-  tokenTargets,
-} from './config.js';
+import { iconTargets, lottieTargets, tokenTargets } from './config.js';
 import { checkRendered, isClean } from './core/check.js';
 import { markdownReport } from './core/diffReport.js';
-import type { FileContents, Target } from './core/target.js';
-import { renderTarget, WORKSPACE_ROOT, writeRendered } from './core/writer.js';
+import type { Target } from './core/target.js';
+import { renderTarget, writeRendered } from './core/writer.js';
 import { sourcesDiff } from './report.js';
 import { assertEveryCollectionBuilt } from './tokens/modes.js';
 
 /**
- * `tokens` / `icons`: rebuild that kind's outputs from the committed sources.
- * `lotties`: import the inbox into the published assets, regenerate the
- * modules, then empty the inbox.
+ * `tokens` / `icons` / `lotties`: rebuild that kind's outputs from the
+ * committed sources (for lotties, the `.lottie` assets in `libs/symbols`).
  * `check`: fail if any committed output differs from what the sources build
  * (a hand edit, or a source change without a rebuild). Writes nothing.
  * `report --before <dir>`: Markdown of what changed since a copy of
@@ -35,50 +26,38 @@ import { assertEveryCollectionBuilt } from './tokens/modes.js';
 
 type Kind = {
   load(): { warnings: string[] };
-  targets: Target<never, FileContents>[];
-  /** Runs once every target is written, never on `check`. */
-  afterWrite?(model: never): void;
+  targets: Target<never>[];
 };
 
 const KINDS: Record<string, Kind> = {
   tokens: {
     load: () => assertEveryCollectionBuilt(createTokenModel()),
-    targets: tokenTargets as Target<never, FileContents>[],
+    targets: tokenTargets as Target<never>[],
   },
-  icons: {
-    load: createIconModel,
-    targets: iconTargets as Target<never, FileContents>[],
-  },
-  // The published assets are both an output and the source: an import only
-  // adds or replaces files, so the inbox can stay empty between imports.
+  icons: { load: createIconModel, targets: iconTargets as Target<never>[] },
   lotties: {
-    load: () =>
-      createLottieModel({
-        assetsDir: path.join(WORKSPACE_ROOT, outputPaths.lottieAssets),
-      }),
-    targets: lottieTargets as Target<never, FileContents>[],
-    afterWrite: ({ imported }: LottieModel) => {
-      for (const file of imported) {
-        unlinkSync(file);
-        console.log(`📦 imported ${path.basename(file)}`);
-      }
-    },
+    load: () => createLottieModel(),
+    targets: lottieTargets as Target<never>[],
   },
 };
 
-/** Validation errors are for designers too: list them, no stack trace. */
-const load = (kind: Kind): { warnings: string[] } => {
+/**
+ * Lottie errors are read by designers: list them without a stack trace, and
+ * return so `check` still reports the other kinds.
+ */
+const load = (kind: Kind): { warnings: string[] } | null => {
   try {
     return kind.load();
   } catch (error) {
     if (!(error instanceof LottieValidationError)) throw error;
     error.errors.forEach((message) => console.error(`❌ ${message}`));
-    process.exit(1);
+    return null;
   }
 };
 
 const build = async (kind: Kind, check: boolean): Promise<boolean> => {
   const model = load(kind);
+  if (!model) return false;
   model.warnings.forEach((warning) => console.warn(`⚠️ ${warning}`));
 
   let clean = true;
@@ -104,7 +83,6 @@ const build = async (kind: Kind, check: boolean): Promise<boolean> => {
     report.missing.forEach((file) => console.error(`  missing  ${file}`));
     report.extra.forEach((file) => console.error(`  extra    ${file}`));
   }
-  if (!check) kind.afterWrite?.(model as never);
   return clean;
 };
 
@@ -143,4 +121,4 @@ if (!kind) {
   console.error('Usage: cli.ts tokens | icons | lotties | check');
   process.exit(1);
 }
-await build(kind, false);
+process.exit((await build(kind, false)) ? 0 : 1);

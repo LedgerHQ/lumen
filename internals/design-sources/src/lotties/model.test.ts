@@ -81,15 +81,14 @@ describe('readDotLottie', () => {
 
 describe('createLottieModel', () => {
   let root: string;
-  let assetsDir: string;
-  let inboxDir: string;
+  let dir: string;
 
-  const write = (dir: string, fileName: string, bytes: Uint8Array): void =>
+  const write = (fileName: string, bytes: Uint8Array): void =>
     writeFileSync(path.join(dir, fileName), bytes);
 
   const errorsOf = (): string[] => {
     try {
-      createLottieModel({ assetsDir, inboxDir });
+      createLottieModel(dir);
     } catch (error) {
       if (error instanceof LottieValidationError) return error.errors;
       throw error;
@@ -99,92 +98,90 @@ describe('createLottieModel', () => {
 
   beforeEach(() => {
     root = mkdtempSync(path.join(os.tmpdir(), 'lotties-'));
-    assetsDir = path.join(root, 'assets');
-    inboxDir = path.join(root, 'inbox');
-    mkdirSync(assetsDir);
-    mkdirSync(inboxDir);
-    write(assetsDir, 'success.light.lottie', dotLottie());
-    write(assetsDir, 'success.dark.lottie', dotLottie());
-    writeFileSync(path.join(inboxDir, 'README.md'), '# inbox');
+    dir = path.join(root, 'assets');
+    mkdirSync(dir);
+    write('success.light.lottie', dotLottie());
+    write('success.dark.lottie', dotLottie());
+    writeFileSync(path.join(dir, '.DS_Store'), '');
   });
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
-  it('lays the inbox over the published assets, normalizing names', () => {
-    write(inboxDir, 'Cloud Sync-Light.lottie', dotLottie());
-    write(inboxDir, 'Cloud Sync-Dark.lottie', dotLottie());
-    const updated = dotLottie({ op: 48 });
-    write(inboxDir, 'success.dark.lottie', updated);
+  it('reads every animation, sorted by name', () => {
+    write('cloud-sync.light.lottie', dotLottie());
+    write('cloud-sync.dark.lottie', dotLottie());
 
-    const model = createLottieModel({ assetsDir, inboxDir });
+    const model = createLottieModel(dir);
 
     expect(model.animations.map(({ name }) => name)).toEqual([
       'cloud-sync',
       'success',
     ]);
-    expect(model.animations[1].dark.bytes).toEqual(updated);
-    expect(model.imported.map((file) => path.basename(file)).sort()).toEqual([
-      'Cloud Sync-Dark.lottie',
-      'Cloud Sync-Light.lottie',
-      'success.dark.lottie',
-    ]);
+    expect(model.animations[0].dark.metadata).toEqual({
+      width: 76,
+      height: 76,
+      frameRate: 60,
+      frames: 48,
+    });
     expect(model.warnings).toEqual([]);
   });
 
-  it('requires both themes of a new animation', () => {
-    write(inboxDir, 'star.light.lottie', dotLottie());
+  it('requires both themes', () => {
+    write('star.light.lottie', dotLottie());
 
     expect(errorsOf()).toEqual([
       'star: missing the dark variant. Both themes are required',
     ]);
   });
 
-  it('fails when two dropped files become the same asset', () => {
-    write(inboxDir, 'star.light.lottie', dotLottie());
-    write(inboxDir, 'Star-Light.lottie', dotLottie());
-    write(inboxDir, 'star.dark.lottie', dotLottie());
+  it('names the file a misnamed export should have', () => {
+    write('Cloud Sync-Light.lottie', dotLottie());
+    write('cloud-sync.dark.lottie', dotLottie());
 
     expect(errorsOf()).toEqual([
-      'inbox/Star-Light.lottie and inbox/star.light.lottie both become star.light.lottie',
+      'assets/Cloud Sync-Light.lottie: rename it cloud-sync.light.lottie',
+      'cloud-sync: missing the light variant. Both themes are required',
     ]);
   });
 
   it('fails on folders, JSON exports, unthemed names and names that are not modules', () => {
-    mkdirSync(path.join(inboxDir, 'exports'));
-    writeFileSync(path.join(inboxDir, 'star.json'), '{}');
-    write(inboxDir, 'star.lottie', dotLottie());
-    write(inboxDir, 'types.light.lottie', dotLottie());
-    write(inboxDir, 'types.dark.lottie', dotLottie());
-    write(inboxDir, '3d.light.lottie', dotLottie());
-    write(inboxDir, '3d.dark.lottie', dotLottie());
-    write(inboxDir, 'delete.light.lottie', dotLottie());
-    write(inboxDir, 'delete.dark.lottie', dotLottie());
+    mkdirSync(path.join(dir, 'exports'));
+    writeFileSync(path.join(dir, 'star.json'), '{}');
+    write('star.lottie', dotLottie());
+    write('types.light.lottie', dotLottie());
+    write('types.dark.lottie', dotLottie());
+    write('3d.light.lottie', dotLottie());
+    write('3d.dark.lottie', dotLottie());
+    write('delete.light.lottie', dotLottie());
+    write('delete.dark.lottie', dotLottie());
 
     expect(errorsOf()).toEqual([
-      'inbox/exports: folders are not read, drop the files directly',
-      'inbox/star.json: not a .lottie file. Export the animation as dotLottie, not JSON',
-      'inbox/star.lottie: name the file <name>.light.lottie or <name>.dark.lottie',
+      'assets/exports: folders are not read, put the files directly',
+      'assets/star.json: not a .lottie file. Export the animation as dotLottie, not JSON',
+      'assets/star.lottie: name the file <name>.light.lottie or <name>.dark.lottie',
       '3d: not usable as a module name, rename the animation',
       'delete: not usable as a module name, rename the animation',
       'types: not usable as a module name, rename the animation',
     ]);
   });
 
-  it('fails on a published asset that skipped the import', () => {
-    write(assetsDir, 'Star-Light.lottie', dotLottie());
+  it('fails on a broken archive', () => {
+    write('star.light.lottie', strToU8('{}'));
+    write('star.dark.lottie', dotLottie());
 
     expect(errorsOf()).toEqual([
-      'assets/Star-Light.lottie: published assets are named star.light.lottie. Drop files in the inbox instead',
+      'assets/star.light.lottie: not a dotLottie archive (zip)',
+      'star: missing the light variant. Both themes are required',
     ]);
   });
 
   it('warns when the themes differ in size, frame rate or duration', () => {
-    write(inboxDir, 'star.light.lottie', dotLottie());
-    write(inboxDir, 'star.dark.lottie', dotLottie({ w: 80, op: 96 }));
-    write(inboxDir, 'stack.light.lottie', dotLottie({ ids: ['a', 'b'] }));
-    write(inboxDir, 'stack.dark.lottie', dotLottie());
+    write('star.light.lottie', dotLottie());
+    write('star.dark.lottie', dotLottie({ w: 80, op: 96 }));
+    write('stack.light.lottie', dotLottie({ ids: ['a', 'b'] }));
+    write('stack.dark.lottie', dotLottie());
 
-    expect(createLottieModel({ assetsDir, inboxDir }).warnings).toEqual([
-      'inbox/stack.light.lottie: holds 2 animations, only the first is shown',
+    expect(createLottieModel(dir).warnings).toEqual([
+      'assets/stack.light.lottie: holds 2 animations, only the first is shown',
       'star: light (76×76, 60 fps, 48 frames) and dark (80×76, 60 fps, 96 frames) differ',
     ]);
   });

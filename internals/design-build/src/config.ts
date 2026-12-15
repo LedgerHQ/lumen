@@ -1,8 +1,8 @@
 import type { IconModel, LottieModel, TokenModel } from '@lumen/design-sources';
-import type { FileContents, Target } from './core/target.js';
+import type { Target } from './core/target.js';
 import { symbolComponentsTarget } from './icons/components.js';
 import { symbolModulesTarget } from './icons/modules.js';
-import { lottieAssetsTarget, lottieModulesTarget } from './lotties/targets.js';
+import { lottieModulesTarget } from './lotties/targets.js';
 import { cnClassesTarget } from './tokens/cnClasses.js';
 import { codeSyntaxTarget } from './tokens/codeSyntax.js';
 import { cssThemesTarget } from './tokens/cssThemes.js';
@@ -30,9 +30,8 @@ export const outputPaths = {
   reactNativeSymbols: 'libs/ui-rnative/src/lib/Components/symbols',
   /** Built to `@ledgerhq/lumen-symbols/icons/<name>` (an ES module exporting the SVG string). */
   symbolModules: 'libs/symbols/src/icons',
-  /** Published as `@ledgerhq/lumen-symbols/lotties/*`; also read back as the source. */
+  /** Published as `@ledgerhq/lumen-symbols/lotties/<name>`, built from the `.lottie` files in `assets/`. */
   lottieModules: 'libs/symbols/src/lotties',
-  lottieAssets: 'libs/symbols/src/lotties/assets',
 };
 
 export const tokenTargets: Target<TokenModel>[] = [
@@ -60,7 +59,6 @@ export const iconTargets: Target<IconModel>[] = [
   symbolModulesTarget(outputPaths.symbolModules),
 ];
 
-export const lottieTargets: Target<LottieModel, FileContents>[] = [
-  lottieAssetsTarget(outputPaths.lottieAssets),
+export const lottieTargets: Target<LottieModel>[] = [
   lottieModulesTarget(outputPaths.lottieModules),
 ];

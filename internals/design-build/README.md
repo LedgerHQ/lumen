@@ -12,10 +12,9 @@ design-sources (model) ──► Target.emit(model) ──► writer (prettier, 
 ## Commands
 
 - `npx nx run design-build:tokens` / `:icons` — rebuild the outputs.
-- `npx nx run design-build:lotties` — import the `.lottie` files dropped in
-  `internals/design-sources/lotties/` into `@ledgerhq/lumen-symbols`,
-  regenerate one module per animation, and empty the inbox. The
-  `import-lotties.yml` workflow runs it and opens the PR.
+- `npx nx run design-build:lotties` — validate the `.lottie` files in
+  `libs/symbols/src/lotties/assets/` and regenerate one module per animation
+  next to them.
 - `npx nx run design-build:check` — validate the sources and fail if a
   committed output differs from what they build. CI runs it on every PR.
 - `cli.ts report --before <copy of design-sources>` — the Markdown diff the
@@ -29,9 +28,9 @@ design-sources (model) ──► Target.emit(model) ──► writer (prettier, 
   combinations), `cssLayers.ts` (the CSS declarations), `naming.ts` (Figma
   names → output names).
 - `src/icons/` — the React and React Native symbol targets (svgr), and the icon string modules `libs/symbols` publishes.
-- `src/lotties/` — the `.lottie` assets (bytes, as exported) and the module
-  per animation. The published assets are also the source: an import adds to
-  them, so the inbox stays empty between imports.
+- `src/lotties/` — the module per animation `libs/symbols` publishes. The
+  `.lottie` assets next to those modules are the source, committed as design
+  exported them, so no target writes them.
 - `src/config.ts` — every output folder. A target owns its folder: files it
   stops emitting are deleted.
 

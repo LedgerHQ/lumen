@@ -3,12 +3,12 @@ import path from 'node:path';
 import { strFromU8, unzipSync } from 'fflate';
 
 /**
- * Where design drops new or updated `.lottie` files. The import moves them to
- * the published assets and empties it, so it is empty on `main`.
+ * The published `.lottie` assets are also the source: design's exports are
+ * committed there as is, and the modules next to them are generated.
  */
-export const LOTTIES_INBOX_DIR = path.resolve(
+export const LOTTIES_DIR = path.resolve(
   import.meta.dirname,
-  '../../lotties',
+  '../../../../libs/symbols/src/lotties/assets',
 );
 
 export const LOTTIE_THEMES = ['light', 'dark'] as const;
@@ -27,9 +27,6 @@ export type LottieFile = {
   /** Kebab-case: the import path and the asset name. */
   name: string;
   theme: LottieTheme;
-  /** Absolute path of the file it was read from. */
-  source: string;
-  bytes: Uint8Array;
   metadata: LottieMetadata;
 };
 
@@ -41,8 +38,6 @@ export type LottieSource = {
 
 export type LottieModel = {
   animations: LottieSource[];
-  /** Inbox files the model took in, to delete once their assets are written. */
-  imported: string[];
   warnings: string[];
 };
 
@@ -55,7 +50,7 @@ export class LottieValidationError extends Error {
   }
 }
 
-/** The asset name the published files must have: `<name>.<theme>.lottie`. */
+/** The file name an asset must have: `<name>.<theme>.lottie`. */
 export const lottieAssetName = (name: string, theme: LottieTheme): string =>
   `${name}.${theme}.lottie`;
 
@@ -69,7 +64,8 @@ const toKebabCase = (value: string): string =>
 
 /**
  * Reads `<name>.light.lottie` and the spellings design tools tend to produce
- * (`Name-Dark.lottie`, `name_light.lottie`). `null` when there is no theme.
+ * (`Name-Dark.lottie`, `name_light.lottie`), so a misnamed file gets the name
+ * to rename it to. `null` when there is no theme.
  */
 export const parseLottieFileName = (
   fileName: string,
@@ -142,13 +138,8 @@ export const readDotLottie = (
   };
 };
 
-/** Folder files the import never reads: dotfiles and the inbox's README. */
-const isIgnored = (fileName: string): boolean =>
-  fileName.startsWith('.') || fileName === 'README.md';
-
 const loadFolder = (
   dir: string,
-  { canonical }: { canonical: boolean },
 ): { files: LottieFile[]; errors: string[]; warnings: string[] } => {
   const files: LottieFile[] = [];
   const errors: string[] = [];
@@ -156,14 +147,14 @@ const loadFolder = (
   if (!existsSync(dir)) return { files, errors, warnings };
 
   const entries = readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => !isIgnored(entry.name))
+    .filter((entry) => !entry.name.startsWith('.'))
     .sort((a, b) => a.name.localeCompare(b.name));
 
   for (const entry of entries) {
     const fileName = entry.name;
     const label = path.posix.join(path.basename(dir), fileName);
     if (entry.isDirectory()) {
-      errors.push(`${label}: folders are not read, drop the files directly`);
+      errors.push(`${label}: folders are not read, put the files directly`);
       continue;
     }
     if (!fileName.toLowerCase().endsWith('.lottie')) {
@@ -179,23 +170,22 @@ const loadFolder = (
       );
       continue;
     }
-    if (canonical && fileName !== lottieAssetName(parsed.name, parsed.theme)) {
-      errors.push(
-        `${label}: published assets are named ${lottieAssetName(parsed.name, parsed.theme)}. Drop files in the inbox instead`,
-      );
+    const expected = lottieAssetName(parsed.name, parsed.theme);
+    if (fileName !== expected) {
+      errors.push(`${label}: rename it ${expected}`);
       continue;
     }
 
-    const source = path.join(dir, fileName);
-    const bytes = new Uint8Array(readFileSync(source));
     try {
-      const { metadata, animationCount } = readDotLottie(bytes);
+      const { metadata, animationCount } = readDotLottie(
+        new Uint8Array(readFileSync(path.join(dir, fileName))),
+      );
       if (animationCount > 1) {
         warnings.push(
           `${label}: holds ${animationCount} animations, only the first is shown`,
         );
       }
-      files.push({ ...parsed, source, bytes, metadata });
+      files.push({ ...parsed, metadata });
     } catch (error) {
       errors.push(`${label}: ${(error as Error).message}`);
     }
@@ -225,7 +215,7 @@ const describeMetadata = ({
 
 /**
  * Checks what the generated modules and the `LottieView` theme switch rely on.
- * Errors fail the import; a light/dark metadata mismatch is a warning, since
+ * Errors fail the build; a light/dark metadata mismatch is a warning, since
  * design may mean it, but it usually shows as a jump when the theme changes.
  */
 const validateLottieSources = (
@@ -265,45 +255,15 @@ const validateLottieSources = (
   return { animations, errors, warnings };
 };
 
-/**
- * The published animations, with the inbox laid over them: a dropped file
- * adds an animation or replaces one theme of an existing one. Throws with
- * every error listed.
- */
-export const createLottieModel = ({
-  assetsDir,
-  inboxDir = LOTTIES_INBOX_DIR,
-}: {
-  assetsDir: string;
-  inboxDir?: string;
-}): LottieModel => {
-  const assets = loadFolder(assetsDir, { canonical: true });
-  const inbox = loadFolder(inboxDir, { canonical: false });
-  const errors = [...assets.errors, ...inbox.errors];
-
-  const merged = new Map(
-    assets.files.map((file) => [lottieAssetName(file.name, file.theme), file]),
-  );
-  const dropped = new Map<string, string>();
-  for (const file of inbox.files) {
-    const key = lottieAssetName(file.name, file.theme);
-    const label = path.posix.join(
-      path.basename(inboxDir),
-      path.basename(file.source),
-    );
-    const previous = dropped.get(key);
-    if (previous) errors.push(`${previous} and ${label} both become ${key}`);
-    dropped.set(key, label);
-    merged.set(key, file);
-  }
-
-  const validated = validateLottieSources([...merged.values()]);
-  errors.push(...validated.errors);
+/** Loads and validates every animation in `dir`. Throws with every error listed. */
+export const createLottieModel = (dir: string = LOTTIES_DIR): LottieModel => {
+  const loaded = loadFolder(dir);
+  const validated = validateLottieSources(loaded.files);
+  const errors = [...loaded.errors, ...validated.errors];
   if (errors.length) throw new LottieValidationError(errors);
 
   return {
     animations: validated.animations,
-    imported: inbox.files.map((file) => file.source),
-    warnings: [...assets.warnings, ...inbox.warnings, ...validated.warnings],
+    warnings: [...loaded.warnings, ...validated.warnings],
   };
 };

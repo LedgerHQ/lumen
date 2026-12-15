@@ -25,9 +25,7 @@ export {
   createLottieModel,
   type LottieModel,
   type LottieSource,
-  type LottieTheme,
-  LOTTIE_THEMES,
-  LOTTIES_INBOX_DIR,
+  LOTTIES_DIR,
   lottieAssetName,
   LottieValidationError,
 } from './lotties/model.js';
