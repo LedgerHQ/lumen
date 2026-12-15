@@ -25,7 +25,7 @@ import { useGlobalTooltipSafeContext } from './GlobalTooltipContext';
  *   );
  * }
  */
-export const GlobalTooltipBottomSheet: React.FC = () => {
+export const GlobalTooltipBottomSheet = () => {
   const bottomSheetRef = useBottomSheetRef();
   /**
    * This is the only component that subscribes to currentTooltip

@@ -17,6 +17,10 @@ const renderWithProvider = (component: React.ReactElement) => {
 };
 
 describe('RadialGradient', () => {
+  it('should have correct display name', () => {
+    expect(RadialGradient.displayName).toBe('RadialGradient');
+  });
+
   it('should render children', () => {
     renderWithProvider(
       <RadialGradient stops={[{ color: '#FF6B6B' }, { color: '#4ECDC4' }]}>

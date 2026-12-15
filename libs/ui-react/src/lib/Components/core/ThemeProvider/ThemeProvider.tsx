@@ -3,7 +3,6 @@ import type {
   LedgerLiveLightTheme,
 } from '@ledgerhq/lumen-design-core';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
-import type { FC } from 'react';
 import { useMemo } from 'react';
 import { TranslationsProvider } from '../../../../translations';
 import type { ThemeProviderProps } from './ThemeProvider.types';
@@ -21,11 +20,11 @@ type ThemeProviderState = {
 const [ThemeProviderContext, useThemeContext] =
   createSafeContext<ThemeProviderState>('ThemeProvider');
 
-export const ThemeProvider: FC<ThemeProviderProps> = ({
+export const ThemeProvider = ({
   children,
   colorScheme = COLOR_SCHEMES.system,
   locale,
-}) => {
+}: ThemeProviderProps) => {
   const resolvedColorScheme = useResolvedColorScheme(colorScheme);
   useRootColorModeSideEffect(resolvedColorScheme);
 

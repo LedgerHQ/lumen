@@ -172,93 +172,89 @@ const useAnimatedDigitStrip = ({
 // vertical clip tight to `lineHeight`
 const HORIZONTAL_CLIP_PADDING = 8;
 
-const DigitStrip = memo(function DigitStrip({
-  value,
-  textStyle,
-  animate,
-  widths,
-}: DigitStripProps) {
-  const targetWidth = widths[value];
-  const lineHeight = textStyle.lineHeight;
-  const width = useSharedValue<number>(targetWidth);
-  const { animatedStyle } = useAnimatedDigitStrip({
-    value,
-    lineHeight,
-    targetWidth,
-    width,
-    animate,
-  });
+const DigitStrip = memo(
+  ({ value, textStyle, animate, widths }: DigitStripProps) => {
+    const targetWidth = widths[value];
+    const lineHeight = textStyle.lineHeight;
+    const width = useSharedValue<number>(targetWidth);
+    const { animatedStyle } = useAnimatedDigitStrip({
+      value,
+      lineHeight,
+      targetWidth,
+      width,
+      animate,
+    });
 
-  return (
-    <Animated.View
-      collapsable={false}
-      style={{
-        height: lineHeight,
-        width: animate ? width : targetWidth,
-      }}
-      accessibilityValue={{ text: String(value) }}
-    >
-      <View
-        pointerEvents='none'
-        style={{
-          position: 'absolute',
-          top: 0,
-          bottom: 0,
-          left: -HORIZONTAL_CLIP_PADDING,
-          right: -HORIZONTAL_CLIP_PADDING,
-          overflow: 'hidden',
-          alignItems: 'center',
-        }}
-      >
-        <Animated.View
-          collapsable={false}
-          style={[animatedStyle, { alignItems: 'center' }]}
-        >
-          {DIGITS.map((d) => (
-            <Text
-              allowFontScaling={false}
-              key={d}
-              style={[
-                textStyle,
-                RuntimeConstants.isAndroid && { height: lineHeight },
-              ]}
-            >
-              {d}
-            </Text>
-          ))}
-        </Animated.View>
-      </View>
-    </Animated.View>
-  );
-});
-
-const DigitStripList = memo(function DigitStripList({
-  items,
-  textStyle,
-  animate,
-  widths,
-}: DigitStripListProps) {
-  return items.map((item, index) => {
-    const key = items.length - index;
-    if (item.type === 'separator') {
-      return (
-        <Text allowFontScaling={false} key={key} style={textStyle}>
-          {item.value}
-        </Text>
-      );
-    }
     return (
-      // Remount when animate flips so width stays either SharedValue or number
-      <DigitStrip
-        key={`${key}-${animate}`}
-        value={Number(item.value) as DigitStripProps['value']}
-        animate={animate}
-        textStyle={textStyle}
-        widths={widths}
-      />
+      <Animated.View
+        collapsable={false}
+        style={{
+          height: lineHeight,
+          width: animate ? width : targetWidth,
+        }}
+        accessibilityValue={{ text: String(value) }}
+      >
+        <View
+          pointerEvents='none'
+          style={{
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            left: -HORIZONTAL_CLIP_PADDING,
+            right: -HORIZONTAL_CLIP_PADDING,
+            overflow: 'hidden',
+            alignItems: 'center',
+          }}
+        >
+          <Animated.View
+            collapsable={false}
+            style={[animatedStyle, { alignItems: 'center' }]}
+          >
+            {DIGITS.map((d) => (
+              <Text
+                allowFontScaling={false}
+                key={d}
+                style={[
+                  textStyle,
+                  RuntimeConstants.isAndroid && { height: lineHeight },
+                ]}
+              >
+                {d}
+              </Text>
+            ))}
+          </Animated.View>
+        </View>
+      </Animated.View>
     );
-  });
-});
+  },
+);
+DigitStrip.displayName = 'DigitStrip';
+
+const DigitStripList = memo(
+  ({ items, textStyle, animate, widths }: DigitStripListProps) => {
+    return items.map((item, index) => {
+      const key = items.length - index;
+      if (item.type === 'separator') {
+        return (
+          <Text allowFontScaling={false} key={key} style={textStyle}>
+            {item.value}
+          </Text>
+        );
+      }
+      return (
+        // Remount when animate flips so width stays either SharedValue or number
+        <DigitStrip
+          key={`${key}-${animate}`}
+          value={Number(item.value) as DigitStripProps['value']}
+          animate={animate}
+          textStyle={textStyle}
+          widths={widths}
+        />
+      );
+    });
+  },
+);
+DigitStripList.displayName = 'DigitStripList';
 
 /**
  * AmountDisplay - Renders formatted monetary amounts with flexible currency positioning and decimal formatting.

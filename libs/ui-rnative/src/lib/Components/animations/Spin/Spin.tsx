@@ -15,7 +15,7 @@ const TIMING_DEFAULTS: TimingTokens = {
   duration: 1000,
   easing: 'linear',
 };
-export const Spin = memo(function Spin({ children, timing }: SpinProps) {
+export const Spin = memo(({ children, timing }: SpinProps) => {
   const sv = useSharedValue<number>(0);
 
   const timingConfig = useTimingConfig({
@@ -48,3 +48,4 @@ export const Spin = memo(function Spin({ children, timing }: SpinProps) {
     </Animated.View>
   );
 });
+Spin.displayName = 'Spin';

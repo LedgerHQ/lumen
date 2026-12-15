@@ -17,6 +17,10 @@ const renderWithProvider = (component: React.ReactElement) => {
 };
 
 describe('LinearGradient', () => {
+  it('should have correct display name', () => {
+    expect(LinearGradient.displayName).toBe('LinearGradient');
+  });
+
   it('should render children', () => {
     renderWithProvider(
       <LinearGradient stops={[{ color: '#FF6B6B' }, { color: '#4ECDC4' }]}>
