@@ -986,6 +986,28 @@ describe('SideBar Component', () => {
         getChevron(label).getAttribute('aria-controls') ?? '',
       ) as HTMLElement;
 
+    it('should not make an item a group when its sub-menu is conditionally hidden', () => {
+      const showSubMenu = false;
+      render(
+        <SideBar>
+          <SideBarLeading>
+            <SideBarItem value='setup' label='Setup'>
+              {showSubMenu && (
+                <SideBarSubMenu>
+                  <SideBarItem value='vite' label='Vite' />
+                </SideBarSubMenu>
+              )}
+            </SideBarItem>
+          </SideBarLeading>
+        </SideBar>,
+      );
+
+      expect(document.querySelector('[aria-expanded]')).not.toBeInTheDocument();
+      expect(document.querySelector('[data-sidebar-item]')).not.toHaveAttribute(
+        'data-expanded',
+      );
+    });
+
     it('should render a closed group with its items kept inert', () => {
       renderTree();
 

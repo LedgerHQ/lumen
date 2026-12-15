@@ -2,7 +2,7 @@ import { cn } from '@ledgerhq/lumen-design-core/cn';
 import type { Density } from '@ledgerhq/lumen-utils-shared';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import type { MouseEvent, ReactNode } from 'react';
-import { useCallback, useId } from 'react';
+import { Children, useCallback, useId } from 'react';
 import { useRender } from '../../../../utils/useRender';
 import { ChevronRight } from '../../symbols';
 import { InteractiveIcon } from '../InteractiveIcon';
@@ -170,7 +170,7 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
   const labelId = useId();
   const labelledBy = label == null ? undefined : labelId;
 
-  const isGroup = children != null;
+  const isGroup = Children.toArray(children).length > 0;
   if (isGroup) registerGroup(value, parent);
   const expanded = isGroup && isExpanded(value);
 
