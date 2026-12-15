@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useRef, useState } from 'react';
 import { Button } from '../Button';
+import { SegmentedControl, SegmentedControlButton } from '../SegmentedControl';
+import { useScrollSpy } from './hooks/useScrollSpy';
 import {
   TableOfContents,
   TableOfContentsItem,
@@ -450,6 +452,100 @@ export const WithControlledValue: Story = {
               Next
             </Button>
           </div>
+        </div>
+      </div>
+    );
+  },
+};
+
+export const WithScrollSpyHook: Story = {
+  render: () => {
+    const scrollContainerRef = useRef<HTMLDivElement>(null);
+    const ids = ['hook-receive', 'hook-verify', 'hook-share', 'hook-faq'];
+    const { activeId, scrollTo } = useScrollSpy({ ids, scrollContainerRef });
+
+    return (
+      <div className='flex w-480 flex-col gap-16'>
+        <SegmentedControl
+          tabLayout='fit'
+          selectedValue={activeId ?? ids[0]}
+          onSelectedChange={scrollTo}
+        >
+          <SegmentedControlButton value='hook-receive'>
+            Receive
+          </SegmentedControlButton>
+          <SegmentedControlButton value='hook-verify'>
+            Verify
+          </SegmentedControlButton>
+          <SegmentedControlButton value='hook-share'>
+            Share
+          </SegmentedControlButton>
+          <SegmentedControlButton value='hook-faq'>FAQ</SegmentedControlButton>
+        </SegmentedControl>
+        <div
+          ref={scrollContainerRef}
+          className='h-480 scrollbar-custom overflow-y-auto pe-24 text-base'
+        >
+          <article className='flex flex-col gap-16 pb-24'>
+            <h1 className='heading-2-semi-bold'>Receive crypto</h1>
+
+            <h2 id='hook-receive' className='mt-16 heading-4-semi-bold'>
+              Get your address
+            </h2>
+            <p className='body-2 text-muted'>
+              Open Ledger Wallet, select Receive, then choose the account that
+              should get the funds. Each account has its own address.
+            </p>
+            <p className='body-2 text-muted'>
+              Connect and unlock your device when asked, and open the app of the
+              account's blockchain.
+            </p>
+
+            <h2 id='hook-verify' className='mt-16 heading-4-semi-bold'>
+              Verify it on your device
+            </h2>
+            <p className='body-2 text-muted'>
+              Compare the address on your screen with the one shown on your
+              device. Only share it once both match, character by character.
+            </p>
+            <p className='body-2 text-muted'>
+              If they differ, reject the address on your device and contact
+              Ledger Support: your computer may be compromised.
+            </p>
+
+            <h2 id='hook-share' className='mt-16 heading-4-semi-bold'>
+              Share it with the sender
+            </h2>
+            <p className='body-2 text-muted'>
+              Copy the address or show its QR code to the sender. They need the
+              same network as your account, or the funds may be lost.
+            </p>
+            <p className='body-2 text-muted'>
+              Incoming funds appear in your account once the network confirms
+              the transaction.
+            </p>
+
+            <h2 id='hook-faq' className='mt-16 heading-4-semi-bold'>
+              FAQ
+            </h2>
+            <h3 className='body-1-semi-bold'>Can I reuse my address?</h3>
+            <p className='body-2 text-muted'>
+              Yes. Ledger Wallet shows a fresh address for some blockchains to
+              protect your privacy, but older ones keep working.
+            </p>
+            <h3 className='body-1-semi-bold'>Why is my balance not updated?</h3>
+            <p className='body-2 text-muted'>
+              The transaction may still be waiting for confirmations. Check it
+              in a block explorer from the account's history.
+            </p>
+            <h3 className='body-1-semi-bold'>
+              Can I receive tokens on this address?
+            </h3>
+            <p className='body-2 text-muted'>
+              Tokens on the same network use the account's address. Add the
+              token's account first so it shows in Ledger Wallet.
+            </p>
+          </article>
         </div>
       </div>
     );

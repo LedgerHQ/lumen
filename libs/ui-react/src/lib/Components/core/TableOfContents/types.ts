@@ -2,7 +2,8 @@ import type { ComponentPropsWithRef, ReactNode, RefObject } from 'react';
 
 export type UseScrollSpyOptions = {
   /**
-   * Ids of the tracked sections, in document order.
+   * Ids of the tracked sections, in any order: they are measured in document
+   * order.
    */
   ids: string[];
   /**
