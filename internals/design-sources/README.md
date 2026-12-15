@@ -28,9 +28,4 @@ Validated by `npx nx run design-build:check`, as in CI. Tests:
 - **Errors name the file and token path** and fail the build. Naming issues
   and icon issues (non-kebab-case names, hard-coded colors) are warnings.
 - **It writes nothing and imports no other stage** (Nx tag `stage:sources`).
-- **Lotties:** the committed `.lottie` files in `libs/symbols` are the
-  source, since Figma can't export them. Both themes per animation, named
-  exactly `<name>.<theme>.lottie` with a kebab-case `<name>` that is a module
-  name (no normalization: any other name fails), each a dotLottie archive
-  (not JSON) holding a Lottie animation. Themes that differ in size, frame
-  rate or duration are a warning.
+- **Lotties:** the `.lottie` files committed in `libs/symbols` are the source. Every animation needs a light and a dark dotLottie file named `<name>.<theme>.lottie` in kebab-case. Themes that differ in size, frame rate or duration are a warning.

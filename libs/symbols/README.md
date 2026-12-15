@@ -41,18 +41,9 @@ Each animation has a light and a dark version, and `LottieView` picks the one th
 
 ### Adding or updating an animation
 
-Animations come from design as a light and a dark `.lottie` file. The design guidelines (export, naming, what to avoid) live in Storybook, under **Lottie / Introduction**.
+Design delivers each animation as a light and a dark `.lottie` file, following the guidelines in Storybook under **Lottie / Introduction**. Put both files in `src/lotties/assets/` as `<name>.light.lottie` and `<name>.dark.lottie`, with `<name>` in kebab-case, then run `npx nx run design-build:lotties` to validate them and generate `src/lotties/<name>.ts`, which should never be written manually. Check the animation in both themes in Storybook under **Lottie / Gallery**, and add a version plan for `@ledgerhq/lumen-symbols` (see the `release-plan` skill).
 
-The `.lottie` files in `src/lotties/assets/` are the source, and the modules next to them (`src/lotties/<name>.ts`) are generated from them. Don't write those modules by hand; `types.ts` and `assets.d.ts` are the only hand-written files.
-
-1. Add or replace both files in `src/lotties/assets/`, named `<name>.light.lottie` and `<name>.dark.lottie`, with `<name>` in kebab-case. To update an animation, keep its name.
-2. Run `npx nx run design-build:lotties`. It validates the files and writes `src/lotties/<name>.ts`, whose file name is the import path and whose export is the name in camelCase. Names aren't normalized: a file named any other way (`Cloud Sync-Dark.lottie`, `cloudSync.dark.lottie`) fails, and so does a missing theme or a JSON export. A warning means the two themes differ in size, frame rate or duration.
-3. Open **Lottie / Gallery** in Storybook (`npx nx run @ledgerhq/lumen-ui-react:serve:storybook`) and check the animation in both themes.
-4. Add a version plan for `@ledgerhq/lumen-symbols` (see the `release-plan` skill), for example `feat(lotties): add <name>` or `fix(lotties): update <name>`.
-
-`npx nx run design-build:check` runs on every PR and fails if the assets are invalid or the modules don't match them.
-
-Renaming or removing an animation changes the public API: rename or delete its files, run `design-build:lotties` again (it deletes the old module) and write a migration (`write-migration` skill).
+Renaming or removing an animation is a breaking change, so run the command again after renaming or deleting the files, and write a migration with the `write-migration` skill.
 
 ---
 

@@ -28,9 +28,8 @@ design-sources (model) ──► Target.emit(model) ──► writer (prettier, 
   combinations), `cssLayers.ts` (the CSS declarations), `naming.ts` (Figma
   names → output names).
 - `src/icons/` — the React and React Native symbol targets (svgr), and the icon string modules `libs/symbols` publishes.
-- `src/lotties/` — the module per animation `libs/symbols` publishes. The
-  `.lottie` assets next to those modules are the source, committed as design
-  exported them, so no target writes them.
+- `src/lotties/` — the module per animation `libs/symbols` publishes, built
+  from the `.lottie` files next to it.
 - `src/config.ts` — every output folder. A target owns its folder: files it
   stops emitting are deleted.
 
