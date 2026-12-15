@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { watchNavigation } from '../utils';
+import { watchNavigation } from '../utils/navigation';
 
 type NavigationLock = {
   lock: (scrollTarget: HTMLElement | Window) => void;

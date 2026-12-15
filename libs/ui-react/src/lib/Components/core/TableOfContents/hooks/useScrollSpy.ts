@@ -1,11 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { UseScrollSpyOptions, UseScrollSpyResult } from '../types';
-import {
-  findActiveId,
-  getResizeTargets,
-  onScrollFrame,
-  scrollToSection,
-} from '../utils';
+import { findActiveId } from '../utils/measure';
+import { scrollToSection } from '../utils/navigation';
+import { getResizeTargets, onScrollFrame } from '../utils/scrollEvents';
 import { useNavigationLock } from './useNavigationLock';
 
 /**

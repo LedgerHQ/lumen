@@ -13,7 +13,7 @@ import type {
   TableOfContentsProps,
   TableOfContentsTitleProps,
 } from './types';
-import { focusSection, toHash, updateHash } from './utils';
+import { focusSection, toHash, updateHash } from './utils/location';
 
 const [TableOfContentsProvider, useTableOfContentsContext] =
   createSafeContext<TableOfContentsContextValue>('TableOfContents');
