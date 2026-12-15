@@ -1,11 +1,11 @@
 import type { ComponentPropsWithRef, ComponentRef } from 'react';
 import type { Pressable, View } from 'react-native';
 
-type SlottableViewProps = ComponentPropsWithRef<typeof View>;
+type ViewPropsWithRef = ComponentPropsWithRef<typeof View>;
 type ViewRef = ComponentRef<typeof View>;
 type PressableRef = ComponentRef<typeof Pressable>;
 
-type SlottablePressableProps = ComponentPropsWithRef<typeof Pressable> & {
+type PressablePropsWithRef = ComponentPropsWithRef<typeof Pressable> & {
   /**
    * Platform: WEB ONLY
    */
@@ -23,7 +23,7 @@ type ForceMountable = {
 export type {
   ForceMountable,
   PressableRef,
-  SlottablePressableProps,
-  SlottableViewProps,
+  PressablePropsWithRef,
+  ViewPropsWithRef,
   ViewRef,
 };

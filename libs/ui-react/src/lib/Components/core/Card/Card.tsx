@@ -2,12 +2,11 @@ import { cn } from '@ledgerhq/lumen-design-core/cn';
 import {
   createSafeContext,
   DisabledProvider,
-  getButtonA11yProps,
 } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useMemo } from 'react';
 import { getNumberOfLinesClass } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
-import { useRender } from '../../../../utils/useRender';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import { ChevronDown, ChevronUp } from '../../symbols';
 import type {
   CardContentAlignContextValue,
@@ -152,16 +151,18 @@ export function Card({
     [type, expanded, onClick, disabled],
   );
 
-  // A render element (e.g. a link) brings its own semantics, so the div
-  // button fallback only applies to the default element.
+  // A `render` root on an interactive card is pressable even without
+  // `onClick` (a router link), so it keeps the disabled handling.
   const interactive =
     innerContext.cardClickable || (type === 'interactive' && !!render);
-  const card = useRender({
+  const card = useButtonRender({
     render,
     ref,
+    defaultTagName: 'div',
+    disabled,
+    interactive,
     props: {
-      ...(innerContext.cardClickable &&
-        (render ? { onClick } : getButtonA11yProps({ onClick, disabled }))),
+      onClick: innerContext.cardClickable ? onClick : undefined,
       className: cn(cardVariants({ interactive, disabled }), className),
       ...props,
       children: (
@@ -190,35 +191,48 @@ export function Card({
  * Header row container for the card. Lays out CardLeading and CardTrailing horizontally.
  * When the card `type` is `"expandable"`, the header becomes the click target with hover/pressed states.
  */
-export function CardHeader({ children, className, ...props }: CardHeaderProps) {
+export function CardHeader({
+  ref,
+  children,
+  className,
+  ...props
+}: CardHeaderProps) {
   const { disabled, headerClickable, footerExpanded, onHeaderClick } =
     useCardContext({
       consumerName: 'CardHeader',
       contextRequired: false,
     });
 
-  return (
-    <div
-      aria-expanded={onHeaderClick ? footerExpanded : undefined}
-      {...getButtonA11yProps({ onClick: onHeaderClick, disabled })}
-      className={cn(
+  return useButtonRender({
+    ref,
+    defaultTagName: 'div',
+    disabled,
+    interactive: !!onHeaderClick,
+    props: {
+      'aria-expanded': onHeaderClick ? footerExpanded : undefined,
+      onClick: onHeaderClick,
+      className: cn(
         'flex items-center gap-12 p-12',
         headerClickable &&
           'cursor-pointer -outline-offset-6 transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-focus active:bg-surface-pressed',
         className,
-      )}
-      {...props}
-    >
-      {children}
-
-      {onHeaderClick && (
+      ),
+      ...props,
+      children: (
         <>
-          {footerExpanded && <ChevronUp className='text-muted' size={20} />}
-          {!footerExpanded && <ChevronDown className='text-muted' size={20} />}
+          {children}
+          {onHeaderClick && (
+            <>
+              {footerExpanded && <ChevronUp className='text-muted' size={20} />}
+              {!footerExpanded && (
+                <ChevronDown className='text-muted' size={20} />
+              )}
+            </>
+          )}
         </>
-      )}
-    </div>
-  );
+      ),
+    },
+  });
 }
 
 /**

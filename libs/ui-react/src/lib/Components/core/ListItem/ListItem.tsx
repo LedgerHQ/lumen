@@ -2,13 +2,12 @@ import { cn } from '@ledgerhq/lumen-design-core/cn';
 import {
   createSafeContext,
   DisabledProvider,
-  getButtonA11yProps,
   type Priority,
   useDisabledContext,
 } from '@ledgerhq/lumen-utils-shared';
 
 import { cva } from 'class-variance-authority';
-import { useRender } from '../../../../utils/useRender';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 
 import type {
   ListItemContentProps,
@@ -120,18 +119,21 @@ export function ListItem({ onClick, ref, render, ...props }: ListItemProps) {
     mergeWith: { disabled: disabledProp },
   });
 
-  const item = useRender({
+  const interactive = !!onClick || !!render;
+  const item = useButtonRender({
     render,
     ref,
+    defaultTagName: 'div',
+    disabled,
+    interactive,
+    state: { active },
     props: {
-      // A render element (e.g. a link) brings its own semantics, so the div
-      // button fallback only applies to the default element.
-      ...(render ? { onClick } : getButtonA11yProps({ onClick, disabled })),
+      onClick,
       'aria-selected': active || undefined,
       className: cn(
         listItemVariants({
           density,
-          interactive: !!onClick || !!render,
+          interactive,
           active,
           disabled,
         }),

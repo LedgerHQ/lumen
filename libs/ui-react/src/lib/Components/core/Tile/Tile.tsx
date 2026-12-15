@@ -30,8 +30,8 @@ const tileVariants = {
       variants: {
         appearance: {
           'no-background':
-            'bg-base-transparent hover:not-disabled:bg-base-transparent-hover active:not-disabled:bg-base-transparent-pressed',
-          card: 'bg-surface hover:not-disabled:bg-surface-hover active:not-disabled:bg-surface-pressed',
+            'bg-base-transparent hover:not-data-disabled:bg-base-transparent-hover active:not-data-disabled:bg-base-transparent-pressed',
+          card: 'bg-surface hover:not-data-disabled:bg-surface-hover active:not-data-disabled:bg-surface-pressed',
         },
         disabled: {
           true: 'cursor-default',

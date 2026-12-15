@@ -18,7 +18,7 @@ export const baseButtonVariants = cva(
         transparent:
           'bg-muted-transparent text-base hover:bg-muted-transparent-hover active:bg-muted-transparent-pressed',
         'no-background':
-          'bg-transparent text-base hover:bg-base-transparent-hover active:bg-base-transparent-pressed disabled:bg-base-transparent',
+          'bg-transparent text-base hover:bg-base-transparent-hover active:bg-base-transparent-pressed data-disabled:bg-base-transparent',
         red: 'bg-error-transparent text-error hover:bg-error-transparent-hover active:bg-error-transparent-pressed',
         green:
           'bg-success-transparent text-success hover:bg-success-transparent-hover active:bg-success-transparent-pressed',
@@ -110,6 +110,7 @@ export function BaseButton({
     render,
     ref,
     disabled,
+    state: { loading },
     props: {
       className: cn(
         baseButtonVariants({ disabled, loading, appearance, size, isFull }),

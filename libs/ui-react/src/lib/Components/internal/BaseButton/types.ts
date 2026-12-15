@@ -34,5 +34,5 @@ export type BaseButtonProps = {
    * An optional icon component to render inside the button.
    */
   icon?: ComponentType<{ size?: IconSize; className?: string }>;
-} & WithRenderProp &
+} & WithRenderProp<{ disabled: boolean; loading: boolean }> &
   ComponentPropsWithRef<'button'>;

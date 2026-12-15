@@ -31,7 +31,8 @@ Components sit in one of a few layers; put new code in the right one.
   consumer appears — don't pre-abstract.
 - **`primitives/`** (React Native only) — token-constrained styled wrappers
   (`Box`, `Text`, `Pressable`) that core RN components build on. Web has no
-  primitive layer; it composes semantic HTML + Tailwind + Radix/Base UI `Slot`.
+  primitive layer; it composes semantic HTML + Tailwind, and swaps a root
+  through the `render` prop.
 - **`symbols/`** — the icon registry and generated icon components.
 
 ## BaseProps vs Props
@@ -83,8 +84,14 @@ and the render element only replaces the outer element.
   `useButtonRender` on web instead: it sets `type`, `disabled`, `role` and
   keyboard activation to match whatever element `render` mounts. Don't set
   them by hand.
-- A `div` with `getButtonA11yProps` keeps that fallback only for its default
-  element; a render element brings its own semantics.
+- A root that is pressable only sometimes (a `div` card or list item with an
+  optional `onClick`) still calls `useButtonRender`, with
+  `defaultTagName: 'div'` and `interactive: !!onClick`: it stays a plain
+  element without a handler, and keeps the disabled handling when `render`
+  mounts a link.
+- On React Native, Lumen-only props (`lx`, `typography`) reach a render element
+  as-is: pass a Lumen primitive (`Pressable`, `Text`) to `render`, not the
+  react-native one.
 
 ## Compound components + `createSafeContext`
 

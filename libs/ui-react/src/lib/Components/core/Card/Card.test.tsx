@@ -105,6 +105,8 @@ describe('Card', () => {
       const card = screen.getByTestId('card');
       fireEvent.keyDown(card, { key: 'Enter' });
       fireEvent.keyDown(card, { key: ' ' });
+      // Like a native button, Space activates on release.
+      fireEvent.keyUp(card, { key: ' ' });
       expect(onClick).toHaveBeenCalledTimes(2);
     });
 
@@ -165,6 +167,7 @@ describe('Card', () => {
       fireEvent.click(header);
       fireEvent.keyDown(header, { key: 'Enter' });
       fireEvent.keyDown(header, { key: ' ' });
+      fireEvent.keyUp(header, { key: ' ' });
       expect(onClick).toHaveBeenCalledTimes(3);
     });
 
@@ -358,6 +361,42 @@ describe('Card', () => {
       expect(link).not.toHaveAttribute('role');
       fireEvent.click(link);
       expect(handleClick).toHaveBeenCalledTimes(1);
+    });
+
+    it('should block the click and leave the tab order when disabled', () => {
+      const handleClick = vi.fn();
+      render(
+        <Card disabled render={<a href='/assets/btc' />} onClick={handleClick}>
+          <CardHeader>
+            <CardLeading>
+              <CardContent>
+                <CardContentTitle>Bitcoin</CardContentTitle>
+              </CardContent>
+            </CardLeading>
+          </CardHeader>
+        </Card>,
+      );
+      const link = screen.getByRole('link', { name: 'Bitcoin' });
+      const event = new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+      });
+      link.dispatchEvent(event);
+      expect(handleClick).not.toHaveBeenCalled();
+      expect(event.defaultPrevented).toBe(true);
+      expect(link).toHaveAttribute('aria-disabled', 'true');
+      expect(link).toHaveAttribute('tabindex', '-1');
+    });
+
+    it('should stay a plain element when it is not clickable', () => {
+      render(
+        <Card type='info' data-testid='card'>
+          <CardHeader>Info</CardHeader>
+        </Card>,
+      );
+      const card = screen.getByTestId('card');
+      expect(card).not.toHaveAttribute('role');
+      expect(card).not.toHaveAttribute('tabindex');
     });
   });
 });

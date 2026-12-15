@@ -239,5 +239,44 @@ describe('ListItem', () => {
       expect(link).not.toHaveAttribute('role');
       expect(link).toHaveClass('cursor-pointer');
     });
+
+    it('should block the click and leave the tab order when disabled', () => {
+      const handleClick = vi.fn();
+      render(
+        <ListItem
+          disabled
+          render={<a href='/accounts' />}
+          onClick={handleClick}
+        >
+          <ListItemLeading>
+            <ListItemContent>
+              <ListItemTitle>Accounts</ListItemTitle>
+            </ListItemContent>
+          </ListItemLeading>
+        </ListItem>,
+      );
+      const link = screen.getByRole('link', { name: 'Accounts' });
+      fireEvent.click(link);
+      expect(handleClick).not.toHaveBeenCalled();
+      expect(link).toHaveAttribute('aria-disabled', 'true');
+      expect(link).toHaveAttribute('tabindex', '-1');
+    });
+
+    it('should pass disabled and active to a render function', () => {
+      const renderFn = vi.fn((props) => <a href='/accounts' {...props} />);
+      render(
+        <ListItem active render={renderFn}>
+          <ListItemLeading>
+            <ListItemContent>
+              <ListItemTitle>Accounts</ListItemTitle>
+            </ListItemContent>
+          </ListItemLeading>
+        </ListItem>,
+      );
+      expect(renderFn).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ disabled: false, active: true }),
+      );
+    });
   });
 });

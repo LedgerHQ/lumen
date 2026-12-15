@@ -41,7 +41,7 @@ export type ListItemProps = {
    * Callback function when the list item is pressed.
    */
   onClick?: MouseEventHandler<HTMLDivElement>;
-} & WithRenderProp &
+} & WithRenderProp<{ disabled: boolean; active: boolean }> &
   Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 /**

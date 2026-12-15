@@ -66,7 +66,10 @@ const useStyles = ({ appearance, size, underline, pressed }: StyleParams) => {
       const iconOffset = iconOffsetMap[size];
 
       return {
+        // In the style rather than the `typography` prop, so a `render`
+        // element that isn't Lumen's Text still gets the link's font.
         text: {
+          ...t.typographies[typographyMap[size]],
           flexShrink: 1,
           color,
           textDecorationLine: underline ? 'underline' : 'none',
@@ -185,7 +188,6 @@ export function Link({
     state: { pressed },
     props: {
       lx,
-      typography: typographyMap[size],
       style: StyleSheet.flatten([styles.text, style]),
       onPress: handlePress,
       onPressIn: handlePressIn,

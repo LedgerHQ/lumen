@@ -1,9 +1,8 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { getButtonA11yProps } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useEffect, useState } from 'react';
 import { useCommonTranslation } from '../../../../translations';
-import { useRender } from '../../../../utils/useRender';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import { Close } from '../../symbols/icons/Close';
 import { InteractiveIcon } from '../InteractiveIcon';
 import type { MediaCardProps, MediaCardTitleProps } from './types';
@@ -107,17 +106,16 @@ export function MediaCard({
     setImageLoadError(false);
   }, [imageUrl]);
 
-  return useRender({
+  const interactive = !!onClick || !!render;
+
+  return useButtonRender({
     render,
     ref,
+    defaultTagName: 'div',
+    interactive,
     props: {
-      // A render element (e.g. a link) brings its own semantics, so the div
-      // button fallback only applies to the default element.
-      ...(render ? { onClick } : getButtonA11yProps({ onClick })),
-      className: cn(
-        mediaCardVariants.root({ interactive: !!onClick || !!render }),
-        className,
-      ),
+      onClick,
+      className: cn(mediaCardVariants.root({ interactive }), className),
       ...props,
       children: (
         <>
@@ -149,6 +147,7 @@ export function MediaCard({
               className='absolute end-12 top-12 z-10'
               onClick={(e) => {
                 e.stopPropagation();
+                e.preventDefault();
                 onClose();
               }}
               onKeyDown={(e) => {

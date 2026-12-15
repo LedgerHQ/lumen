@@ -58,6 +58,14 @@ changes:
     surface: member
     ref: '@ledgerhq/lumen-ui-rnative#TooltipTrigger.asChild'
     signal: loud
+    detect:
+      - { pattern: '<TooltipTrigger\b[^>]*\basChild\b' }
+  - change: changed
+    surface: member
+    ref: '@ledgerhq/lumen-ui-react#Tile.type'
+    signal: silent # inside a form, pressing the tile no longer submits it
+    detect:
+      - { pattern: '<Tile\b(?!(?:[^>{]|\{(?:[^{}]|\{[^{}]*\})*\})*\btype=)', expect: review }
 ---
 
 ## Before → after
@@ -111,6 +119,13 @@ child element, children included, to `render`, like `MenuTrigger`.
 - React Native `TooltipTrigger`: `<TooltipTrigger asChild><Button>Help</Button></TooltipTrigger>`
   becomes `<TooltipTrigger render={<Button>Help</Button>} />`. An Expo Router
   `<Link asChild>` wrapping a Lumen component is Expo's API and stays as is.
+
+- `Tile` now renders its main action with `type='button'`, like the other
+  Lumen buttons. A tile inside a `<form>` that was meant to submit it needs
+  `type='submit'`.
+
+- Cards, list items and banners with `onClick` now activate on Space when the
+  key is released, like a native button, instead of when it is pressed.
 
 ## Verify
 

@@ -1,7 +1,11 @@
 import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as ButtonStories from './Button.stories';
 import { Button } from './Button';
-import { CustomTabs, Tab, SetupNote } from '../../../../../.storybook/components';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
 
 <Meta title='Core/Button' of={ButtonStories} />
 
@@ -154,15 +158,15 @@ import { Button } from '@ledgerhq/lumen-ui-rnative';
 
 <ExpoLink href='/swap' asChild>
   <Button appearance='accent'>Swap</Button>
-</ExpoLink>
+</ExpoLink>;
 ```
 
 ### Custom Root Element
 
-The `render` prop replaces the `Pressable` the button renders, while the button keeps its content, styles and behavior. Pass an element to have the button's props merged onto it (both press handlers run, styles are combined, refs are merged), or a function `(props, state) => element` to spread them yourself. `state` holds `disabled` and `loading`. The element must accept `Pressable` props, including a function `children`.
+The `render` prop replaces the `Pressable` the button renders, while the button keeps its content, styles and behavior. Pass an element to have the button's props merged onto it (both press handlers run, styles are combined, refs are merged), or a function `(props, state) => element` to spread them yourself. `state` holds `disabled` and `loading`. The element must accept `Pressable` props, including a function `children`. Use Lumen's `Pressable` so the button's `lx` still applies: React Native's own ignores it.
 
 ```tsx
-import { Pressable } from 'react-native';
+import { Pressable } from '@ledgerhq/lumen-ui-rnative';
 
 <Button render={<Pressable onLongPress={openMenu} />} onPress={submit}>
   Submit
