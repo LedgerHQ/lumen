@@ -80,8 +80,16 @@ export const cssThemesTarget = (outDir: string): Target<TokenModel> => ({
         'all-brands.css',
         'Every brand, picked by a .<brand> class on a parent; light or dark under .light or .dark.',
         brands.flatMap((brand) => [
-          rule(`.${brand}, .${brand} .light`, themeOf(brand, 'light')),
-          rule(`.${brand}.dark, .${brand} .dark`, themeOf(brand, 'dark')),
+          // `:where` keeps an outer brand's scope below a nearer brand's own
+          // rules, so `.enterprise.light` inside `.ledger-live` stays enterprise.
+          rule(
+            `.${brand}, .${brand}.light, .${brand} :where(.light)`,
+            themeOf(brand, 'light'),
+          ),
+          rule(
+            `.${brand}.dark, .${brand} :where(.dark)`,
+            themeOf(brand, 'dark'),
+          ),
         ]),
       ),
     ];

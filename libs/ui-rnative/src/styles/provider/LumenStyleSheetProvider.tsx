@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import type { ColorSchemeName } from 'react-native';
 import { useColorScheme as useReactNativeColorScheme } from 'react-native';
 import { createStylesheetTheme } from '../theme/createStylesheetTheme';
-import { type LumenStyleSheetTheme } from '../types';
+import { type LumenStyleSheetTheme, type LumenThemes } from '../types';
 import { COLOR_SCHEMES, type LumenStyleSheetProviderProps } from './types';
 
 const DEFAULT_COLOR_SCHEME = COLOR_SCHEMES.dark;
@@ -11,6 +11,8 @@ const DEFAULT_COLOR_SCHEME = COLOR_SCHEMES.dark;
 export type LumenStyleSheetContextValue = {
   theme: LumenStyleSheetTheme;
   colorScheme: ColorSchemeName;
+  /** Both color schemes, so a nested scope can switch without being given them again. */
+  themes: LumenThemes;
 };
 
 const [LumenStyleSheetContextProvider, _useLumenStyleSheetContext] =
@@ -33,6 +35,7 @@ export const LumenStyleSheetProvider = ({
     return {
       theme: createStylesheetTheme(currentTheme),
       colorScheme: currentColorScheme,
+      themes,
     };
   }, [themes, currentColorScheme]);
 

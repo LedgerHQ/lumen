@@ -3,6 +3,7 @@ import { createSafeContext, useMergedRef } from '@ledgerhq/lumen-utils-shared';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
+import { useScopedColorScheme } from '../ThemeProvider';
 import { DialogHeader } from './DialogHeader/DialogHeader';
 import type {
   DialogBodyProps,
@@ -192,6 +193,7 @@ export function DialogContent({
     contextRequired: true,
   });
   const isAnimated = animated && height === 'fit';
+  const scopedColorScheme = useScopedColorScheme();
   const animatedRef = useMergedRef(ref, useAnimatedHeight(isAnimated));
 
   return (
@@ -200,7 +202,11 @@ export function DialogContent({
       <DialogPrimitive.Content
         ref={animatedRef}
         data-slot='dialog-content'
-        className={cn(dialogContentVariants({ height }), className)}
+        className={cn(
+          dialogContentVariants({ height }),
+          scopedColorScheme,
+          className,
+        )}
         {...props}
       >
         {children}

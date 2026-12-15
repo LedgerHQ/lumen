@@ -8,6 +8,7 @@ import { useControllableState } from '../../../../utils/useControllableState';
 import { ChevronDown, Check } from '../../symbols';
 import { Divider } from '../Divider';
 import { SearchInput } from '../SearchInput';
+import { useScopedColorScheme } from '../ThemeProvider';
 import { SelectProvider, useSelectContext } from './SelectContext';
 import type {
   MetaShape,
@@ -216,26 +217,29 @@ const SelectContent = ({
   align = 'start',
   initialFocus = true,
   ...props
-}: SelectContentProps) => (
-  <Combobox.Portal data-slot='select-portal'>
-    <Combobox.Positioner
-      data-slot='select-positioner'
-      className='pointer-events-auto z-select'
-      side={side}
-      sideOffset={sideOffset}
-      align={align}
-    >
-      <Combobox.Popup
-        data-slot='select-content'
-        initialFocus={initialFocus}
-        className={cn(contentStyles, className)}
-        {...props}
+}: SelectContentProps) => {
+  const scopedColorScheme = useScopedColorScheme();
+  return (
+    <Combobox.Portal data-slot='select-portal'>
+      <Combobox.Positioner
+        data-slot='select-positioner'
+        className='pointer-events-auto z-select'
+        side={side}
+        sideOffset={sideOffset}
+        align={align}
       >
-        {children}
-      </Combobox.Popup>
-    </Combobox.Positioner>
-  </Combobox.Portal>
-);
+        <Combobox.Popup
+          data-slot='select-content'
+          initialFocus={initialFocus}
+          className={cn(contentStyles, scopedColorScheme, className)}
+          {...props}
+        >
+          {children}
+        </Combobox.Popup>
+      </Combobox.Positioner>
+    </Combobox.Portal>
+  );
+};
 
 const SelectList = <
   T extends SelectValue = SelectValue,

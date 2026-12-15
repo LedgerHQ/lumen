@@ -40,26 +40,22 @@ describe('cssThemesTarget', () => {
 
   it('picks the brand by class in all-brands.css', () => {
     expect(selectors(contents('all-brands.css')).slice(-6)).toEqual([
-      '.enterprise, .enterprise .light',
-      '.enterprise.dark, .enterprise .dark',
-      '.ledger-live, .ledger-live .light',
-      '.ledger-live.dark, .ledger-live .dark',
-      '.websites, .websites .light',
-      '.websites.dark, .websites .dark',
+      '.enterprise, .enterprise.light, .enterprise :where(.light)',
+      '.enterprise.dark, .enterprise :where(.dark)',
+      '.ledger-live, .ledger-live.light, .ledger-live :where(.light)',
+      '.ledger-live.dark, .ledger-live :where(.dark)',
+      '.websites, .websites.light, .websites :where(.light)',
+      '.websites.dark, .websites :where(.dark)',
     ]);
   });
 
   it('lets a nested .light or .dark redeclare the whole theme', () => {
     const css = contents('ledger-live.css');
-    const block = (selector: string): string[] =>
-      [
-        ...(
-          new RegExp(
-            `^${selector.replace(/[.*]/g, '\\$&')} \\{\\n([^}]*)\\}`,
-            'm',
-          ).exec(css)?.[1] ?? ''
-        ).matchAll(/(--[\w-]+):/g),
-      ].map(([, name]) => name);
+    const block = (selector: string): string[] => {
+      const start = css.indexOf(`\n${selector} {\n`);
+      const body = css.slice(start, css.indexOf('}', start));
+      return [...body.matchAll(/(--[\w-]+):/g)].map(([, name]) => name);
+    };
 
     expect(block('.dark').length).toBeGreaterThan(0);
     expect(block(':root, .light')).toEqual(block('.dark'));

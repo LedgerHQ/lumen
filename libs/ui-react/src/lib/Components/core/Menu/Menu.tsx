@@ -10,6 +10,7 @@ import { useControllableState } from '../../../../utils/useControllableState';
 import { Check, ChevronRight } from '../../symbols';
 import { Divider } from '../Divider';
 import { Switch } from '../Switch';
+import { useScopedColorScheme } from '../ThemeProvider';
 import type {
   MenuProps,
   MenuTriggerProps,
@@ -125,23 +126,26 @@ const MenuSubContent = ({
   children,
   onClick,
   ...props
-}: MenuSubContentProps) => (
-  <MenuPrimitive.Portal>
-    <MenuPrimitive.Positioner className='z-menu' side='right' sideOffset={4}>
-      <MenuPrimitive.Popup
-        data-slot='menu-sub-content'
-        className={cn(contentStyles, className)}
-        onClick={(e) => {
-          e.stopPropagation();
-          onClick?.(e);
-        }}
-        {...props}
-      >
-        {children}
-      </MenuPrimitive.Popup>
-    </MenuPrimitive.Positioner>
-  </MenuPrimitive.Portal>
-);
+}: MenuSubContentProps) => {
+  const scopedColorScheme = useScopedColorScheme();
+  return (
+    <MenuPrimitive.Portal>
+      <MenuPrimitive.Positioner className='z-menu' side='right' sideOffset={4}>
+        <MenuPrimitive.Popup
+          data-slot='menu-sub-content'
+          className={cn(contentStyles, scopedColorScheme, className)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onClick?.(e);
+          }}
+          {...props}
+        >
+          {children}
+        </MenuPrimitive.Popup>
+      </MenuPrimitive.Positioner>
+    </MenuPrimitive.Portal>
+  );
+};
 
 const MenuContent = ({
   side = 'bottom',
@@ -153,30 +157,33 @@ const MenuContent = ({
   children,
   onClick,
   ...props
-}: MenuContentProps) => (
-  <MenuPrimitive.Portal>
-    <MenuPrimitive.Positioner
-      className='z-menu'
-      side={side}
-      sideOffset={sideOffset}
-      align={align}
-      alignOffset={alignOffset}
-      sticky={sticky}
-    >
-      <MenuPrimitive.Popup
-        data-slot='menu-content'
-        className={cn(contentStyles, className)}
-        onClick={(e) => {
-          e.stopPropagation();
-          onClick?.(e);
-        }}
-        {...props}
+}: MenuContentProps) => {
+  const scopedColorScheme = useScopedColorScheme();
+  return (
+    <MenuPrimitive.Portal>
+      <MenuPrimitive.Positioner
+        className='z-menu'
+        side={side}
+        sideOffset={sideOffset}
+        align={align}
+        alignOffset={alignOffset}
+        sticky={sticky}
       >
-        {children}
-      </MenuPrimitive.Popup>
-    </MenuPrimitive.Positioner>
-  </MenuPrimitive.Portal>
-);
+        <MenuPrimitive.Popup
+          data-slot='menu-content'
+          className={cn(contentStyles, scopedColorScheme, className)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onClick?.(e);
+          }}
+          {...props}
+        >
+          {children}
+        </MenuPrimitive.Popup>
+      </MenuPrimitive.Positioner>
+    </MenuPrimitive.Portal>
+  );
+};
 
 const MenuItem = ({
   className,

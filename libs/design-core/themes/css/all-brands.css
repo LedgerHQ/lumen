@@ -1434,7 +1434,8 @@
 }
 
 .enterprise,
-.enterprise .light {
+.enterprise.light,
+.enterprise :where(.light) {
   --color-background-canvas: var(--color-light-grey-050);
   --color-background-canvas-muted: var(--color-light-grey-100);
   --color-background-canvas-sheet: var(--color-light-grey-050);
@@ -2090,7 +2091,7 @@
 }
 
 .enterprise.dark,
-.enterprise .dark {
+.enterprise :where(.dark) {
   --color-background-canvas: var(--color-dark-grey-050);
   --color-background-canvas-muted: var(--color-dark-grey-050);
   --color-background-canvas-sheet: var(--color-dark-grey-075);
@@ -2732,7 +2733,8 @@
 }
 
 .ledger-live,
-.ledger-live .light {
+.ledger-live.light,
+.ledger-live :where(.light) {
   --color-background-canvas: var(--color-light-grey-050);
   --color-background-canvas-muted: var(--color-light-grey-100);
   --color-background-canvas-sheet: var(--color-light-grey-050);
@@ -3388,7 +3390,7 @@
 }
 
 .ledger-live.dark,
-.ledger-live .dark {
+.ledger-live :where(.dark) {
   --color-background-canvas: var(--color-dark-grey-050);
   --color-background-canvas-muted: var(--color-dark-grey-050);
   --color-background-canvas-sheet: var(--color-dark-grey-075);
@@ -4030,7 +4032,8 @@
 }
 
 .websites,
-.websites .light {
+.websites.light,
+.websites :where(.light) {
   --color-background-canvas: var(--color-light-grey-050);
   --color-background-canvas-muted: var(--color-light-grey-100);
   --color-background-canvas-sheet: var(--color-light-grey-050);
@@ -4682,7 +4685,7 @@
 }
 
 .websites.dark,
-.websites .dark {
+.websites :where(.dark) {
   --color-background-canvas: var(--color-dark-grey-050);
   --color-background-canvas-muted: var(--color-dark-grey-050);
   --color-background-canvas-sheet: var(--color-dark-grey-075);

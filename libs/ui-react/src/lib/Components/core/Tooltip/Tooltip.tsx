@@ -1,6 +1,7 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import type { ComponentProps } from 'react';
+import { useScopedColorScheme } from '../ThemeProvider';
 import type {
   TooltipContentProps,
   TooltipProps,
@@ -141,13 +142,15 @@ export const TooltipContent = ({
   children,
   ...props
 }: TooltipContentProps) => {
+  const scopedColorScheme = useScopedColorScheme();
+
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
         data-slot='tooltip-content'
         side={side}
         sideOffset={sideOffset}
-        className={cn(tooltipContentStyles, className)}
+        className={cn(tooltipContentStyles, scopedColorScheme, className)}
         {...props}
       >
         <TooltipPrimitive.Arrow className='size-10 translate-y-[calc(-50%-1px)] rotate-45 rounded-[1px] bg-interactive fill-interactive' />

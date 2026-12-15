@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../Button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip';
 import { ScopedColorScheme } from './ScopedColorScheme';
 import { useTheme } from './ThemeProvider';
 
@@ -76,12 +77,29 @@ export const Nested: Story = {
   ),
 };
 
-export const WithAsChild: Story = {
+export const WithRender: Story = {
   render: () => (
-    <ScopedColorScheme colorScheme='dark' asChild>
-      <section className='rounded-md bg-canvas p-16'>
-        <SchemeCard label='Section' />
-      </section>
+    <ScopedColorScheme
+      colorScheme='dark'
+      render={<section className='rounded-md bg-canvas p-16' />}
+    >
+      <SchemeCard label='Section' />
+    </ScopedColorScheme>
+  ),
+};
+
+export const WithOverlay: Story = {
+  render: () => (
+    <ScopedColorScheme
+      colorScheme='light'
+      className='rounded-md bg-canvas p-16'
+    >
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button appearance='base'>Hover me</Button>
+        </TooltipTrigger>
+        <TooltipContent>Follows the scope</TooltipContent>
+      </Tooltip>
     </ScopedColorScheme>
   ),
 };

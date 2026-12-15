@@ -2,6 +2,7 @@ import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
+import { useScopedColorScheme } from '../ThemeProvider';
 import type {
   PopoverProps,
   PopoverTriggerProps,
@@ -126,6 +127,7 @@ const PopoverContent = ({
   children,
   ...props
 }: PopoverContentProps) => {
+  const scopedColorScheme = useScopedColorScheme();
   const { overlay } = usePopoverContext({
     consumerName: 'PopoverContent',
     contextRequired: true,
@@ -149,7 +151,11 @@ const PopoverContent = ({
         <PopoverPrimitive.Popup
           data-slot='popover-content'
           initialFocus={initialFocus}
-          className={cn(popoverContentStyles({ width }), className)}
+          className={cn(
+            popoverContentStyles({ width }),
+            scopedColorScheme,
+            className,
+          )}
           {...props}
         >
           {children}

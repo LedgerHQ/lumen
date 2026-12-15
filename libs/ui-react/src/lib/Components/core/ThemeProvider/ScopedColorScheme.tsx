@@ -1,15 +1,15 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { Slot } from '@radix-ui/react-slot';
-import { useMemo } from 'react';
+import { useRender } from '../../../../utils/useRender';
 import type { ScopedColorSchemeProps } from './ScopedColorScheme.types';
+import { ScopedColorSchemeContext } from './ScopedColorSchemeContext';
 import type { ThemeProviderState } from './ThemeProviderContext';
 import { ThemeProviderContext } from './ThemeProviderContext';
 
 /**
  * Forces a color scheme on part of the page: a light card on a dark page, or
- * the reverse. Lumen's theme CSS redeclares every token under the `light` or
- * `dark` class, and `useTheme` inside reports this scheme, so components that
- * read it (charts, Lottie) follow too. Scopes nest.
+ * the reverse. Everything inside follows: the tokens, `useTheme`, and Lumen
+ * overlays opened from inside (Dialog, Menu, Popover, Select, Tooltip). Scopes
+ * nest. Use `render` to put the scope on your own element instead of a `div`.
  *
  * @example
  * <ScopedColorScheme colorScheme='light'>
@@ -18,19 +18,22 @@ import { ThemeProviderContext } from './ThemeProviderContext';
  */
 export const ScopedColorScheme = ({
   colorScheme,
-  asChild = false,
+  render,
   className,
-  children,
+  ref,
   ...props
 }: ScopedColorSchemeProps) => {
-  const Comp = asChild ? Slot : 'div';
-  const value = useMemo(() => ({ colorScheme }), [colorScheme]);
+  const element = useRender({
+    render,
+    props: { ...props, className: cn(colorScheme, className) },
+    ref,
+  });
 
   return (
-    <ThemeProviderContext value={value as ThemeProviderState}>
-      <Comp className={cn(colorScheme, className)} {...props}>
-        {children}
-      </Comp>
+    <ThemeProviderContext value={{ colorScheme } as ThemeProviderState}>
+      <ScopedColorSchemeContext value={{ colorScheme }}>
+        {element}
+      </ScopedColorSchemeContext>
     </ThemeProviderContext>
   );
 };

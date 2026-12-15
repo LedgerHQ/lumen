@@ -1,0 +1,64 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ScopedColorSchemeStories from './ScopedColorScheme.stories';
+import { CustomTabs, Tab } from '../../../../../.storybook/components';
+
+<Meta title='Core/ScopedColorScheme' of={ScopedColorSchemeStories} />
+
+# ScopedColorScheme
+
+<CustomTabs>
+  <Tab label="Overview ">
+
+## Introduction
+
+`ScopedColorScheme` forces light or dark on part of the screen, whatever the app's own scheme: a light card on a dark screen, or a dark banner on a light one. Everything inside follows, `useStyleSheet` and `useTheme()` alike, with the brand of the enclosing `ThemeProvider`.
+
+`ThemeProvider` still sets the app's scheme. Use `ScopedColorScheme` only for the sections that differ.
+
+## Properties
+
+### Overview
+
+<Canvas of={ScopedColorSchemeStories.Base} />
+<Controls of={ScopedColorSchemeStories.Base} />
+
+### Color scheme
+
+<Canvas of={ScopedColorSchemeStories.ColorSchemeShowcase} />
+
+### Nesting
+
+Scopes nest: the nearest one wins.
+
+<Canvas of={ScopedColorSchemeStories.Nested} />
+
+</Tab>
+
+  <Tab label="Implementation">
+
+## Basic Usage
+
+```tsx
+import { ScopedColorScheme, ThemeProvider } from '@ledgerhq/lumen-ui-rnative';
+
+function App() {
+  return (
+    <ThemeProvider themes={ledgerLiveThemes} colorScheme='dark'>
+      <Screen>
+        <ScopedColorScheme colorScheme='light'>
+          <PromoCard />
+        </ScopedColorScheme>
+      </Screen>
+    </ThemeProvider>
+  );
+}
+```
+
+## How it works
+
+The scope provides the other scheme's theme to everything inside it. It renders no view of its own, so it doesn't change the layout.
+
+Sheets rendered at the app's root, such as the global tooltip bottom sheet, keep the app's scheme: they cover the screen rather than sit inside the scoped section.
+
+</Tab>
+</CustomTabs>
