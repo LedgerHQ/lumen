@@ -38,10 +38,10 @@ const useHelperTextStyles = ({
  *
  * @internal
  */
-export const BaseInputHelperText = ({
+export function BaseInputHelperText({
   helperText,
   status,
-}: BaseInputHelperTextProps) => {
+}: BaseInputHelperTextProps) {
   const styles = useHelperTextStyles({ status });
 
   return (
@@ -54,4 +54,4 @@ export const BaseInputHelperText = ({
       <Text style={styles.helperText}>{helperText}</Text>
     </View>
   );
-};
+}

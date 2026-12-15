@@ -18,11 +18,11 @@ const [LumenStyleSheetContextProvider, _useLumenStyleSheetContext] =
 
 export const useLumenStyleSheetContext = _useLumenStyleSheetContext;
 
-export const LumenStyleSheetProvider = ({
+export function LumenStyleSheetProvider({
   themes,
   colorScheme,
   children,
-}: LumenStyleSheetProviderProps) => {
+}: LumenStyleSheetProviderProps) {
   const nativeColorScheme = useReactNativeColorScheme();
   const currentColorScheme =
     colorScheme ?? nativeColorScheme ?? DEFAULT_COLOR_SCHEME;
@@ -41,4 +41,4 @@ export const LumenStyleSheetProvider = ({
       {children}
     </LumenStyleSheetContextProvider>
   );
-};
+}

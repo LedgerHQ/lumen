@@ -21,7 +21,7 @@ import type { LottieViewProps } from './types';
  * // Looping, forced to its dark variant
  * <LottieView animation={loading} colorScheme='dark' loop />
  */
-export const LottieView = ({
+export function LottieView({
   animation,
   colorScheme,
   autoPlay = true,
@@ -35,7 +35,7 @@ export const LottieView = ({
   className,
   ref,
   ...props
-}: LottieViewProps) => {
+}: LottieViewProps) {
   const { colorScheme: themeColorScheme } = useTheme();
   const [dotLottie, setDotLottie] = useState<DotLottie | null>(null);
   const wasPausedRef = useRef(paused);
@@ -119,4 +119,4 @@ export const LottieView = ({
       />
     </div>
   );
-};
+}

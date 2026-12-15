@@ -18,7 +18,7 @@ import { getMultilineLayout, getMultilineMinHeight } from './multilineLayout';
 import { type BaseInputProps, type BaseInputStatus } from './types';
 import { useBaseInputValue } from './useBaseInputValue/useBaseInputValue';
 
-export const BaseInput = ({
+export function BaseInput({
   lx,
   style,
   containerStyle,
@@ -42,7 +42,7 @@ export const BaseInput = ({
   minLines = 1,
   maxLines,
   ...props
-}: BaseInputProps) => {
+}: BaseInputProps) {
   const disabled = useDisabledContext({
     consumerName: 'BaseInput',
     mergeWith: { disabled: disabledProp },
@@ -178,7 +178,7 @@ export const BaseInput = ({
       </Box>
     </DisabledProvider>
   );
-};
+}
 
 type StyleParams = {
   status: BaseInputStatus | undefined;

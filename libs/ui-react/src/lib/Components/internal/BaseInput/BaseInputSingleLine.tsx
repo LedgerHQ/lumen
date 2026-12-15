@@ -15,15 +15,15 @@ const baseInputStyles = cn(
  *
  * @internal
  */
-export const BaseInputSingleLine = ({
+export function BaseInputSingleLine({
   className,
   hasLabel = false,
   ...props
-}: BaseInputSingleLineProps) => {
+}: BaseInputSingleLineProps) {
   return (
     <input
       className={cn(baseInputStyles, hasLabel && 'pt-12 body-2', className)}
       {...props}
     />
   );
-};
+}

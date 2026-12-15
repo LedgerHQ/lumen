@@ -1,5 +1,5 @@
 import type { WrapProps } from './types';
 
-export const Wrap = ({ if: condition, with: wrapper, children }: WrapProps) => {
+export function Wrap({ if: condition, with: wrapper, children }: WrapProps) {
   return condition ? wrapper(children) : children;
-};
+}

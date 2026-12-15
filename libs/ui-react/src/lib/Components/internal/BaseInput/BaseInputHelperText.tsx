@@ -24,11 +24,11 @@ const helperVariants = cva('flex items-center gap-2 body-3', {
  *
  * @internal
  */
-export const BaseInputHelperText = ({
+export function BaseInputHelperText({
   id,
   helperText,
   status,
-}: BaseInputHelperTextProps) => {
+}: BaseInputHelperTextProps) {
   return (
     <div
       id={id}
@@ -45,4 +45,4 @@ export const BaseInputHelperText = ({
       <span className='body-3'>{helperText}</span>
     </div>
   );
-};
+}

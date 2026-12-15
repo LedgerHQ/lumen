@@ -8,10 +8,10 @@ import type { DonutChartCenterProps } from './types';
  * `renderCenterActive` as the top-level element.
  * Use `className` to add custom styles.
  */
-export const DonutChartCenter = ({
+export function DonutChartCenter({
   className,
   ...props
-}: DonutChartCenterProps) => {
+}: DonutChartCenterProps) {
   return (
     <div
       className={cn(
@@ -21,4 +21,4 @@ export const DonutChartCenter = ({
       {...props}
     />
   );
-};
+}

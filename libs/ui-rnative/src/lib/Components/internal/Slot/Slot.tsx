@@ -20,10 +20,10 @@ import { mergeProps } from '../../../utils/mergeProps';
 
 type AnyProps = Record<string, any>;
 
-const SlotPressable = ({
+function SlotPressable({
   ref,
   ...props
-}: PressableProps & ComponentPropsWithRef<typeof Pressable>) => {
+}: PressableProps & ComponentPropsWithRef<typeof Pressable>) {
   const { children, ...pressableSlotProps } = props;
 
   if (!isValidElement(children)) {
@@ -39,12 +39,12 @@ const SlotPressable = ({
     ...mergeProps(pressableSlotProps, children.props as AnyProps),
     ref: ref ? composeRefs(ref, (children as any).ref) : (children as any).ref,
   });
-};
+}
 
-const SlotView = ({
+function SlotView({
   ref,
   ...props
-}: ViewProps & ComponentPropsWithRef<typeof View>) => {
+}: ViewProps & ComponentPropsWithRef<typeof View>) {
   const { children, ...viewSlotProps } = props;
 
   if (!isValidElement(children)) {
@@ -60,12 +60,12 @@ const SlotView = ({
     ...mergeProps(viewSlotProps, children.props as AnyProps),
     ref: ref ? composeRefs(ref, (children as any).ref) : (children as any).ref,
   });
-};
+}
 
-const SlotText = ({
+function SlotText({
   ref,
   ...props
-}: TextProps & ComponentPropsWithRef<typeof Text>) => {
+}: TextProps & ComponentPropsWithRef<typeof Text>) {
   const { children, ...textSlotProps } = props;
 
   if (!isValidElement(children)) {
@@ -81,13 +81,13 @@ const SlotText = ({
     ...mergeProps(textSlotProps, children.props as AnyProps),
     ref: ref ? composeRefs(ref, (children as any).ref) : (children as any).ref,
   });
-};
+}
 
 type SlotImageSlotProps = ImageProps & {
   children?: React.ReactNode;
 } & ComponentPropsWithRef<typeof Image>;
 
-const SlotImage = ({ ref, ...props }: SlotImageSlotProps) => {
+function SlotImage({ ref, ...props }: SlotImageSlotProps) {
   const { children, ...imageSlotProps } = props;
 
   if (!isValidElement(children)) {
@@ -103,7 +103,7 @@ const SlotImage = ({ ref, ...props }: SlotImageSlotProps) => {
     ...mergeProps(imageSlotProps, children.props as AnyProps),
     ref: ref ? composeRefs(ref, (children as any).ref) : (children as any).ref,
   });
-};
+}
 
 function composeRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
   return (node: T) =>

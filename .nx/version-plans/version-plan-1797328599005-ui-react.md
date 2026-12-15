@@ -2,4 +2,4 @@
 '@ledgerhq/lumen-ui-react': patch
 ---
 
-refactor(components): convert core components to function declarations
+refactor(components): convert components to function declarations

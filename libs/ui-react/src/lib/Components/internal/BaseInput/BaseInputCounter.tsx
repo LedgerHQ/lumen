@@ -5,13 +5,10 @@ import type { BaseInputCounterProps } from './types';
  *
  * @internal
  */
-export const BaseInputCounter = ({
-  count,
-  maxCount,
-}: BaseInputCounterProps) => {
+export function BaseInputCounter({ count, maxCount }: BaseInputCounterProps) {
   return (
     <span aria-live='polite' className='shrink-0 body-3 text-muted'>
       {`${count}/${maxCount}`}
     </span>
   );
-};
+}
