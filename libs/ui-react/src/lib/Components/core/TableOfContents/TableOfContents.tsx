@@ -5,6 +5,7 @@ import type { MouseEvent } from 'react';
 import { useId, useLayoutEffect } from 'react';
 import { useControllableState } from '../../../../utils/useControllableState';
 import { useRegisteredIds } from './hooks/useRegisteredIds';
+import { useRegisteredTitle } from './hooks/useRegisteredTitle';
 import { useScrollSpy } from './hooks/useScrollSpy';
 import type {
   TableOfContentsContextValue,
@@ -107,7 +108,6 @@ const indicatorClassName = cn(
  */
 export const TableOfContents = ({
   value: valueProp,
-  defaultValue,
   onValueChange,
   offset = 0,
   scrollContainerRef,
@@ -118,9 +118,10 @@ export const TableOfContents = ({
 }: TableOfContentsProps) => {
   const titleId = useId();
   const [ids, register] = useRegisteredIds();
+  const [hasTitle, registerTitle] = useRegisteredTitle();
   const [value, setValue] = useControllableState<string | undefined>({
     prop: valueProp,
-    defaultProp: defaultValue,
+    defaultProp: undefined,
     onChange: onValueChange
       ? (next) => next !== undefined && onValueChange(next)
       : undefined,
@@ -128,6 +129,7 @@ export const TableOfContents = ({
 
   const { activeId, scrollTo } = useScrollSpy({
     ids,
+    activeId: value,
     offset,
     scrollContainerRef,
     onActiveIdChange: setValue,
@@ -142,10 +144,16 @@ export const TableOfContents = ({
 
   return (
     <TableOfContentsProvider
-      value={{ value: value ?? activeId, navigate, register, titleId }}
+      value={{
+        value: value ?? activeId,
+        navigate,
+        register,
+        titleId,
+        registerTitle,
+      }}
     >
       <nav
-        aria-labelledby={props['aria-label'] ? undefined : titleId}
+        aria-labelledby={hasTitle && !props['aria-label'] ? titleId : undefined}
         className={cn('relative flex flex-col gap-8', className)}
         {...props}
       >
@@ -165,10 +173,12 @@ export const TableOfContentsTitle = ({
   className,
   ...props
 }: TableOfContentsTitleProps) => {
-  const { titleId } = useTableOfContentsContext({
+  const { titleId, registerTitle } = useTableOfContentsContext({
     consumerName: 'TableOfContentsTitle',
     contextRequired: true,
   });
+
+  useLayoutEffect(registerTitle, [registerTitle]);
 
   return (
     <p id={titleId} className={cn('body-2 text-base', className)} {...props}>

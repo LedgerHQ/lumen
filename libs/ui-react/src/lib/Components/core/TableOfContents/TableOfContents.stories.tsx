@@ -290,7 +290,7 @@ export const WithOffset: Story = {
           </article>
         </div>
         <TableOfContents
-          offset={128}
+          offset={64}
           scrollContainerRef={scrollContainerRef}
           className='w-256'
         >
@@ -324,6 +324,17 @@ export const WithControlledValue: Story = {
       'controlled-faq',
     ];
     const index = ids.indexOf(value);
+    const scrollToSection = (id: string): void => {
+      const container = scrollContainerRef.current;
+      const section = document.getElementById(id);
+      if (!container || !section) return;
+      container.scrollBy({
+        top:
+          section.getBoundingClientRect().top -
+          container.getBoundingClientRect().top,
+        behavior: 'smooth',
+      });
+    };
 
     return (
       <div className='flex gap-48'>
@@ -426,7 +437,7 @@ export const WithControlledValue: Story = {
               appearance='gray'
               size='sm'
               disabled={index <= 0}
-              onClick={() => setValue(ids[index - 1])}
+              onClick={() => scrollToSection(ids[index - 1])}
             >
               Previous
             </Button>
@@ -434,7 +445,7 @@ export const WithControlledValue: Story = {
               appearance='gray'
               size='sm'
               disabled={index >= ids.length - 1}
-              onClick={() => setValue(ids[index + 1])}
+              onClick={() => scrollToSection(ids[index + 1])}
             >
               Next
             </Button>

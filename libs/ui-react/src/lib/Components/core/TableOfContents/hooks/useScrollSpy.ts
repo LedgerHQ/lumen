@@ -14,16 +14,21 @@ import { useNavigationLock } from './useNavigationLock';
  */
 export const useScrollSpy = ({
   ids,
+  activeId: shownId,
   offset = 0,
   scrollContainerRef,
   onActiveIdChange,
 }: UseScrollSpyOptions): UseScrollSpyResult => {
   const [activeId, setActiveId] = useState<string | undefined>(ids[0]);
   const activeIdRef = useRef(activeId);
-  activeIdRef.current ??= ids[0];
+  activeIdRef.current ??= shownId ?? ids[0];
   const onActiveIdChangeRef = useRef(onActiveIdChange);
   onActiveIdChangeRef.current = onActiveIdChange;
   const { lock, release, isLocked } = useNavigationLock();
+
+  useEffect(() => {
+    if (shownId !== undefined) activeIdRef.current = shownId;
+  }, [shownId]);
 
   const reportActiveId = useCallback((id: string): void => {
     activeIdRef.current = id;

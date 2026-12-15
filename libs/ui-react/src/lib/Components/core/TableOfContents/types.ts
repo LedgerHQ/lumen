@@ -6,7 +6,14 @@ export type UseScrollSpyOptions = {
    */
   ids: string[];
   /**
+   * The id shown as active when the caller owns that state, such as a
+   * controlled value. The next measurement reports the section in view
+   * whenever it differs from this id.
+   */
+  activeId?: string;
+  /**
    * Height in px of a fixed header covering the top of the scroll container.
+   * Adds to each section's `scroll-margin-top`.
    * @default 0
    */
   offset?: number;
@@ -48,6 +55,10 @@ export type TableOfContentsContextValue = {
    * The id given to TableOfContentsTitle, which labels the nav.
    */
   titleId: string;
+  /**
+   * Marks the title as mounted, so the nav points to it. Returns the cleanup.
+   */
+  registerTitle: () => () => void;
 };
 
 export type TableOfContentsProps = {
@@ -57,16 +68,13 @@ export type TableOfContentsProps = {
    */
   value?: string;
   /**
-   * The id of the section active on first render, in uncontrolled mode.
-   */
-  defaultValue?: string;
-  /**
    * Called when the active section changes, from scrolling or a click.
    */
   onValueChange?: (value: string) => void;
   /**
    * Height in px of a fixed header covering the top of the scroll container.
-   * Moves both the line a section activates at and where a click lands it.
+   * Moves both the line a section activates at and where a click lands it, and
+   * adds to each section's `scroll-margin-top`.
    * @default 0
    */
   offset?: number;

@@ -36,17 +36,17 @@ Each link targets the element whose `id` equals its `value`. A section becomes a
 
 ### Offset
 
-When a fixed header covers the top of the scroll container, set `offset` to its height. Sections then activate, and land after a click, below the header.
+When a sticky header covers the top of the scroll container, give the sections a `scroll-margin-top` equal to its height. Clicks, the scroll spy and links opened from a shared URL then all land below the header. When you can't style the sections, set `offset` to the header's height instead: it covers clicks and the scroll spy, but not shared links. The two add up, so set one or the other.
 
 <Canvas of={TableOfContentsStories.WithOffset} />
 
 ### URL hash
 
-A click sets the URL hash to the section's id, so the link can be shared and the back button returns to the previous section. Pass `replaceHash` to replace the history entry instead of adding one. When the page opens on a shared link, the browser jumps to the section on its own and ignores `offset`: give the sections a `scroll-margin-top` equal to the header's height.
+A click sets the URL hash to the section's id, so the link can be shared and the back button returns to the previous section. Pass `replaceHash` to replace the history entry instead of adding one. When the page opens on a shared link, the browser jumps to the section on its own, and only `scroll-margin-top` keeps it below a sticky header.
 
 ### Controlled value
 
-Pass `value` and `onValueChange` to own the active section. The scroll spy still runs and reports each change through `onValueChange`.
+Pass `value` and `onValueChange` to own the active section. The scroll spy still runs, and reports the section in view through `onValueChange` whenever it differs from `value`. Changing `value` moves the highlight without scrolling: to move the page, scroll to the section, as the buttons in this example do.
 
 <Canvas of={TableOfContentsStories.WithControlledValue} />
 

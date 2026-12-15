@@ -267,6 +267,29 @@ describe('useScrollSpy', () => {
       expect(result.current.activeId).toBe('setup');
     });
 
+    it('should report the section in view when the shown id differs', () => {
+      const onActiveIdChange = vi.fn();
+      renderHook(() =>
+        useScrollSpy({ ids, activeId: 'setup', onActiveIdChange }),
+      );
+
+      scrollPage(10);
+
+      expect(onActiveIdChange).toHaveBeenCalledWith('intro');
+    });
+
+    it('should report once when the caller keeps its shown id', () => {
+      const onActiveIdChange = vi.fn();
+      renderHook(() =>
+        useScrollSpy({ ids, activeId: 'setup', onActiveIdChange }),
+      );
+
+      scrollPage(10);
+      scrollPage(20);
+
+      expect(onActiveIdChange).toHaveBeenCalledTimes(1);
+    });
+
     it('should follow document order when an item registers late', () => {
       const { result } = renderHook(() =>
         useScrollSpy({ ids: ['intro', 'faq', 'setup'] }),

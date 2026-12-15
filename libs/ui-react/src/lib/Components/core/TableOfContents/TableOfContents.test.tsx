@@ -104,15 +104,17 @@ describe('TableOfContents', () => {
       );
     });
 
-    it('should mark the defaultValue section active', () => {
-      render(<Example defaultValue='setup' />);
-
-      expect(screen.getByRole('link', { name: 'Setup' })).toHaveAttribute(
-        'aria-current',
-        'location',
+    it('should leave the nav unlabelled when there is no title', () => {
+      render(
+        <TableOfContents>
+          <TableOfContentsList>
+            <TableOfContentsItem value='intro'>Intro</TableOfContentsItem>
+          </TableOfContentsList>
+        </TableOfContents>,
       );
-      expect(screen.getByRole('link', { name: 'Intro' })).not.toHaveAttribute(
-        'aria-current',
+
+      expect(screen.getByRole('navigation')).not.toHaveAttribute(
+        'aria-labelledby',
       );
     });
 
