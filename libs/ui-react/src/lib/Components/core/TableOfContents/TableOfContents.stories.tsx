@@ -470,6 +470,7 @@ export const WithScrollSpyHook: Story = {
           tabLayout='fit'
           selectedValue={activeId ?? ids[0]}
           onSelectedChange={scrollTo}
+          className='w-fit'
         >
           <SegmentedControlButton value='hook-receive'>
             Receive
