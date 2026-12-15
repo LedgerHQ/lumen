@@ -24,8 +24,6 @@ export { createIconModel, type IconModel, ICONS_DIR } from './icons/model.js';
 export {
   createLottieModel,
   type LottieModel,
-  type LottieSource,
   LOTTIES_DIR,
-  lottieAssetName,
   LottieValidationError,
 } from './lotties/model.js';

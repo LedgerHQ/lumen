@@ -5,78 +5,39 @@ import { strToU8, zipSync } from 'fflate';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   createLottieModel,
+  describeDotLottie,
   LottieValidationError,
-  parseLottieFileName,
-  readDotLottie,
 } from './model.js';
 
 const dotLottie = ({
   w = 76,
-  h = 76,
   op = 48,
   folder = 'animations',
-  ids = ['main'],
-}: {
-  w?: number;
-  h?: number;
-  op?: number;
-  folder?: string;
-  ids?: string[];
-} = {}): Uint8Array =>
+}: { w?: number; op?: number; folder?: string } = {}): Uint8Array =>
   zipSync({
-    'manifest.json': strToU8(
-      JSON.stringify({ version: '1.0', animations: ids.map((id) => ({ id })) }),
-    ),
-    ...Object.fromEntries(
-      ids.map((id) => [
-        `${folder}/${id}.json`,
-        strToU8(
-          JSON.stringify({ v: '5.7.0', fr: 60, ip: 0, op, w, h, layers: [] }),
-        ),
-      ]),
+    'manifest.json': strToU8(JSON.stringify({ animations: [{ id: 'main' }] })),
+    [`${folder}/main.json`]: strToU8(
+      JSON.stringify({ fr: 60, ip: 0, op, w, h: 76, layers: [] }),
     ),
   });
 
-describe('parseLottieFileName', () => {
-  it.each([
-    ['star.light.lottie', 'star', 'light'],
-    ['cloud-sync.dark.lottie', 'cloud-sync', 'dark'],
-    ['usb-2.light.lottie', 'usb-2', 'light'],
-  ])('reads %s', (fileName, name, theme) => {
-    expect(parseLottieFileName(fileName)).toEqual({ name, theme });
-  });
-
-  it.each([
-    'star.lottie',
-    'cloud-sync-dark.lottie',
-    'Cloud Sync.dark.lottie',
-    'cloudSync.light.lottie',
-    'cloud_sync.light.lottie',
-    'star.Dark.lottie',
-    '3d.light.lottie',
-  ])('rejects %s, which is not <kebab-name>.<theme>.lottie', (fileName) => {
-    expect(parseLottieFileName(fileName)).toBeNull();
-  });
-});
-
-describe('readDotLottie', () => {
-  it('reads the first animation of a v1 or v2 archive', () => {
-    const expected = { width: 76, height: 76, frameRate: 60, frames: 48 };
-    expect(readDotLottie(dotLottie()).metadata).toEqual(expected);
-    expect(readDotLottie(dotLottie({ folder: 'a' })).metadata).toEqual(
-      expected,
+describe('describeDotLottie', () => {
+  it('describes the first animation of a v1 or v2 archive', () => {
+    expect(describeDotLottie(dotLottie())).toBe('76×76, 60 fps, 48 frames');
+    expect(describeDotLottie(dotLottie({ folder: 'a' }))).toBe(
+      '76×76, 60 fps, 48 frames',
     );
   });
 
   it('names what is wrong with a broken archive', () => {
-    expect(() => readDotLottie(strToU8('{}'))).toThrow(
+    expect(() => describeDotLottie(strToU8('{}'))).toThrow(
       'not a dotLottie archive',
     );
-    expect(() => readDotLottie(zipSync({ 'a.json': strToU8('{}') }))).toThrow(
-      'no manifest.json',
-    );
     expect(() =>
-      readDotLottie(
+      describeDotLottie(zipSync({ 'a.json': strToU8('{}') })),
+    ).toThrow('manifest.json is missing or not valid JSON');
+    expect(() =>
+      describeDotLottie(
         zipSync({
           'manifest.json': strToU8('{"animations":[{"id":"x"}]}'),
           'animations/x.json': strToU8('{"w":1}'),
@@ -90,7 +51,7 @@ describe('createLottieModel', () => {
   let root: string;
   let dir: string;
 
-  const write = (fileName: string, bytes: Uint8Array): void =>
+  const write = (fileName: string, bytes: Uint8Array = dotLottie()): void =>
     writeFileSync(path.join(dir, fileName), bytes);
 
   const errorsOf = (): string[] => {
@@ -107,75 +68,57 @@ describe('createLottieModel', () => {
     root = mkdtempSync(path.join(os.tmpdir(), 'lotties-'));
     dir = path.join(root, 'assets');
     mkdirSync(dir);
-    write('success.light.lottie', dotLottie());
-    write('success.dark.lottie', dotLottie());
-    writeFileSync(path.join(dir, '.DS_Store'), '');
+    write('success.light.lottie');
+    write('success.dark.lottie');
+    write('.DS_Store', strToU8(''));
   });
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
-  it('reads every animation, sorted by name', () => {
-    write('cloud-sync.light.lottie', dotLottie());
-    write('cloud-sync.dark.lottie', dotLottie());
+  it('lists every animation, sorted by name', () => {
+    write('cloud-sync.light.lottie');
+    write('cloud-sync.dark.lottie');
 
-    const model = createLottieModel(dir);
-
-    expect(model.animations.map(({ name }) => name)).toEqual([
-      'cloud-sync',
-      'success',
-    ]);
-    expect(model.animations[0].dark.metadata).toEqual({
-      width: 76,
-      height: 76,
-      frameRate: 60,
-      frames: 48,
+    expect(createLottieModel(dir)).toEqual({
+      animations: ['cloud-sync', 'success'],
+      warnings: [],
     });
-    expect(model.warnings).toEqual([]);
   });
 
-  it('requires both themes', () => {
-    write('star.light.lottie', dotLottie());
+  it.each([
+    'star.lottie',
+    'star.json',
+    'cloud-sync-dark.lottie',
+    'Cloud Sync.dark.lottie',
+    'cloudSync.light.lottie',
+    'cloud_sync.light.lottie',
+    '3d.light.lottie',
+  ])('rejects %s, which is not <kebab-name>.<theme>.lottie', (fileName) => {
+    write(fileName);
 
     expect(errorsOf()).toEqual([
-      'star: missing the dark variant. Both themes are required',
+      `assets/${fileName}: name it <name>.light.lottie or <name>.dark.lottie, <name> in kebab-case, exported as dotLottie (not JSON)`,
     ]);
   });
 
-  it('fails on folders, JSON exports, misnamed files and names that are not modules', () => {
-    mkdirSync(path.join(dir, 'exports'));
-    writeFileSync(path.join(dir, 'star.json'), '{}');
-    write('Cloud Sync-Light.lottie', dotLottie());
-    write('types.light.lottie', dotLottie());
-    write('types.dark.lottie', dotLottie());
-    write('delete.light.lottie', dotLottie());
-    write('delete.dark.lottie', dotLottie());
+  it('fails on a missing theme, a broken archive and a reserved name', () => {
+    write('star.light.lottie');
+    write('stack.light.lottie', strToU8('{}'));
+    write('stack.dark.lottie');
+    write('delete.light.lottie');
+    write('delete.dark.lottie');
 
     expect(errorsOf()).toEqual([
-      'assets/Cloud Sync-Light.lottie: name the file <name>.light.lottie or <name>.dark.lottie, <name> in kebab-case',
-      'assets/exports: folders are not read, put the files directly',
-      'assets/star.json: not a .lottie file. Export the animation as dotLottie, not JSON',
+      'assets/stack.light.lottie: not a dotLottie archive (zip)',
       'delete: not usable as a module name, rename the animation',
-      'types: not usable as a module name, rename the animation',
-    ]);
-  });
-
-  it('fails on a broken archive', () => {
-    write('star.light.lottie', strToU8('{}'));
-    write('star.dark.lottie', dotLottie());
-
-    expect(errorsOf()).toEqual([
-      'assets/star.light.lottie: not a dotLottie archive (zip)',
-      'star: missing the light variant. Both themes are required',
+      'star: missing the dark theme',
     ]);
   });
 
   it('warns when the themes differ in size, frame rate or duration', () => {
-    write('star.light.lottie', dotLottie());
+    write('star.light.lottie');
     write('star.dark.lottie', dotLottie({ w: 80, op: 96 }));
-    write('stack.light.lottie', dotLottie({ ids: ['a', 'b'] }));
-    write('stack.dark.lottie', dotLottie());
 
     expect(createLottieModel(dir).warnings).toEqual([
-      'assets/stack.light.lottie: holds 2 animations, only the first is shown',
       'star: light (76×76, 60 fps, 48 frames) and dark (80×76, 60 fps, 96 frames) differ',
     ]);
   });
