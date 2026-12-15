@@ -25,4 +25,16 @@ describe('useRegisteredIds', () => {
 
     expect(result.current[0]).toEqual(['intro']);
   });
+
+  it('should keep an id registered twice when one copy unregisters', () => {
+    const { result } = renderHook(() => useRegisteredIds());
+
+    act(() => {
+      result.current[1]('faq');
+      const unregister = result.current[1]('faq');
+      unregister();
+    });
+
+    expect(result.current[0]).toEqual(['faq']);
+  });
 });

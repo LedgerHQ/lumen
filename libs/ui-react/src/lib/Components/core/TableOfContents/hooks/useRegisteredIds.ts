@@ -1,5 +1,14 @@
 import { useCallback, useState } from 'react';
 
+/**
+ * Removes one copy of `id`, so another item linking to the same section keeps
+ * it tracked.
+ */
+const removeOne = (ids: string[], id: string): string[] => {
+  const index = ids.indexOf(id);
+  return index === -1 ? ids : [...ids.slice(0, index), ...ids.slice(index + 1)];
+};
+
 type UseRegisteredIdsReturn = [string[], (id: string) => () => void];
 
 /**
@@ -14,7 +23,7 @@ export const useRegisteredIds = (): UseRegisteredIdsReturn => {
 
   const register = useCallback((id: string) => {
     setIds((prev) => [...prev, id]);
-    return () => setIds((prev) => prev.filter((current) => current !== id));
+    return () => setIds((prev) => removeOne(prev, id));
   }, []);
 
   return [ids, register];
