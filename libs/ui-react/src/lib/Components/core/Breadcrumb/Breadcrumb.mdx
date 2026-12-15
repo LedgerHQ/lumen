@@ -1,0 +1,116 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as BreadcrumbStories from './Breadcrumb.stories';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
+
+<Meta title='Core/Breadcrumb' of={BreadcrumbStories} />
+
+# Breadcrumb
+
+<CustomTabs>
+  <Tab label="Overview">
+
+## Introduction
+
+A breadcrumb shows where the current page sits in the navigation hierarchy and links back to each of its ancestors. Use it on pages nested two or more levels deep, above the page title. It complements the main navigation; it does not replace it.
+
+> View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=23359-119881&m=dev).
+
+## Anatomy
+
+<Canvas of={BreadcrumbStories.Base} />
+
+- **Item**: a link to an ancestor page, in the muted link style, underlined on hover
+- **Current page**: the last item, as plain text in the base color
+- **Separator**: a chevron between items, mirrored in right-to-left locales
+- **Overflow menu (optional)**: an ellipsis that opens a menu with the collapsed items
+
+## Properties
+
+<Controls of={BreadcrumbStories.Base} />
+
+### Size
+
+`size` matches the `Link` sizes: `md` (default) uses **body-1**, `sm` uses **body-2**.
+
+<Canvas of={BreadcrumbStories.SizeShowcase} />
+
+### Max items
+
+By default every item is shown and a long trail wraps onto several lines. Set `maxItems` to cap the number of visible items: past it, the middle items collapse into an overflow menu. The first item and the last `maxItems - 1` items stay visible, so the root and the current page are always shown. Collapsed items stay real links in the menu.
+
+Pass items as direct children or as an array (`items.map(…)`). A Fragment counts as a single item.
+
+<Canvas of={BreadcrumbStories.MaxItemsShowcase} />
+
+### Current page
+
+The last item is the current page by default. It renders as text with `aria-current="page"`, without a link. Set `active` on an item to override this, for example when the last item is a link to a parent of the current view.
+
+## Responsiveness
+
+Without `maxItems`, the trail wraps onto as many lines as it needs, and the separator stays with the item it follows.
+
+<Canvas of={BreadcrumbStories.ResponsivenessShowcase} />
+
+## Accessibility
+
+- The root is a `<nav>` landmark with a translated label ("Breadcrumb"); pass `aria-label` to override it.
+- Items are an ordered list (`<ol>`), so screen readers announce the depth.
+- The current page carries `aria-current="page"`.
+- Separators are decorative and hidden from assistive technology.
+- The overflow trigger is a button with a translated label ("Show path"); its menu supports arrow-key navigation, typeahead, and closes on <kbd>Escape</kbd>.
+
+</Tab>
+<Tab label="Implementation">
+
+<SetupNote />
+
+## Basic usage
+
+<Source of={BreadcrumbStories.Base} />
+
+## Collapsing a long trail
+
+<Source of={BreadcrumbStories.MaxItemsShowcase} />
+
+## Router links
+
+Pass `render` to swap the `<a>` for your router's link. The item keeps its styles and children. The same value renders the item's entry when it is collapsed into the overflow menu. `render` is ignored on the current page, which is never a link.
+
+```tsx
+import { Breadcrumb, BreadcrumbItem } from '@ledgerhq/lumen-ui-react';
+import { Link as RouterLink } from 'react-router-dom';
+
+<Breadcrumb>
+  <BreadcrumbItem render={<RouterLink to='/' />}>Home</BreadcrumbItem>
+  <BreadcrumbItem render={<RouterLink to='/accounts' />}>
+    Accounts
+  </BreadcrumbItem>
+  <BreadcrumbItem>Bitcoin</BreadcrumbItem>
+</Breadcrumb>;
+```
+
+A function receives the props to spread and the item state (`active`):
+
+```tsx
+<BreadcrumbItem render={(props) => <RouterLink {...props} to='/accounts' />}>
+  Accounts
+</BreadcrumbItem>
+```
+
+## Building the trail from the URL
+
+`getBreadcrumbItems` turns a pathname into cumulative `{ href, segment, label }` items: `/a/b/c` gives `/a`, `/a/b` and `/a/b/c`. It ignores the query string, the hash, and trailing or doubled slashes, and decodes each segment.
+
+- `rootLabel` adds a leading item that links to the root. There is no default, so nothing ships untranslated.
+- `basePath` is a prefix the app is mounted under. It is matched on whole segments, kept in every `href`, and produces no item.
+- `getLabel(segment, href)` maps a slug or an ID to a label. Return `null` to leave the segment out.
+
+<Source of={BreadcrumbStories.WithPathname} />
+
+</Tab>
+</CustomTabs>
