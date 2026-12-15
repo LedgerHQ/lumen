@@ -34,6 +34,7 @@ export * from './Popover';
 export * from './ProgressBar';
 export * from './PageIndicator';
 export * from './Pagination';
+export * from './TableOfContents';
 export * from './SearchInput';
 export * from './SectionHeader';
 export * from './SegmentedControl';
