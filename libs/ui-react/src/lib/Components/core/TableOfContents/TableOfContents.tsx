@@ -26,7 +26,7 @@ const opensElsewhere = (target: string | undefined): boolean =>
 
 const linkVariants = cva(
   [
-    'group relative -ms-1 block border-s ps-8',
+    'group relative -ms-2 block border-s-2 ps-8',
     'focus-visible:outline-2 focus-visible:outline-focus',
   ],
   {
@@ -75,7 +75,7 @@ const linkLabelVariants = cva(
  * own border instead.
  */
 const indicatorClassName = cn(
-  'pointer-events-none absolute hidden border-s border-base-hover supports-[anchor-name:--a]:block',
+  'pointer-events-none absolute hidden rounded-xs border-s-2 border-base-hover supports-[anchor-name:--a]:block',
   'start-[anchor(--table-of-contents-active_start)] top-[anchor(--table-of-contents-active_top)] h-[anchor-size(--table-of-contents-active_height)]',
   'transition-[top,height] duration-200 ease-out motion-reduce:transition-none',
 );
@@ -188,7 +188,7 @@ export const TableOfContentsList = ({
 }: TableOfContentsListProps) => (
   <ul
     className={cn(
-      'flex flex-col gap-2 border-s border-muted-subtle',
+      'flex flex-col gap-2 border-s-2 border-muted-subtle',
       className,
     )}
     {...props}
