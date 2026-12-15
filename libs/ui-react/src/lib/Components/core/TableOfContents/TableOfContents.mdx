@@ -1,0 +1,79 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as TableOfContentsStories from './TableOfContents.stories';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
+
+<Meta title='Core/TableOfContents' of={TableOfContentsStories} />
+
+# TableOfContents
+
+<CustomTabs>
+  <Tab label="Overview">
+
+## Introduction
+
+TableOfContents lists the sections of a long page. Its scroll spy marks the section currently in view, and a click on a link scrolls to its section.
+
+> View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=25122-133).
+
+## Anatomy
+
+<Canvas of={TableOfContentsStories.Base} />
+
+- **TableOfContents**: root navigation. It tracks the scroll position and holds the active section.
+- **TableOfContentsTitle**: the heading, e.g. "On this page". It also names the navigation for screen readers.
+- **TableOfContentsList**: the flat list of items, in document order.
+- **TableOfContentsItem**: a link to one section. Its `level`, from 1 to 3, sets the indent.
+
+Each link targets the element whose `id` equals its `value`. A section becomes active when its top passes the top of the scroll container.
+
+## Properties
+
+<Controls of={TableOfContentsStories.Base} />
+
+### Offset
+
+When a fixed header covers the top of the scroll container, set `offset` to its height. Sections then activate, and land after a click, below the header.
+
+<Canvas of={TableOfContentsStories.WithOffset} />
+
+### URL hash
+
+A click sets the URL hash to the section's id, so the link can be shared and the back button returns to the previous section. Pass `replaceHash` to replace the history entry instead of adding one. When the page opens on a shared link, the browser jumps to the section on its own and ignores `offset`: give the sections a `scroll-margin-top` equal to the header's height.
+
+### Controlled value
+
+Pass `value` and `onValueChange` to own the active section. The scroll spy still runs and reports each change through `onValueChange`.
+
+<Canvas of={TableOfContentsStories.WithControlledValue} />
+
+## Accessibility
+
+- The root is a `nav` landmark labelled by `TableOfContentsTitle`. Without a title, pass an `aria-label`.
+- The active link has `aria-current="location"`.
+- Links are real anchors: they work without JavaScript and open in a new tab with a modifier key.
+- A click moves focus to the section, so the next Tab continues from there.
+
+</Tab>
+
+  <Tab label="Implementation">
+
+<SetupNote />
+
+### Basic usage
+
+<Source of={TableOfContentsStories.Base} />
+
+### With a fixed header
+
+<Source of={TableOfContentsStories.WithOffset} />
+
+### Controlled
+
+<Source of={TableOfContentsStories.WithControlledValue} />
+
+  </Tab>
+</CustomTabs>
