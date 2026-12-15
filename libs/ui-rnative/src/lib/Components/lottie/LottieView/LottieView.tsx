@@ -29,7 +29,7 @@ const toNativeSource = (source: LottieSource): LottieSource =>
  * // Looping, forced to its dark variant
  * <LottieView animation={loading} colorScheme='dark' loop />
  */
-export const LottieView = ({
+export function LottieView({
   animation,
   colorScheme,
   autoPlay = true,
@@ -44,7 +44,7 @@ export const LottieView = ({
   style,
   ref,
   ...props
-}: LottieViewProps) => {
+}: LottieViewProps) {
   const { colorScheme: themeColorScheme } = useTheme();
   const resolvedStyle = useResolveViewStyle(lx);
   const lottieRef = useRef<RNLottieView>(null);
@@ -168,4 +168,4 @@ export const LottieView = ({
       onAnimationFailure={(error) => onError?.(new Error(error))}
     />
   );
-};
+}

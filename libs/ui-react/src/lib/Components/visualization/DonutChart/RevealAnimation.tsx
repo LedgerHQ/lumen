@@ -21,10 +21,12 @@ const REVEAL_CSS = `
 
 type RevealAnimationProps = { children: ReactNode };
 
-export const RevealAnimation = ({ children }: RevealAnimationProps) => (
-  // eslint-disable-next-line better-tailwindcss/no-unknown-classes
-  <div className='donut-ring-reveal'>
-    <style>{REVEAL_CSS}</style>
-    {children}
-  </div>
-);
+export function RevealAnimation({ children }: RevealAnimationProps) {
+  return (
+    // eslint-disable-next-line better-tailwindcss/no-unknown-classes
+    <div className='donut-ring-reveal'>
+      <style>{REVEAL_CSS}</style>
+      {children}
+    </div>
+  );
+}

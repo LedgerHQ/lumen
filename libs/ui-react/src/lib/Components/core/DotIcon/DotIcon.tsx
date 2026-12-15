@@ -86,7 +86,7 @@ const getPinOffset = (pin: DotIconPin): Record<string, number> => {
  *   <MediaImage src="https://example.com/usdc.png" alt="USDC" size={48} />
  * </DotIcon>
  */
-export const DotIcon = ({
+export function DotIcon({
   children,
   icon: Icon,
   appearance,
@@ -96,7 +96,7 @@ export const DotIcon = ({
   className,
   disabled: disabledProp = false,
   ...rest
-}: DotIconProps) => {
+}: DotIconProps) {
   const style = useMemo(() => getPinOffset(pin), [pin]);
   const disabled = useDisabledContext({
     consumerName: 'DotIcon',
@@ -116,4 +116,4 @@ export const DotIcon = ({
       </div>
     </DisabledProvider>
   );
-};
+}

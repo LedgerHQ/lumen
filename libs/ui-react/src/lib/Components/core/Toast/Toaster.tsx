@@ -19,7 +19,7 @@ import {
 import { Toast } from './Toast';
 import type { ToastItem, ToasterProps, ToastPosition } from './types';
 
-const ToastQueueItem = ({
+function ToastQueueItem({
   item,
   durationMs,
   queued,
@@ -33,7 +33,7 @@ const ToastQueueItem = ({
   position: ToastPosition;
   paused: boolean;
   onDismiss: () => void;
-}) => {
+}) {
   const exiting = item.exiting ?? false;
   const { contentRef, height } = useToastCollapse();
 
@@ -68,7 +68,7 @@ const ToastQueueItem = ({
       </div>
     </div>
   );
-};
+}
 
 /**
  * Subscribes to the module-level toast store and renders the queue viewport
@@ -94,12 +94,12 @@ const ToastQueueItem = ({
  *   );
  * }
  */
-export const Toaster = ({
+export function Toaster({
   maxItems = 3,
   position = 'bottom-right',
   insets = {},
   durations,
-}: ToasterProps) => {
+}: ToasterProps) {
   const items = useSyncExternalStore(
     toastStore.subscribe,
     toastStore.getSnapshot,
@@ -146,4 +146,4 @@ export const Toaster = ({
     </div>,
     document.body,
   );
-};
+}

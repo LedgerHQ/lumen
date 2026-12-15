@@ -122,7 +122,7 @@ const useStyles = ({
  *   appearance="outline"
  * />
  */
-export const CardButton = ({
+export function CardButton({
   lx,
   style,
   appearance = 'base',
@@ -132,7 +132,7 @@ export const CardButton = ({
   hideChevron,
   disabled: disabledProp = false,
   ...props
-}: CardButtonProps) => {
+}: CardButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'CardButton',
     mergeWith: { disabled: disabledProp },
@@ -160,7 +160,7 @@ export const CardButton = ({
       )}
     </Pressable>
   );
-};
+}
 
 type CardButtonContentProps = {
   appearance: Appearance;
@@ -172,7 +172,7 @@ type CardButtonContentProps = {
   hideChevron?: boolean;
 };
 
-const CardButtonContent = ({
+function CardButtonContent({
   appearance,
   disabled,
   pressed,
@@ -180,7 +180,7 @@ const CardButtonContent = ({
   title,
   description,
   hideChevron,
-}: CardButtonContentProps) => {
+}: CardButtonContentProps) {
   const IconComponent = icon;
   const styles = useStyles({ appearance, disabled, pressed });
 
@@ -204,4 +204,4 @@ const CardButtonContent = ({
       {!hideChevron && <ChevronRight size={24} style={styles.icon} />}
     </View>
   );
-};
+}

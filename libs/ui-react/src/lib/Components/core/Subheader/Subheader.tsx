@@ -24,13 +24,13 @@ import type {
  * // With custom heading level
  * <SubheaderTitle as="h3">Section Title</SubheaderTitle>
  */
-export const SubheaderTitle = ({
+export function SubheaderTitle({
   ref,
   children,
   as: Component = 'h2',
   className,
   ...props
-}: SubheaderTitleProps) => {
+}: SubheaderTitleProps) {
   return (
     <Component
       // The tag comes from `as`, so the ref is cast to fit any of them.
@@ -44,19 +44,19 @@ export const SubheaderTitle = ({
       {children}
     </Component>
   );
-};
+}
 
 /**
  * Row component for the Subheader. Layout container to horizontally align title, count, hint, and action.
  * Can optionally be interactive with an onClick handler.
  */
-export const SubheaderRow = ({
+export function SubheaderRow({
   ref,
   children,
   onClick,
   className,
   ...props
-}: SubheaderRowProps) => {
+}: SubheaderRowProps) {
   const Component = onClick ? 'button' : 'div';
 
   return (
@@ -74,17 +74,17 @@ export const SubheaderRow = ({
       {children}
     </Component>
   );
-};
+}
 
 /**
  * Count component for the Subheader. Displays a formatted number.
  */
-export const SubheaderCount = ({
+export function SubheaderCount({
   value,
   format,
   className,
   ...props
-}: SubheaderCountProps) => {
+}: SubheaderCountProps) {
   const formatted = format ? format(value) : `(${value})`;
   return (
     <span
@@ -94,16 +94,16 @@ export const SubheaderCount = ({
       {formatted}
     </span>
   );
-};
+}
 
 /**
  * Info component for the Subheader. Displays an information icon that can be wrapped in a Tooltip.
  */
-export const SubheaderInfo = ({
+export function SubheaderInfo({
   iconType = 'stroked',
   className,
   ...props
-}: SubheaderInfoProps) => {
+}: SubheaderInfoProps) {
   const { t } = useCommonTranslation();
   return (
     <span className='flex shrink-0 items-center'>
@@ -117,16 +117,16 @@ export const SubheaderInfo = ({
       />
     </span>
   );
-};
+}
 
 /**
  * ShowMore component for the Subheader. Displays a static chevron right icon to indicate expandable content.
  * Position this after SubheaderCount and before other elements.
  */
-export const SubheaderShowMore = ({
+export function SubheaderShowMore({
   className,
   ...props
-}: SubheaderShowMoreProps) => {
+}: SubheaderShowMoreProps) {
   return (
     <span
       className={cn(
@@ -139,22 +139,22 @@ export const SubheaderShowMore = ({
       <ChevronRight size={24} />
     </span>
   );
-};
+}
 
 /**
  * Description component for the Subheader. Displays descriptive text below the title row.
  */
-export const SubheaderDescription = ({
+export function SubheaderDescription({
   children,
   className,
   ...props
-}: SubheaderDescriptionProps) => {
+}: SubheaderDescriptionProps) {
   return (
     <p className={cn('body-3 text-muted', className)} {...props}>
       {children}
     </p>
   );
-};
+}
 
 /**
  * A subheader component for displaying section titles with optional count, hints, descriptions, and action elements.
@@ -197,14 +197,10 @@ export const SubheaderDescription = ({
  *   </SubheaderRow>
  * </Subheader>
  */
-export const Subheader = ({
-  className,
-  children,
-  ...props
-}: SubheaderProps) => {
+export function Subheader({ className, children, ...props }: SubheaderProps) {
   return (
     <div className={cn('flex flex-col gap-4', className)} {...props}>
       {children}
     </div>
   );
-};
+}

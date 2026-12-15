@@ -29,7 +29,7 @@ const mediaBannerVariants = cva(
  *
  * @see {@link https://ldls.vercel.app/?path=/docs/react-mediabanner--docs Storybook}
  */
-export const MediaBanner = ({
+export function MediaBanner({
   imageUrl,
   onClose,
   closeAriaLabel,
@@ -37,7 +37,7 @@ export const MediaBanner = ({
   className,
   onClick,
   ...props
-}: MediaBannerProps) => {
+}: MediaBannerProps) {
   const { t } = useCommonTranslation();
   const [imageLoadError, setImageLoadError] = useState(false);
 
@@ -91,16 +91,16 @@ export const MediaBanner = ({
       )}
     </div>
   );
-};
+}
 
 /**
  * The title of the MediaBanner. Clamps at 1 line.
  */
-export const MediaBannerTitle = ({
+export function MediaBannerTitle({
   children,
   className,
   ...props
-}: MediaBannerTitleProps) => {
+}: MediaBannerTitleProps) {
   return (
     <div
       className={cn('line-clamp-1 body-2-semi-bold text-base', className)}
@@ -109,19 +109,19 @@ export const MediaBannerTitle = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * The description of the MediaBanner. Clamps at 2 lines.
  */
-export const MediaBannerDescription = ({
+export function MediaBannerDescription({
   children,
   className,
   ...props
-}: MediaBannerDescriptionProps) => {
+}: MediaBannerDescriptionProps) {
   return (
     <div className={cn('line-clamp-2 body-3 text-muted', className)} {...props}>
       {children}
     </div>
   );
-};
+}

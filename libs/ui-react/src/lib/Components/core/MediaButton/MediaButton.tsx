@@ -112,7 +112,7 @@ const triggerVariants = cva('gap-8', {
  * // Without icon
  * <MediaButton>All accounts</MediaButton>
  */
-export const MediaButton = ({
+export function MediaButton({
   className,
   appearance = 'gray',
   size = 'md',
@@ -123,7 +123,7 @@ export const MediaButton = ({
   hideChevron = false,
   children,
   ...props
-}: MediaButtonProps) => {
+}: MediaButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'MediaButton',
     mergeWith: { disabled: disabledProp },
@@ -168,4 +168,4 @@ export const MediaButton = ({
       </span>
     </Comp>
   );
-};
+}

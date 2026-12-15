@@ -76,7 +76,7 @@ const tileVariants = {
  *   <div>Custom content</div>
  * </Tile>
  */
-export const Tile = ({
+export function Tile({
   ref,
   className,
   onClick,
@@ -87,7 +87,7 @@ export const Tile = ({
   children,
   style,
   ...props
-}: TileProps) => {
+}: TileProps) {
   const disabled = useDisabledContext({
     consumerName: 'Tile',
     mergeWith: { disabled: disabledProp },
@@ -118,17 +118,17 @@ export const Tile = ({
       </div>
     </DisabledProvider>
   );
-};
+}
 
 /**
  * A container for grouping TileTitle and TileDescription with consistent spacing.
  * Use this to wrap text content within a Tile.
  */
-export const TileContent = ({
+export function TileContent({
   children,
   className,
   ...props
-}: TileContentProps) => {
+}: TileContentProps) {
   return (
     <div
       className={cn('flex w-full flex-col items-center text-center', className)}
@@ -137,18 +137,18 @@ export const TileContent = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * The primary text label for a Tile. Automatically inherits the disabled state from the parent Tile.
  * Text will truncate with ellipsis if it exceeds the available width, unless `numberOfLines` is raised.
  */
-export const TileTitle = ({
+export function TileTitle({
   children,
   className,
   numberOfLines = 1,
   ...props
-}: TileTitleProps) => {
+}: TileTitleProps) {
   const disabled = useDisabledContext({
     consumerName: 'TileTitle',
     contextRequired: true,
@@ -167,18 +167,18 @@ export const TileTitle = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * The secondary text label for a Tile. Automatically inherits the disabled state from the parent Tile.
  * Text will truncate with ellipsis if it exceeds the available width, unless `numberOfLines` is raised.
  */
-export const TileDescription = ({
+export function TileDescription({
   children,
   className,
   numberOfLines = 1,
   ...props
-}: TileDescriptionProps) => {
+}: TileDescriptionProps) {
   const disabled = useDisabledContext({
     consumerName: 'TileDescription',
     contextRequired: true,
@@ -197,7 +197,7 @@ export const TileDescription = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * A container for trailing content inside TileContent.
@@ -216,11 +216,11 @@ export const TileDescription = ({
  *   </TileContent>
  * </Tile>
  */
-export const TileTrailingContent = ({
+export function TileTrailingContent({
   children,
   className,
   ...props
-}: TileTrailingContentProps) => {
+}: TileTrailingContentProps) {
   return (
     <div
       className={cn('mt-4 flex w-full flex-col items-center gap-8', className)}
@@ -229,7 +229,7 @@ export const TileTrailingContent = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * A self-contained secondary action button for a Tile. Renders an InteractiveIcon that appears
@@ -248,13 +248,13 @@ export const TileTrailingContent = ({
  *   </TileContent>
  * </Tile>
  */
-export const TileSecondaryAction = ({
+export function TileSecondaryAction({
   onClick,
   icon,
   className,
   'aria-label': ariaLabel,
   ...props
-}: TileSecondaryActionProps) => {
+}: TileSecondaryActionProps) {
   const disabled = useDisabledContext({
     consumerName: 'TileSecondaryAction',
     contextRequired: true,
@@ -288,4 +288,4 @@ export const TileSecondaryAction = ({
       {...props}
     />
   );
-};
+}

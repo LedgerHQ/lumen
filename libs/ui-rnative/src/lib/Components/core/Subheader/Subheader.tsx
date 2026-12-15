@@ -17,12 +17,12 @@ import type {
 /**
  * Title component for the Subheader. Displays the main heading.
  */
-export const SubheaderTitle = ({
+export function SubheaderTitle({
   children,
   lx,
   style,
   ...props
-}: SubheaderTitleProps) => {
+}: SubheaderTitleProps) {
   const styles = useStyleSheet(
     (t) => ({
       title: StyleSheet.flatten([
@@ -47,19 +47,19 @@ export const SubheaderTitle = ({
       {children}
     </Text>
   );
-};
+}
 
 /**
  * Row component for the Subheader. Layout container to horizontally align title, count, hint, and action.
  * Can optionally be interactive with an onPress handler.
  */
-export const SubheaderRow = ({
+export function SubheaderRow({
   children,
   onPress,
   lx,
   style,
   ...props
-}: SubheaderRowProps) => {
+}: SubheaderRowProps) {
   const styles = useStyleSheet(
     (t) => ({
       container: StyleSheet.flatten([
@@ -89,18 +89,18 @@ export const SubheaderRow = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Count component for the Subheader. Displays a formatted number.
  */
-export const SubheaderCount = ({
+export function SubheaderCount({
   value,
   format,
   lx,
   style,
   ...props
-}: SubheaderCountProps) => {
+}: SubheaderCountProps) {
   const formatted = format ? format(value) : `(${value})`;
 
   const styles = useStyleSheet(
@@ -121,16 +121,16 @@ export const SubheaderCount = ({
       {formatted}
     </Text>
   );
-};
+}
 
 /**
  * Info component for the Subheader. Displays an information icon that can be wrapped in a Tooltip or BottomSheet.
  */
-export const SubheaderInfo = ({
+export function SubheaderInfo({
   iconType = 'stroked',
   style,
   ...props
-}: SubheaderInfoProps) => {
+}: SubheaderInfoProps) {
   const { t } = useCommonTranslation();
   return (
     <InteractiveIcon
@@ -142,17 +142,17 @@ export const SubheaderInfo = ({
       {...props}
     />
   );
-};
+}
 
 /**
  * ShowMore component for the Subheader. Displays a static chevron right icon to indicate expandable content.
  * Position this after SubheaderCount and before other elements.
  */
-export const SubheaderShowMore = ({
+export function SubheaderShowMore({
   lx,
   style,
   ...props
-}: SubheaderShowMoreProps) => {
+}: SubheaderShowMoreProps) {
   const styles = useStyleSheet(
     (t) => ({
       container: {
@@ -172,17 +172,17 @@ export const SubheaderShowMore = ({
       <ChevronRight size={24} style={styles.icon} />
     </Box>
   );
-};
+}
 
 /**
  * Description component for the Subheader. Displays descriptive text below the title row.
  */
-export const SubheaderDescription = ({
+export function SubheaderDescription({
   children,
   lx,
   style,
   ...props
-}: SubheaderDescriptionProps) => {
+}: SubheaderDescriptionProps) {
   const styles = useStyleSheet(
     (t) => ({
       description: StyleSheet.flatten([
@@ -200,7 +200,7 @@ export const SubheaderDescription = ({
       {children}
     </Text>
   );
-};
+}
 
 /**
  * A subheader component for displaying section titles with optional count, hints, descriptions, and action elements.
@@ -238,12 +238,7 @@ export const SubheaderDescription = ({
  *   </SubheaderRow>
  * </Subheader>
  */
-export const Subheader = ({
-  lx,
-  style,
-  children,
-  ...props
-}: SubheaderProps) => {
+export function Subheader({ lx, style, children, ...props }: SubheaderProps) {
   const styles = useStyleSheet(
     (t) => ({
       container: {
@@ -260,4 +255,4 @@ export const Subheader = ({
       {children}
     </Box>
   );
-};
+}

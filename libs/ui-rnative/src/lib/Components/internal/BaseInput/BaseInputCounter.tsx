@@ -21,10 +21,7 @@ const useCounterStyles = (): { counterText: TextStyle } => {
  *
  * @internal
  */
-export const BaseInputCounter = ({
-  count,
-  maxCount,
-}: BaseInputCounterProps) => {
+export function BaseInputCounter({ count, maxCount }: BaseInputCounterProps) {
   const styles = useCounterStyles();
 
   return (
@@ -32,4 +29,4 @@ export const BaseInputCounter = ({
       {`${count}/${maxCount}`}
     </Text>
   );
-};
+}

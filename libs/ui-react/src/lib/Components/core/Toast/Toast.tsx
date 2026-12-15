@@ -43,7 +43,7 @@ const statusIconMap: Record<Exclude<ToastAppearance, 'info'>, ReactNode> = {
  *   action={{ label: 'Cancel', onAction: () => {} }}
  * />
  */
-export const Toast = ({
+export function Toast({
   appearance = 'info',
   loading = false,
   title,
@@ -53,7 +53,7 @@ export const Toast = ({
   className,
   role,
   ...props
-}: ToastProps) => {
+}: ToastProps) {
   const { t } = useCommonTranslation();
 
   const hasLeading = loading || appearance !== 'info';
@@ -105,4 +105,4 @@ export const Toast = ({
       )}
     </div>
   );
-};
+}

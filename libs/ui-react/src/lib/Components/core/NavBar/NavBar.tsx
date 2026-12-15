@@ -23,21 +23,23 @@ import type {
  *
  * <NavBarCoinCapsule ticker="BTC" leadingContent={<CryptoIcon ledgerId="bitcoin" ticker="BTC" size={24} />} />
  */
-export const NavBarCoinCapsule = ({
+export function NavBarCoinCapsule({
   ref,
   ticker,
   leadingContent,
   className,
-}: NavBarCoinCapsuleProps) => (
-  <div className='flex flex-1 items-center' data-slot='navbar-coin-capsule'>
-    <CoinCapsule
-      ref={ref}
-      ticker={ticker}
-      leadingContent={leadingContent}
-      className={className}
-    />
-  </div>
-);
+}: NavBarCoinCapsuleProps) {
+  return (
+    <div className='flex flex-1 items-center' data-slot='navbar-coin-capsule'>
+      <CoinCapsule
+        ref={ref}
+        ticker={ticker}
+        leadingContent={leadingContent}
+        className={className}
+      />
+    </div>
+  );
+}
 
 /**
  * Back button component for the NavBar. Displays an arrow left icon button.
@@ -45,12 +47,12 @@ export const NavBarCoinCapsule = ({
  * @example
  * <NavBarBackButton onClick={() => navigate(-1)} />
  */
-export const NavBarBackButton = ({
+export function NavBarBackButton({
   ref,
   onClick,
   'aria-label': ariaLabel,
   className,
-}: NavBarBackButtonProps) => {
+}: NavBarBackButtonProps) {
   const { t } = useCommonTranslation();
 
   return (
@@ -65,7 +67,7 @@ export const NavBarBackButton = ({
       data-slot='navbar-back-button'
     />
   );
-};
+}
 
 /**
  * Title component for the NavBar. Displays the navigation title text.
@@ -78,12 +80,12 @@ export const NavBarBackButton = ({
  * // With custom heading level
  * <NavBarTitle as="h2">Page Title</NavBarTitle>
  */
-export const NavBarTitle = ({
+export function NavBarTitle({
   ref,
   children,
   className,
   as: Component = 'h1',
-}: NavBarTitleProps) => {
+}: NavBarTitleProps) {
   return (
     <Component
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -97,18 +99,18 @@ export const NavBarTitle = ({
       {children}
     </Component>
   );
-};
+}
 
 /**
  * Description component for the NavBar. Displays descriptive text below the title row.
  * @example
  * <NavBarDescription>Page Description</NavBarDescription
  */
-export const NavBarDescription = ({
+export function NavBarDescription({
   children,
   className,
   ...props
-}: NavBarDescriptionProps) => {
+}: NavBarDescriptionProps) {
   return (
     <div
       className={cn('min-w-0 flex-1 truncate body-1 text-muted', className)}
@@ -117,7 +119,7 @@ export const NavBarDescription = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Leading container for the NavBar. Used to group the title and an optional description
@@ -128,11 +130,11 @@ export const NavBarDescription = ({
  *   <NavBarDescription>Subtitle text</NavBarDescription>
  * </NavBarLeading>
  */
-export const NavBarLeading = ({
+export function NavBarLeading({
   children,
   className,
   ...props
-}: NavBarLeadingProps) => {
+}: NavBarLeadingProps) {
   return (
     <div
       className={cn('flex min-w-0 flex-1 items-center gap-16', className)}
@@ -142,7 +144,7 @@ export const NavBarLeading = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Trailing container for the NavBar. Used to place elements on the right side of the navbar.
@@ -152,11 +154,11 @@ export const NavBarLeading = ({
  *   <IconButton icon={Settings} aria-label="Settings" />
  * </NavBarTrailing>
  */
-export const NavBarTrailing = ({
+export function NavBarTrailing({
   children,
   className,
   ...props
-}: NavBarTrailingProps) => {
+}: NavBarTrailingProps) {
   return (
     <div
       className={cn('ms-auto flex shrink-0 items-center gap-4', className)}
@@ -166,7 +168,7 @@ export const NavBarTrailing = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * A navigation bar component for displaying page headers with optional back button, title, and trailing elements.
@@ -201,7 +203,7 @@ export const NavBarTrailing = ({
  *   </NavBarTrailing>
  * </NavBar>
  */
-export const NavBar = ({ children, className, ...props }: NavBarProps) => {
+export function NavBar({ children, className, ...props }: NavBarProps) {
   return (
     <nav
       className={cn('flex items-center gap-4', className)}
@@ -211,4 +213,4 @@ export const NavBar = ({ children, className, ...props }: NavBarProps) => {
       {children}
     </nav>
   );
-};
+}

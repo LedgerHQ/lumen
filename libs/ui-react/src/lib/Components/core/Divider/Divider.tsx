@@ -21,11 +21,11 @@ import type { DividerProps } from './types';
  * // With custom styling
  * <Divider className="my-16" />
  */
-export const Divider = ({
+export function Divider({
   className,
   orientation = 'horizontal',
   ...props
-}: DividerProps) => {
+}: DividerProps) {
   return (
     <div
       role='separator'
@@ -38,4 +38,4 @@ export const Divider = ({
       {...props}
     />
   );
-};
+}

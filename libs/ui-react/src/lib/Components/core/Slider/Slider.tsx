@@ -64,7 +64,7 @@ type ThumbState = NonNullable<VariantProps<typeof thumbVariants>['state']>;
  *   valueLabelFormat={(value) => `${value}%`}
  * />
  */
-export const Slider = ({
+export function Slider({
   ref,
   className,
   value: valueProp,
@@ -83,7 +83,7 @@ export const Slider = ({
   onFocus,
   onBlur,
   ...props
-}: SliderProps) => {
+}: SliderProps) {
   const disabled = useDisabledContext({
     consumerName: 'Slider',
     mergeWith: { disabled: disabledProp },
@@ -345,4 +345,4 @@ export const Slider = ({
       )}
     </div>
   );
-};
+}

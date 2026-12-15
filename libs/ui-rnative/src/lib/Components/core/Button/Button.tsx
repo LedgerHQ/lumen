@@ -21,6 +21,6 @@ import type { ButtonProps } from './types';
  *   Submit
  * </Button>
  */
-export const Button = (props: ButtonProps) => {
+export function Button(props: ButtonProps) {
   return <BaseButton {...props} />;
-};
+}

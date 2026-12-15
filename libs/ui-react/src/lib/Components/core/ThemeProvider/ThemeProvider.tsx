@@ -20,11 +20,11 @@ type ThemeProviderState = {
 const [ThemeProviderContext, useThemeContext] =
   createSafeContext<ThemeProviderState>('ThemeProvider');
 
-export const ThemeProvider = ({
+export function ThemeProvider({
   children,
   colorScheme = COLOR_SCHEMES.system,
   locale,
-}: ThemeProviderProps) => {
+}: ThemeProviderProps) {
   const resolvedColorScheme = useResolvedColorScheme(colorScheme);
   useRootColorModeSideEffect(resolvedColorScheme);
 
@@ -40,7 +40,7 @@ export const ThemeProvider = ({
       <TranslationsProvider locale={locale}>{children}</TranslationsProvider>
     </ThemeProviderContext>
   );
-};
+}
 
 export const useTheme = () => {
   const theme = useThemeContext({

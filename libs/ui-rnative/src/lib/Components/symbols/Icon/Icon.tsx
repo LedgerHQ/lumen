@@ -48,14 +48,14 @@ const useStyles = (
   }, [size, theme, resolvedStyle]);
 };
 
-export const Icon = ({
+export function Icon({
   size = 24,
   color,
   lx = {},
   children,
   viewBox,
   ...props
-}: IconProps) => {
+}: IconProps) {
   const styles = useStyles(lx, size, color);
 
   return (
@@ -72,4 +72,4 @@ export const Icon = ({
       {children}
     </Svg>
   );
-};
+}

@@ -148,7 +148,7 @@ const useStyles = ({
  *
  * <MediaButton>All accounts</MediaButton>
  */
-export const MediaButton = ({
+export function MediaButton({
   lx,
   style,
   appearance = 'gray',
@@ -159,7 +159,7 @@ export const MediaButton = ({
   hideChevron = false,
   children: label,
   ...props
-}: MediaButtonProps) => {
+}: MediaButtonProps) {
   const effectiveLeadingContentShape: LeadingContentShape = leadingContent
     ? leadingContentShape
     : 'none';
@@ -188,7 +188,7 @@ export const MediaButton = ({
       )}
     </Pressable>
   );
-};
+}
 
 type MediaButtonContentProps = PropsWithChildren<{
   appearance: Appearance;
@@ -200,7 +200,7 @@ type MediaButtonContentProps = PropsWithChildren<{
   hideChevron: boolean;
 }>;
 
-const MediaButtonContent = ({
+function MediaButtonContent({
   appearance,
   size,
   disabled,
@@ -209,7 +209,7 @@ const MediaButtonContent = ({
   leadingContentShape,
   hideChevron,
   children,
-}: MediaButtonContentProps) => {
+}: MediaButtonContentProps) {
   const styles = useStyles({
     appearance,
     size,
@@ -238,4 +238,4 @@ const MediaButtonContent = ({
       </View>
     </View>
   );
-};
+}

@@ -23,12 +23,12 @@ const descriptionVariants = cva('min-w-0 text-muted', {
   },
 });
 
-export const DonutChartDescription = ({
+export function DonutChartDescription({
   children,
   className,
   style,
   ...props
-}: DonutChartDescriptionProps) => {
+}: DonutChartDescriptionProps) {
   const { size: donutSize = 'md' } = useDonutSizeContext({
     consumerName: 'DonutChartDescription',
     contextRequired: false,
@@ -49,4 +49,4 @@ export const DonutChartDescription = ({
       {children}
     </div>
   );
-};
+}

@@ -12,11 +12,11 @@ type DonutChartAnimatedCenterProps = {
 const { centerTextTransition } = chartConfig.donut.hover;
 const SLIDE_PX = 8;
 
-export const DonutChartAnimatedCenter = ({
+export function DonutChartAnimatedCenter({
   activeSegment,
   renderResting,
   renderActive,
-}: DonutChartAnimatedCenterProps) => {
+}: DonutChartAnimatedCenterProps) {
   const [lastActiveSegment, setLastActiveSegment] =
     useState<DonutActiveSegment | null>(null);
 
@@ -77,4 +77,4 @@ export const DonutChartAnimatedCenter = ({
       )}
     </div>
   );
-};
+}

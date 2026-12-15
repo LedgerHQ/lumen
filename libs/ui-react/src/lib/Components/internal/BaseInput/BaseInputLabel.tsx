@@ -38,14 +38,14 @@ const labelVariants = cva(baseLabelStyles, {
  *
  * @internal
  */
-export const BaseInputLabel = ({
+export function BaseInputLabel({
   htmlFor,
   status,
   floated,
   multiline,
   className,
   children,
-}: BaseInputLabelProps) => {
+}: BaseInputLabelProps) {
   return (
     <label
       htmlFor={htmlFor}
@@ -54,4 +54,4 @@ export const BaseInputLabel = ({
       {children}
     </label>
   );
-};
+}

@@ -8,12 +8,12 @@ import type { ThemeProviderProps } from './types';
 
 const [ThemeContextProvider] = createSafeContext('ThemeProvider');
 
-const ThemeProvider = ({
+function ThemeProvider({
   colorScheme,
   themes,
   children,
   locale,
-}: ThemeProviderProps) => {
+}: ThemeProviderProps) {
   return (
     <ThemeContextProvider value={{}}>
       <LumenStyleSheetProvider colorScheme={colorScheme} themes={themes}>
@@ -23,6 +23,6 @@ const ThemeProvider = ({
       </LumenStyleSheetProvider>
     </ThemeContextProvider>
   );
-};
+}
 
 export { ThemeProvider };

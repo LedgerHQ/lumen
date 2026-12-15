@@ -15,7 +15,7 @@ import type { AvatarButtonProps } from './types';
  *
  * <AvatarButton src="https://example.com/photo.jpg" alt="Open user menu" onPress={openMenu} />
  */
-export const AvatarButton = ({
+export function AvatarButton({
   src,
   alt,
   size,
@@ -25,7 +25,7 @@ export const AvatarButton = ({
   disabled: disabledProp = false,
   style,
   ...props
-}: AvatarButtonProps) => {
+}: AvatarButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'AvatarButton',
     mergeWith: { disabled: disabledProp },
@@ -57,7 +57,7 @@ export const AvatarButton = ({
       )}
     </Pressable>
   );
-};
+}
 
 const useStyles = ({ disabled }: { disabled: boolean }) =>
   useStyleSheet(

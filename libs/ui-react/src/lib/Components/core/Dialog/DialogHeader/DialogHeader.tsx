@@ -16,7 +16,7 @@ const dialogHeaderVariants = cva('flex px-24 text-base', {
   },
 });
 
-const BackButton = ({ onBack }: { onBack: () => void }) => {
+function BackButton({ onBack }: { onBack: () => void }) {
   const { t } = useCommonTranslation();
 
   return (
@@ -29,9 +29,9 @@ const BackButton = ({ onBack }: { onBack: () => void }) => {
       aria-label={t('components.dialogHeader.goBackAriaLabel')}
     />
   );
-};
+}
 
-const CloseButton = ({ onClose }: { onClose?: () => void }) => {
+function CloseButton({ onClose }: { onClose?: () => void }) {
   const { t } = useCommonTranslation();
 
   return (
@@ -46,7 +46,7 @@ const CloseButton = ({ onClose }: { onClose?: () => void }) => {
       />
     </DialogClose>
   );
-};
+}
 
 /**
  * Internal component for accessible dialog titles.
@@ -56,13 +56,13 @@ const CloseButton = ({ onClose }: { onClose?: () => void }) => {
  * accessibility labeling. It ensures screen readers announce the dialog
  * correctly by providing a title element that Radix Dialog requires.
  */
-const DialogTitle = ({
+function DialogTitle({
   hidden,
   className,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Title> & {
   hidden?: boolean;
-}) => {
+}) {
   return (
     <DialogPrimitive.Title
       data-slot='dialog-title'
@@ -70,7 +70,7 @@ const DialogTitle = ({
       {...props}
     />
   );
-};
+}
 
 /**
  * Internal component for accessible dialog descriptions.
@@ -80,13 +80,13 @@ const DialogTitle = ({
  * accessibility context. It works with DialogTitle to give screen readers
  * a complete understanding of the dialog's purpose.
  */
-const DialogDescription = ({
+function DialogDescription({
   hidden,
   className,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Description> & {
   hidden?: boolean;
-}) => {
+}) {
   return (
     <DialogPrimitive.Description
       data-slot='dialog-description'
@@ -94,9 +94,9 @@ const DialogDescription = ({
       {...props}
     />
   );
-};
+}
 
-const DialogHeaderComponent = ({
+function DialogHeaderComponent({
   className,
   density = 'compact',
   title,
@@ -104,7 +104,7 @@ const DialogHeaderComponent = ({
   onClose,
   onBack,
   ...props
-}: DialogHeaderProps) => {
+}: DialogHeaderProps) {
   return (
     <div className={dialogHeaderVariants({ density, className })} {...props}>
       {density === 'compact' && (
@@ -149,14 +149,14 @@ const DialogHeaderComponent = ({
       )}
     </div>
   );
-};
+}
 
-export const DialogHeader = ({
+export function DialogHeader({
   title = '',
   description,
   density = 'compact',
   ...props
-}: DialogHeaderProps) => {
+}: DialogHeaderProps) {
   return (
     <>
       <DialogHeaderComponent
@@ -176,4 +176,4 @@ export const DialogHeader = ({
       )}
     </>
   );
-};
+}

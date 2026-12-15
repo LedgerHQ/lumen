@@ -9,7 +9,7 @@ import type { XAxisProps } from './types';
 
 export const DEFAULT_AXIS_HEIGHT = chartConfig.axis.defaultHeight;
 
-export const XAxis = ({
+export function XAxis({
   gridLineStyle = 'dashed',
   position = 'bottom',
   showGrid = false,
@@ -18,7 +18,7 @@ export const XAxis = ({
   showLabels = true,
   ticks: ticksProp,
   tickLabelFormatter,
-}: XAxisProps) => {
+}: XAxisProps) {
   const { getXScale, getXAxisConfig, drawingArea } = useCartesianChartContext();
   const tokens = useChartTokens();
 
@@ -111,4 +111,4 @@ export const XAxis = ({
         ))}
     </G>
   );
-};
+}

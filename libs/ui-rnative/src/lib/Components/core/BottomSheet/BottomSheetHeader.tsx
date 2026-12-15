@@ -94,7 +94,7 @@ const useStyles = ({
 
 type BottomSheetHeaderContentProps = Omit<BottomSheetHeaderProps, 'sticky'>;
 
-const BottomSheetHeaderContent = ({
+function BottomSheetHeaderContent({
   lx,
   style,
   title,
@@ -102,7 +102,7 @@ const BottomSheetHeaderContent = ({
   density = 'compact',
   spacing = false,
   ...props
-}: BottomSheetHeaderContentProps) => {
+}: BottomSheetHeaderContentProps) {
   const { t } = useCommonTranslation();
   const { close } = useBottomSheet();
   const { onBack, hideCloseButton, onHeaderClosePressed } =
@@ -181,12 +181,12 @@ const BottomSheetHeaderContent = ({
       {density === 'expanded' && titleComponent}
     </Box>
   );
-};
+}
 
-export const BottomSheetHeader = ({
+export function BottomSheetHeader({
   sticky = false,
   ...props
-}: BottomSheetHeaderProps) => {
+}: BottomSheetHeaderProps) {
   const context = useBottomSheetContext({
     consumerName: 'BottomSheetHeader',
     contextRequired: true,
@@ -231,4 +231,4 @@ export const BottomSheetHeader = ({
   }, [inHandle, headerSlot, owner]);
 
   return inHandle ? null : <BottomSheetHeaderContent {...props} />;
-};
+}

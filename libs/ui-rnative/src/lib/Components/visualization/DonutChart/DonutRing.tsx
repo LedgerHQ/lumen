@@ -45,7 +45,7 @@ type RingSegmentProps = {
   activeId: string | null;
 };
 
-const RingSegment = ({ segment, defaultColor, activeId }: RingSegmentProps) => {
+function RingSegment({ segment, defaultColor, activeId }: RingSegmentProps) {
   const { t } = useCommonTranslation();
   const isActive = activeId === segment.id;
   const opacity = useSharedValue(1);
@@ -99,15 +99,15 @@ const RingSegment = ({ segment, defaultColor, activeId }: RingSegmentProps) => {
       animatedProps={animatedProps}
     />
   );
-};
+}
 
-const EmptyRing = ({
+function EmptyRing({
   geometry,
   color,
 }: {
   geometry: DonutGeometry;
   color: string;
-}) => {
+}) {
   const segments = useMemo(
     () => buildPlaceholderSegments(geometry),
     [geometry],
@@ -125,9 +125,9 @@ const EmptyRing = ({
       ))}
     </G>
   );
-};
+}
 
-const LoadingSegment = ({
+function LoadingSegment({
   segment,
   color,
   progress,
@@ -135,7 +135,7 @@ const LoadingSegment = ({
   segment: DonutPlaceholderSegment;
   color: string;
   progress: SharedValue<number>;
-}) => {
+}) {
   const animatedProps = useDonutLoadingSegmentProps(progress, segment.midAngle);
 
   return (
@@ -146,15 +146,15 @@ const LoadingSegment = ({
       animatedProps={animatedProps}
     />
   );
-};
+}
 
-const LoadingRing = ({
+function LoadingRing({
   geometry,
   color,
 }: {
   geometry: DonutGeometry;
   color: string;
-}) => {
+}) {
   const segments = useMemo(
     () => buildPlaceholderSegments(geometry),
     [geometry],
@@ -173,7 +173,7 @@ const LoadingRing = ({
       ))}
     </G>
   );
-};
+}
 
 function useRevealKey(loading: boolean): number {
   const keyRef = useRef(0);
@@ -193,13 +193,13 @@ type DonutRingProps = {
   loading?: boolean;
 };
 
-export const DonutRing = ({
+export function DonutRing({
   segments,
   geometry,
   accessibilityLabel,
   activeId,
   loading = false,
-}: DonutRingProps) => {
+}: DonutRingProps) {
   const tokens = useChartTokens();
   const { box } = geometry;
   const center = box / 2;
@@ -238,4 +238,4 @@ export const DonutRing = ({
       </RevealAnimation>
     </Svg>
   );
-};
+}

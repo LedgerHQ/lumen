@@ -12,11 +12,11 @@ import type {
 /**
  * Container for the text content (title and description) within the content banner.
  */
-export const ContentBannerContent = ({
+export function ContentBannerContent({
   children,
   className,
   ...props
-}: ContentBannerContentProps) => {
+}: ContentBannerContentProps) {
   return (
     <div
       className={cn('flex min-w-0 flex-1 flex-col gap-4', className)}
@@ -25,16 +25,16 @@ export const ContentBannerContent = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * The main title of the content banner.
  */
-export const ContentBannerTitle = ({
+export function ContentBannerTitle({
   children,
   className,
   ...props
-}: ContentBannerTitleProps) => {
+}: ContentBannerTitleProps) {
   return (
     <div
       className={cn('line-clamp-1 body-2-semi-bold text-base', className)}
@@ -43,22 +43,22 @@ export const ContentBannerTitle = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Optional description text below the title.
  */
-export const ContentBannerDescription = ({
+export function ContentBannerDescription({
   children,
   className,
   ...props
-}: ContentBannerDescriptionProps) => {
+}: ContentBannerDescriptionProps) {
   return (
     <div className={cn('line-clamp-2 body-3 text-muted', className)} {...props}>
       {children}
     </div>
   );
-};
+}
 
 /**
  * A content banner component for displaying a composable banner with an optional
@@ -75,13 +75,13 @@ export const ContentBannerDescription = ({
  *   </ContentBannerContent>
  * </ContentBanner>
  */
-export const ContentBanner = ({
+export function ContentBanner({
   children,
   className,
   onClose,
   closeAriaLabel,
   ...props
-}: ContentBannerProps) => {
+}: ContentBannerProps) {
   const { t } = useCommonTranslation();
 
   return (
@@ -107,4 +107,4 @@ export const ContentBanner = ({
       )}
     </div>
   );
-};
+}

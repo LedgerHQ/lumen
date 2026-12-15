@@ -197,7 +197,7 @@ const useTitleStyles = (muted: boolean) =>
     [muted],
   );
 
-const TimelineRail = ({ status }: { status?: TimelineItemStatus }) => {
+function TimelineRail({ status }: { status?: TimelineItemStatus }) {
   const styles = useTimelineStyles();
   const { isFirst, isLast } = useTimelinePosition({
     consumerName: 'TimelineItem',
@@ -276,7 +276,7 @@ const TimelineRail = ({ status }: { status?: TimelineItemStatus }) => {
       />
     </Box>
   );
-};
+}
 
 /**
  * Vertical timeline. Lays out its items and holds no state of its own.
@@ -294,7 +294,7 @@ const TimelineRail = ({ status }: { status?: TimelineItemStatus }) => {
  *   </TimelineItem>
  * </Timeline>
  */
-export const Timeline = ({ children, lx, style, ...props }: TimelineProps) => {
+export function Timeline({ children, lx, style, ...props }: TimelineProps) {
   const styles = useTimelineStyles();
   const items = flattenTimelineChildren(children);
 
@@ -313,19 +313,19 @@ export const Timeline = ({ children, lx, style, ...props }: TimelineProps) => {
       ))}
     </Box>
   );
-};
+}
 
 /**
  * One row of a timeline. Draws the indicator from `status` and the connector
  * to the neighboring items.
  */
-export const TimelineItem = ({
+export function TimelineItem({
   status,
   children,
   lx,
   style,
   ...props
-}: TimelineItemProps) => {
+}: TimelineItemProps) {
   const styles = useTimelineStyles();
 
   return (
@@ -340,17 +340,17 @@ export const TimelineItem = ({
       </Box>
     </TimelineItemProvider>
   );
-};
+}
 
 /**
  * Row beside the indicator. Holds the leading column and the trailing slot.
  */
-export const TimelineItemHeader = ({
+export function TimelineItemHeader({
   children,
   lx,
   style,
   ...props
-}: TimelineItemHeaderProps) => {
+}: TimelineItemHeaderProps) {
   const styles = useTimelineStyles();
   const { status } = useTimelineItemContext({
     consumerName: 'TimelineItemHeader',
@@ -363,17 +363,17 @@ export const TimelineItemHeader = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Caption, title, and description column.
  */
-export const TimelineItemLeading = ({
+export function TimelineItemLeading({
   children,
   lx,
   style,
   ...props
-}: TimelineItemLeadingProps) => {
+}: TimelineItemLeadingProps) {
   const styles = useTimelineStyles();
 
   return (
@@ -381,17 +381,17 @@ export const TimelineItemLeading = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Horizontal row for a title or description beside a tag.
  */
-export const TimelineItemLeadingRow = ({
+export function TimelineItemLeadingRow({
   children,
   lx,
   style,
   ...props
-}: TimelineItemLeadingRowProps) => {
+}: TimelineItemLeadingRowProps) {
   const styles = useTimelineStyles();
 
   return (
@@ -403,17 +403,17 @@ export const TimelineItemLeadingRow = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Overline above the title.
  */
-export const TimelineItemCaption = ({
+export function TimelineItemCaption({
   children,
   lx,
   style,
   ...props
-}: TimelineItemCaptionProps) => {
+}: TimelineItemCaptionProps) {
   const styles = useTimelineStyles();
 
   return (
@@ -428,17 +428,17 @@ export const TimelineItemCaption = ({
       {children}
     </Text>
   );
-};
+}
 
 /**
  * Title. An `idle` item uses the muted tone.
  */
-export const TimelineItemTitle = ({
+export function TimelineItemTitle({
   children,
   lx,
   style,
   ...props
-}: TimelineItemTitleProps) => {
+}: TimelineItemTitleProps) {
   const { status } = useTimelineItemContext({
     consumerName: 'TimelineItemTitle',
     contextRequired: true,
@@ -457,17 +457,17 @@ export const TimelineItemTitle = ({
       {children}
     </Text>
   );
-};
+}
 
 /**
  * Description under the title.
  */
-export const TimelineItemDescription = ({
+export function TimelineItemDescription({
   children,
   lx,
   style,
   ...props
-}: TimelineItemDescriptionProps) => {
+}: TimelineItemDescriptionProps) {
   const styles = useTimelineStyles();
 
   return (
@@ -482,17 +482,17 @@ export const TimelineItemDescription = ({
       {children}
     </Text>
   );
-};
+}
 
 /**
  * End-aligned slot in the header.
  */
-export const TimelineItemTrailing = ({
+export function TimelineItemTrailing({
   children,
   lx,
   style,
   ...props
-}: TimelineItemTrailingProps) => {
+}: TimelineItemTrailingProps) {
   const styles = useTimelineStyles();
 
   return (
@@ -504,17 +504,17 @@ export const TimelineItemTrailing = ({
       {isTextChildren(children) ? <Text>{children}</Text> : children}
     </Box>
   );
-};
+}
 
 /**
  * Block under the header, aligned with the header text.
  */
-export const TimelineItemBody = ({
+export function TimelineItemBody({
   children,
   lx,
   style,
   ...props
-}: TimelineItemBodyProps) => {
+}: TimelineItemBodyProps) {
   const styles = useTimelineStyles();
   const { isLast } = useTimelinePosition({
     consumerName: 'TimelineItem',
@@ -536,4 +536,4 @@ export const TimelineItemBody = ({
       </Box>
     </Box>
   );
-};
+}

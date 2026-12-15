@@ -24,6 +24,16 @@ map in `AGENTS.md`.
 - **Utilities & hooks** live in a **camelCase** folder, split by responsibility.
 - Everything that is not a component is camelCase.
 
+## Declaration
+
+Components are **function declarations**: `export function Button({ … }: ButtonProps) { … }`.
+
+- No arrow-function components, `FC<Props>` or `React.FC` annotations.
+- No `displayName` on a named function: the name is already inferred. Keep it only
+  where a parent matches children by it (e.g. `NavBar` slots) or a factory builds
+  the name at runtime (`createStyled*`).
+- Wrapped components (`memo`, …) are left as they are.
+
 ## One responsibility per file
 
 Split implementation, types, tests, stories, docs and Code Connect into separate
@@ -112,6 +122,7 @@ Rules verifiable from a diff. Everything above is authoring guidance.
 | Check | Applies to | Detect | Skip |
 | --- | --- | --- | --- |
 | Component folder/file not PascalCase, or utility not camelCase | all libs | folder/file casing vs kind | — |
+| Component declared as an arrow const, typed `FC`, or given a redundant `displayName` | all libs | `export const X = (…) =>`, `: FC<`, `X.displayName =` in a new or changed component | `memo`-wrapped components; `displayName` matched by a parent or set by a factory |
 | Missing `index.ts` on a public component / package / layer folder | all libs | new public component folder with no barrel | internal helper folder (single impl + tests) |
 | Barrel on a single-file internal folder | all libs | new `index.ts` that only re-exports one sibling file | public component folders; folders that re-export several modules |
 | Import from a deep path instead of a public component barrel | all libs | `from '.../Button/Button'` when `Button/index.ts` exists | internal helpers that have no barrel |

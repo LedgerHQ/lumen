@@ -48,13 +48,13 @@ const defaultYAxisProps: YAxisProps = {
   width: chartConfig.axis.defaultWidth,
 };
 
-const LineChartLines = ({
+function LineChartLines({
   series,
   showArea,
   areaType,
   connectNulls,
   stroke,
-}: Readonly<LineChartLinesProps>) => {
+}: Readonly<LineChartLinesProps>) {
   return (
     <>
       {series.map((s) => (
@@ -69,14 +69,14 @@ const LineChartLines = ({
       ))}
     </>
   );
-};
+}
 
-const LineChartTransitionLines = ({
+function LineChartTransitionLines({
   series,
   showArea,
   areaType,
   connectNulls,
-}: Readonly<LineChartTransitionLinesProps>) => {
+}: Readonly<LineChartTransitionLinesProps>) {
   const { animationStyle, keyframe } = useShimmerAnimation();
 
   return (
@@ -93,9 +93,9 @@ const LineChartTransitionLines = ({
       </g>
     </>
   );
-};
+}
 
-const LineChartContent = ({
+function LineChartContent({
   series,
   showArea,
   areaType,
@@ -106,7 +106,7 @@ const LineChartContent = ({
   yAxisConfig,
   isTransitionLoading,
   children,
-}: Readonly<LineChartContentProps>) => {
+}: Readonly<LineChartContentProps>) {
   return (
     <>
       {showXAxis && <XAxis {...xAxisConfig} />}
@@ -129,7 +129,7 @@ const LineChartContent = ({
       {children}
     </>
   );
-};
+}
 
 export function LineChart({
   series: seriesProp,

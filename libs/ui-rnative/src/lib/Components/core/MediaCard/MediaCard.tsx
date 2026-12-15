@@ -53,12 +53,12 @@ const useStyles = () =>
 /**
  * Title text for the card, styled with heading typography and white color.
  */
-export const MediaCardTitle = ({
+export function MediaCardTitle({
   children,
   lx = {},
   style,
   ...props
-}: MediaCardTitleProps) => {
+}: MediaCardTitleProps) {
   const styles = useStyles();
 
   return (
@@ -72,9 +72,9 @@ export const MediaCardTitle = ({
       {children}
     </Text>
   );
-};
+}
 
-const GradientOverlays = () => {
+function GradientOverlays() {
   const styles = useStyles();
 
   return (
@@ -102,7 +102,7 @@ const GradientOverlays = () => {
       />
     </>
   );
-};
+}
 
 /**
  * A media card component for displaying a full-bleed background image with
@@ -123,7 +123,7 @@ const GradientOverlays = () => {
  *   <MediaCardTitle>Card title</MediaCardTitle>
  * </MediaCard>
  */
-export const MediaCard = ({
+export function MediaCard({
   children,
   imageUrl,
   onPress,
@@ -132,7 +132,7 @@ export const MediaCard = ({
   lx = {},
   style,
   ...pressableProps
-}: MediaCardProps) => {
+}: MediaCardProps) {
   const { t } = useCommonTranslation();
   const [imageLoadError, setImageLoadError] = useState(false);
   const showImage = imageUrl && !imageLoadError;
@@ -193,4 +193,4 @@ export const MediaCard = ({
       )}
     </Pressable>
   );
-};
+}

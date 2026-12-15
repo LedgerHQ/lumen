@@ -14,11 +14,7 @@ type RingSegmentProps = {
   onSegmentEnter: (id: string) => void;
 };
 
-const RingSegment = ({
-  segment,
-  activeId,
-  onSegmentEnter,
-}: RingSegmentProps) => {
+function RingSegment({ segment, activeId, onSegmentEnter }: RingSegmentProps) {
   const isActive = activeId === segment.id;
   const opacity =
     !segment.hoverEnabled || activeId == null || isActive
@@ -53,9 +49,9 @@ const RingSegment = ({
       }}
     />
   );
-};
+}
 
-const EmptyRing = ({ geometry }: { geometry: DonutGeometry }) => {
+function EmptyRing({ geometry }: { geometry: DonutGeometry }) {
   const segments = useMemo(
     () => buildPlaceholderSegments(geometry),
     [geometry],
@@ -73,9 +69,9 @@ const EmptyRing = ({ geometry }: { geometry: DonutGeometry }) => {
       ))}
     </g>
   );
-};
+}
 
-const LoadingRing = ({ geometry }: { geometry: DonutGeometry }) => {
+function LoadingRing({ geometry }: { geometry: DonutGeometry }) {
   const segments = useMemo(
     () => buildPlaceholderSegments(geometry),
     [geometry],
@@ -102,7 +98,7 @@ const LoadingRing = ({ geometry }: { geometry: DonutGeometry }) => {
       </g>
     </>
   );
-};
+}
 
 type DonutRingProps = {
   segments: DonutRingSegment[];
@@ -124,14 +120,14 @@ function useRevealKey(loading: boolean): number {
 }
 
 // Internal, not exported. Segment paths are origin-centered, so the group is translated to the viewBox center.
-export const DonutRing = ({
+export function DonutRing({
   segments,
   geometry,
   ariaLabel,
   activeId,
   loading = false,
   onSegmentEnter,
-}: DonutRingProps) => {
+}: DonutRingProps) {
   const { box } = geometry;
   const center = box / 2;
   const hasSegments = segments.length > 0;
@@ -168,4 +164,4 @@ export const DonutRing = ({
       </svg>
     </RevealAnimation>
   );
-};
+}

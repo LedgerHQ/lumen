@@ -31,12 +31,12 @@ type RevealAnimationProps = {
   children: ReactNode;
 };
 
-export const RevealAnimation = ({
+export function RevealAnimation({
   R,
   activeOffset = 0,
   revealTrigger = 0,
   children,
-}: RevealAnimationProps) => {
+}: RevealAnimationProps) {
   const isReducedMotion = useReducedMotion();
 
   if (isReducedMotion || RuntimeConstants.isAndroid) {
@@ -52,14 +52,14 @@ export const RevealAnimation = ({
       {children}
     </AnimatedReveal>
   );
-};
+}
 
-const AnimatedReveal = ({
+function AnimatedReveal({
   R,
   activeOffset = 0,
   revealTrigger = 0,
   children,
-}: RevealAnimationProps) => {
+}: RevealAnimationProps) {
   const revealProgress = useSharedValue(0);
   const clipR = R + activeOffset;
 
@@ -86,4 +86,4 @@ const AnimatedReveal = ({
       </G>
     </>
   );
-};
+}

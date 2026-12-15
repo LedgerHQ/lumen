@@ -34,7 +34,7 @@ import { useSelectListItems } from './useSelectList/useSelectListItems';
 const [SelectListProvider, useSelectListContext] =
   createSafeContext<SelectListContextValue>('SelectList');
 
-export const SelectList = <
+export function SelectList<
   T extends SelectListValue = SelectListValue,
   TMeta extends MetaShape = MetaShape,
 >({
@@ -49,7 +49,7 @@ export const SelectList = <
   defaultSearchValue,
   onSearchValueChange,
   children,
-}: SelectListProps<T, TMeta>) => {
+}: SelectListProps<T, TMeta>) {
   const disabled = useDisabledContext({
     consumerName: 'SelectList',
     mergeWith: { disabled: disabledProp },
@@ -95,17 +95,12 @@ export const SelectList = <
       </SelectListProvider>
     </DisabledProvider>
   );
-};
+}
 
-export const SelectListContent = <
+export function SelectListContent<
   T extends SelectListValue = SelectListValue,
   TMeta extends MetaShape = MetaShape,
->({
-  renderItem,
-  lx,
-  style,
-  ...props
-}: SelectListContentProps<T, TMeta>) => {
+>({ renderItem, lx, style, ...props }: SelectListContentProps<T, TMeta>) {
   const { selectedValue, isGrouped, groups, flatItems } = useSelectListContext({
     consumerName: 'SelectListContent',
     contextRequired: true,
@@ -142,7 +137,7 @@ export const SelectListContent = <
       ))}
     </Box>
   );
-};
+}
 
 const useItemStyles = ({
   disabled,
@@ -170,14 +165,14 @@ const useItemStyles = ({
   );
 };
 
-export const SelectListItem = <T extends SelectListValue = SelectListValue>({
+export function SelectListItem<T extends SelectListValue = SelectListValue>({
   value,
   disabled: disabledProp = false,
   children,
   lx,
   style,
   ...props
-}: SelectListItemProps<T>) => {
+}: SelectListItemProps<T>) {
   const { selectedValue, onValueChange } = useSelectListContext({
     consumerName: 'SelectListItem',
     contextRequired: true,
@@ -207,9 +202,9 @@ export const SelectListItem = <T extends SelectListValue = SelectListValue>({
       </Pressable>
     </DisabledProvider>
   );
-};
+}
 
-const SelectListItemInner = ({
+function SelectListItemInner({
   pressed,
   selected,
   children,
@@ -217,7 +212,7 @@ const SelectListItemInner = ({
   pressed: boolean;
   selected: boolean;
   children: ReactNode;
-}) => {
+}) {
   const disabled = useDisabledContext({
     consumerName: 'SelectListItemInner',
     contextRequired: false,
@@ -230,14 +225,14 @@ const SelectListItemInner = ({
       {selected && <Check size={24} color='active' />}
     </View>
   );
-};
+}
 
-export const SelectListItemText = ({
+export function SelectListItemText({
   children,
   lx,
   style,
   ...props
-}: SelectListItemTextProps) => {
+}: SelectListItemTextProps) {
   const disabled = useDisabledContext({
     consumerName: 'SelectListItemText',
     contextRequired: false,
@@ -265,14 +260,14 @@ export const SelectListItemText = ({
       {children}
     </Text>
   );
-};
+}
 
-export const SelectListItemDescription = ({
+export function SelectListItemDescription({
   children,
   lx,
   style,
   ...props
-}: SelectListItemDescriptionProps) => {
+}: SelectListItemDescriptionProps) {
   const disabled = useDisabledContext({
     consumerName: 'SelectListItemDescription',
     contextRequired: false,
@@ -300,14 +295,14 @@ export const SelectListItemDescription = ({
       {children}
     </Text>
   );
-};
+}
 
-export const SelectListItemContent = ({
+export function SelectListItemContent({
   children,
   lx,
   style,
   ...props
-}: SelectListItemContentProps) => {
+}: SelectListItemContentProps) {
   const styles = useStyleSheet(
     (t) => ({
       content: {
@@ -324,14 +319,14 @@ export const SelectListItemContent = ({
       {children}
     </Box>
   );
-};
+}
 
-export const SelectListItemContentRow = ({
+export function SelectListItemContentRow({
   children,
   lx,
   style,
   ...props
-}: SelectListItemContentRowProps) => {
+}: SelectListItemContentRowProps) {
   const styles = useStyleSheet(
     (t) => ({
       row: {
@@ -349,14 +344,14 @@ export const SelectListItemContentRow = ({
       {children}
     </Box>
   );
-};
+}
 
-export const SelectListItemLeading = ({
+export function SelectListItemLeading({
   children,
   lx,
   style,
   ...props
-}: SelectListItemLeadingProps) => {
+}: SelectListItemLeadingProps) {
   const styles = useStyleSheet(
     () => ({
       leading: {
@@ -373,22 +368,24 @@ export const SelectListItemLeading = ({
       {children}
     </Box>
   );
-};
+}
 
-const SelectListLabel = ({ children }: SelectListLabelProps) => (
-  <Text
-    lx={{
-      color: 'muted',
-      paddingHorizontal: 's8',
-      paddingTop: 's8',
-      marginBottom: 's4',
-    }}
-  >
-    {children}
-  </Text>
-);
+function SelectListLabel({ children }: SelectListLabelProps) {
+  return (
+    <Text
+      lx={{
+        color: 'muted',
+        paddingHorizontal: 's8',
+        paddingTop: 's8',
+        marginBottom: 's4',
+      }}
+    >
+      {children}
+    </Text>
+  );
+}
 
-export const SelectListSearch = ({ ...props }: SelectListSearchProps) => {
+export function SelectListSearch({ ...props }: SelectListSearchProps) {
   const { resolvedSearchValue, handleSearchValueChange } = useSelectListContext(
     {
       consumerName: 'SelectListSearch',
@@ -404,15 +401,15 @@ export const SelectListSearch = ({ ...props }: SelectListSearchProps) => {
       {...props}
     />
   );
-};
+}
 
-export const SelectListEmptyState = ({
+export function SelectListEmptyState({
   title,
   description,
   lx,
   style,
   ...props
-}: SelectListEmptyStateProps) => {
+}: SelectListEmptyStateProps) {
   const { isGrouped, groups, flatItems } = useSelectListContext({
     consumerName: 'SelectListEmptyState',
     contextRequired: true,
@@ -455,7 +452,7 @@ export const SelectListEmptyState = ({
       {description && <Text style={styles.description}>{description}</Text>}
     </Box>
   );
-};
+}
 
 const useTriggerStyles = ({
   disabled,
@@ -516,7 +513,7 @@ const useTriggerStyles = ({
     [disabled, hasValue, hasLabel],
   );
 
-export const SelectListTrigger = ({
+export function SelectListTrigger({
   label,
   onPress,
   disabled: disabledProp,
@@ -524,7 +521,7 @@ export const SelectListTrigger = ({
   lx,
   style,
   ...props
-}: SelectListTriggerProps) => {
+}: SelectListTriggerProps) {
   const disabled = useDisabledContext({
     consumerName: 'SelectListTrigger',
     mergeWith: { disabled: disabledProp },
@@ -555,7 +552,7 @@ export const SelectListTrigger = ({
       <ChevronDown size={20} style={styles.chevron} />
     </Pressable>
   );
-};
+}
 
 export function createSelectList<
   T extends SelectListValue = never,

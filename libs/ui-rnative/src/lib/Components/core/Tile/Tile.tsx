@@ -107,7 +107,7 @@ const useRootStyles = ({
  *   </TileContent>
  * </Tile>
  */
-export const Tile = ({
+export function Tile({
   lx = {},
   style,
   appearance = 'no-background',
@@ -115,7 +115,7 @@ export const Tile = ({
   centered = false,
   children,
   ...props
-}: TileProps) => {
+}: TileProps) {
   const disabled = useDisabledContext({
     consumerName: 'Tile',
     mergeWith: { disabled: disabledProp },
@@ -147,9 +147,9 @@ export const Tile = ({
       </Pressable>
     </DisabledProvider>
   );
-};
+}
 
-const TilePressableContent = ({
+function TilePressableContent({
   appearance,
   disabled,
   pressed,
@@ -161,10 +161,10 @@ const TilePressableContent = ({
   pressed: boolean;
   centered: boolean;
   children: ReactNode;
-}) => {
+}) {
   const styles = useRootStyles({ appearance, disabled, pressed, centered });
   return <View style={styles.container}>{children}</View>;
-};
+}
 
 const useContentStyles = () => {
   return useStyleSheet(
@@ -192,7 +192,7 @@ const useContentStyles = () => {
  *   </TileContent>
  * </Tile>
  */
-export const TileContent = ({ children, lx, style }: TileContentProps) => {
+export function TileContent({ children, lx, style }: TileContentProps) {
   const styles = useContentStyles();
   return (
     <Box
@@ -203,7 +203,7 @@ export const TileContent = ({ children, lx, style }: TileContentProps) => {
       {children}
     </Box>
   );
-};
+}
 
 const useTitleStyles = ({ disabled }: { disabled: boolean }) => {
   return useStyleSheet(
@@ -231,12 +231,12 @@ const useTitleStyles = ({ disabled }: { disabled: boolean }) => {
  * Text will truncate with ellipsis if it exceeds the available width, unless `numberOfLines` is changed.
  * If children is a string, it will be automatically wrapped in a Text component.
  */
-export const TileTitle = ({
+export function TileTitle({
   children,
   lx,
   style,
   numberOfLines = 1,
-}: TileTitleProps) => {
+}: TileTitleProps) {
   const disabled = useDisabledContext({
     consumerName: 'TileTitle',
     contextRequired: true,
@@ -265,7 +265,7 @@ export const TileTitle = ({
       {children}
     </Box>
   );
-};
+}
 
 const useDescriptionStyles = ({ disabled }: { disabled: boolean }) => {
   return useStyleSheet(
@@ -301,12 +301,12 @@ const useDescriptionStyles = ({ disabled }: { disabled: boolean }) => {
  *   </TileContent>
  * </Tile>
  */
-export const TileDescription = ({
+export function TileDescription({
   children,
   lx,
   style,
   numberOfLines = 1,
-}: TileDescriptionProps) => {
+}: TileDescriptionProps) {
   const disabled = useDisabledContext({
     consumerName: 'TileDescription',
     contextRequired: true,
@@ -335,7 +335,7 @@ export const TileDescription = ({
       {children}
     </Box>
   );
-};
+}
 
 const useTrailingContentStyles = () => {
   return useStyleSheet(
@@ -368,11 +368,11 @@ const useTrailingContentStyles = () => {
  *   </TileContent>
  * </Tile>
  */
-export const TileTrailingContent = ({
+export function TileTrailingContent({
   children,
   lx,
   style,
-}: TileTrailingContentProps) => {
+}: TileTrailingContentProps) {
   const styles = useTrailingContentStyles();
   return (
     <Box
@@ -383,4 +383,4 @@ export const TileTrailingContent = ({
       {children}
     </Box>
   );
-};
+}

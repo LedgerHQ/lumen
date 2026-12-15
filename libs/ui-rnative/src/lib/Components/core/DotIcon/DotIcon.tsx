@@ -109,7 +109,7 @@ const useStyles = ({
  *   <MediaImage src="https://example.com/usdc.png" alt="USDC" size={48} />
  * </DotIcon>
  */
-export const DotIcon = ({
+export function DotIcon({
   children,
   icon: Icon,
   appearance,
@@ -120,7 +120,7 @@ export const DotIcon = ({
   lx = {},
   style,
   ...rest
-}: DotIconProps) => {
+}: DotIconProps) {
   const disabled = useDisabledContext({
     consumerName: 'DotIcon',
     mergeWith: { disabled: disabledProp },
@@ -144,4 +144,4 @@ export const DotIcon = ({
       </Box>
     </DisabledProvider>
   );
-};
+}

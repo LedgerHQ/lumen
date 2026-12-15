@@ -21,7 +21,7 @@ const useStyles = ({ disabled }: { disabled: boolean }) => {
  * Either choices fields like checkbox, switch or radio.
  * Or text fields like input, textarea, option list, etc.
  */
-export const Label = ({
+export function Label({
   style,
   lx = {},
   disabled: disabledProp = false,
@@ -29,7 +29,7 @@ export const Label = ({
   onPress,
   onLongPress,
   ...props
-}: LabelProps) => {
+}: LabelProps) {
   const disabled = useDisabledContext({
     consumerName: 'Label',
     mergeWith: { disabled: disabledProp },
@@ -48,4 +48,4 @@ export const Label = ({
       {children}
     </Text>
   );
-};
+}

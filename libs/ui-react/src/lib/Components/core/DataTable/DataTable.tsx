@@ -67,7 +67,7 @@ const [DataTableProvider, useDataTableContext] =
  *   <DataTable />
  * </DataTableRoot>
  */
-export const DataTableRoot = <TData extends RowData = RowData>({
+export function DataTableRoot<TData extends RowData = RowData>({
   table,
   appearance = 'no-background',
   loading = false,
@@ -84,7 +84,7 @@ export const DataTableRoot = <TData extends RowData = RowData>({
   children,
   className,
   ...props
-}: DataTableRootProps<TData>) => {
+}: DataTableRootProps<TData>) {
   return (
     <DataTableProvider
       value={
@@ -110,14 +110,14 @@ export const DataTableRoot = <TData extends RowData = RowData>({
       </div>
     </DataTableProvider>
   );
-};
+}
 
 /**
  * Internal component that propagates `meta.className` width tokens to `<col>` elements
  * via `TableColGroup`, so `table-fixed` layout reserves the correct column widths even
  * when the header is hidden or the first body row is a colSpan group header row.
  */
-const DataTableColGroup = () => {
+function DataTableColGroup() {
   const { table } = useDataTableContext({
     consumerName: 'DataTableColGroup',
     contextRequired: true,
@@ -138,13 +138,13 @@ const DataTableColGroup = () => {
       })}
     </TableColGroup>
   );
-};
+}
 
 /**
  * Internal component that auto-renders the table header groups
  * from the TanStack table instance in context.
  */
-const DataTableHeader = ({ className, ...props }: DataTableHeaderProps) => {
+function DataTableHeader({ className, ...props }: DataTableHeaderProps) {
   const { table, stickyHeader } = useDataTableContext({
     consumerName: 'DataTableHeader',
     contextRequired: true,
@@ -189,7 +189,7 @@ const DataTableHeader = ({ className, ...props }: DataTableHeaderProps) => {
       ))}
     </TableHeader>
   );
-};
+}
 
 /**
  * Renders the full table (header + body) from the TanStack table instance
@@ -200,11 +200,7 @@ const DataTableHeader = ({ className, ...props }: DataTableHeaderProps) => {
  *   <DataTable />
  * </DataTableRoot>
  */
-export const DataTable = ({
-  className,
-  children,
-  ...props
-}: DataTableProps) => {
+export function DataTable({ className, children, ...props }: DataTableProps) {
   const {
     appearance,
     hideHeader,
@@ -237,13 +233,13 @@ export const DataTable = ({
       {children}
     </TableRoot>
   );
-};
+}
 
 /**
  * Internal component that renders the infinite-scroll loading indicator
  * selected by `loadingIndicator`, while `loading` is true.
  */
-const DataTableLoadingIndicator = () => {
+function DataTableLoadingIndicator() {
   const { loading, loadingIndicator, onScrollBottom } = useDataTableContext({
     consumerName: 'DataTableLoadingIndicator',
     contextRequired: true,
@@ -258,13 +254,13 @@ const DataTableLoadingIndicator = () => {
   }
 
   return loadingIndicator;
-};
+}
 
 /**
  * Internal component that auto-renders the table body rows
  * from the TanStack table instance in context.
  */
-const DataTableBody = ({ className, ...props }: DataTableBodyProps) => {
+function DataTableBody({ className, ...props }: DataTableBodyProps) {
   const { table } = useDataTableContext({
     consumerName: 'DataTableBody',
     contextRequired: true,
@@ -277,7 +273,7 @@ const DataTableBody = ({ className, ...props }: DataTableBodyProps) => {
       ))}
     </TableBody>
   );
-};
+}
 
 type RowGroup<TData> = {
   key: string;
@@ -314,7 +310,7 @@ const groupRows = <TData,>(
  * Internal component that renders table body rows with group separator headers.
  * Data must be pre-sorted by the grouping field.
  */
-const DataTableGroupedBody = ({ className, ...props }: DataTableBodyProps) => {
+function DataTableGroupedBody({ className, ...props }: DataTableBodyProps) {
   const { table, groupBy, renderGroupHeader } = useDataTableContext({
     consumerName: 'DataTableGroupedBody',
     contextRequired: true,
@@ -341,12 +337,12 @@ const DataTableGroupedBody = ({ className, ...props }: DataTableBodyProps) => {
       ))}
     </TableBody>
   );
-};
+}
 
 /**
  * Leaf component that renders a single data row (click handling + cells).
  */
-const DataTableRow = ({ row }: { row: Row<RowData> }) => {
+function DataTableRow({ row }: { row: Row<RowData> }) {
   const { onRowClick, getRowProps } = useDataTableContext({
     consumerName: 'DataTableRow',
     contextRequired: true,
@@ -375,16 +371,16 @@ const DataTableRow = ({ row }: { row: Row<RowData> }) => {
       })}
     </TableRow>
   );
-};
+}
 
 /**
  * A search input that connects to the TanStack table's `globalFilter` state
  * via the `DataTableRoot` context. No external state management is required.
  */
-export const DataTableGlobalSearchInput = ({
+export function DataTableGlobalSearchInput({
   onChange,
   ...props
-}: SearchInputProps) => {
+}: SearchInputProps) {
   const { table } = useDataTableContext({
     consumerName: 'DataTableGlobalSearchInput',
     contextRequired: true,
@@ -405,7 +401,7 @@ export const DataTableGlobalSearchInput = ({
       {...props}
     />
   );
-};
+}
 
 /**
  * `Pagination` wired to the TanStack pagination state of the `DataTableRoot` table.
@@ -424,7 +420,7 @@ export const DataTableGlobalSearchInput = ({
  *   <DataTablePagination />
  * </DataTableRoot>
  */
-export const DataTablePagination = (props: DataTablePaginationProps) => {
+export function DataTablePagination(props: DataTablePaginationProps) {
   const { table } = useDataTableContext({
     consumerName: 'DataTablePagination',
     contextRequired: true,
@@ -438,7 +434,7 @@ export const DataTablePagination = (props: DataTablePaginationProps) => {
       {...props}
     />
   );
-};
+}
 
 /**
  * A "Show more" button rendered at the bottom of the table, as a `DataTable` child.
@@ -453,14 +449,14 @@ export const DataTablePagination = (props: DataTablePaginationProps) => {
  *   </DataTable>
  * </DataTableRoot>
  */
-export const DataTableShowMore = ({
+export function DataTableShowMore({
   step,
   onShowMore,
   hasMore,
   children,
   className,
   ...props
-}: DataTableShowMoreProps) => {
+}: DataTableShowMoreProps) {
   const { t } = useCommonTranslation();
   const { table, loading } = useDataTableContext({
     consumerName: 'DataTableShowMore',
@@ -503,4 +499,4 @@ export const DataTableShowMore = ({
       </Button>
     </div>
   );
-};
+}

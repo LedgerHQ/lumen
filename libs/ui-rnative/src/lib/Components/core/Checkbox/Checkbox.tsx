@@ -31,7 +31,7 @@ import type { CheckboxProps } from './types';
  * // Uncontrolled checkbox with default state
  * <Checkbox defaultChecked={true} onCheckedChange={handleChange} />
  */
-export const Checkbox = ({
+export function Checkbox({
   lx,
   style,
   checked: checkedProp,
@@ -40,7 +40,7 @@ export const Checkbox = ({
   disabled: disabledProp = false,
   label,
   ...props
-}: CheckboxProps) => {
+}: CheckboxProps) {
   const disabled = useDisabledContext({
     consumerName: 'Checkbox',
     mergeWith: { disabled: disabledProp },
@@ -72,7 +72,7 @@ export const Checkbox = ({
       )}
     </Box>
   );
-};
+}
 
 const useStyles = ({ disabled }: { disabled: boolean }) => {
   return useStyleSheet(

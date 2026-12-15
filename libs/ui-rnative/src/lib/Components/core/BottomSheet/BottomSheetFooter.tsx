@@ -22,11 +22,11 @@ const useStyles = (isInsideScrollableView: boolean) =>
     [isInsideScrollableView],
   );
 
-export const BottomSheetFooter = ({
+export function BottomSheetFooter({
   children,
   style,
   ...props
-}: BottomSheetFooterProps) => {
+}: BottomSheetFooterProps) {
   const insideScrollableView = useIsInsideScrollableView();
   const styles = useStyles(insideScrollableView);
   const { setHasFooter } = useBottomSheetContext({
@@ -44,4 +44,4 @@ export const BottomSheetFooter = ({
       {children}
     </Box>
   );
-};
+}

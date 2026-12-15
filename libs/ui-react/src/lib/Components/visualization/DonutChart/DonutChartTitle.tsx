@@ -27,13 +27,13 @@ const titleVariants = cva('min-w-0 truncate text-base', {
   },
 });
 
-export const DonutChartTitle = ({
+export function DonutChartTitle({
   children,
   className,
   size = 'md',
   style,
   ...props
-}: DonutChartTitleProps) => {
+}: DonutChartTitleProps) {
   const { size: donutSize = 'md' } = useDonutSizeContext({
     consumerName: 'DonutChartTitle',
     contextRequired: false,
@@ -53,4 +53,4 @@ export const DonutChartTitle = ({
       {children}
     </div>
   );
-};
+}

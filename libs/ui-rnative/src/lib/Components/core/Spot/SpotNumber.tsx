@@ -17,7 +17,7 @@ import { useSpotStyles } from './useSpotStyles';
  *
  * <SpotNumber value={9} />
  */
-export const SpotNumber = ({
+export function SpotNumber({
   appearance = 'base',
   fill = 'transparent',
   value,
@@ -26,7 +26,7 @@ export const SpotNumber = ({
   lx = {},
   style,
   ...rest
-}: SpotNumberProps) => {
+}: SpotNumberProps) {
   const disabled = useDisabledContext({
     consumerName: 'SpotNumber',
     mergeWith: { disabled: disabledProp },
@@ -45,4 +45,4 @@ export const SpotNumber = ({
       </Text>
     </Box>
   );
-};
+}

@@ -59,12 +59,12 @@ import type { AddressInputProps } from './types';
  *   }}
  * />
  */
-export const AddressInput = ({
+export function AddressInput({
   prefix = 'To:',
   suffix,
   onQrCodeClick,
   ...props
-}: AddressInputProps) => {
+}: AddressInputProps) {
   const { t } = useCommonTranslation();
   // Use custom prefix if provided, otherwise default "To:" prefix
   const effectivePrefix = (
@@ -94,4 +94,4 @@ export const AddressInput = ({
   return (
     <BaseInput prefix={effectivePrefix} suffix={effectiveSuffix} {...props} />
   );
-};
+}

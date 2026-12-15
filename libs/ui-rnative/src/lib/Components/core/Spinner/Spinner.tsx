@@ -21,13 +21,13 @@ import type { SpinnerProps } from './types';
  * // With lx props for layout and color
  * <Spinner lx={{ marginTop: 's8', color: 'muted' }} />
  */
-export const Spinner = ({
+export function Spinner({
   lx = {},
   size = 16,
   color,
   style,
   ...props
-}: SpinnerProps) => {
+}: SpinnerProps) {
   const { t } = useCommonTranslation();
   const { theme } = useTheme();
   const resolvedColorStyle = useResolveTextStyle({ color } as LumenTextStyle);
@@ -56,4 +56,4 @@ export const Spinner = ({
       </Spin>
     </Box>
   );
-};
+}

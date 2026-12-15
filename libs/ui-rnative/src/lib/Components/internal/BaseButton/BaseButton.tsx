@@ -144,7 +144,7 @@ const useStyles = ({
  * @default appearance 'base'
  * @default size 'md'
  */
-export const BaseButton = ({
+export function BaseButton({
   lx,
   style,
   children,
@@ -155,7 +155,7 @@ export const BaseButton = ({
   icon: IconProp,
   disabled: disabledProp = false,
   ...props
-}: BaseButtonProps) => {
+}: BaseButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'BaseButton',
     mergeWith: { disabled: disabledProp },
@@ -186,7 +186,7 @@ export const BaseButton = ({
       )}
     </Pressable>
   );
-};
+}
 
 type BaseButtonContentProps = PropsWithChildren<{
   appearance: Appearance;
@@ -198,7 +198,7 @@ type BaseButtonContentProps = PropsWithChildren<{
   IconProp?: BaseButtonProps['icon'];
 }>;
 
-const BaseButtonContent = ({
+function BaseButtonContent({
   appearance,
   size,
   disabled,
@@ -207,7 +207,7 @@ const BaseButtonContent = ({
   loading,
   IconProp,
   children,
-}: BaseButtonContentProps) => {
+}: BaseButtonContentProps) {
   const calculatedIconSize = iconSizeMap[size];
   const iconOnly = Boolean(IconProp && !children);
   const styles = useStyles({
@@ -235,4 +235,4 @@ const BaseButtonContent = ({
       )}
     </View>
   );
-};
+}

@@ -17,12 +17,12 @@ type DonutChartAnimatedCenterProps = {
   renderActive: (segment: DonutActiveSegment) => ReactNode;
 };
 
-export const DonutChartAnimatedCenter = ({
+export function DonutChartAnimatedCenter({
   activeSegment,
   contentWidth,
   renderResting,
   renderActive,
-}: DonutChartAnimatedCenterProps) => {
+}: DonutChartAnimatedCenterProps) {
   const { progress, isActive, shown, hasEverActivated } =
     useCenterTransition(activeSegment);
   const { restingStyle, activeStyle } = useCenterTransitionStyles(progress);
@@ -52,7 +52,7 @@ export const DonutChartAnimatedCenter = ({
       )}
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
