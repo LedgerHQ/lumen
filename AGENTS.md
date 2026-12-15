@@ -107,6 +107,9 @@ questions and generators instead of guessing.
 - **JSDoc must not restate TypeScript.** Do not list union/literal values in
   JSDoc (e.g. `- \`'plain'\`: …`). Types and JSDoc parsers already surface them.
 - **American English** everywhere (code, comments, docs, tests): `color`, `behavior`, `canceled`.
+- **Components are function declarations** (`export function Button() {}`), not
+  arrow consts, and never `FC`-typed or given a redundant `displayName` — see
+  `component-anatomy`.
 - **Explicit return types** on module-level functions (helps future readers and
   agents). Exception: components returning JSX.
 - **Library changes need a version plan.** Any change under `libs/*/src/` requires
