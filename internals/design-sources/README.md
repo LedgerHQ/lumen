@@ -30,7 +30,7 @@ Validated by `npx nx run design-build:check`, as in CI. Tests:
 - **It writes nothing and imports no other stage** (Nx tag `stage:sources`).
 - **Lotties:** the committed `.lottie` files in `libs/symbols` are the
   source, since Figma can't export them. Both themes per animation, named
-  `<name>.<theme>.lottie` with a kebab-case `<name>` that is a module name
-  (a misnamed file fails with the name to rename it to), each a dotLottie
-  archive (not JSON) holding a Lottie animation. Themes that differ in size,
-  frame rate or duration are a warning.
+  exactly `<name>.<theme>.lottie` with a kebab-case `<name>` that is a module
+  name (no normalization: any other name fails), each a dotLottie archive
+  (not JSON) holding a Lottie animation. Themes that differ in size, frame
+  rate or duration are a warning.

@@ -40,15 +40,22 @@ const dotLottie = ({
 describe('parseLottieFileName', () => {
   it.each([
     ['star.light.lottie', 'star', 'light'],
-    ['cloud-sync-dark.lottie', 'cloud-sync', 'dark'],
-    ['Cloud Sync.Dark.lottie', 'cloud-sync', 'dark'],
-    ['usbBluetooth_light.lottie', 'usb-bluetooth', 'light'],
+    ['cloud-sync.dark.lottie', 'cloud-sync', 'dark'],
+    ['usb-2.light.lottie', 'usb-2', 'light'],
   ])('reads %s', (fileName, name, theme) => {
     expect(parseLottieFileName(fileName)).toEqual({ name, theme });
   });
 
-  it('rejects a file without a theme', () => {
-    expect(parseLottieFileName('star.lottie')).toBeNull();
+  it.each([
+    'star.lottie',
+    'cloud-sync-dark.lottie',
+    'Cloud Sync.dark.lottie',
+    'cloudSync.light.lottie',
+    'cloud_sync.light.lottie',
+    'star.Dark.lottie',
+    '3d.light.lottie',
+  ])('rejects %s, which is not <kebab-name>.<theme>.lottie', (fileName) => {
+    expect(parseLottieFileName(fileName)).toBeNull();
   });
 });
 
@@ -133,32 +140,19 @@ describe('createLottieModel', () => {
     ]);
   });
 
-  it('names the file a misnamed export should have', () => {
-    write('Cloud Sync-Light.lottie', dotLottie());
-    write('cloud-sync.dark.lottie', dotLottie());
-
-    expect(errorsOf()).toEqual([
-      'assets/Cloud Sync-Light.lottie: rename it cloud-sync.light.lottie',
-      'cloud-sync: missing the light variant. Both themes are required',
-    ]);
-  });
-
-  it('fails on folders, JSON exports, unthemed names and names that are not modules', () => {
+  it('fails on folders, JSON exports, misnamed files and names that are not modules', () => {
     mkdirSync(path.join(dir, 'exports'));
     writeFileSync(path.join(dir, 'star.json'), '{}');
-    write('star.lottie', dotLottie());
+    write('Cloud Sync-Light.lottie', dotLottie());
     write('types.light.lottie', dotLottie());
     write('types.dark.lottie', dotLottie());
-    write('3d.light.lottie', dotLottie());
-    write('3d.dark.lottie', dotLottie());
     write('delete.light.lottie', dotLottie());
     write('delete.dark.lottie', dotLottie());
 
     expect(errorsOf()).toEqual([
+      'assets/Cloud Sync-Light.lottie: name the file <name>.light.lottie or <name>.dark.lottie, <name> in kebab-case',
       'assets/exports: folders are not read, put the files directly',
       'assets/star.json: not a .lottie file. Export the animation as dotLottie, not JSON',
-      'assets/star.lottie: name the file <name>.light.lottie or <name>.dark.lottie',
-      '3d: not usable as a module name, rename the animation',
       'delete: not usable as a module name, rename the animation',
       'types: not usable as a module name, rename the animation',
     ]);

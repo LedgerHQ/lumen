@@ -54,28 +54,18 @@ export class LottieValidationError extends Error {
 export const lottieAssetName = (name: string, theme: LottieTheme): string =>
   `${name}.${theme}.lottie`;
 
-/** `Cloud Sync`, `cloudSync`, `cloud_sync` → `cloud-sync`. */
-const toKebabCase = (value: string): string =>
-  value
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .replace(/[^a-zA-Z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .toLowerCase();
-
 /**
- * Reads `<name>.light.lottie` and the spellings design tools tend to produce
- * (`Name-Dark.lottie`, `name_light.lottie`), so a misnamed file gets the name
- * to rename it to. `null` when there is no theme.
+ * Reads `<name>.<theme>.lottie`, `<name>` in kebab-case. No normalization:
+ * anything else is `null`, and the file has to be renamed.
  */
 export const parseLottieFileName = (
   fileName: string,
 ): { name: string; theme: LottieTheme } | null => {
-  const match = /^(.+?)[\s._-]+(light|dark)\.lottie$/i.exec(fileName);
+  const match = /^([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\.(light|dark)\.lottie$/.exec(
+    fileName,
+  );
   if (!match) return null;
-  return {
-    name: toKebabCase(match[1]),
-    theme: match[2].toLowerCase() as LottieTheme,
-  };
+  return { name: match[1], theme: match[2] as LottieTheme };
 };
 
 const isNumber = (value: unknown): value is number =>
@@ -157,22 +147,17 @@ const loadFolder = (
       errors.push(`${label}: folders are not read, put the files directly`);
       continue;
     }
-    if (!fileName.toLowerCase().endsWith('.lottie')) {
+    if (!fileName.endsWith('.lottie')) {
       errors.push(
         `${label}: not a .lottie file. Export the animation as dotLottie, not JSON`,
       );
       continue;
     }
     const parsed = parseLottieFileName(fileName);
-    if (!parsed?.name) {
+    if (!parsed) {
       errors.push(
-        `${label}: name the file <name>.light.lottie or <name>.dark.lottie`,
+        `${label}: name the file <name>.light.lottie or <name>.dark.lottie, <name> in kebab-case`,
       );
-      continue;
-    }
-    const expected = lottieAssetName(parsed.name, parsed.theme);
-    if (fileName !== expected) {
-      errors.push(`${label}: rename it ${expected}`);
       continue;
     }
 
@@ -232,7 +217,7 @@ const validateLottieSources = (
   for (const [name, { light, dark }] of [...byName].sort(([a], [b]) =>
     a.localeCompare(b),
   )) {
-    if (!/^[a-z]/.test(name) || RESERVED_NAMES.has(name)) {
+    if (RESERVED_NAMES.has(name)) {
       errors.push(`${name}: not usable as a module name, rename the animation`);
       continue;
     }

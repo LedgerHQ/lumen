@@ -1,6 +1,12 @@
 import { lottieAssetName, type LottieModel } from '@lumen/design-sources';
 import type { Target } from '../core/target.js';
-import { toCamelCase } from '../icons/names.js';
+
+/**
+ * The export name. `design-sources` only lets kebab-case names through, and a
+ * hyphen can't appear in an identifier: `cloud-sync` → `cloudSync`.
+ */
+const exportName = (name: string): string =>
+  name.replace(/-([a-z0-9])/g, (_, char: string) => char.toUpperCase());
 
 /**
  * One module per animation, `@ledgerhq/lumen-symbols/lotties/<name>`, built
@@ -20,7 +26,7 @@ export const lottieModulesTarget = (outDir: string): Target<LottieModel> => ({
         `import light from './assets/${lottieAssetName(name, 'light')}';`,
         `import type { LottieAnimation } from './types';`,
         '',
-        `export const ${toCamelCase(name)}: LottieAnimation = { light, dark };`,
+        `export const ${exportName(name)}: LottieAnimation = { light, dark };`,
         '',
       ].join('\n'),
     })),

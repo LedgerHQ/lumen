@@ -46,7 +46,7 @@ Animations come from design as a light and a dark `.lottie` file. The design gui
 The `.lottie` files in `src/lotties/assets/` are the source, and the modules next to them (`src/lotties/<name>.ts`) are generated from them. Don't write those modules by hand; `types.ts` and `assets.d.ts` are the only hand-written files.
 
 1. Add or replace both files in `src/lotties/assets/`, named `<name>.light.lottie` and `<name>.dark.lottie`, with `<name>` in kebab-case. To update an animation, keep its name.
-2. Run `npx nx run design-build:lotties`. It validates the files and writes `src/lotties/<name>.ts`, whose file name is the import path and whose export is the name in camelCase. A misnamed file fails with the name to rename it to, and a missing theme or a JSON export fails too. A warning means the two themes differ in size, frame rate or duration.
+2. Run `npx nx run design-build:lotties`. It validates the files and writes `src/lotties/<name>.ts`, whose file name is the import path and whose export is the name in camelCase. Names aren't normalized: a file named any other way (`Cloud Sync-Dark.lottie`, `cloudSync.dark.lottie`) fails, and so does a missing theme or a JSON export. A warning means the two themes differ in size, frame rate or duration.
 3. Open **Lottie / Gallery** in Storybook (`npx nx run @ledgerhq/lumen-ui-react:serve:storybook`) and check the animation in both themes.
 4. Add a version plan for `@ledgerhq/lumen-symbols` (see the `release-plan` skill), for example `feat(lotties): add <name>` or `fix(lotties): update <name>`.
 

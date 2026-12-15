@@ -38,9 +38,3 @@ export const toExportName = (name: string): string => {
   const [first, ...rest] = toKebabCase(name).split('-');
   return assertIdentifier(`${first}${rest.map(capitalize).join('')}Icon`, name);
 };
-
-/** Lottie export name: `cloud-sync` → `cloudSync`. */
-export const toCamelCase = (name: string): string => {
-  const pascal = toPascalCase(name);
-  return pascal.charAt(0).toLowerCase() + pascal.slice(1);
-};
