@@ -28,7 +28,7 @@ describe('cssThemesTarget', () => {
     const found = selectors(contents('ledger-live.css'));
 
     expect(found[0]).toBe(':root');
-    expect(found.slice(-2)).toEqual([':root', '.dark']);
+    expect(found.slice(-2)).toEqual([':root, .light', '.dark']);
     const widths = found
       .slice(1, -2)
       .map((selector) =>
@@ -40,13 +40,29 @@ describe('cssThemesTarget', () => {
 
   it('picks the brand by class in all-brands.css', () => {
     expect(selectors(contents('all-brands.css')).slice(-6)).toEqual([
-      '.enterprise',
-      '.enterprise.dark',
-      '.ledger-live',
-      '.ledger-live.dark',
-      '.websites',
-      '.websites.dark',
+      '.enterprise, .enterprise .light',
+      '.enterprise.dark, .enterprise .dark',
+      '.ledger-live, .ledger-live .light',
+      '.ledger-live.dark, .ledger-live .dark',
+      '.websites, .websites .light',
+      '.websites.dark, .websites .dark',
     ]);
+  });
+
+  it('lets a nested .light or .dark redeclare the whole theme', () => {
+    const css = contents('ledger-live.css');
+    const block = (selector: string): string[] =>
+      [
+        ...(
+          new RegExp(
+            `^${selector.replace(/[.*]/g, '\\$&')} \\{\\n([^}]*)\\}`,
+            'm',
+          ).exec(css)?.[1] ?? ''
+        ).matchAll(/(--[\w-]+):/g),
+      ].map(([, name]) => name);
+
+    expect(block('.dark').length).toBeGreaterThan(0);
+    expect(block(':root, .light')).toEqual(block('.dark'));
   });
 
   it('is plain CSS, with no Tailwind directive or function', () => {

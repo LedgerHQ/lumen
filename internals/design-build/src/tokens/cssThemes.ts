@@ -25,6 +25,9 @@ const rule = (
  * so any web app can import them. One self-contained file per brand (light on
  * `:root`, dark under `.dark`), and `all-brands.css`, where a `.<brand>` class
  * on a parent picks the brand.
+ *
+ * `.light` and `.dark` each redeclare their whole theme, so either class on a
+ * nested element scopes that subtree: a light card inside a dark page.
  */
 export const cssThemesTarget = (outDir: string): Target<TokenModel> => ({
   name: 'css-themes',
@@ -66,19 +69,19 @@ export const cssThemesTarget = (outDir: string): Target<TokenModel> => ({
       ...brands.map((brand) =>
         file(
           `${brand}.css`,
-          `The ${brand} brand: light on :root, dark under .dark.`,
+          `The ${brand} brand: light on :root or under .light, dark under .dark.`,
           [
-            rule(':root', themeOf(brand, 'light')),
+            rule(':root, .light', themeOf(brand, 'light')),
             rule('.dark', themeOf(brand, 'dark')),
           ],
         ),
       ),
       file(
         'all-brands.css',
-        'Every brand, picked by a .<brand> class on a parent; dark under .dark.',
+        'Every brand, picked by a .<brand> class on a parent; light or dark under .light or .dark.',
         brands.flatMap((brand) => [
-          rule(`.${brand}`, themeOf(brand, 'light')),
-          rule(`.${brand}.dark`, themeOf(brand, 'dark')),
+          rule(`.${brand}, .${brand} .light`, themeOf(brand, 'light')),
+          rule(`.${brand}.dark, .${brand} .dark`, themeOf(brand, 'dark')),
         ]),
       ),
     ];
