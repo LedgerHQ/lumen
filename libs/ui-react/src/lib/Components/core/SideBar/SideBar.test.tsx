@@ -823,22 +823,16 @@ describe('SideBar Component', () => {
       expect(container.querySelector('svg')).toBeInTheDocument();
     });
 
-    it('should render leadingContent in place of the icon', () => {
+    it('should render 16px icons in compact density', () => {
       const { container } = render(
-        <SideBar>
+        <SideBar density='compact'>
           <SideBarLeading>
-            <SideBarItem
-              value='home'
-              icon={Home}
-              leadingContent={<span data-testid='leading-content' />}
-              label='Home'
-            />
+            <SideBarItem value='home' icon={Home} label='Home' />
           </SideBarLeading>
         </SideBar>,
       );
 
-      expect(screen.getByTestId('leading-content')).toBeInTheDocument();
-      expect(container.querySelector('svg')).not.toBeInTheDocument();
+      expect(container.querySelector('svg')).toHaveClass('icon-w-16');
     });
 
     it('should render trailingContent and hide it when collapsed', () => {
@@ -1022,6 +1016,48 @@ describe('SideBar Component', () => {
         'false',
       );
       expect(handleActiveChange).not.toHaveBeenCalled();
+    });
+
+    it('should show the icon of a group in place of its chevron', () => {
+      render(
+        <SideBar>
+          <SideBarLeading>
+            <SideBarItem value='wallet' icon={Wallet} label='Wallet'>
+              <SideBarSubMenu>
+                <SideBarItem value='cards' icon={Home} label='Cards' />
+              </SideBarSubMenu>
+            </SideBarItem>
+          </SideBarLeading>
+        </SideBar>,
+      );
+
+      const chevron = getChevron('Wallet');
+      const action = screen
+        .getByText('Wallet')
+        .closest('[data-sidebar-action]') as HTMLElement;
+      const slot = chevron.parentElement as HTMLElement;
+      expect(slot.querySelectorAll('svg')).toHaveLength(2);
+      expect(action.querySelector('svg')).toBeNull();
+
+      const cards = screen.getByText('Cards').closest('[data-sidebar-action]');
+      expect(cards?.querySelector('svg')).toBeNull();
+    });
+
+    it('should keep the icon of a group in its action in the rail', () => {
+      render(
+        <SideBar collapsed>
+          <SideBarLeading>
+            <SideBarItem value='wallet' icon={Wallet} label='Wallet'>
+              <SideBarSubMenu>
+                <SideBarItem value='cards' label='Cards' />
+              </SideBarSubMenu>
+            </SideBarItem>
+          </SideBarLeading>
+        </SideBar>,
+      );
+
+      const action = document.querySelector('[data-sidebar-action]');
+      expect(action?.querySelector('svg')).not.toBeNull();
     });
 
     it('should activate and open a group when its label is clicked', () => {

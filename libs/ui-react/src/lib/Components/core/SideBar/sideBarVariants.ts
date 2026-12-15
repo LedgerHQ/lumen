@@ -115,14 +115,20 @@ export const sideBarVariants = {
           true: '',
           false: '',
         },
+        leadingInSlot: {
+          true: '',
+          false: '',
+        },
       },
       compoundVariants: [
         { density: 'compact', standalone: true, className: 'px-8' },
+        { density: 'expanded', leadingInSlot: true, className: 'ps-8' },
       ],
       defaultVariants: {
         density: 'expanded',
         disabled: false,
         standalone: false,
+        leadingInSlot: false,
       },
     },
   ),
@@ -150,15 +156,43 @@ export const sideBarVariants = {
       depth: 0,
     },
   }),
+  itemSlot: cva('relative flex size-20 shrink-0 items-center justify-center', {
+    variants: {
+      density: {
+        expanded: '',
+        compact: '',
+      },
+      withLeading: {
+        true: '',
+        false: '',
+      },
+    },
+    compoundVariants: [
+      { density: 'expanded', withLeading: true, className: 'ms-12' },
+      { density: 'compact', withLeading: true, className: 'ms-8 size-16' },
+    ],
+    defaultVariants: {
+      density: 'expanded',
+      withLeading: false,
+    },
+  }),
+  slotLeading: cva(
+    'group-hover/row:invisible group-has-[[data-sidebar-action]:focus-visible,button:focus-visible]/row:invisible',
+  ),
   chevron: cva('size-20 shrink-0 transition-transform duration-300', {
     variants: {
       open: {
         true: 'rotate-90',
         false: 'rtl:rotate-180',
       },
+      swap: {
+        true: 'invisible absolute inset-0 size-full group-hover/row:visible group-has-[[data-sidebar-action]:focus-visible,button:focus-visible]/row:visible',
+        false: '',
+      },
     },
     defaultVariants: {
       open: false,
+      swap: false,
     },
   }),
   subMenu: cva('flex flex-col', {

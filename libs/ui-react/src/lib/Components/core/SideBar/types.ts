@@ -197,10 +197,6 @@ export type SideBarItemProps<T extends SideBarValue = SideBarValue> = {
    */
   activeIcon?: ComponentType<{ size?: IconSize; className?: string }>;
   /**
-   * Content rendered in the icon slot, such as a `DotIndicator`. Takes precedence over `icon`.
-   */
-  leadingContent?: ReactNode;
-  /**
    * Optional label next to the icon when expanded. Can be a string or a ReactNode (e.g., with Tag).
    * When omitted, only the icon is shown. When collapsed, use `tooltipContent` for tooltip content.
    */

@@ -43,11 +43,11 @@ SideBar is a responsive navigation component with collapsible functionality. It 
 
 <Canvas of={SideBarStories.DensityShowcase} />
 
-### Leading and trailing content
+### Trailing content
 
-`icon` is optional. `leadingContent` replaces the icon slot, and `trailingContent` adds a tag, a count or a keyboard shortcut at the end of the row. Trailing content is hidden when the sidebar is collapsed.
+`icon` is optional. `trailingContent` adds a tag, a count or a keyboard shortcut at the end of the row. Trailing content is hidden when the sidebar is collapsed.
 
-<Canvas of={SideBarStories.WithLeadingAndTrailingContent} />
+<Canvas of={SideBarStories.WithTrailingContent} />
 
 ### Router links
 
@@ -57,11 +57,13 @@ Use `render` to replace the item's `<button>` with your router's link. The item 
 
 ### Sub-menus
 
-Put a `SideBarSubMenu` inside a `SideBarItem` to nest items, as many levels as needed. The chevron opens and closes the group; clicking the label selects the item and opens it. Closed groups stay in the HTML, inert, so their links remain crawlable. The rows leading to the active item are shown in bold.
+Put a `SideBarSubMenu` inside a `SideBarItem` to nest items, as many levels as needed. The chevron opens and closes the group; clicking the label selects the item and opens it. Closed groups stay in the HTML, inert, so their links remain crawlable. The rows leading to the active item are shown in bold. A group with an icon shows it in place of the chevron, which appears on hover and keyboard focus.
 
 The open groups are one list on the root: `expanded`, `defaultExpanded` and `onExpandedChange`. Several groups can be open at once; set `multiple={false}` to keep one open group per level. `setExpanded([])` collapses everything.
 
 <Canvas of={SideBarStories.WithSubMenu} />
+
+<Canvas of={SideBarStories.WithIconsInTree} />
 
 <Canvas of={SideBarStories.WithAccordion} />
 

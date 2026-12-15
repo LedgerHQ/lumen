@@ -586,7 +586,7 @@ export const DensityShowcase: Story = {
   ),
 };
 
-export const WithLeadingAndTrailingContent: Story = {
+export const WithTrailingContent: Story = {
   parameters: {
     backgrounds: { default: 'light' },
   },
@@ -601,7 +601,7 @@ export const WithLeadingAndTrailingContent: Story = {
         <SideBarLeading>
           <SideBarItem
             value='notifications'
-            leadingContent={<Bell size={20} />}
+            icon={Bell}
             label='Notifications'
             trailingContent={<Tag size='sm' appearance='accent' label='3' />}
           />
@@ -675,6 +675,60 @@ export const WithSubMenu: Story = {
               <SideBarItem value='colors' label='Colors' />
             </SideBarSubMenu>
           </SideBarItem>
+        </SideBarLeading>
+      </SideBar>
+    </div>
+  ),
+};
+
+export const WithIconsInTree: Story = {
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+  render: () => (
+    <div className='h-480'>
+      <SideBar
+        appearance='transparent'
+        width={256}
+        density='compact'
+        defaultActive='cards'
+        defaultExpanded={['wallet']}
+        aria-label='Main'
+      >
+        <SideBarLeading>
+          <SideBarItem
+            value='home'
+            icon={Home}
+            activeIcon={HomeFill}
+            label='Home'
+          />
+          <SideBarItem value='wallet' icon={Wallet} label='Wallet'>
+            <SideBarSubMenu>
+              <SideBarItem
+                value='cards'
+                icon={CreditCard}
+                activeIcon={CreditCardFill}
+                label='Cards'
+              />
+              <SideBarItem value='earn' icon={CoinPercent} label='Earn' />
+            </SideBarSubMenu>
+          </SideBarItem>
+          <SideBarItem
+            value='swap'
+            icon={Exchange}
+            activeIcon={ExchangeFill}
+            label='Swap'
+          >
+            <SideBarSubMenu>
+              <SideBarItem
+                value='favorites'
+                icon={Star}
+                activeIcon={StarFill}
+                label='Favorites'
+              />
+            </SideBarSubMenu>
+          </SideBarItem>
+          <SideBarItem value='discover' icon={Compass} label='Discover' />
         </SideBarLeading>
       </SideBar>
     </div>

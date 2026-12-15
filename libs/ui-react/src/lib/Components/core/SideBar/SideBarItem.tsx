@@ -1,4 +1,5 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
+import type { Density } from '@ledgerhq/lumen-utils-shared';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import type { MouseEvent, ReactNode } from 'react';
 import { useCallback, useId } from 'react';
@@ -47,47 +48,63 @@ const SideBarItemContent = ({
   </>
 );
 
-type SideBarItemChevronProps = {
+type SideBarItemSlotProps = {
+  leading: ReactNode;
   isGroup: boolean;
   expanded: boolean;
   disabled: boolean;
   panelId: string;
   labelledBy: string | undefined;
+  density: Density;
   rail: boolean;
   onToggle: () => void;
 };
 
-const SideBarItemChevron = ({
+const SideBarItemSlot = ({
+  leading,
   isGroup,
   expanded,
   disabled,
   panelId,
   labelledBy,
+  density,
   rail,
   onToggle,
-}: SideBarItemChevronProps) => {
-  if (!isGroup) {
-    return (
-      <span aria-hidden className={cn('size-20 shrink-0', rail && 'hidden')} />
-    );
-  }
+}: SideBarItemSlotProps) => {
+  const withLeading = leading != null;
   return (
-    <InteractiveIcon
-      type='button'
-      iconType='stroked'
-      appearance='muted'
-      icon={ChevronRight}
-      size={16}
-      disabled={disabled}
-      aria-expanded={expanded}
-      aria-controls={panelId}
-      aria-labelledby={labelledBy}
-      onClick={onToggle}
+    <span
       className={cn(
-        sideBarVariants.chevron({ open: expanded }),
+        sideBarVariants.itemSlot({ density, withLeading }),
         rail && 'hidden',
       )}
-    />
+    >
+      {withLeading && (
+        <span
+          aria-hidden={isGroup || undefined}
+          className={cn('flex', isGroup && sideBarVariants.slotLeading())}
+        >
+          {leading}
+        </span>
+      )}
+      {isGroup && (
+        <InteractiveIcon
+          type='button'
+          iconType='stroked'
+          appearance='muted'
+          icon={ChevronRight}
+          size={16}
+          disabled={disabled}
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          aria-labelledby={labelledBy}
+          onClick={onToggle}
+          className={cn(
+            sideBarVariants.chevron({ open: expanded, swap: withLeading }),
+          )}
+        />
+      )}
+    </span>
   );
 };
 
@@ -119,7 +136,6 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
   value,
   icon: Icon,
   activeIcon: ActiveIcon,
-  leadingContent,
   label,
   trailingContent,
   tooltipContent: tooltipContentProp,
@@ -160,6 +176,14 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
 
   const isActive = active === value;
   const IconComponent = (isActive && ActiveIcon) || Icon;
+  const leading = IconComponent && (
+    <IconComponent
+      size={density === 'compact' ? 16 : 20}
+      className='shrink-0'
+    />
+  );
+  const hasSlot = isGroup || inTree;
+  const leadingInSlot = hasSlot && !rail && leading != null;
   const tooltipContent = tooltipContentProp ?? label;
 
   const handleClick = useCallback(
@@ -193,14 +217,12 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
       className: sideBarVariants.itemAction({
         density,
         disabled,
-        standalone: !isGroup && !inTree,
+        standalone: !hasSlot,
+        leadingInSlot,
       }),
       children: (
         <SideBarItemContent
-          leading={
-            leadingContent ??
-            (IconComponent && <IconComponent size={20} className='shrink-0' />)
-          }
+          leading={leadingInSlot ? null : leading}
           label={label}
           labelId={labelId}
           trailing={trailingContent}
@@ -221,6 +243,7 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
     >
       <div
         className={cn(
+          'group/row',
           sideBarVariants.itemRow({
             density,
             active: isActive,
@@ -232,13 +255,15 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
           }),
         )}
       >
-        {(isGroup || inTree) && (
-          <SideBarItemChevron
+        {hasSlot && (
+          <SideBarItemSlot
+            leading={leadingInSlot ? leading : null}
             isGroup={isGroup}
             expanded={expanded}
             disabled={disabled}
             panelId={panelId}
             labelledBy={labelledBy}
+            density={density}
             rail={rail}
             onToggle={handleToggle}
           />
