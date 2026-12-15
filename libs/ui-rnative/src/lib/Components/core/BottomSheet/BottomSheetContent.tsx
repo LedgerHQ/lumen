@@ -21,12 +21,12 @@ const useStyles = (hasFooter: boolean, isInsideScrollableView: boolean) =>
     [hasFooter, isInsideScrollableView],
   );
 
-export const BottomSheetContent = ({
+export function BottomSheetContent({
   children,
   style,
   lx,
   ...props
-}: BottomSheetContentProps) => {
+}: BottomSheetContentProps) {
   const ctx = useBottomSheetContext({
     consumerName: 'BottomSheetContent',
     contextRequired: false,
@@ -41,4 +41,4 @@ export const BottomSheetContent = ({
       {children}
     </Box>
   );
-};
+}

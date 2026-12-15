@@ -92,7 +92,7 @@ const useStyles = ({
  *   Settings
  * </TileButton>
  */
-export const TileButton = ({
+export function TileButton({
   lx,
   style,
   icon: IconProp,
@@ -102,7 +102,7 @@ export const TileButton = ({
   appearance = 'gray',
   numberOfLines = 2,
   ...props
-}: TileButtonProps) => {
+}: TileButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'TileButton',
     mergeWith: { disabled: disabledProp },
@@ -132,7 +132,7 @@ export const TileButton = ({
       )}
     </Pressable>
   );
-};
+}
 
 type TileButtonContentProps = PropsWithChildren<{
   disabled: boolean;
@@ -143,7 +143,7 @@ type TileButtonContentProps = PropsWithChildren<{
   numberOfLines?: number;
 }>;
 
-const TileButtonContent = ({
+function TileButtonContent({
   disabled,
   pressed,
   isFull,
@@ -151,7 +151,7 @@ const TileButtonContent = ({
   IconProp,
   numberOfLines,
   children,
-}: TileButtonContentProps) => {
+}: TileButtonContentProps) {
   const styles = useStyles({ disabled, pressed, isFull, appearance });
 
   return (
@@ -166,4 +166,4 @@ const TileButtonContent = ({
       )}
     </View>
   );
-};
+}

@@ -106,14 +106,14 @@ const useToastStyles = ({
  * // Loading with an action
  * <Toast loading title="Uploading…" action={{ label: 'Cancel', onAction: () => {} }} />
  */
-export const Toast = ({
+export function Toast({
   appearance = 'info',
   loading = false,
   title,
   action,
   style,
   ...props
-}: ToastProps) => {
+}: ToastProps) {
   const hasLeading = loading || appearance !== 'info';
   const styles = useToastStyles({ hasLeading, hasAction: Boolean(action) });
   const IconComponent = appearance === 'info' ? null : iconsMap[appearance];
@@ -160,4 +160,4 @@ export const Toast = ({
       </View>
     </Box>
   );
-};
+}

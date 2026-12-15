@@ -88,7 +88,7 @@ const tableVariants = cva(
  *   </Table>
  * </TableRoot>
  */
-export const TableRoot = ({
+export function TableRoot({
   children,
   appearance = 'no-background',
   horizontalLayout,
@@ -101,7 +101,7 @@ export const TableRoot = ({
   loading,
   ref,
   ...props
-}: TableRootProps) => {
+}: TableRootProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const mergedRef = useMergedRef(scrollRef, ref);
   const { canScrollLeft, canScrollRight } = useScrollOverflow(scrollRef);
@@ -136,7 +136,7 @@ export const TableRoot = ({
       </div>
     </TableProvider>
   );
-};
+}
 
 type BreakpointKey = 'base' | Breakpoint;
 
@@ -218,7 +218,7 @@ const resolveHorizontalLayout = (
   return { variants, style: style as CSSProperties };
 };
 
-export const Table = ({ children, className, style, ...props }: TableProps) => {
+export function Table({ children, className, style, ...props }: TableProps) {
   const { horizontalLayout = DEFAULT_HORIZONTAL_LAYOUT } = useTableContext({
     consumerName: 'Table',
     contextRequired: false,
@@ -234,7 +234,7 @@ export const Table = ({ children, className, style, ...props }: TableProps) => {
       {children}
     </table>
   );
-};
+}
 
 /**
  * Column group component. Wraps the HTML `<colgroup>` element.
@@ -246,17 +246,17 @@ export const Table = ({ children, className, style, ...props }: TableProps) => {
  *   <TableCol className="w-144" />
  * </TableColGroup>
  */
-export const TableColGroup = ({
+export function TableColGroup({
   children,
   className,
   ...props
-}: TableColGroupProps) => {
+}: TableColGroupProps) {
   return (
     <colgroup className={className} {...props}>
       {children}
     </colgroup>
   );
-};
+}
 
 const colVariants = cva('', {
   variants: {
@@ -275,39 +275,35 @@ const colVariants = cva('', {
  * Column component. Wraps the HTML `<col>` element.
  * Use to define column widths within a `TableColGroup`.
  */
-export const TableCol = ({ className, hideBelow, ...props }: TableColProps) => {
+export function TableCol({ className, hideBelow, ...props }: TableColProps) {
   return <col className={colVariants({ hideBelow, className })} {...props} />;
-};
+}
 
 /**
  * Table head component. Wraps the HTML `<thead>` element.
  */
-export const TableHeader = ({
+export function TableHeader({
   children,
   className,
   ...props
-}: TableHeaderProps) => {
+}: TableHeaderProps) {
   return (
     <thead className={className} {...props}>
       {children}
     </thead>
   );
-};
+}
 
 /**
  * Table body component. Wraps the HTML `<tbody>` element.
  */
-export const TableBody = ({
-  children,
-  className,
-  ...props
-}: TableBodyProps) => {
+export function TableBody({ children, className, ...props }: TableBodyProps) {
   return (
     <tbody className={className} {...props}>
       {children}
     </tbody>
   );
-};
+}
 
 const rowVariants = cva('', {
   variants: {
@@ -339,14 +335,14 @@ const rowVariants = cva('', {
 /**
  * Table row component for body rows. Wraps the HTML `<tr>` element.
  */
-export const TableRow = ({
+export function TableRow({
   children,
   className,
   clickable = false,
   active = false,
   onClick,
   ...props
-}: TableRowProps) => {
+}: TableRowProps) {
   return (
     <tr
       onClick={onClick}
@@ -358,7 +354,7 @@ export const TableRow = ({
       {children}
     </tr>
   );
-};
+}
 
 const headerRowVariants = cva('', {
   variants: {
@@ -376,12 +372,12 @@ const headerRowVariants = cva('', {
 /**
  * Table header row component. Wraps the HTML `<tr>` element with header-specific styles.
  */
-export const TableHeaderRow = ({
+export function TableHeaderRow({
   children,
   className,
   stickyHeader = true,
   ...props
-}: TableHeaderRowProps) => {
+}: TableHeaderRowProps) {
   const { appearance } = useTableContext({
     consumerName: 'TableHeaderRow',
     contextRequired: true,
@@ -394,17 +390,17 @@ export const TableHeaderRow = ({
       {children}
     </tr>
   );
-};
+}
 
 /**
  * Table Group Header row component. Wraps the HTML `<tr> + <td>` element with header sub-section for a table.
  */
-export const TableGroupHeaderRow = ({
+export function TableGroupHeaderRow({
   children,
   className,
   colSpan = 1,
   ...props
-}: TableGroupHeaderRowProps) => {
+}: TableGroupHeaderRowProps) {
   const { appearance, horizontalLayout } = useTableContext({
     consumerName: 'TableGroupHeaderRow',
     contextRequired: true,
@@ -429,7 +425,7 @@ export const TableGroupHeaderRow = ({
       </td>
     </tr>
   );
-};
+}
 
 const cellVariants = {
   root: cva(
@@ -460,19 +456,19 @@ const cellVariants = {
 /**
  * Table data cell component. Wraps the HTML `<td>` element.
  */
-export const TableCell = ({
+export function TableCell({
   children,
   className,
   hideBelow,
   align = 'start',
   ...props
-}: TableCellProps) => {
+}: TableCellProps) {
   return (
     <td className={cellVariants.root({ hideBelow, className })} {...props}>
       <div className={cellVariants.inner({ align })}>{children}</div>
     </td>
   );
-};
+}
 
 const [TableCellAlignProvider, useTableCellAlignContext] = createSafeContext<{
   align: TableCellProps['align'];
@@ -493,12 +489,12 @@ const cellItemVariants = cva('flex min-w-0 items-center gap-12', {
  * Typically wraps a leading element (spot, icon or crypto-icon) followed by a
  * TableCellContent.
  */
-export const TableCellItem = ({
+export function TableCellItem({
   className,
   align = 'start',
   children,
   ...props
-}: TableCellItemProps) => {
+}: TableCellItemProps) {
   return (
     <TableCellAlignProvider value={{ align }}>
       <div className={cellItemVariants({ align, className })} {...props}>
@@ -506,17 +502,17 @@ export const TableCellItem = ({
       </div>
     </TableCellAlignProvider>
   );
-};
+}
 
 /**
  * Cell content column. Stacks a TableCellContentTitle, TableCellContentDescription
  * and/or TableCellContentRow.
  */
-export const TableCellContent = ({
+export function TableCellContent({
   className,
   children,
   ...props
-}: TableCellContentProps) => {
+}: TableCellContentProps) {
   const { align } = useTableCellAlignContext({
     consumerName: 'TableCellContent',
     contextRequired: false,
@@ -534,16 +530,16 @@ export const TableCellContent = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Cell content title.
  */
-export const TableCellContentTitle = ({
+export function TableCellContentTitle({
   className,
   children,
   ...props
-}: TableCellContentTitleProps) => {
+}: TableCellContentTitleProps) {
   const { align } = useTableCellAlignContext({
     consumerName: 'TableCellContentTitle',
     contextRequired: false,
@@ -561,16 +557,16 @@ export const TableCellContentTitle = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Cell content description.
  */
-export const TableCellContentDescription = ({
+export function TableCellContentDescription({
   className,
   children,
   ...props
-}: TableCellContentDescriptionProps) => {
+}: TableCellContentDescriptionProps) {
   const { align } = useTableCellAlignContext({
     consumerName: 'TableCellContentDescription',
     contextRequired: false,
@@ -588,17 +584,17 @@ export const TableCellContentDescription = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Cell content row. Use for more complex composition, e.g. a description
  * alongside a Tag.
  */
-export const TableCellContentRow = ({
+export function TableCellContentRow({
   className,
   children,
   ...props
-}: TableCellContentRowProps) => {
+}: TableCellContentRowProps) {
   const { align } = useTableCellAlignContext({
     consumerName: 'TableCellContentRow',
     contextRequired: false,
@@ -616,7 +612,7 @@ export const TableCellContentRow = ({
       {children}
     </div>
   );
-};
+}
 
 const headerCellVariants = {
   root: cva('group h-40 truncate p-12 body-3 text-base', {
@@ -648,7 +644,7 @@ const headerCellVariants = {
  * Table header cell component. Wraps the HTML `<th>` element.
  * Use TableSortButton for sortable columns; other children are trailing content.
  */
-export const TableHeaderCell = ({
+export function TableHeaderCell({
   children,
   className,
   scope = 'col',
@@ -656,7 +652,7 @@ export const TableHeaderCell = ({
   align = 'start',
   trailingContent,
   ...props
-}: TableHeaderCellProps) => {
+}: TableHeaderCellProps) {
   return (
     <th
       scope={scope}
@@ -675,7 +671,7 @@ export const TableHeaderCell = ({
       </div>
     </th>
   );
-};
+}
 
 /**
  * Action bar component for table controls. Positioned above the table.
@@ -690,41 +686,41 @@ export const TableHeaderCell = ({
  *   </TableActionBarTrailing>
  * </TableActionBar>
  */
-export const TableActionBar = ({
+export function TableActionBar({
   children,
   className,
   ...props
-}: TableActionBarProps) => {
+}: TableActionBarProps) {
   return (
     <div className={cn('flex items-center gap-8 py-12', className)} {...props}>
       {children}
     </div>
   );
-};
+}
 
 /**
  * Leading section of the action bar. Contains left-aligned actions.
  */
-export const TableActionBarLeading = ({
+export function TableActionBarLeading({
   children,
   className,
   ...props
-}: TableActionBarLeadingProps) => {
+}: TableActionBarLeadingProps) {
   return (
     <div className={cn('flex items-center gap-8', className)} {...props}>
       {children}
     </div>
   );
-};
+}
 
 /**
  * Trailing section of the action bar. Contains right-aligned actions.
  */
-export const TableActionBarTrailing = ({
+export function TableActionBarTrailing({
   children,
   className,
   ...props
-}: TableActionBarTrailingProps) => {
+}: TableActionBarTrailingProps) {
   return (
     <div
       className={cn('ms-auto flex items-center gap-8', className)}
@@ -733,15 +729,12 @@ export const TableActionBarTrailing = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Loading row component displayed at the bottom of the table during infinite scroll loading.
  */
-export const TableLoadingRow = ({
-  className,
-  ...props
-}: TableLoadingRowProps) => {
+export function TableLoadingRow({ className, ...props }: TableLoadingRowProps) {
   const { loading } = useTableContext({
     consumerName: 'TableLoadingRow',
     contextRequired: true,
@@ -762,13 +755,13 @@ export const TableLoadingRow = ({
       <Spot icon={Spinner} size={48} />
     </div>
   );
-};
+}
 
 /**
  * Clickable sort control for table header columns.
  * Displays the current sort state (asc/desc/idle) and triggers sort changes on click.
  */
-export const TableInfoIcon = ({ className, ...props }: TableInfoIconProps) => {
+export function TableInfoIcon({ className, ...props }: TableInfoIconProps) {
   return (
     <InteractiveIcon
       {...props}
@@ -778,7 +771,7 @@ export const TableInfoIcon = ({ className, ...props }: TableInfoIconProps) => {
       className={className}
     />
   );
-};
+}
 
 const sortControlIconMap = {
   asc: ChevronAscending,
@@ -815,7 +808,7 @@ const tableSortButtonVariants = {
  * Sortable header label + icon. Renders a single button (label + sort icon) for accessibility.
  * Use as the first child of TableHeaderCell; other children are trailing content.
  */
-export const TableSortButton = ({
+export function TableSortButton({
   children,
   sortDirection,
   align = 'start',
@@ -823,7 +816,7 @@ export const TableSortButton = ({
   className,
   onClick,
   ...props
-}: TableSortButtonProps) => {
+}: TableSortButtonProps) {
   const { t } = useCommonTranslation();
   const Icon = sortControlIconMap[sortDirection || 'idle'];
   const ariaLabelMap = {
@@ -852,4 +845,4 @@ export const TableSortButton = ({
       />
     </button>
   );
-};
+}

@@ -90,18 +90,20 @@ type CurrencyProps = {
   children: React.ReactNode;
 };
 
-const Currency = ({ size, style, children }: CurrencyProps) => (
-  <span className={cn(currencyStyles({ size }), 'shrink-0')} style={style}>
-    {children}
-  </span>
-);
+function Currency({ size, style, children }: CurrencyProps) {
+  return (
+    <span className={cn(currencyStyles({ size }), 'shrink-0')} style={style}>
+      {children}
+    </span>
+  );
+}
 
 /**
  * AmountInput component for handling numeric input with currency display.
  * This is a controlled component - both `value` and `onChange` props are required.
  * The currency text can be positioned either on the left or right side of the input.
  */
-export const AmountInput = ({
+export function AmountInput({
   ref,
   className,
   size = 'md',
@@ -118,7 +120,7 @@ export const AmountInput = ({
   onChange,
   placeholder,
   ...props
-}: AmountInputProps) => {
+}: AmountInputProps) {
   const disabled = useDisabledContext({
     consumerName: 'AmountInput',
     mergeWith: { disabled: disabledProp },
@@ -201,4 +203,4 @@ export const AmountInput = ({
       )}
     </div>
   );
-};
+}

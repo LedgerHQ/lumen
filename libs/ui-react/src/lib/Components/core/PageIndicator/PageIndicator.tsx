@@ -13,7 +13,7 @@ type PageIndicatorDotProps = {
   isShrunk: boolean;
 };
 
-const PageIndicatorDot = ({ isActive, isShrunk }: PageIndicatorDotProps) => {
+function PageIndicatorDot({ isActive, isShrunk }: PageIndicatorDotProps) {
   return (
     <span
       className={cn(
@@ -23,7 +23,7 @@ const PageIndicatorDot = ({ isActive, isShrunk }: PageIndicatorDotProps) => {
       )}
     />
   );
-};
+}
 
 type UsePageIndicatorParams = {
   currentPage: number;
@@ -91,12 +91,12 @@ const usePageIndicator = ({
  * Renders a row of dots: the active dot is highlighted, and when there are more pages than visible dots,
  * edge dots shrink and the strip scrolls to keep the current page in view.
  */
-export const PageIndicator = ({
+export function PageIndicator({
   currentPage,
   totalPages,
   className,
   ...props
-}: PageIndicatorProps) => {
+}: PageIndicatorProps) {
   const currentPageIndex = Math.max(
     0,
     Math.min(totalPages - 1, currentPage - 1),
@@ -139,4 +139,4 @@ export const PageIndicator = ({
       </div>
     </div>
   );
-};
+}

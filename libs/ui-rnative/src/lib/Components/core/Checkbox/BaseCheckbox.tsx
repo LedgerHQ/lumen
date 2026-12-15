@@ -25,13 +25,13 @@ type BaseCheckboxRootProps = SlottablePressableProps & {
 const [BaseCheckboxProvider, useBaseCheckboxContext] =
   createSafeContext<BaseCheckboxRootProps>(ROOT_COMPONENT_NAME);
 
-const BaseCheckboxRoot = ({
+function BaseCheckboxRoot({
   disabled = false,
   checked,
   onCheckedChange,
   nativeID,
   ...props
-}: BaseCheckboxRootProps) => {
+}: BaseCheckboxRootProps) {
   return (
     <BaseCheckboxProvider
       value={{
@@ -44,13 +44,13 @@ const BaseCheckboxRoot = ({
       <BaseCheckboxTrigger {...props} />
     </BaseCheckboxProvider>
   );
-};
+}
 
-const BaseCheckboxTrigger = ({
+function BaseCheckboxTrigger({
   asChild,
   onPress: onPressProp,
   ...props
-}: SlottablePressableProps) => {
+}: SlottablePressableProps) {
   const { disabled, checked, onCheckedChange, nativeID } =
     useBaseCheckboxContext({
       consumerName: TRIGGER_COMPONENT_NAME,
@@ -86,14 +86,14 @@ const BaseCheckboxTrigger = ({
       {...props}
     />
   );
-};
+}
 
 type BaseCheckboxIndicatorProps = ForceMountable & SlottableViewProps;
-const BaseCheckboxIndicator = ({
+function BaseCheckboxIndicator({
   asChild,
   forceMount,
   ...props
-}: BaseCheckboxIndicatorProps) => {
+}: BaseCheckboxIndicatorProps) {
   const { checked, disabled } = useBaseCheckboxContext({
     consumerName: INDICATOR_COMPONENT_NAME,
     contextRequired: true,
@@ -118,7 +118,7 @@ const BaseCheckboxIndicator = ({
       {...props}
     />
   );
-};
+}
 
 const useStyles = ({
   checked,

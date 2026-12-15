@@ -26,11 +26,11 @@ const sectionHeaderVariants = cva('flex w-full min-w-0 items-center gap-4', {
  *   <Settings size={16} />
  * </SectionHeaderLeading>
  */
-export const SectionHeaderLeading = ({
+export function SectionHeaderLeading({
   children,
   className,
   ...props
-}: SectionHeaderLeadingProps) => {
+}: SectionHeaderLeadingProps) {
   return (
     <span
       className={cn('inline-flex shrink-0 items-center', className)}
@@ -39,7 +39,7 @@ export const SectionHeaderLeading = ({
       {children}
     </span>
   );
-};
+}
 
 /**
  * Title component for the SectionHeader. Displays the muted label text.
@@ -47,11 +47,11 @@ export const SectionHeaderLeading = ({
  * @example
  * <SectionHeaderTitle>Label</SectionHeaderTitle>
  */
-export const SectionHeaderTitle = ({
+export function SectionHeaderTitle({
   children,
   className,
   ...props
-}: SectionHeaderTitleProps) => {
+}: SectionHeaderTitleProps) {
   return (
     <span
       className={cn(
@@ -63,7 +63,7 @@ export const SectionHeaderTitle = ({
       {children}
     </span>
   );
-};
+}
 
 /**
  * A compact section label used to title grouped content areas.
@@ -79,12 +79,12 @@ export const SectionHeaderTitle = ({
  *   <SectionHeaderTitle>Label</SectionHeaderTitle>
  * </SectionHeader>
  */
-export const SectionHeader = ({
+export function SectionHeader({
   appearance = 'no-background',
   className,
   children,
   ...props
-}: SectionHeaderProps) => {
+}: SectionHeaderProps) {
   return (
     <div
       className={cn(sectionHeaderVariants({ appearance }), className)}
@@ -93,4 +93,4 @@ export const SectionHeader = ({
       {children}
     </div>
   );
-};
+}

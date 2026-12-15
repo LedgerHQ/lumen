@@ -79,7 +79,7 @@ const [BottomSheetProvider, useBottomSheetContext] = createSafeContext<
   }
 >('BottomSheet');
 
-export const BottomSheet = ({
+export function BottomSheet({
   onOpen,
   onClose,
   onDismiss,
@@ -103,7 +103,7 @@ export const BottomSheet = ({
   hideHandle = false,
   ref,
   ...props
-}: BottomSheetProps) => {
+}: BottomSheetProps) {
   // ref
   const innerRef = useRef<GorhomBottomSheetModal>(null);
   const mergedRefs = useMergedRef<GorhomBottomSheetModal>(ref, innerRef);
@@ -242,6 +242,6 @@ export const BottomSheet = ({
       </BottomSheetProvider>
     </GorhomBottomSheetModal>
   );
-};
+}
 
 export { BottomSheetProvider, useBottomSheetContext };

@@ -122,7 +122,7 @@ const useStyles = ({
   );
 };
 
-const FallbackContent = ({
+function FallbackContent({
   size,
   fallbackText,
   fallbackIconColor,
@@ -132,8 +132,8 @@ const FallbackContent = ({
   fallbackText?: string;
   fallbackIconColor: IconProps['color'];
   styles: ReturnType<typeof useStyles>;
-}) =>
-  fallbackText ? (
+}) {
+  return fallbackText ? (
     <Text style={styles.fallbackText} selectable={false}>
       {fallbackText}
     </Text>
@@ -145,6 +145,7 @@ const FallbackContent = ({
       testID='avatar-fallback-icon'
     />
   );
+}
 
 /**
  * A circular avatar component that displays a user image or fallback icon.
@@ -159,7 +160,7 @@ const FallbackContent = ({
  *
  * <Avatar src="https://example.com/photo.jpg" size="md" />
  */
-export const Avatar = ({
+export function Avatar({
   lx,
   style,
   src,
@@ -169,7 +170,7 @@ export const Avatar = ({
   fallbackColor,
   appearance,
   ...props
-}: AvatarProps) => {
+}: AvatarProps) {
   const { t } = useCommonTranslation();
   const { theme } = useTheme();
   const [error, setError] = useState<boolean>(false);
@@ -222,4 +223,4 @@ export const Avatar = ({
       {appearance && <View style={styles.insetBorder} pointerEvents='none' />}
     </Box>
   );
-};
+}

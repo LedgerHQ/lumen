@@ -61,7 +61,7 @@ const useAnimatedProgress = ({
  * <Stepper currentStep={0} totalSteps={8} disabled /> // Empty progress, disabled style
  * <Stepper currentStep={2} totalSteps={4} size="lg" />
  */
-export const Stepper = ({
+export function Stepper({
   lx = {},
   appearance = 'accent',
   size = 'md',
@@ -70,7 +70,7 @@ export const Stepper = ({
   disabled: disabledProp = false,
   label,
   ...props
-}: StepperProps) => {
+}: StepperProps) {
   const disabled = useDisabledContext({
     consumerName: 'Stepper',
     mergeWith: { disabled: disabledProp },
@@ -230,4 +230,4 @@ export const Stepper = ({
       </Box>
     </Box>
   );
-};
+}

@@ -125,7 +125,7 @@ const useStyles = ({ appearance, size, underline, pressed }: StyleParams) => {
  *   Dashboard
  * </Link>
  */
-export const Link = ({
+export function Link({
   lx,
   style,
   children,
@@ -142,7 +142,7 @@ export const Link = ({
   numberOfLines = 1,
   suppressHighlighting = true,
   ...props
-}: LinkProps) => {
+}: LinkProps) {
   const [pressed, setPressed] = useState(false);
   const styles = useStyles({ appearance, size, underline, pressed });
   const calculatedIconSize = iconSizeMap[size];
@@ -202,4 +202,4 @@ export const Link = ({
       )}
     </Text>
   );
-};
+}

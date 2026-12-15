@@ -24,13 +24,13 @@ import type { ClipboardInputProps } from './types';
  *   )}
  * />
  */
-export const ClipboardInput = ({
+export function ClipboardInput({
   className,
   label,
   icon: Icon,
   disabled: disabledProp = false,
   ...props
-}: ClipboardInputProps) => {
+}: ClipboardInputProps) {
   const disabled = useDisabledContext({
     consumerName: 'ClipboardInput',
     mergeWith: { disabled: disabledProp },
@@ -63,4 +63,4 @@ export const ClipboardInput = ({
       </span>
     </button>
   );
-};
+}

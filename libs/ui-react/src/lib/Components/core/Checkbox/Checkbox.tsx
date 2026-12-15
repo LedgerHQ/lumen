@@ -60,14 +60,14 @@ const checkboxStyles = cn(
  * // With custom styling (layout only)
  * <Checkbox className="mr-8" />
  */
-export const Checkbox = ({
+export function Checkbox({
   className,
   checked: checkedProp,
   defaultChecked = false,
   onCheckedChange,
   disabled: disabledProp,
   ...props
-}: CheckboxProps) => {
+}: CheckboxProps) {
   const disabled = useDisabledContext({
     consumerName: 'Checkbox',
     mergeWith: { disabled: disabledProp },
@@ -104,4 +104,4 @@ export const Checkbox = ({
       </span>
     </span>
   );
-};
+}

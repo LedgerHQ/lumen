@@ -39,7 +39,7 @@ const useSliderTooltipStyles = () =>
   );
 
 // Draws the web Tooltip's look
-export const SliderTooltip = ({ label }: SliderTooltipProps) => {
+export function SliderTooltip({ label }: SliderTooltipProps) {
   const styles = useSliderTooltipStyles();
 
   return (
@@ -52,4 +52,4 @@ export const SliderTooltip = ({ label }: SliderTooltipProps) => {
       </View>
     </View>
   );
-};
+}

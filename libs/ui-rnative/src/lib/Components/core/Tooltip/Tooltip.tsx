@@ -40,7 +40,7 @@ import type {
  *   );
  * }
  */
-export const Tooltip = ({ children, onOpenChange }: TooltipProps) => {
+export function Tooltip({ children, onOpenChange }: TooltipProps) {
   const tooltipId = useId();
   const [internalOpen, setInternalOpen] = useControllableState({
     defaultProp: false,
@@ -68,7 +68,7 @@ export const Tooltip = ({ children, onOpenChange }: TooltipProps) => {
       {children}
     </TooltipContextProvider>
   );
-};
+}
 
 /**
  * The trigger element that opens the tooltip when pressed.
@@ -78,12 +78,12 @@ export const Tooltip = ({ children, onOpenChange }: TooltipProps) => {
  *   <Button>Help</Button>
  * </TooltipTrigger>
  */
-export const TooltipTrigger = ({
+export function TooltipTrigger({
   children,
   asChild = false,
   onPress,
   ...props
-}: TooltipTriggerProps) => {
+}: TooltipTriggerProps) {
   const { tooltipId, setOpen, contentData } = useTooltipSafeContext({
     consumerName: 'TooltipTrigger',
     contextRequired: true,
@@ -114,9 +114,9 @@ export const TooltipTrigger = ({
       {children}
     </Comp>
   );
-};
+}
 
-export const TooltipContent = ({ title, content }: TooltipContentProps) => {
+export function TooltipContent({ title, content }: TooltipContentProps) {
   const { setContentData } = useTooltipSafeContext({
     consumerName: 'TooltipContent',
     contextRequired: true,
@@ -130,4 +130,4 @@ export const TooltipContent = ({ title, content }: TooltipContentProps) => {
   }, [title, content, setContentData]);
 
   return null;
-};
+}

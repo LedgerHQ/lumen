@@ -15,12 +15,12 @@ import type {
 /**
  * Container for the text content (title and description) within the content banner.
  */
-export const ContentBannerContent = ({
+export function ContentBannerContent({
   children,
   lx = {},
   style,
   ...viewProps
-}: ContentBannerContentProps) => {
+}: ContentBannerContentProps) {
   const styles = useStyleSheet(
     (t) => ({
       content: {
@@ -42,18 +42,18 @@ export const ContentBannerContent = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * The main title of the content banner.
  */
-export const ContentBannerTitle = ({
+export function ContentBannerTitle({
   children,
   lx = {},
   style,
   ref,
   ...textProps
-}: ContentBannerTitleProps) => {
+}: ContentBannerTitleProps) {
   const styles = useStyleSheet(
     (t) => ({
       title: StyleSheet.flatten([
@@ -85,18 +85,18 @@ export const ContentBannerTitle = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Optional description text below the title.
  */
-export const ContentBannerDescription = ({
+export function ContentBannerDescription({
   children,
   lx = {},
   style,
   ref,
   ...textProps
-}: ContentBannerDescriptionProps) => {
+}: ContentBannerDescriptionProps) {
   const styles = useStyleSheet(
     (t) => ({
       description: StyleSheet.flatten([
@@ -128,7 +128,7 @@ export const ContentBannerDescription = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * A content banner component for displaying a composable banner with an optional
@@ -151,14 +151,14 @@ export const ContentBannerDescription = ({
  *   </ContentBannerContent>
  * </ContentBanner>
  */
-export const ContentBanner = ({
+export function ContentBanner({
   children,
   lx = {},
   style,
   onClose,
   closeAccessibilityLabel,
   ...viewProps
-}: ContentBannerProps) => {
+}: ContentBannerProps) {
   const { t } = useCommonTranslation();
 
   const styles = useStyleSheet(
@@ -211,4 +211,4 @@ export const ContentBanner = ({
       )}
     </Box>
   );
-};
+}

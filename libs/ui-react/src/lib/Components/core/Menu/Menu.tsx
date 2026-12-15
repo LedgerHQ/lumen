@@ -75,14 +75,16 @@ function Menu({ ...props }: MenuProps) {
   return <MenuPrimitive.Root {...props} />;
 }
 
-const MenuTrigger = ({ render, className, ...props }: MenuTriggerProps) => (
-  <MenuPrimitive.Trigger
-    data-slot='menu-trigger'
-    render={render}
-    className={cn('data-popup-open:z-menu', className)}
-    {...props}
-  />
-);
+function MenuTrigger({ render, className, ...props }: MenuTriggerProps) {
+  return (
+    <MenuPrimitive.Trigger
+      data-slot='menu-trigger'
+      render={render}
+      className={cn('data-popup-open:z-menu', className)}
+      {...props}
+    />
+  );
+}
 
 function MenuGroup({ ...props }: MenuGroupProps) {
   return <MenuPrimitive.Group data-slot='menu-group' {...props} />;
@@ -105,45 +107,49 @@ function MenuRadioGroup<T extends MenuRadioValue = MenuRadioValue>({
   );
 }
 
-const MenuSubTrigger = ({
+function MenuSubTrigger({
   className,
   children,
   ...props
-}: MenuSubTriggerProps) => (
-  <MenuPrimitive.SubmenuTrigger
-    data-slot='menu-sub-trigger'
-    className={cn(subTriggerStyles, className)}
-    {...props}
-  >
-    {children}
-    <ChevronRight size={20} className='ms-auto text-muted' />
-  </MenuPrimitive.SubmenuTrigger>
-);
+}: MenuSubTriggerProps) {
+  return (
+    <MenuPrimitive.SubmenuTrigger
+      data-slot='menu-sub-trigger'
+      className={cn(subTriggerStyles, className)}
+      {...props}
+    >
+      {children}
+      <ChevronRight size={20} className='ms-auto text-muted' />
+    </MenuPrimitive.SubmenuTrigger>
+  );
+}
 
-const MenuSubContent = ({
+function MenuSubContent({
   className,
   children,
   onClick,
   ...props
-}: MenuSubContentProps) => (
-  <MenuPrimitive.Portal>
-    <MenuPrimitive.Positioner className='z-menu' side='right' sideOffset={4}>
-      <MenuPrimitive.Popup
-        data-slot='menu-sub-content'
-        className={cn(contentStyles, className)}
-        onClick={(e) => {
-          e.stopPropagation();
-          onClick?.(e);
-        }}
-        {...props}
-      >
-        {children}
-      </MenuPrimitive.Popup>
-    </MenuPrimitive.Positioner>
-  </MenuPrimitive.Portal>
-);
+}: MenuSubContentProps) {
+  return (
+    <MenuPrimitive.Portal>
+      <MenuPrimitive.Positioner className='z-menu' side='right' sideOffset={4}>
+        <MenuPrimitive.Popup
+          data-slot='menu-sub-content'
+          className={cn(contentStyles, className)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onClick?.(e);
+          }}
+          {...props}
+        >
+          {children}
+        </MenuPrimitive.Popup>
+      </MenuPrimitive.Positioner>
+    </MenuPrimitive.Portal>
+  );
+}
 
-const MenuContent = ({
+function MenuContent({
   side = 'bottom',
   sideOffset = 4,
   align = 'start',
@@ -153,32 +159,34 @@ const MenuContent = ({
   children,
   onClick,
   ...props
-}: MenuContentProps) => (
-  <MenuPrimitive.Portal>
-    <MenuPrimitive.Positioner
-      className='z-menu'
-      side={side}
-      sideOffset={sideOffset}
-      align={align}
-      alignOffset={alignOffset}
-      sticky={sticky}
-    >
-      <MenuPrimitive.Popup
-        data-slot='menu-content'
-        className={cn(contentStyles, className)}
-        onClick={(e) => {
-          e.stopPropagation();
-          onClick?.(e);
-        }}
-        {...props}
+}: MenuContentProps) {
+  return (
+    <MenuPrimitive.Portal>
+      <MenuPrimitive.Positioner
+        className='z-menu'
+        side={side}
+        sideOffset={sideOffset}
+        align={align}
+        alignOffset={alignOffset}
+        sticky={sticky}
       >
-        {children}
-      </MenuPrimitive.Popup>
-    </MenuPrimitive.Positioner>
-  </MenuPrimitive.Portal>
-);
+        <MenuPrimitive.Popup
+          data-slot='menu-content'
+          className={cn(contentStyles, className)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onClick?.(e);
+          }}
+          {...props}
+        >
+          {children}
+        </MenuPrimitive.Popup>
+      </MenuPrimitive.Positioner>
+    </MenuPrimitive.Portal>
+  );
+}
 
-const MenuItem = ({
+function MenuItem({
   className,
   appearance = 'base',
   disabled: disabledProp,
@@ -186,7 +194,7 @@ const MenuItem = ({
   label,
   closeOnClick = true,
   ...props
-}: MenuItemProps) => {
+}: MenuItemProps) {
   const disabled = useDisabledContext({
     consumerName: 'MenuItem',
     mergeWith: { disabled: disabledProp },
@@ -205,9 +213,9 @@ const MenuItem = ({
       />
     </DisabledProvider>
   );
-};
+}
 
-const MenuCheckboxItem = ({
+function MenuCheckboxItem({
   className,
   children,
   checked,
@@ -217,7 +225,7 @@ const MenuCheckboxItem = ({
   label,
   closeOnClick,
   ...props
-}: MenuCheckboxItemProps) => {
+}: MenuCheckboxItemProps) {
   const disabled = useDisabledContext({
     consumerName: 'MenuCheckboxItem',
     mergeWith: { disabled: disabledProp },
@@ -245,9 +253,9 @@ const MenuCheckboxItem = ({
       </MenuPrimitive.CheckboxItem>
     </DisabledProvider>
   );
-};
+}
 
-const MenuSwitchItem = ({
+function MenuSwitchItem({
   className,
   children,
   checked: checkedProp,
@@ -257,7 +265,7 @@ const MenuSwitchItem = ({
   label,
   closeOnClick,
   ...props
-}: MenuSwitchItemProps) => {
+}: MenuSwitchItemProps) {
   const disabled = useDisabledContext({
     consumerName: 'MenuSwitchItem',
     mergeWith: { disabled: disabledProp },
@@ -292,14 +300,14 @@ const MenuSwitchItem = ({
       </MenuPrimitive.CheckboxItem>
     </DisabledProvider>
   );
-};
+}
 
-const MenuRadioItem = <T extends MenuRadioValue = MenuRadioValue>({
+function MenuRadioItem<T extends MenuRadioValue = MenuRadioValue>({
   className,
   children,
   disabled: disabledProp,
   ...props
-}: MenuRadioItemProps<T>) => {
+}: MenuRadioItemProps<T>) {
   const disabled = useDisabledContext({
     consumerName: 'MenuRadioItem',
     mergeWith: { disabled: disabledProp },
@@ -322,19 +330,21 @@ const MenuRadioItem = <T extends MenuRadioValue = MenuRadioValue>({
       </MenuPrimitive.RadioItem>
     </DisabledProvider>
   );
-};
+}
 
-const MenuLabel = ({ className, ...props }: MenuLabelProps) => (
-  <MenuPrimitive.GroupLabel
-    data-slot='menu-label'
-    className={cn(labelStyles, className)}
-    {...props}
-  />
-);
+function MenuLabel({ className, ...props }: MenuLabelProps) {
+  return (
+    <MenuPrimitive.GroupLabel
+      data-slot='menu-label'
+      className={cn(labelStyles, className)}
+      {...props}
+    />
+  );
+}
 
-const MenuSeparator = ({ className, ...props }: MenuSeparatorProps) => (
-  <Divider className={cn('mx-8 my-4 w-auto', className)} {...props} />
-);
+function MenuSeparator({ className, ...props }: MenuSeparatorProps) {
+  return <Divider className={cn('mx-8 my-4 w-auto', className)} {...props} />;
+}
 
 export {
   Menu,

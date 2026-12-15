@@ -36,7 +36,7 @@ const mediaCardVariants = {
   title: cva('line-clamp-3 heading-3-semi-bold text-white'),
 };
 
-const GradientOverlays = () => {
+function GradientOverlays() {
   return (
     <>
       <div
@@ -50,19 +50,19 @@ const GradientOverlays = () => {
       />
     </>
   );
-};
+}
 
-export const MediaCardTitle = ({
+export function MediaCardTitle({
   className,
   children,
   ...props
-}: MediaCardTitleProps) => {
+}: MediaCardTitleProps) {
   return (
     <div className={cn(mediaCardVariants.title(), className)} {...props}>
       {children}
     </div>
   );
-};
+}
 
 /**
  * A media card component for displaying a full-bleed background image with
@@ -87,7 +87,7 @@ export const MediaCardTitle = ({
  *   <MediaCardTitle>Card text</MediaCardTitle>
  * </MediaCard>
  */
-export const MediaCard = ({
+export function MediaCard({
   imageUrl,
   children,
   onClick,
@@ -95,7 +95,7 @@ export const MediaCard = ({
   closeAriaLabel,
   className,
   ...props
-}: MediaCardProps) => {
+}: MediaCardProps) {
   const { t } = useCommonTranslation();
   const [imageLoadError, setImageLoadError] = useState(false);
   const showImage = imageUrl && !imageLoadError;
@@ -150,4 +150,4 @@ export const MediaCard = ({
       )}
     </div>
   );
-};
+}

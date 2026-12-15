@@ -155,18 +155,18 @@ const useStripAnimation = ({
   };
 };
 
-const PageIndicatorDot = ({
+function PageIndicatorDot({
   isActive,
   isShrunk,
 }: {
   isActive: boolean;
   isShrunk: boolean;
-}) => {
+}) {
   const styles = useDotStyles();
   const { animatedStyle } = useDotAnimation({ isActive, isShrunk });
 
   return <Animated.View style={[styles.dot, animatedStyle]} />;
-};
+}
 
 /**
  * A page indicator component that shows the current position within a set of pages (e.g. carousel or onboarding).
@@ -174,12 +174,12 @@ const PageIndicatorDot = ({
  * Renders a row of dots: the active dot is highlighted, and when there are more pages than visible dots,
  * edge dots shrink and the strip scrolls to keep the current page in view.
  */
-export const PageIndicator = ({
+export function PageIndicator({
   currentPage,
   totalPages,
   lx = {},
   ...props
-}: PageIndicatorProps) => {
+}: PageIndicatorProps) {
   const styles = usePageIndicatorStyles();
   const { theme } = useTheme();
 
@@ -220,7 +220,7 @@ export const PageIndicator = ({
       </Box>
     </Box>
   );
-};
+}
 
 const useDotStyles = () =>
   useStyleSheet(

@@ -79,7 +79,7 @@ const linkVariants = cva(
  * // Note: When using asChild, the child element is responsible for its own content.
  * // Icons and other Link props like 'icon' are ignored when asChild is true - handle these in the child if needed.
  */
-export const Link = ({
+export function Link({
   className,
   children,
   appearance,
@@ -90,7 +90,7 @@ export const Link = ({
   asChild = false,
   disabled: disabledProp,
   ...props
-}: LinkProps) => {
+}: LinkProps) {
   const { t } = useCommonTranslation();
   const disabled = useDisabledContext({
     consumerName: 'Link',
@@ -140,4 +140,4 @@ export const Link = ({
       )}
     </Comp>
   );
-};
+}

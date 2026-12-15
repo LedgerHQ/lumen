@@ -69,9 +69,9 @@ type GlobalTooltipProviderProps = {
  *   );
  * }
  */
-export const GlobalTooltipProvider = ({
+export function GlobalTooltipProvider({
   children,
-}: GlobalTooltipProviderProps) => {
+}: GlobalTooltipProviderProps) {
   const [currentTooltip, setCurrentTooltip] = useState<TooltipData | null>(
     null,
   );
@@ -117,4 +117,4 @@ export const GlobalTooltipProvider = ({
       {children}
     </GlobalTooltipContextProvider>
   );
-};
+}

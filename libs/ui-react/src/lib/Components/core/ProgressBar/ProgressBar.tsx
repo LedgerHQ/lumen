@@ -59,26 +59,28 @@ const progressFillVariants = cva(
 
 type ProgressTrackProps = Omit<ProgressBarProps, 'label' | 'labelPosition'>;
 
-const ProgressTrack = ({
+function ProgressTrack({
   value,
   appearance = 'base',
   className,
   ...props
-}: ProgressTrackProps) => (
-  <div
-    {...props}
-    role='progressbar'
-    aria-valuemin={0}
-    aria-valuemax={100}
-    aria-valuenow={value}
-    className={cn(progressTrackVariants(), className)}
-  >
+}: ProgressTrackProps) {
+  return (
     <div
-      className={progressFillVariants({ appearance })}
-      style={{ width: `${value}%` }}
-    />
-  </div>
-);
+      {...props}
+      role='progressbar'
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={value}
+      className={cn(progressTrackVariants(), className)}
+    >
+      <div
+        className={progressFillVariants({ appearance })}
+        style={{ width: `${value}%` }}
+      />
+    </div>
+  );
+}
 
 /**
  * A determinate progress bar showing how far along a task is. An optional label
@@ -94,14 +96,14 @@ const ProgressTrack = ({
  *   labelPosition='start-top'
  * />
  */
-export const ProgressBar = ({
+export function ProgressBar({
   value,
   label,
   labelPosition,
   className,
   style,
   ...props
-}: ProgressBarProps) => {
+}: ProgressBarProps) {
   const hasLabel = label != null && typeof label !== 'boolean';
   const clampedValue = Number.isNaN(value)
     ? 0
@@ -128,4 +130,4 @@ export const ProgressBar = ({
       <ProgressTrack {...props} value={clampedValue} />
     </div>
   );
-};
+}

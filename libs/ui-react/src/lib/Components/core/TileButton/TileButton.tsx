@@ -72,7 +72,7 @@ const iconVariants = cva('shrink-0', {
  *   <Link to="/settings">Settings</Link>
  * </TileButton>
  */
-export const TileButton = ({
+export function TileButton({
   icon: Icon,
   children,
   onClick,
@@ -83,7 +83,7 @@ export const TileButton = ({
   asChild = false,
   'aria-label': ariaLabel,
   ...props
-}: TileButtonProps) => {
+}: TileButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'TileButton',
     mergeWith: { disabled: disabledProp },
@@ -122,4 +122,4 @@ export const TileButton = ({
       )}
     </Comp>
   );
-};
+}

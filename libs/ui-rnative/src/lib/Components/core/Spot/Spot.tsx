@@ -29,7 +29,7 @@ const iconSizeMap: Record<SpotSize, IconSize> = {
  * <Spot appearance="success" icon={CheckmarkCircleFill} />
  * <Spot appearance="success" fill="plain" icon={Settings} />
  */
-export const Spot = ({
+export function Spot({
   appearance = 'base',
   fill = 'transparent',
   icon: Icon,
@@ -38,7 +38,7 @@ export const Spot = ({
   lx = {},
   style,
   ...rest
-}: SpotProps) => {
+}: SpotProps) {
   const disabled = useDisabledContext({
     consumerName: 'Spot',
     mergeWith: { disabled: disabledProp },
@@ -55,4 +55,4 @@ export const Spot = ({
       <Icon size={iconSizeMap[size]} style={styles.icon} />
     </Box>
   );
-};
+}

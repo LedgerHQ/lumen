@@ -48,7 +48,7 @@ const fallbackSizes = {
   '2xl': 56,
 } as const;
 
-const FallbackContent = ({
+function FallbackContent({
   size,
   fallbackText,
   fallbackColor,
@@ -56,7 +56,7 @@ const FallbackContent = ({
   size: NonNullable<AvatarProps['size']>;
   fallbackText?: string;
   fallbackColor?: string;
-}) => {
+}) {
   const style = {
     color: getAvatarFallbackTextColor(fallbackColor),
   };
@@ -67,7 +67,7 @@ const FallbackContent = ({
   ) : (
     <User style={style} size={fallbackSizes[size]} aria-hidden='true' />
   );
-};
+}
 
 /**
  * A circular avatar component that displays a user image or fallback icon.
@@ -82,7 +82,7 @@ const FallbackContent = ({
  *
  * <Avatar src="https://example.com/photo.jpg" size="md" />
  */
-export const Avatar = ({
+export function Avatar({
   className,
   src,
   alt,
@@ -92,7 +92,7 @@ export const Avatar = ({
   fallbackColor,
   appearance,
   ...props
-}: AvatarProps) => {
+}: AvatarProps) {
   const { t } = useCommonTranslation();
   const [error, setError] = useState<boolean>(false);
 
@@ -148,4 +148,4 @@ export const Avatar = ({
   );
 
   return avatarContent;
-};
+}

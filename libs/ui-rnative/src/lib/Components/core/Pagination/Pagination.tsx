@@ -90,7 +90,7 @@ const useScrollToActivePage = (activePage: number) => {
  *   onPageChange={setPage}
  * />
  */
-export const Pagination = ({
+export function Pagination({
   page,
   totalPages,
   onPageChange,
@@ -99,7 +99,7 @@ export const Pagination = ({
   lx,
   style,
   ...props
-}: PaginationProps) => {
+}: PaginationProps) {
   const { t } = useCommonTranslation();
   const styles = usePaginationStyles();
   const clampedPage = Math.min(Math.max(page, 1), Math.max(totalPages, 1));
@@ -195,4 +195,4 @@ export const Pagination = ({
       />
     </Box>
   );
-};
+}

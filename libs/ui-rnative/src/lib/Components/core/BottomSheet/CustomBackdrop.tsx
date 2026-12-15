@@ -18,11 +18,11 @@ const useStyles = () => {
   );
 };
 
-export const CustomBackdrop = ({
+export function CustomBackdrop({
   backdropPressBehavior,
   onPress,
   ...props
-}: BackDropProps) => {
+}: BackDropProps) {
   const styles = useStyles();
 
   return (
@@ -38,4 +38,4 @@ export const CustomBackdrop = ({
       }}
     />
   );
-};
+}

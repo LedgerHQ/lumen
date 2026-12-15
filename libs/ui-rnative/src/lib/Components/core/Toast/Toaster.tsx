@@ -18,7 +18,7 @@ import { useToastViewportStyles } from './hooks/useToastViewportStyles';
 import { Toast } from './Toast';
 import type { ToasterProps, ToastItem, ToastPosition } from './types';
 
-const ToastQueueItem = ({
+function ToastQueueItem({
   item,
   durationMs,
   queued,
@@ -30,7 +30,7 @@ const ToastQueueItem = ({
   queued: boolean;
   position: ToastPosition;
   onDismiss: () => void;
-}) => {
+}) {
   const exiting = item.exiting ?? false;
   const [held, setHeld] = useState(false);
 
@@ -78,7 +78,7 @@ const ToastQueueItem = ({
       </GestureDetector>
     </Animated.View>
   );
-};
+}
 
 /**
  * Subscribes to the module-level toast store and renders the queue viewport
@@ -112,12 +112,12 @@ const ToastQueueItem = ({
  *   );
  * }
  */
-export const Toaster = ({
+export function Toaster({
   maxItems = 1,
   position = 'bottom',
   insets = {},
   durations,
-}: ToasterProps) => {
+}: ToasterProps) {
   const items = useSyncExternalStore(
     toastStore.subscribe,
     toastStore.getSnapshot,
@@ -154,4 +154,4 @@ export const Toaster = ({
       ))}
     </View>
   );
-};
+}

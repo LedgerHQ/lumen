@@ -18,7 +18,7 @@ import type { PaginationProps } from './types';
  *   onPageChange={setPage}
  * />
  */
-export const Pagination = ({
+export function Pagination({
   page,
   totalPages,
   onPageChange,
@@ -26,7 +26,7 @@ export const Pagination = ({
   density = 'expanded',
   className,
   ...props
-}: PaginationProps) => {
+}: PaginationProps) {
   const { t } = useCommonTranslation();
 
   if (totalPages <= 0) {
@@ -108,4 +108,4 @@ export const Pagination = ({
       />
     </nav>
   );
-};
+}

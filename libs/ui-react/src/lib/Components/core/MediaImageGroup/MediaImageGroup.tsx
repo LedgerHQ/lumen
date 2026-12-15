@@ -69,13 +69,13 @@ type OverflowBadgeProps = Pick<
 > &
   Required<Pick<MediaImageGroupProps, 'size' | 'shape'>> & { count: number };
 
-const OverflowBadge = ({
+function OverflowBadge({
   count,
   size,
   shape,
   overflowTestID,
   overflowLabel,
-}: OverflowBadgeProps) => {
+}: OverflowBadgeProps) {
   const disabled = useDisabledContext({ consumerName: 'MediaImageGroup' });
 
   return (
@@ -92,7 +92,7 @@ const OverflowBadge = ({
       </span>
     </div>
   );
-};
+}
 
 /**
  * Displays a stack of overlapping media images, with a `+N` badge when the

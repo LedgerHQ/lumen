@@ -39,13 +39,13 @@ import type { ClipboardProps } from './types';
  *   )}
  * />
  */
-export const Clipboard = ({
+export function Clipboard({
   value,
   onCopy,
   resetDelay,
   disabled: disabledProp = false,
   render,
-}: ClipboardProps) => {
+}: ClipboardProps) {
   const { t } = useCommonTranslation();
   const disabled = useDisabledContext({
     consumerName: 'Clipboard',
@@ -85,4 +85,4 @@ export const Clipboard = ({
       </span>
     </DisabledProvider>
   );
-};
+}

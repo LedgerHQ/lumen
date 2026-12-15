@@ -3,7 +3,7 @@ import { BaseButton } from '../../internal/BaseButton';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip/Tooltip';
 import type { IconButtonProps } from './types';
 
-export const IconButton = ({
+export function IconButton({
   className,
   icon,
   tooltip = false,
@@ -12,7 +12,7 @@ export const IconButton = ({
   onTooltipOpenChange,
   'aria-label': ariaLabel,
   ...props
-}: IconButtonProps) => {
+}: IconButtonProps) {
   const button = (
     <BaseButton
       icon={icon}
@@ -34,4 +34,4 @@ export const IconButton = ({
   }
 
   return button;
-};
+}

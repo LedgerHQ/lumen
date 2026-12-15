@@ -35,7 +35,7 @@ const iconSizeMap: Record<Size, IconSize> = {
  * // Small tag
  * <Tag label="Small" size="sm" />
  */
-export const Tag = ({ icon, size = 'md', ...props }: TagProps) => {
+export function Tag({ icon, size = 'md', ...props }: TagProps) {
   const IconComponent = icon;
   const iconSize = iconSizeMap[size];
 
@@ -52,4 +52,4 @@ export const Tag = ({ icon, size = 'md', ...props }: TagProps) => {
       }
     />
   );
-};
+}

@@ -155,7 +155,7 @@ const useSliderStyles = ({
  *   valueLabelFormat={(value) => `${value}%`}
  * />
  */
-export const Slider = ({
+export function Slider({
   ref,
   lx,
   style,
@@ -172,7 +172,7 @@ export const Slider = ({
   disabled: disabledProp,
   onLayout: onLayoutProp,
   ...props
-}: SliderProps) => {
+}: SliderProps) {
   const disabled = useDisabledContext({
     consumerName: 'Slider',
     mergeWith: { disabled: disabledProp },
@@ -396,4 +396,4 @@ export const Slider = ({
       )}
     </Box>
   );
-};
+}

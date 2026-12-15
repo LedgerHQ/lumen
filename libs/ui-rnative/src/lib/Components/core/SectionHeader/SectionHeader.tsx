@@ -12,12 +12,12 @@ import type {
 /**
  * Leading slot for the SectionHeader. Use for optional icons or other leading content.
  */
-export const SectionHeaderLeading = ({
+export function SectionHeaderLeading({
   children,
   lx,
   style,
   ...props
-}: SectionHeaderLeadingProps) => {
+}: SectionHeaderLeadingProps) {
   const styles = useStyleSheet(
     () => ({
       leading: StyleSheet.flatten([
@@ -36,17 +36,17 @@ export const SectionHeaderLeading = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Title component for the SectionHeader. Displays the muted label text.
  */
-export const SectionHeaderTitle = ({
+export function SectionHeaderTitle({
   children,
   lx,
   style,
   ...props
-}: SectionHeaderTitleProps) => {
+}: SectionHeaderTitleProps) {
   const styles = useStyleSheet(
     (t) => ({
       title: StyleSheet.flatten([
@@ -72,7 +72,7 @@ export const SectionHeaderTitle = ({
       {children}
     </Text>
   );
-};
+}
 
 /**
  * A compact section label used to title grouped content areas.
@@ -83,13 +83,13 @@ export const SectionHeaderTitle = ({
  *   <SectionHeaderTitle>Label</SectionHeaderTitle>
  * </SectionHeader>
  */
-export const SectionHeader = ({
+export function SectionHeader({
   appearance = 'no-background',
   lx,
   style,
   children,
   ...props
-}: SectionHeaderProps) => {
+}: SectionHeaderProps) {
   const styles = useStyleSheet(
     (t) => {
       const appearanceStyles = {
@@ -122,4 +122,4 @@ export const SectionHeader = ({
       {children}
     </Box>
   );
-};
+}

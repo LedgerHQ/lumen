@@ -64,7 +64,7 @@ const mediaImageVariants = {
  * <MediaImage fallback="Bitcoin" size={32} />
  * <MediaImage loading size={32} />
  */
-export const MediaImage = ({
+export function MediaImage({
   className,
   src,
   alt,
@@ -75,7 +75,7 @@ export const MediaImage = ({
   loading = false,
   disabled: disabledProp = false,
   ...props
-}: MediaImageProps) => {
+}: MediaImageProps) {
   const [error, setError] = useState(false);
   const shouldFallback = !src || error;
   const disabled = useDisabledContext({
@@ -122,4 +122,4 @@ export const MediaImage = ({
       )}
     </div>
   );
-};
+}

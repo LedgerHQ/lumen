@@ -127,14 +127,14 @@ type OverflowBadgeProps = {
   label?: string;
 };
 
-const OverflowBadge = ({
+function OverflowBadge({
   count,
   size,
   shape,
   overlap,
   testID,
   label,
-}: OverflowBadgeProps) => {
+}: OverflowBadgeProps) {
   const disabled = useDisabledContext({ consumerName: 'MediaImageGroup' });
   const styles = useStyles({ size, shape, disabled });
 
@@ -154,7 +154,7 @@ const OverflowBadge = ({
       </Box>
     </Box>
   );
-};
+}
 
 /**
  * Displays a stack of overlapping media images, with a `+N` badge when the

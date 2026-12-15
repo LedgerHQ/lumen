@@ -101,7 +101,7 @@ const useStyles = ({
  *   <MediaImage src="https://example.com/usdc.png" alt="USDC" size={48} />
  * </DotSymbol>
  */
-export const DotSymbol = ({
+export function DotSymbol({
   children,
   src,
   alt,
@@ -112,7 +112,7 @@ export const DotSymbol = ({
   lx = {},
   style,
   ...rest
-}: DotSymbolProps) => {
+}: DotSymbolProps) {
   const [error, setError] = useState(false);
   const disabled = useDisabledContext({
     consumerName: 'DotSymbol',
@@ -152,4 +152,4 @@ export const DotSymbol = ({
       </Box>
     </DisabledProvider>
   );
-};
+}

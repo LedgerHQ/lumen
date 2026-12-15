@@ -43,12 +43,12 @@ const useScrollableStyles = () => {
   );
 };
 
-export const BottomSheetView = ({
+export function BottomSheetView({
   children,
   style,
   lx = {},
   ...props
-}: BottomSheetViewProps) => {
+}: BottomSheetViewProps) {
   const styles = useScrollableStyles();
   const lxStyle = useResolveViewStyle(lx);
 
@@ -62,14 +62,14 @@ export const BottomSheetView = ({
       </BottomSheetScrollableViewContext.Provider>
     </GorhomBottomSheetView>
   );
-};
+}
 
-export const BottomSheetFlatList = <T,>({
+export function BottomSheetFlatList<T>({
   children,
   style,
   lx = {},
   ...props
-}: BottomSheetFlatListProps<T>) => {
+}: BottomSheetFlatListProps<T>) {
   const styles = useScrollableStyles();
   const lxStyle = useResolveViewStyle(lx);
 
@@ -81,14 +81,14 @@ export const BottomSheetFlatList = <T,>({
       {children}
     </GorhomBottomSheetFlatList>
   );
-};
+}
 
-export const BottomSheetSectionList = <ItemT, SectionT = DefaultSectionT>({
+export function BottomSheetSectionList<ItemT, SectionT = DefaultSectionT>({
   children,
   style,
   lx = {},
   ...props
-}: BottomSheetSectionListProps<ItemT, SectionT>) => {
+}: BottomSheetSectionListProps<ItemT, SectionT>) {
   const styles = useScrollableStyles();
   const lxStyle = useResolveViewStyle(lx);
 
@@ -100,14 +100,14 @@ export const BottomSheetSectionList = <ItemT, SectionT = DefaultSectionT>({
       {children}
     </GorhomBottomSheetSectionList>
   );
-};
+}
 
-export const BottomSheetScrollView = ({
+export function BottomSheetScrollView({
   children,
   style,
   lx = {},
   ...props
-}: BottomSheetScrollViewProps) => {
+}: BottomSheetScrollViewProps) {
   const styles = useScrollableStyles();
   const lxStyle = useResolveViewStyle(lx);
 
@@ -119,14 +119,14 @@ export const BottomSheetScrollView = ({
       {children}
     </GorhomBottomSheetScrollView>
   );
-};
+}
 
-export const BottomSheetVirtualizedList = <T,>({
+export function BottomSheetVirtualizedList<T>({
   children,
   style,
   lx = {},
   ...props
-}: BottomSheetVirtualizedListProps<T>) => {
+}: BottomSheetVirtualizedListProps<T>) {
   const styles = useScrollableStyles();
   const lxStyle = useResolveViewStyle(lx);
 
@@ -138,4 +138,4 @@ export const BottomSheetVirtualizedList = <T,>({
       {children}
     </GorhomBottomSheetVirtualizedList>
   );
-};
+}

@@ -89,7 +89,7 @@ const useStyles = ({
  * // Stroked interactive icon for secondary actions
  * <InteractiveIcon iconType="stroked" icon={Settings} size={20} accessibilityLabel="Open settings" onPress={handleSettings} />
  */
-export const InteractiveIcon = ({
+export function InteractiveIcon({
   iconType,
   icon,
   size = 24,
@@ -100,7 +100,7 @@ export const InteractiveIcon = ({
   style,
   lx,
   ...props
-}: InteractiveIconProps) => {
+}: InteractiveIconProps) {
   const disabled = useDisabledContext({
     consumerName: 'InteractiveIcon',
     mergeWith: { disabled: disabledProp },
@@ -130,9 +130,9 @@ export const InteractiveIcon = ({
       )}
     </Pressable>
   );
-};
+}
 
-const InteractiveIconContent = ({
+function InteractiveIconContent({
   iconType,
   appearance,
   pressed,
@@ -146,7 +146,7 @@ const InteractiveIconContent = ({
   disabled: boolean;
   icon: ComponentType<Omit<IconProps, 'children'>>;
   size: IconSize;
-}) => {
+}) {
   const styles = useStyles({ iconType, appearance, pressed, disabled });
 
   return (
@@ -157,4 +157,4 @@ const InteractiveIconContent = ({
       <Icon size={size} style={styles.icon} />
     </View>
   );
-};
+}

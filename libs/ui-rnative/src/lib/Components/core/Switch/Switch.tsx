@@ -127,7 +127,7 @@ const useAnimatedThumb = (checked: boolean, translate: number) => {
  * // Uncontrolled switch with default state
  * <Switch defaultChecked={true} onCheckedChange={handleChange} />
  */
-export const Switch = ({
+export function Switch({
   lx,
   style,
   checked: checkedProp,
@@ -137,7 +137,7 @@ export const Switch = ({
   size = 'md',
   onPress: onPressProp,
   ...props
-}: SwitchProps) => {
+}: SwitchProps) {
   const disabled = useDisabledContext({
     consumerName: 'Switch',
     mergeWith: { disabled: disabledProp },
@@ -181,4 +181,4 @@ export const Switch = ({
       </Animated.View>
     </Pressable>
   );
-};
+}

@@ -79,14 +79,14 @@ const useStyles = ({
  *   )}
  * />
  */
-export const ClipboardInput = ({
+export function ClipboardInput({
   lx,
   style,
   label,
   icon,
   disabled: disabledProp = false,
   ...props
-}: ClipboardInputProps) => {
+}: ClipboardInputProps) {
   const disabled = useDisabledContext({
     consumerName: 'ClipboardInput',
     mergeWith: { disabled: disabledProp },
@@ -111,9 +111,9 @@ export const ClipboardInput = ({
       )}
     </Pressable>
   );
-};
+}
 
-const ClipboardInputContent = ({
+function ClipboardInputContent({
   label,
   icon: Icon,
   pressed,
@@ -121,7 +121,7 @@ const ClipboardInputContent = ({
 }: Pick<ClipboardInputProps, 'label' | 'icon'> & {
   pressed: boolean;
   disabled: boolean;
-}) => {
+}) {
   const styles = useStyles({ pressed, disabled });
 
   return (
@@ -132,4 +132,4 @@ const ClipboardInputContent = ({
       </View>
     </View>
   );
-};
+}

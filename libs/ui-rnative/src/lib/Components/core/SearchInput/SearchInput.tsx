@@ -4,14 +4,14 @@ import { BaseInput } from '../../internal/BaseInput';
 import { Search as SearchIcon } from '../../symbols';
 import { type SearchInputProps } from './types';
 
-export const SearchInput = ({
+export function SearchInput({
   appearance = 'plain',
   style,
   containerStyle,
   inputStyle,
   disabled: disabledProp,
   ...props
-}: SearchInputProps) => {
+}: SearchInputProps) {
   const disabled = useDisabledContext({
     consumerName: 'SearchInput',
     mergeWith: { disabled: disabledProp },
@@ -35,7 +35,7 @@ export const SearchInput = ({
       {...props}
     />
   );
-};
+}
 
 const useAppearanceStyles = (appearance: 'plain' | 'transparent') => {
   return useStyleSheet(

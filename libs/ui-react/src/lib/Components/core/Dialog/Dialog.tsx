@@ -142,7 +142,7 @@ function DialogPortal({
  * @example
  * <DialogOverlay className="bg-opacity-50" />
  */
-const DialogOverlay = ({ className, ...props }: DialogOverlayProps) => {
+function DialogOverlay({ className, ...props }: DialogOverlayProps) {
   return (
     <DialogPrimitive.Overlay
       data-slot='dialog-overlay'
@@ -153,7 +153,7 @@ const DialogOverlay = ({ className, ...props }: DialogOverlayProps) => {
       {...props}
     />
   );
-};
+}
 
 /**
  * The content container that displays the dialog information.
@@ -229,13 +229,13 @@ export function DialogContent({
  *   </DialogFooter>
  * </DialogContent>
  */
-export const DialogBody = ({
+export function DialogBody({
   className,
   children,
   scrollbarWidth = 'auto',
   style,
   ...props
-}: DialogBodyProps) => {
+}: DialogBodyProps) {
   const { height } = useDialogContext({
     consumerName: 'DialogBody',
     contextRequired: true,
@@ -255,7 +255,7 @@ export const DialogBody = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * A sticky region inside the dialog body.
@@ -274,11 +274,11 @@ export const DialogBody = ({
  *   <div>Scrollable content</div>
  * </DialogBody>
  */
-export const DialogBodyStickyContent = ({
+export function DialogBodyStickyContent({
   className,
   children,
   ...props
-}: DialogBodyStickyContentProps) => {
+}: DialogBodyStickyContentProps) {
   return (
     <div
       data-slot='dialog-body-sticky-content'
@@ -288,7 +288,7 @@ export const DialogBodyStickyContent = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * The fixed footer area of the dialog.
@@ -310,11 +310,11 @@ export const DialogBodyStickyContent = ({
  *   </DialogFooter>
  * </DialogContent>
  */
-export const DialogFooter = ({
+export function DialogFooter({
   className,
   children,
   ...props
-}: DialogFooterProps) => {
+}: DialogFooterProps) {
   return (
     <div
       data-slot='dialog-footer'
@@ -324,6 +324,6 @@ export const DialogFooter = ({
       {children}
     </div>
   );
-};
+}
 
 export { DialogHeader };
