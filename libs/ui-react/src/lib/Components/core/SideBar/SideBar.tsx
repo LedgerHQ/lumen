@@ -14,7 +14,7 @@ import {
   SideBarSectionHeader,
   SideBarSectionTitle,
   SideBarSectionTrailing,
-} from './SideBarSection/SideBarSection';
+} from './SideBarSection';
 import { SideBarSubMenu } from './SideBarSubMenu';
 import { sideBarVariants } from './sideBarVariants';
 import type {

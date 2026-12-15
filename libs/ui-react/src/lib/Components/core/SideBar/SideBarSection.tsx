@@ -2,14 +2,14 @@ import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import type { Ref } from 'react';
 import { useCallback, useId } from 'react';
-import { ChevronDown } from '../../../symbols';
-import { Disclosure } from '../Disclosure/Disclosure';
+import { ChevronDown } from '../../symbols';
+import { Disclosure } from './Disclosure';
 import {
   SideBarLevelProvider,
   useSideBarContext,
   useSideBarLevelContext,
-} from '../sideBarContext';
-import { sideBarVariants } from '../sideBarVariants';
+} from './sideBarContext';
+import { sideBarVariants } from './sideBarVariants';
 import type {
   SideBarSectionContentProps,
   SideBarSectionHeaderProps,
@@ -17,7 +17,7 @@ import type {
   SideBarSectionTitleProps,
   SideBarSectionTrailingProps,
   SideBarValue,
-} from '../types';
+} from './types';
 
 type SideBarSectionContextValue = {
   value: string;

@@ -26,7 +26,7 @@ import {
   SideBarSectionHeader,
   SideBarSectionTitle,
   SideBarSectionTrailing,
-} from './SideBarSection/SideBarSection';
+} from './SideBarSection';
 import { SideBarSubMenu } from './SideBarSubMenu';
 import type { SideBarProps } from './types';
 
