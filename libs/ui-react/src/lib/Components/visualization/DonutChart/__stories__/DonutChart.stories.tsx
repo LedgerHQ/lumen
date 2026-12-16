@@ -190,7 +190,7 @@ export const Static: Story = {
       <DonutChart
         series={args.series}
         size={args.size}
-        enableInteraction={false}
+        isStatic
         renderCenter={({ series }) => (
           <DonutChartCenter>
             <DonutChartTitle>{series.length}</DonutChartTitle>

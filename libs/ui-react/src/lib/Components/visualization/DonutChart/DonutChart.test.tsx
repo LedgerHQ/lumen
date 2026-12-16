@@ -366,14 +366,10 @@ describe('DonutChart', () => {
     });
   });
 
-  describe('enableInteraction={false}', () => {
+  describe('isStatic', () => {
     it('renders a single labeled image with plain segment paths', () => {
       const { getByTestId, getAllByTestId } = render(
-        <DonutChart
-          series={sampleSeries}
-          ariaLabel='Portfolio'
-          enableInteraction={false}
-        />,
+        <DonutChart series={sampleSeries} ariaLabel='Portfolio' isStatic />,
         { wrapper },
       );
 
@@ -394,7 +390,7 @@ describe('DonutChart', () => {
 
     it('does not dim or pop segments on hover or focus', () => {
       const { getAllByTestId } = render(
-        <DonutChart series={sampleSeries} enableInteraction={false} />,
+        <DonutChart series={sampleSeries} isStatic />,
         { wrapper },
       );
 
@@ -415,7 +411,7 @@ describe('DonutChart', () => {
       const { getAllByTestId } = render(
         <DonutChart
           series={sampleSeries}
-          enableInteraction={false}
+          isStatic
           renderCenter={renderCenter}
         />,
         { wrapper },
@@ -435,7 +431,7 @@ describe('DonutChart', () => {
       const { getByTestId } = render(
         <DonutChart
           series={sampleSeries}
-          enableInteraction={false}
+          isStatic
           onMouseLeave={onMouseLeave}
           onBlur={onBlur}
         />,
@@ -458,7 +454,7 @@ describe('DonutChart', () => {
       const { getAllByTestId } = render(
         <DonutChart
           series={sampleSeries}
-          enableInteraction={false}
+          isStatic
           activeId='bitcoin'
           renderCenter={renderCenter}
           renderCenterActive={renderCenterActive}

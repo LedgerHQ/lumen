@@ -21,7 +21,7 @@ export function DonutChart({
   size = 'md',
   ariaLabel,
   loading = false,
-  enableInteraction = true,
+  isStatic = false,
   activeId: activeIdProp,
   defaultActiveId = null,
   onActiveIdChange,
@@ -42,7 +42,8 @@ export function DonutChart({
     defaultProp: defaultActiveId,
     onChange: onActiveIdChange,
   });
-  const activeId = enableInteraction ? interactiveActiveId : null;
+  const interactive = !isStatic;
+  const activeId = interactive ? interactiveActiveId : null;
 
   const segments = useMemo(
     () => buildRingSegments(series, geometry),
@@ -79,7 +80,7 @@ export function DonutChart({
   };
 
   const hasCenter = renderCenter != null || renderCenterActive != null;
-  const useAnimatedCenter = enableInteraction && renderCenterActive != null;
+  const useAnimatedCenter = interactive && renderCenterActive != null;
 
   return (
     <div
@@ -94,7 +95,7 @@ export function DonutChart({
         height: geometry.box,
       }}
       onMouseLeave={
-        enableInteraction
+        interactive
           ? (event) => {
               resetActiveId();
               onMouseLeave?.(event);
@@ -102,7 +103,7 @@ export function DonutChart({
           : onMouseLeave
       }
       onBlur={
-        enableInteraction
+        interactive
           ? (event) => {
               handleRingBlur(event);
               onBlur?.(event);
@@ -120,7 +121,7 @@ export function DonutChart({
         }
         activeId={activeId}
         loading={loading}
-        interactive={enableInteraction}
+        interactive={interactive}
         onSegmentEnter={setActiveId}
       />
       {hasCenter && (

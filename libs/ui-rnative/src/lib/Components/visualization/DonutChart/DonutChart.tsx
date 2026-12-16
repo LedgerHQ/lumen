@@ -26,7 +26,7 @@ export function DonutChart({
   size = 'md',
   accessibilityLabel,
   loading = false,
-  enableInteraction = true,
+  isStatic = false,
   activeId: activeIdProp,
   defaultActiveId = null,
   onActiveIdChange,
@@ -43,7 +43,8 @@ export function DonutChart({
     defaultProp: defaultActiveId,
     onChange: onActiveIdChange,
   });
-  const activeId = enableInteraction ? interactiveActiveId : null;
+  const interactive = !isStatic;
+  const activeId = interactive ? interactiveActiveId : null;
 
   const series = useContrastSafeSeries(seriesProp, enableColorContrast);
 
@@ -98,7 +99,7 @@ export function DonutChart({
   );
 
   const hasCenter = renderCenter != null || renderCenterActive != null;
-  const useAnimatedCenter = enableInteraction && renderCenterActive != null;
+  const useAnimatedCenter = interactive && renderCenterActive != null;
 
   const renderRestingCenter = useCallback(
     () => renderCenter?.({ series, activeSegment: null }) ?? null,
@@ -127,9 +128,9 @@ export function DonutChart({
         }
         activeId={activeId}
         loading={loading}
-        interactive={enableInteraction}
+        interactive={interactive}
       />
-      {enableInteraction && (
+      {interactive && (
         <GestureDetector gesture={tap}>
           <View
             testID='donut-gesture-overlay'

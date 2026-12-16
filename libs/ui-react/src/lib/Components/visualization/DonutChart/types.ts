@@ -133,13 +133,12 @@ export type DonutChartProps = {
    */
   loading?: boolean;
   /**
-   * Whether segments react to hover and focus: the active segment pops out,
-   * the others dim, and the center can swap to `renderCenterActive`. Set to
-   * `false` for a static, display-only donut; `activeId`, `defaultActiveId`,
-   * `onActiveIdChange` and `renderCenterActive` are then ignored.
-   * @default true
+   * Renders a display-only donut: segments don't react to hover or focus, and
+   * `activeId`, `defaultActiveId`, `onActiveIdChange` and `renderCenterActive`
+   * are ignored. The reveal and loading animations still play.
+   * @default false
    */
-  enableInteraction?: boolean;
+  isStatic?: boolean;
   /** Controlled active segment id. Active is data-driven, not a state variant. */
   activeId?: string | null;
   /**

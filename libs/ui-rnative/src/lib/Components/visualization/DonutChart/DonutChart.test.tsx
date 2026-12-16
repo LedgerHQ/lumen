@@ -355,15 +355,15 @@ describe('DonutChart', () => {
     });
   });
 
-  describe('enableInteraction={false}', () => {
+  describe('isStatic', () => {
     it('does not mount the tap gesture overlay', () => {
-      const { queryByTestId } = renderDonut({ enableInteraction: false });
+      const { queryByTestId } = renderDonut({ isStatic: true });
       expect(queryByTestId('donut-gesture-overlay')).toBeNull();
     });
 
     it('keeps the ring a single labeled image with non-accessible segments', () => {
       const { getByTestId, getAllByTestId } = renderDonut({
-        enableInteraction: false,
+        isStatic: true,
         accessibilityLabel: 'Portfolio breakdown',
       });
 
@@ -381,7 +381,7 @@ describe('DonutChart', () => {
 
     it('calls renderCenter with activeSegment=null', () => {
       const renderCenter = jest.fn(() => null);
-      renderDonut({ enableInteraction: false, renderCenter });
+      renderDonut({ isStatic: true, renderCenter });
 
       expect(renderCenter).toHaveBeenCalled();
       renderCenter.mock.calls.forEach((call) => {
@@ -393,7 +393,7 @@ describe('DonutChart', () => {
       const renderCenter = jest.fn(() => null);
       const renderCenterActive = jest.fn(() => null);
       renderDonut({
-        enableInteraction: false,
+        isStatic: true,
         activeId: 'bitcoin',
         renderCenter,
         renderCenterActive,
