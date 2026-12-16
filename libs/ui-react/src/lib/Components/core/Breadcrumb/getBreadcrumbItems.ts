@@ -3,19 +3,6 @@ import type { BreadcrumbItemData, GetBreadcrumbItemsOptions } from './types';
 const toSegments = (path: string): string[] =>
   path.split(/[?#]/, 1)[0].split('/').filter(Boolean);
 
-const decodeSegment = (segment: string): string => {
-  try {
-    return decodeURIComponent(segment);
-  } catch {
-    // A malformed escape (`%E0%A4%A`) is shown as typed rather than throwing.
-    return segment;
-  }
-};
-
-const startsWithSegments = (segments: string[], prefix: string[]): boolean =>
-  prefix.length <= segments.length &&
-  prefix.every((segment, index) => segments[index] === segment);
-
 /**
  * Turns a pathname into the cumulative items of a breadcrumb trail:
  * `/a/b/c` gives `/a`, `/a/b` and `/a/b/c`.
@@ -44,20 +31,24 @@ export function getBreadcrumbItems(
   const segments = toSegments(pathname);
   const baseSegments = toSegments(basePath);
   const hasBase =
-    baseSegments.length > 0 && startsWithSegments(segments, baseSegments);
-  const prefix = hasBase ? `/${baseSegments.join('/')}` : '';
+    baseSegments.length > 0 &&
+    baseSegments.every((segment, index) => segments[index] === segment);
 
-  const items: BreadcrumbItemData[] = [];
+  let href = hasBase ? `/${baseSegments.join('/')}` : '';
+  const items: BreadcrumbItemData[] =
+    rootLabel === undefined
+      ? []
+      : [{ href: href || '/', segment: '', label: rootLabel }];
 
-  if (rootLabel !== undefined) {
-    items.push({ href: prefix || '/', segment: '', label: rootLabel });
-  }
-
-  let href = prefix;
   for (const rawSegment of segments.slice(hasBase ? baseSegments.length : 0)) {
     // The href keeps the raw (still encoded) segment so it stays a valid URL.
     href = `${href}/${rawSegment}`;
-    const segment = decodeSegment(rawSegment);
+    let segment = rawSegment;
+    try {
+      segment = decodeURIComponent(rawSegment);
+    } catch {
+      /* show malformed escape */
+    }
     const label = getLabel ? getLabel(segment, href) : segment;
     if (label !== null) {
       items.push({ href, segment, label });

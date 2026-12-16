@@ -53,11 +53,6 @@ export type BreadcrumbItemProps = {
 } & WithRenderProp<BreadcrumbItemState> &
   Omit<ComponentPropsWithRef<'a'>, 'children' | 'ref'>;
 
-export type BreadcrumbContextValue = {
-  size: BreadcrumbSize;
-  isLast: boolean;
-};
-
 export type BreadcrumbItemData = {
   /**
    * The cumulative path up to and including this segment.
