@@ -105,7 +105,7 @@ const indicatorClassName = cn(
  *   </TableOfContentsList>
  * </TableOfContents>
  */
-export const TableOfContents = ({
+export function TableOfContents({
   value,
   onValueChange,
   offset = 0,
@@ -114,7 +114,7 @@ export const TableOfContents = ({
   children,
   className,
   ...props
-}: TableOfContentsProps) => {
+}: TableOfContentsProps) {
   const titleId = useId();
   const [ids, register] = useRegisteredIds();
   const [hasTitle, registerTitle] = useRegisteredTitle();
@@ -153,17 +153,17 @@ export const TableOfContents = ({
       </nav>
     </TableOfContentsProvider>
   );
-};
+}
 
 /**
  * The heading of the table of contents, e.g. "On this page". It also names the
  * navigation landmark.
  */
-export const TableOfContentsTitle = ({
+export function TableOfContentsTitle({
   children,
   className,
   ...props
-}: TableOfContentsTitleProps) => {
+}: TableOfContentsTitleProps) {
   const { titleId, registerTitle } = useTableOfContentsContext({
     consumerName: 'TableOfContentsTitle',
     contextRequired: true,
@@ -176,31 +176,33 @@ export const TableOfContentsTitle = ({
       {children}
     </p>
   );
-};
+}
 
 /**
  * The list of TableOfContentsItem elements, drawn along a continuous rail.
  */
-export const TableOfContentsList = ({
+export function TableOfContentsList({
   children,
   className,
   ...props
-}: TableOfContentsListProps) => (
-  <ul
-    className={cn(
-      'flex flex-col gap-2 border-s-2 border-muted-subtle',
-      className,
-    )}
-    {...props}
-  >
-    {children}
-  </ul>
-);
+}: TableOfContentsListProps) {
+  return (
+    <ul
+      className={cn(
+        'flex flex-col gap-2 border-s-2 border-muted-subtle',
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </ul>
+  );
+}
 
 /**
  * A link to one section, indented by its `level`. Element props go to the link.
  */
-export const TableOfContentsItem = ({
+export function TableOfContentsItem({
   value,
   level = 1,
   children,
@@ -208,7 +210,7 @@ export const TableOfContentsItem = ({
   target,
   onClick,
   ...props
-}: TableOfContentsItemProps) => {
+}: TableOfContentsItemProps) {
   const context = useTableOfContentsContext({
     consumerName: 'TableOfContentsItem',
     contextRequired: true,
@@ -240,4 +242,4 @@ export const TableOfContentsItem = ({
       </a>
     </li>
   );
-};
+}
