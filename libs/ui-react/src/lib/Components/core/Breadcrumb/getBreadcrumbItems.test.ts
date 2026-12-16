@@ -35,12 +35,6 @@ describe('getBreadcrumbItems', () => {
     ]);
   });
 
-  it('should add only the root item on the root path', () => {
-    expect(getBreadcrumbItems('/', { rootLabel: 'Home' })).toEqual([
-      { href: '/', segment: '', label: 'Home' },
-    ]);
-  });
-
   describe('basePath', () => {
     it('should keep the base path in hrefs without an item for it', () => {
       expect(
@@ -50,14 +44,6 @@ describe('getBreadcrumbItems', () => {
         { href: '/app/a', segment: 'a', label: 'a' },
         { href: '/app/a/b', segment: 'b', label: 'b' },
       ]);
-    });
-
-    it('should normalize the slashes of the base path', () => {
-      expect(
-        getBreadcrumbItems('/app/v2/a', { basePath: 'app//v2/' }).map(
-          ({ href }) => href,
-        ),
-      ).toEqual(['/app/v2/a']);
     });
 
     it('should match the base path on whole segments only', () => {

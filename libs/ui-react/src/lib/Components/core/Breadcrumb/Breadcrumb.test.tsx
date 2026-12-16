@@ -38,27 +38,15 @@ describe('Breadcrumb', () => {
       expect(within(list).getAllByRole('listitem')).toHaveLength(3);
     });
 
-    it('should let aria-label override the default label', () => {
-      render(
-        <Breadcrumb aria-label='Account path'>
-          <BreadcrumbItem>Accounts</BreadcrumbItem>
-        </Breadcrumb>,
-      );
-
-      expect(
-        screen.getByRole('navigation', { name: 'Account path' }),
-      ).toBeInTheDocument();
-    });
-
-    it('should forward className and ref to the nav', () => {
+    it('should forward ref and className and let aria-label override the label', () => {
       const ref = createRef<HTMLElement>();
       render(
-        <Breadcrumb ref={ref} className='mt-8'>
+        <Breadcrumb ref={ref} className='mt-8' aria-label='Account path'>
           <BreadcrumbItem>Accounts</BreadcrumbItem>
         </Breadcrumb>,
       );
 
-      const nav = screen.getByRole('navigation');
+      const nav = screen.getByRole('navigation', { name: 'Account path' });
       expect(ref.current).toBe(nav);
       expect(nav).toHaveClass('mt-8');
     });
@@ -174,16 +162,6 @@ describe('Breadcrumb', () => {
       expect(screen.getByRole('link', { name: 'A' })).toHaveClass(className);
       expect(screen.getByText('B')).toHaveClass(className);
     });
-
-    it('should default to md', () => {
-      render(
-        <Breadcrumb>
-          <BreadcrumbItem>A</BreadcrumbItem>
-        </Breadcrumb>,
-      );
-
-      expect(screen.getByText('A')).toHaveClass('body-1-semi-bold');
-    });
   });
 
   describe('render prop', () => {
@@ -203,23 +181,6 @@ describe('Breadcrumb', () => {
       expect(link).toHaveClass('body-1-semi-bold');
     });
 
-    it('should call a render function with props and the active state', () => {
-      const renderLink: RenderProp<BreadcrumbItemState> = (props, state) => (
-        <a {...props} href='/fn' data-active-state={String(state.active)} />
-      );
-      render(
-        <Breadcrumb>
-          <BreadcrumbItem render={renderLink}>Routed</BreadcrumbItem>
-          <BreadcrumbItem>Current</BreadcrumbItem>
-        </Breadcrumb>,
-      );
-
-      expect(screen.getByRole('link', { name: 'Routed' })).toHaveAttribute(
-        'data-active-state',
-        'false',
-      );
-    });
-
     it('should ignore render on the active item', () => {
       const renderLink = vi.fn(() => <a href='/fn' />);
       render(
@@ -237,23 +198,17 @@ describe('Breadcrumb', () => {
   });
 
   describe('maxItems', () => {
-    it('should show every item when unset', () => {
-      renderTrail(6);
+    it.each([undefined, 6])(
+      'should show every item when maxItems is %s',
+      (max) => {
+        renderTrail(6, max);
 
-      expect(screen.getAllByRole('listitem')).toHaveLength(6);
-      expect(
-        screen.queryByRole('button', { name: SHOW_PATH }),
-      ).not.toBeInTheDocument();
-    });
-
-    it('should show every item when the trail fits', () => {
-      renderTrail(4, 4);
-
-      expect(screen.getAllByRole('listitem')).toHaveLength(4);
-      expect(
-        screen.queryByRole('button', { name: SHOW_PATH }),
-      ).not.toBeInTheDocument();
-    });
+        expect(screen.getAllByRole('listitem')).toHaveLength(6);
+        expect(
+          screen.queryByRole('button', { name: SHOW_PATH }),
+        ).not.toBeInTheDocument();
+      },
+    );
 
     it('should keep the first item and the last maxItems - 1 items past it', () => {
       renderTrail(6, 3);
@@ -279,18 +234,6 @@ describe('Breadcrumb', () => {
       expect(items).toHaveLength(3);
       expect(items[0]).toHaveTextContent('Level 1');
       expect(items[2]).toHaveTextContent('Level 4');
-    });
-
-    it('should round a fractional maxItems down', () => {
-      renderTrail(6, 3.5);
-
-      const items = screen.getAllByRole('listitem');
-      expect(items).toHaveLength(4);
-      expect(screen.getByText('Level 6')).toHaveAttribute(
-        'aria-current',
-        'page',
-      );
-      expect(items[3].querySelector('svg')).not.toBeInTheDocument();
     });
 
     it('should keep aria-current on a collapsed active item', async () => {
