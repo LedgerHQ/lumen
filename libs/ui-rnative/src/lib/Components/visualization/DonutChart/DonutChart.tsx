@@ -26,7 +26,7 @@ export function DonutChart({
   size = 'md',
   accessibilityLabel,
   loading = false,
-  isStatic = false,
+  static: isStatic = false,
   activeId: activeIdProp,
   defaultActiveId = null,
   onActiveIdChange,

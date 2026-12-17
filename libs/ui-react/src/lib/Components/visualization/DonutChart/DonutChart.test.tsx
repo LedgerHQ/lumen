@@ -366,10 +366,10 @@ describe('DonutChart', () => {
     });
   });
 
-  describe('isStatic', () => {
+  describe('static', () => {
     it('renders a single labeled image with plain segment paths', () => {
       const { getByTestId, getAllByTestId } = render(
-        <DonutChart series={sampleSeries} ariaLabel='Portfolio' isStatic />,
+        <DonutChart series={sampleSeries} ariaLabel='Portfolio' static />,
         { wrapper },
       );
 
@@ -390,7 +390,7 @@ describe('DonutChart', () => {
 
     it('does not dim or pop segments on hover or focus', () => {
       const { getAllByTestId } = render(
-        <DonutChart series={sampleSeries} isStatic />,
+        <DonutChart series={sampleSeries} static />,
         { wrapper },
       );
 
@@ -409,11 +409,7 @@ describe('DonutChart', () => {
         () => null,
       );
       const { getAllByTestId } = render(
-        <DonutChart
-          series={sampleSeries}
-          isStatic
-          renderCenter={renderCenter}
-        />,
+        <DonutChart series={sampleSeries} static renderCenter={renderCenter} />,
         { wrapper },
       );
 
@@ -431,7 +427,7 @@ describe('DonutChart', () => {
       const { getByTestId } = render(
         <DonutChart
           series={sampleSeries}
-          isStatic
+          static
           onMouseLeave={onMouseLeave}
           onBlur={onBlur}
         />,
@@ -454,7 +450,7 @@ describe('DonutChart', () => {
       const { getAllByTestId } = render(
         <DonutChart
           series={sampleSeries}
-          isStatic
+          static
           activeId='bitcoin'
           renderCenter={renderCenter}
           renderCenterActive={renderCenterActive}

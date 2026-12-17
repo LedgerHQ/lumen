@@ -113,7 +113,7 @@ export type DonutChartProps = {
    * are ignored. The reveal and loading animations still play.
    * @default false
    */
-  isStatic?: boolean;
+  static?: boolean;
   /**
    * Controlled active segment id. Active is data-driven, not a state variant.
    */
