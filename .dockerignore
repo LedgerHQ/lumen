@@ -1,0 +1,5 @@
+# Only the nginx config and the prebuilt Storybooks go into the image.
+*
+!deploy/nginx/default.conf
+!libs/ui-react/storybook-static
+!libs/ui-rnative/storybook-static

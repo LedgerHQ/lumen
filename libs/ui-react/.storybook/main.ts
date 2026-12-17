@@ -31,7 +31,11 @@ const config: StorybookConfig = {
   refs: {
     'react-native': {
       title: 'React Native',
-      url: 'https://ldls-react-native.vercel.app/',
+      // Overridden by the web-app platform builds so a preview or the platform
+      // prod site embeds its own React Native Storybook, not the Vercel one.
+      url:
+        process.env['STORYBOOK_RN_URL'] ||
+        'https://ldls-react-native.vercel.app/',
     },
   },
 
