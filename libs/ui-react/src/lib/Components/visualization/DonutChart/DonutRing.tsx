@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useRef } from 'react';
+import type { ComponentProps } from 'react';
 import { chartConfig } from '../config';
 
 import { useDonutLoadingAnimation } from './hooks/useDonutLoadingAnimation';
@@ -7,6 +8,22 @@ import type { DonutGeometry, DonutRingSegment } from './types';
 import { buildPlaceholderSegments, getDonutViewBox } from './utils';
 
 const { hover } = chartConfig.donut;
+
+type RingSegmentPathProps = ComponentProps<'path'> & {
+  segment: DonutRingSegment;
+};
+
+function RingSegmentPath({ segment, ...props }: RingSegmentPathProps) {
+  return (
+    <path
+      data-testid='donut-segment'
+      data-segment-id={segment.id}
+      d={segment.path}
+      fill={segment.color}
+      {...props}
+    />
+  );
+}
 
 type RingSegmentProps = {
   segment: DonutRingSegment;
@@ -27,11 +44,8 @@ function RingSegment({ segment, activeId, onSegmentEnter }: RingSegmentProps) {
   }, [segment.id, onSegmentEnter]);
 
   return (
-    <path
-      data-testid='donut-segment'
-      data-segment-id={segment.id}
-      d={segment.path}
-      fill={segment.color}
+    <RingSegmentPath
+      segment={segment}
       role='button'
       aria-label={segment.id}
       aria-pressed={isActive}
@@ -47,17 +61,6 @@ function RingSegment({ segment, activeId, onSegmentEnter }: RingSegmentProps) {
           ? `${hover.opacityTransition}, ${hover.popTransition}`
           : undefined,
       }}
-    />
-  );
-}
-
-function StaticRingSegment({ segment }: { segment: DonutRingSegment }) {
-  return (
-    <path
-      data-testid='donut-segment'
-      data-segment-id={segment.id}
-      d={segment.path}
-      fill={segment.color}
     />
   );
 }
@@ -171,7 +174,7 @@ export function DonutRing({
                   onSegmentEnter={onSegmentEnter}
                 />
               ) : (
-                <StaticRingSegment key={segment.id} segment={segment} />
+                <RingSegmentPath key={segment.id} segment={segment} />
               ),
             )
           ) : (
