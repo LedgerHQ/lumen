@@ -6,8 +6,7 @@ export type BreadcrumbSize = 'sm' | 'md';
 export type BreadcrumbProps = {
   /**
    * The breadcrumb items, as `BreadcrumbItem` elements in path order. Pass them
-   * as direct children or an array (`items.map(…)`): a Fragment counts as a
-   * single item.
+   * as direct children, an array (`items.map(…)`) or inside Fragments.
    */
   children: ReactNode;
   /**

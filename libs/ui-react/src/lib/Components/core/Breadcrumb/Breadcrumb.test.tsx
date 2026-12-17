@@ -299,5 +299,66 @@ describe('Breadcrumb', () => {
       fireEvent.click(fnItem);
       expect(onClick).toHaveBeenCalledTimes(1);
     });
+
+    it('should forward ref to the menu entry of a collapsed item', async () => {
+      const ref = createRef<HTMLElement>();
+      render(
+        <Breadcrumb maxItems={2}>
+          <BreadcrumbItem href='/a'>A</BreadcrumbItem>
+          <BreadcrumbItem ref={ref} href='/b'>
+            B
+          </BreadcrumbItem>
+          <BreadcrumbItem>Current</BreadcrumbItem>
+        </Breadcrumb>,
+      );
+      expect(ref.current).toBeNull();
+
+      openMenu(screen.getByRole('button', { name: SHOW_PATH }));
+
+      expect(await screen.findByRole('menuitem', { name: 'B' })).toBe(
+        ref.current,
+      );
+    });
+
+    it('should not link a collapsed active item', async () => {
+      render(
+        <Breadcrumb maxItems={2}>
+          <BreadcrumbItem href='/a'>A</BreadcrumbItem>
+          <BreadcrumbItem active href='/b'>
+            B
+          </BreadcrumbItem>
+          <BreadcrumbItem>Current</BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      openMenu(screen.getByRole('button', { name: SHOW_PATH }));
+
+      const entry = await screen.findByRole('menuitem', { name: 'B' });
+      expect(entry).not.toHaveAttribute('href');
+      expect(entry).toHaveAttribute('aria-current', 'page');
+    });
+
+    it('should flatten Fragments into individual items', async () => {
+      render(
+        <Breadcrumb maxItems={2}>
+          <BreadcrumbItem href='/a'>A</BreadcrumbItem>
+          <>
+            <BreadcrumbItem href='/b'>B</BreadcrumbItem>
+            <BreadcrumbItem href='/c'>C</BreadcrumbItem>
+          </>
+          <BreadcrumbItem>Current</BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      openMenu(screen.getByRole('button', { name: SHOW_PATH }));
+
+      expect(
+        await screen.findByRole('menuitem', { name: 'B' }),
+      ).toHaveAttribute('href', '/b');
+      expect(screen.getByRole('menuitem', { name: 'C' })).toHaveAttribute(
+        'href',
+        '/c',
+      );
+    });
   });
 });

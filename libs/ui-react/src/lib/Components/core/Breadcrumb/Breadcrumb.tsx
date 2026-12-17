@@ -1,7 +1,8 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
-import { Children, Fragment, isValidElement } from 'react';
+import type { ReactElement, ReactNode, Ref } from 'react';
+import { Children, cloneElement, Fragment, isValidElement } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { useRender } from '../../../../utils/useRender';
 import { ChevronRight } from '../../symbols';
@@ -35,6 +36,19 @@ const itemStyles = cva(
   },
 );
 
+function flattenItems(
+  children: ReactNode,
+): ReactElement<BreadcrumbItemProps>[] {
+  return Children.toArray(children).flatMap((child) => {
+    if (!isValidElement<{ children?: ReactNode }>(child)) return [];
+    if (child.type !== Fragment)
+      return [child as ReactElement<BreadcrumbItemProps>];
+    return flattenItems(child.props.children).map((nested) =>
+      cloneElement(nested, { key: `${child.key}/${nested.key}` }),
+    );
+  });
+}
+
 /**
  * A breadcrumb trail showing where the current page sits in the navigation
  * hierarchy. Compose it with `BreadcrumbItem` children in path order; the last
@@ -61,9 +75,7 @@ export function Breadcrumb({
   ...props
 }: BreadcrumbProps) {
   const { t } = useCommonTranslation();
-  const items = Children.toArray(children).filter(
-    isValidElement<BreadcrumbItemProps>,
-  );
+  const items = flattenItems(children);
   // The first item stays visible, so it takes one of the `maxItems` slots.
   const hiddenCount =
     maxItems === undefined
@@ -116,23 +128,29 @@ export function Breadcrumb({
                           render,
                           active,
                           className: _className,
-                          ref: _ref,
+                          ref,
+                          href,
                           ...linkProps
                         } = itemProps;
                         return (
                           <MenuLinkItem
                             key={key}
+                            ref={ref as Ref<HTMLAnchorElement>}
                             aria-current={active ? 'page' : undefined}
-                            render={
-                              typeof render === 'function'
-                                ? (renderProps, state) =>
-                                    render(renderProps, {
-                                      ...state,
-                                      active: false,
-                                    })
-                                : render
-                            }
                             {...linkProps}
+                            {...(active
+                              ? { render: <span /> }
+                              : {
+                                  href,
+                                  render:
+                                    typeof render === 'function'
+                                      ? (renderProps, state) =>
+                                          render(renderProps, {
+                                            ...state,
+                                            active: false,
+                                          })
+                                      : render,
+                                })}
                           />
                         );
                       })}
