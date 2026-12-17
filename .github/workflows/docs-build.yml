@@ -25,8 +25,22 @@ env:
   STORYBOOK_RN_URL: https://lumen-react-native.aws.ldg-ps-default.ldg-tech.com/
 
 jobs:
+  # Computed once; build tags the image with it and deploy rolls out the same tag.
+  # Run number keeps tags ordered, the short sha ties an image to a commit.
+  version:
+    runs-on: public-ledgerhq-shared-small
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - id: v
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+          SHA: ${{ github.sha }}
+        run: echo "version=${RUN_NUMBER}-${SHA::7}" >> "$GITHUB_OUTPUT"
+
   build:
     name: build (${{ matrix.site }})
+    needs: version
     runs-on: public-ledgerhq-shared-small
     timeout-minutes: 45
     strategy:
@@ -55,14 +69,6 @@ jobs:
           PROJECT: ${{ matrix.project }}
         run: npx nx run "${PROJECT}:build:storybook"
 
-      # Run number keeps tags ordered, the short sha ties an image to a commit.
-      - name: Image version
-        id: version
-        env:
-          RUN_NUMBER: ${{ github.run_number }}
-          SHA: ${{ github.sha }}
-        run: echo "version=${RUN_NUMBER}-${SHA::7}" >> "$GITHUB_OUTPUT"
-
       - name: JFrog OIDC login
         id: jfrog
         uses: jfrog/setup-jfrog-cli@5a4fbe1e30dbb570cc62d2513421c4b9bc3c9959 # v4
@@ -85,23 +91,23 @@ jobs:
           build-args: STATIC_DIR=${{ matrix.dir }}/storybook-static
           platforms: linux/amd64
           push: true
-          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}/${{ matrix.site }}/prod:${{ steps.version.outputs.version }}
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}/${{ matrix.site }}/prod:${{ needs.version.outputs.version }}
 
       - name: Summary
         env:
-          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}/${{ matrix.site }}/prod:${{ steps.version.outputs.version }}
+          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}/${{ matrix.site }}/prod:${{ needs.version.outputs.version }}
         run: |
           {
             echo "### Built ${{ matrix.site }}"
             echo "Image: \`${IMAGE}\`"
-            echo "Deployed by the **deploy** job of this run. To redeploy or roll back, run **docs-deploy**: site=${{ matrix.site }}, app_version=${{ steps.version.outputs.version }}"
+            echo "Deployed by the **deploy** job of this run. To redeploy or roll back, run **docs-deploy**: site=${{ matrix.site }}, app_version=${{ needs.version.outputs.version }}"
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Deploy both sites with the image tag just built (same expression as the
-  # "Image version" step above). Runs only when both builds succeeded.
+  # Deploy both sites with the image tag just built (the `version` job output).
+  # Runs only when both builds succeeded.
   deploy:
     name: deploy (${{ matrix.site }})
-    needs: build
+    needs: [version, build]
     strategy:
       fail-fast: false
       matrix:
@@ -109,5 +115,5 @@ jobs:
     uses: ./.github/workflows/docs-deploy.yml
     with:
       site: ${{ matrix.site }}
-      app_version: ${{ github.run_number }}-${{ substr(github.sha, 0, 7) }}
+      app_version: ${{ needs.version.outputs.version }}
     secrets: inherit
