@@ -247,7 +247,7 @@ export function DialogBody({
       className={cn(
         '-mb-24 flex min-h-0 grow flex-col overflow-y-auto px-24 pb-24',
         height === 'fit' ? 'basis-auto' : 'basis-0',
-        scrollbarWidth === 'auto' ? 'scrollbar-custom' : 'scrollbar-none',
+        scrollbarWidth === 'none' && 'scrollbar-none',
         className,
       )}
       {...props}
