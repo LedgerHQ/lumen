@@ -5,17 +5,16 @@ import { Pressable, View, StyleSheet } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
 import type {
   ForceMountable,
-  SlottablePressableProps,
-  SlottableViewProps,
+  PressablePropsWithRef,
+  ViewPropsWithRef,
 } from '../../../types';
-import { SlotPressable, SlotView } from '../../internal/Slot';
 import type { CheckboxProps } from './types';
 
 const ROOT_COMPONENT_NAME = 'BaseCheckbox';
 const TRIGGER_COMPONENT_NAME = 'BaseCheckboxTrigger';
 const INDICATOR_COMPONENT_NAME = 'BaseCheckboxIndicator';
 
-type BaseCheckboxRootProps = SlottablePressableProps & {
+type BaseCheckboxRootProps = PressablePropsWithRef & {
   checked?: CheckboxProps['checked'];
   onCheckedChange?: CheckboxProps['onCheckedChange'];
   disabled?: CheckboxProps['disabled'];
@@ -47,10 +46,9 @@ function BaseCheckboxRoot({
 }
 
 function BaseCheckboxTrigger({
-  asChild,
   onPress: onPressProp,
   ...props
-}: SlottablePressableProps) {
+}: PressablePropsWithRef) {
   const { disabled, checked, onCheckedChange, nativeID } =
     useBaseCheckboxContext({
       consumerName: TRIGGER_COMPONENT_NAME,
@@ -69,9 +67,8 @@ function BaseCheckboxTrigger({
     [disabled, checked, onCheckedChange, onPressProp],
   );
 
-  const Component = asChild ? SlotPressable : Pressable;
   return (
-    <Component
+    <Pressable
       nativeID={nativeID}
       aria-disabled={disabled}
       role='checkbox'
@@ -88,9 +85,8 @@ function BaseCheckboxTrigger({
   );
 }
 
-type BaseCheckboxIndicatorProps = ForceMountable & SlottableViewProps;
+type BaseCheckboxIndicatorProps = ForceMountable & ViewPropsWithRef;
 function BaseCheckboxIndicator({
-  asChild,
   forceMount,
   ...props
 }: BaseCheckboxIndicatorProps) {
@@ -107,10 +103,8 @@ function BaseCheckboxIndicator({
     }
   }
 
-  const Component = asChild ? SlotView : View;
-
   return (
-    <Component
+    <View
       style={styles.indicator}
       aria-disabled={disabled}
       aria-hidden={!(forceMount || checked)}

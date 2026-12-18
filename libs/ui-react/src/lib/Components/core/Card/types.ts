@@ -4,6 +4,7 @@ import type {
   ReactNode,
 } from 'react';
 import type { NumberOfLines } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
+import type { WithRenderProp } from '../../../../utils/useRender';
 
 export type CardType = 'interactive' | 'expandable' | 'info';
 
@@ -50,7 +51,8 @@ export type CardProps = {
    * Additional CSS classes for layout adjustments.
    */
   className?: string;
-} & ComponentPropsWithRef<'div'>;
+} & WithRenderProp &
+  ComponentPropsWithRef<'div'>;
 
 export type CardHeaderProps = {
   /**

@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 
 export type NavBarProps = {
   /**
@@ -25,7 +26,8 @@ export type NavBarBackButtonProps = {
    * Additional custom CSS classes to apply.
    */
   className?: string;
-} & ComponentPropsWithRef<'button'>;
+} & WithRenderProp &
+  ComponentPropsWithRef<'button'>;
 
 export type NavBarDescriptionProps = {
   /**

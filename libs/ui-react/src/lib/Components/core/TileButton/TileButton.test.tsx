@@ -172,11 +172,11 @@ describe('TileButton Component', () => {
     });
   });
 
-  describe('asChild Pattern', () => {
-    it('should render as child element when asChild is true', () => {
+  describe('Render Prop', () => {
+    it('should render the given element', () => {
       render(
-        <TileButton asChild icon={Settings}>
-          <a href='/settings'>Settings Link</a>
+        <TileButton icon={Settings} render={<a href='/settings' />}>
+          Settings Link
         </TileButton>,
       );
 
@@ -185,10 +185,10 @@ describe('TileButton Component', () => {
       expect(link).toHaveAttribute('href', '/settings');
     });
 
-    it('should apply TileButton styles to child element', () => {
+    it('should apply TileButton styles to the rendered element', () => {
       render(
-        <TileButton asChild icon={Settings}>
-          <a href='/settings'>Settings Link</a>
+        <TileButton icon={Settings} render={<a href='/settings' />}>
+          Settings Link
         </TileButton>,
       );
 
@@ -197,10 +197,10 @@ describe('TileButton Component', () => {
       expect(link).toHaveClass('rounded-md');
     });
 
-    it('should render icon when using asChild', () => {
+    it('should render icon when using render', () => {
       render(
-        <TileButton asChild icon={Settings}>
-          <a href='/settings'>Settings Link</a>
+        <TileButton icon={Settings} render={<a href='/settings' />}>
+          Settings Link
         </TileButton>,
       );
 
@@ -209,11 +209,15 @@ describe('TileButton Component', () => {
       expect(svg).toBeInTheDocument();
     });
 
-    it('should apply custom className when using asChild', () => {
+    it('should apply custom className when using render', () => {
       const customClass = 'custom-link-class';
       render(
-        <TileButton asChild icon={Settings} className={customClass}>
-          <a href='/settings'>Settings Link</a>
+        <TileButton
+          icon={Settings}
+          className={customClass}
+          render={<a href='/settings' />}
+        >
+          Settings Link
         </TileButton>,
       );
 

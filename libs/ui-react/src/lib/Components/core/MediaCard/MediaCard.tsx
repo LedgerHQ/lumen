@@ -1,8 +1,8 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { getButtonA11yProps } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useEffect, useState } from 'react';
 import { useCommonTranslation } from '../../../../translations';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import { Close } from '../../symbols/icons/Close';
 import { InteractiveIcon } from '../InteractiveIcon';
 import type { MediaCardProps, MediaCardTitleProps } from './types';
@@ -88,12 +88,14 @@ export function MediaCardTitle({
  * </MediaCard>
  */
 export function MediaCard({
+  ref,
   imageUrl,
   children,
   onClick,
   onClose,
   closeAriaLabel,
   className,
+  render,
   ...props
 }: MediaCardProps) {
   const { t } = useCommonTranslation();
@@ -104,50 +106,57 @@ export function MediaCard({
     setImageLoadError(false);
   }, [imageUrl]);
 
-  return (
-    <div
-      {...getButtonA11yProps({ onClick })}
-      className={cn(
-        mediaCardVariants.root({ interactive: !!onClick }),
-        className,
-      )}
-      {...props}
-    >
-      {showImage && (
-        <img
-          src={imageUrl}
-          alt=''
-          className={mediaCardVariants.image()}
-          aria-hidden='true'
-          loading='lazy'
-          onError={() => setImageLoadError(true)}
-        />
-      )}
+  const interactive = !!onClick || !!render;
 
-      <GradientOverlays />
+  return useButtonRender({
+    render,
+    ref,
+    defaultTagName: 'div',
+    interactive,
+    props: {
+      onClick,
+      className: cn(mediaCardVariants.root({ interactive }), className),
+      ...props,
+      children: (
+        <>
+          {showImage && (
+            <img
+              src={imageUrl}
+              alt=''
+              className={mediaCardVariants.image()}
+              aria-hidden='true'
+              loading='lazy'
+              onError={() => setImageLoadError(true)}
+            />
+          )}
 
-      <div aria-hidden='true' className={mediaCardVariants.overlay()} />
+          <GradientOverlays />
 
-      <div className={mediaCardVariants.content()}>{children}</div>
+          <div aria-hidden='true' className={mediaCardVariants.overlay()} />
 
-      {onClose && (
-        <InteractiveIcon
-          type='button'
-          iconType='stroked'
-          appearance='white'
-          icon={Close}
-          size={20}
-          aria-label={closeAriaLabel || t('common.closeAriaLabel')}
-          className='absolute end-12 top-12 z-10'
-          onClick={(e) => {
-            e.stopPropagation();
-            onClose();
-          }}
-          onKeyDown={(e) => {
-            e.stopPropagation();
-          }}
-        />
-      )}
-    </div>
-  );
+          <div className={mediaCardVariants.content()}>{children}</div>
+
+          {onClose && (
+            <InteractiveIcon
+              type='button'
+              iconType='stroked'
+              appearance='white'
+              icon={Close}
+              size={20}
+              aria-label={closeAriaLabel || t('common.closeAriaLabel')}
+              className='absolute end-12 top-12 z-10'
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                onClose();
+              }}
+              onKeyDown={(e) => {
+                e.stopPropagation();
+              }}
+            />
+          )}
+        </>
+      ),
+    },
+  });
 }

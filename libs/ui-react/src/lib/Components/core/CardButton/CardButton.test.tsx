@@ -118,4 +118,11 @@ describe('CardButton Component', () => {
     render(<CardButton title='Submit' type='submit' />);
     expect(screen.getByRole('button')).toHaveAttribute('type', 'submit');
   });
+
+  it('should render the given element without a button type', () => {
+    render(<CardButton title='Settings' render={<a href='/settings' />} />);
+    const link = screen.getByRole('link', { name: 'Settings' });
+    expect(link).toHaveAttribute('href', '/settings');
+    expect(link).not.toHaveAttribute('type');
+  });
 });

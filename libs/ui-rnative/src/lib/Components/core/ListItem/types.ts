@@ -4,6 +4,12 @@ import type {
   StyledTextProps,
   StyledViewProps,
 } from '../../../../styles';
+import type { WithRenderProp } from '../../../utils/useRender';
+
+export type ListItemRenderState = {
+  disabled: boolean;
+  active: boolean;
+};
 
 /**
  * Props for the ListItem root component
@@ -40,6 +46,11 @@ export type ListItemProps = {
    * Callback function when the list item is long pressed.
    */
   onLongPress?: StyledPressableProps['onLongPress'];
+  /**
+   * Replaces the pressable root element. Passing it makes the list item
+   * interactive even without `onPress`.
+   */
+  render?: WithRenderProp<ListItemRenderState, StyledPressableProps>['render'];
 } & Omit<StyledViewProps, 'disabled' | 'children'>;
 
 /**
