@@ -1,12 +1,13 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
-import type { ReactElement, ReactNode, Ref } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { Children, cloneElement, Fragment, isValidElement } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { useRender } from '../../../../utils/useRender';
-import { ChevronRight } from '../../symbols';
+import { ChevronRight, MoreHorizontal } from '../../symbols';
 import { Menu, MenuContent, MenuLinkItem, MenuTrigger } from '../Menu';
+import type { MenuLinkItemProps } from '../Menu';
 import type {
   BreadcrumbItemProps,
   BreadcrumbItemState,
@@ -50,6 +51,32 @@ function flattenItems(
 }
 
 /**
+ * Maps a collapsed item's props to those of its menu entry: the active item
+ * becomes plain text, and a render callback keeps reporting `active: false`
+ * since the menu entry is never the current page.
+ */
+function getHiddenItemProps({
+  render,
+  active,
+  className: _className,
+  href,
+  ...linkProps
+}: BreadcrumbItemProps): MenuLinkItemProps {
+  if (active) {
+    return { ...linkProps, 'aria-current': 'page', render: <span /> };
+  }
+  return {
+    ...linkProps,
+    href,
+    render:
+      typeof render === 'function'
+        ? (renderProps, state) =>
+            render(renderProps, { ...state, active: false })
+        : render,
+  };
+}
+
+/**
  * A breadcrumb trail showing where the current page sits in the navigation
  * hierarchy. Compose it with `BreadcrumbItem` children in path order; the last
  * item is the current page.
@@ -83,11 +110,9 @@ export function Breadcrumb({
       : items.length - Math.max(Math.floor(maxItems), 2);
   const hiddenItems = hiddenCount > 0 ? items.splice(1, hiddenCount) : [];
 
+  const iconSize = size === 'sm' ? 12 : 16;
   const separator = (
-    <ChevronRight
-      size={size === 'sm' ? 12 : 16}
-      className='text-muted rtl:-scale-x-100'
-    />
+    <ChevronRight size={iconSize} className='text-muted rtl:-scale-x-100' />
   );
 
   return (
@@ -118,39 +143,16 @@ export function Breadcrumb({
                           )}
                           className={itemStyles({ size, active: false })}
                         >
-                          <span aria-hidden='true'>…</span>
+                          <MoreHorizontal size={iconSize} aria-hidden='true' />
                         </button>
                       }
                     />
                     <MenuContent>
                       {hiddenItems.map(({ key, props: itemProps }) => {
-                        const {
-                          render,
-                          active,
-                          className: _className,
-                          ref,
-                          href,
-                          ...linkProps
-                        } = itemProps;
                         return (
                           <MenuLinkItem
                             key={key}
-                            ref={ref as Ref<HTMLAnchorElement>}
-                            aria-current={active ? 'page' : undefined}
-                            {...linkProps}
-                            {...(active
-                              ? { render: <span /> }
-                              : {
-                                  href,
-                                  render:
-                                    typeof render === 'function'
-                                      ? (renderProps, state) =>
-                                          render(renderProps, {
-                                            ...state,
-                                            active: false,
-                                          })
-                                      : render,
-                                })}
+                            {...getHiddenItemProps(itemProps)}
                           />
                         );
                       })}

@@ -1,5 +1,5 @@
 import type { Menu as MenuNamespace } from '@base-ui/react/menu';
-import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
 
 type MenuRootChangeEventDetails = MenuNamespace.Root.ChangeEventDetails;
 
@@ -182,7 +182,12 @@ export type MenuLinkItemProps = {
    * @example render={(props) => <RouterLink {...props} to='/settings' />}
    */
   render?: MenuNamespace.LinkItem.Props['render'];
-} & Omit<ComponentPropsWithRef<'a'>, 'className'>;
+
+  /**
+   * The rendered element: the `<a>`, or the one `render` swaps in.
+   */
+  ref?: Ref<HTMLElement>;
+} & Omit<ComponentPropsWithRef<'a'>, 'className' | 'ref'>;
 
 /**
  * Props for a Menu checkbox item component.
