@@ -131,7 +131,7 @@ export const WithOffset: Story = {
           ref={scrollContainerRef}
           className='h-560 scrollbar-custom w-480 overflow-y-auto pe-24 text-base'
         >
-          <div className='sticky top-0 flex h-64 items-center bg-base body-1-semi-bold'>
+          <div className='sticky top-0 z-1 flex h-64 items-center bg-base body-1-semi-bold'>
             Ledger Help Center
           </div>
           <article className='flex flex-col gap-16 pb-24'>
