@@ -19,26 +19,48 @@ import {
   CreditCard,
   CreditCardFill,
   CoinPercent,
+  MoreHorizontal,
+  ExpandRight,
 } from '../../symbols';
 import { Button } from '../Button/Button';
+import { Divider } from '../Divider';
+import { IconButton } from '../IconButton';
+import { InteractiveIcon } from '../InteractiveIcon';
+import { SearchInput } from '../SearchInput';
 import { Tag } from '../Tag/Tag';
 import {
   createSideBar,
   SideBar,
+  SideBarHeader,
   SideBarLeading,
   SideBarTrailing,
-  SideBarItem,
   SideBarCollapseToggle,
 } from './SideBar';
+import { SideBarItem } from './SideBarItem';
+import {
+  SideBarSection,
+  SideBarSectionContent,
+  SideBarSectionHeader,
+  SideBarSectionTitle,
+  SideBarSectionTrailing,
+} from './SideBarSection';
+import { SideBarSubMenu } from './SideBarSubMenu';
 
 const meta = {
   component: SideBar,
   id: 'react-sidebar',
   title: 'Core/SideBar',
   subcomponents: {
+    SideBarHeader,
     SideBarLeading,
     SideBarTrailing,
     SideBarItem,
+    SideBarSubMenu,
+    SideBarSection,
+    SideBarSectionHeader,
+    SideBarSectionTitle,
+    SideBarSectionTrailing,
+    SideBarSectionContent,
     SideBarCollapseToggle,
   },
   parameters: {
@@ -53,6 +75,21 @@ const meta = {
     },
   },
   argTypes: {
+    appearance: {
+      control: 'radio',
+      options: ['surface', 'transparent'],
+    },
+    width: {
+      control: 'number',
+    },
+    density: {
+      control: 'radio',
+      options: ['expanded', 'compact'],
+    },
+    collapseMode: {
+      control: 'radio',
+      options: ['rail', 'hidden'],
+    },
     collapsed: {
       control: 'boolean',
     },
@@ -519,4 +556,427 @@ export const WithCollapsedTooltip: Story = {
       </SideBar>
     </div>
   ),
+};
+
+export const DensityShowcase: Story = {
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+  render: () => (
+    <div className='flex h-400 gap-32'>
+      {(['expanded', 'compact'] as const).map((density) => (
+        <div key={density}>
+          <div className='mb-8 body-3 text-muted'>{density}</div>
+          <SideBar
+            density={density}
+            width={density === 'compact' ? 256 : 208}
+            appearance={density === 'compact' ? 'transparent' : 'surface'}
+            defaultActive='wallet'
+            aria-label={`${density} navigation`}
+          >
+            <SideBarLeading>
+              <SideBarItem value='home' icon={Home} label='Home' />
+              <SideBarItem value='wallet' icon={Wallet} label='Wallet' />
+              <SideBarItem value='discover' icon={Compass} label='Discover' />
+            </SideBarLeading>
+          </SideBar>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const WithTrailingContent: Story = {
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+  render: () => (
+    <div className='h-320'>
+      <SideBar
+        appearance='transparent'
+        width={256}
+        density='compact'
+        defaultActive='notifications'
+      >
+        <SideBarLeading>
+          <SideBarItem
+            value='notifications'
+            icon={Bell}
+            label='Notifications'
+            trailingContent={<Tag size='sm' appearance='accent' label='3' />}
+          />
+          <SideBarItem value='changelog' label='Changelog' />
+        </SideBarLeading>
+      </SideBar>
+    </div>
+  ),
+};
+
+export const WithRenderLink: Story = {
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+  render: () => (
+    <div className='h-320'>
+      <SideBar density='compact' width={256} defaultActive='install'>
+        <SideBarLeading>
+          <SideBarItem
+            value='install'
+            label='Install'
+            render={<a href='#install'>Install</a>}
+          />
+          <SideBarItem
+            value='theming'
+            label='Theming'
+            render={<a href='#theming'>Theming</a>}
+          />
+        </SideBarLeading>
+      </SideBar>
+    </div>
+  ),
+};
+
+export const WithSubMenu: Story = {
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+  render: () => (
+    <div className='h-480'>
+      <SideBar
+        appearance='transparent'
+        width={256}
+        density='compact'
+        defaultActive='vite'
+        defaultExpanded={['getting-started', 'setup']}
+        aria-label='Documentation'
+      >
+        <SideBarLeading>
+          <SideBarItem value='getting-started' label='Getting started'>
+            <SideBarSubMenu>
+              <SideBarItem value='install' label='Install' />
+              <SideBarItem value='setup' label='Setup'>
+                <SideBarSubMenu>
+                  <SideBarItem value='vite' label='Vite' />
+                  <SideBarItem value='next' label='Next.js' />
+                  <SideBarItem value='expo' label='Expo' />
+                </SideBarSubMenu>
+              </SideBarItem>
+              <SideBarItem value='theming' label='Theming' />
+            </SideBarSubMenu>
+          </SideBarItem>
+          <SideBarItem value='components' label='Components'>
+            <SideBarSubMenu>
+              <SideBarItem value='button' label='Button' />
+              <SideBarItem value='sidebar' label='SideBar' />
+            </SideBarSubMenu>
+          </SideBarItem>
+          <SideBarItem value='tokens' label='Tokens'>
+            <SideBarSubMenu>
+              <SideBarItem value='colors' label='Colors' />
+            </SideBarSubMenu>
+          </SideBarItem>
+        </SideBarLeading>
+      </SideBar>
+    </div>
+  ),
+};
+
+export const WithIconsInTree: Story = {
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+  render: () => (
+    <div className='h-480'>
+      <SideBar
+        appearance='transparent'
+        width={256}
+        density='compact'
+        defaultActive='cards'
+        defaultExpanded={['wallet']}
+        aria-label='Main'
+      >
+        <SideBarLeading>
+          <SideBarItem
+            value='home'
+            icon={Home}
+            activeIcon={HomeFill}
+            label='Home'
+          />
+          <SideBarItem value='wallet' icon={Wallet} label='Wallet'>
+            <SideBarSubMenu>
+              <SideBarItem
+                value='cards'
+                icon={CreditCard}
+                activeIcon={CreditCardFill}
+                label='Cards'
+              />
+              <SideBarItem value='earn' icon={CoinPercent} label='Earn' />
+            </SideBarSubMenu>
+          </SideBarItem>
+          <SideBarItem
+            value='swap'
+            icon={Exchange}
+            activeIcon={ExchangeFill}
+            label='Swap'
+          >
+            <SideBarSubMenu>
+              <SideBarItem
+                value='favorites'
+                icon={Star}
+                activeIcon={StarFill}
+                label='Favorites'
+              />
+            </SideBarSubMenu>
+          </SideBarItem>
+          <SideBarItem value='discover' icon={Compass} label='Discover' />
+        </SideBarLeading>
+      </SideBar>
+    </div>
+  ),
+};
+
+export const WithAccordion: Story = {
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+  render: () => {
+    const [expanded, setExpanded] = useState<string[]>(['components']);
+
+    return (
+      <div className='flex h-400 flex-col gap-16'>
+        <Button
+          appearance='base'
+          size='sm'
+          className='self-start'
+          onClick={() => setExpanded([])}
+        >
+          Collapse all
+        </Button>
+        <SideBar
+          width={256}
+          density='compact'
+          multiple={false}
+          expanded={expanded}
+          onExpandedChange={setExpanded}
+          defaultActive='button'
+        >
+          <SideBarLeading>
+            <SideBarItem value='getting-started' label='Getting started'>
+              <SideBarSubMenu>
+                <SideBarItem value='install' label='Install' />
+              </SideBarSubMenu>
+            </SideBarItem>
+            <SideBarItem value='components' label='Components'>
+              <SideBarSubMenu>
+                <SideBarItem value='button' label='Button' />
+                <SideBarItem value='sidebar' label='SideBar' />
+              </SideBarSubMenu>
+            </SideBarItem>
+            <SideBarItem value='tokens' label='Tokens'>
+              <SideBarSubMenu>
+                <SideBarItem value='colors' label='Colors' />
+              </SideBarSubMenu>
+            </SideBarItem>
+          </SideBarLeading>
+        </SideBar>
+      </div>
+    );
+  },
+};
+
+export const WithSections: Story = {
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+  render: () => (
+    <div className='h-560'>
+      <SideBar
+        appearance='transparent'
+        width={256}
+        density='compact'
+        defaultActive='install'
+        defaultExpanded={[
+          'recents',
+          'getting-started',
+          'guides',
+          'components-section',
+          'resources',
+        ]}
+        className='border-e border-muted-subtle'
+        aria-label='Documentation'
+      >
+        <SideBarHeader>
+          <SearchInput placeholder='Search' aria-label='Search documentation' />
+          <Divider />
+        </SideBarHeader>
+        <SideBarLeading>
+          <SideBarSection value='recents'>
+            <SideBarSectionHeader>
+              <SideBarSectionTitle>Recents</SideBarSectionTitle>
+              <SideBarSectionTrailing>
+                <InteractiveIcon
+                  iconType='stroked'
+                  icon={MoreHorizontal}
+                  size={16}
+                  aria-label='Recents options'
+                />
+              </SideBarSectionTrailing>
+            </SideBarSectionHeader>
+            <SideBarSectionContent>
+              <SideBarItem value='getting-started' label='Getting started'>
+                <SideBarSubMenu>
+                  <SideBarItem value='install' label='Install' />
+                  <SideBarItem value='setup' label='Setup'>
+                    <SideBarSubMenu>
+                      <SideBarItem value='vite' label='Vite' />
+                      <SideBarItem value='next' label='Next.js' />
+                    </SideBarSubMenu>
+                  </SideBarItem>
+                  <SideBarItem value='theming' label='Theming' />
+                </SideBarSubMenu>
+              </SideBarItem>
+              <SideBarItem value='components' label='Components'>
+                <SideBarSubMenu>
+                  <SideBarItem value='button' label='Button' />
+                </SideBarSubMenu>
+              </SideBarItem>
+            </SideBarSectionContent>
+          </SideBarSection>
+          <SideBarSection value='guides'>
+            <SideBarSectionHeader>
+              <SideBarSectionTitle>Guides</SideBarSectionTitle>
+            </SideBarSectionHeader>
+            <SideBarSectionContent>
+              <SideBarItem value='accessibility' label='Accessibility'>
+                <SideBarSubMenu>
+                  <SideBarItem value='focus' label='Focus' />
+                </SideBarSubMenu>
+              </SideBarItem>
+              <SideBarItem value='migration' label='Migration' />
+            </SideBarSectionContent>
+          </SideBarSection>
+          <SideBarSection value='components-section'>
+            <SideBarSectionHeader>
+              <SideBarSectionTitle>Components</SideBarSectionTitle>
+            </SideBarSectionHeader>
+            <SideBarSectionContent>
+              <SideBarItem value='card' label='Card' />
+              <SideBarItem value='dialog' label='Dialog' />
+              <SideBarItem value='list-item' label='List item' />
+              <SideBarItem value='search-input' label='Search input' />
+              <SideBarItem value='sidebar' label='Sidebar' />
+              <SideBarItem value='tabs' label='Tabs' />
+              <SideBarItem value='tooltip' label='Tooltip' />
+            </SideBarSectionContent>
+          </SideBarSection>
+          <SideBarSection value='resources'>
+            <SideBarSectionHeader>
+              <SideBarSectionTitle>Resources</SideBarSectionTitle>
+            </SideBarSectionHeader>
+            <SideBarSectionContent>
+              <SideBarItem value='changelog' label='Changelog' />
+              <SideBarItem value='figma' label='Figma library' />
+              <SideBarItem value='support' label='Support' />
+            </SideBarSectionContent>
+          </SideBarSection>
+        </SideBarLeading>
+      </SideBar>
+    </div>
+  ),
+};
+
+/**
+ * With `collapseMode='hidden'`, the collapse toggle hides the whole sidebar. A button outside it reopens it.
+ */
+export const WithHiddenCollapse: Story = {
+  parameters: {
+    backgrounds: { default: 'light' },
+  },
+  render: () => {
+    const [collapsed, setCollapsed] = useState(false);
+    const [active, setActive] = useState('install');
+
+    return (
+      <div className='flex h-560'>
+        <SideBar
+          appearance='transparent'
+          width={256}
+          density='compact'
+          collapseMode='hidden'
+          collapsed={collapsed}
+          onCollapsedChange={setCollapsed}
+          active={active}
+          onActiveChange={setActive}
+          defaultExpanded={['getting-started', 'guides', 'components-section']}
+          className={collapsed ? undefined : 'border-e border-muted-subtle'}
+          aria-label='Documentation'
+        >
+          <SideBarHeader>
+            <SideBarCollapseToggle />
+            <SearchInput
+              placeholder='Search'
+              aria-label='Search documentation'
+            />
+            <Divider />
+          </SideBarHeader>
+          <SideBarLeading>
+            <SideBarSection value='getting-started'>
+              <SideBarSectionHeader>
+                <SideBarSectionTitle>Getting started</SideBarSectionTitle>
+              </SideBarSectionHeader>
+              <SideBarSectionContent>
+                <SideBarItem value='install' label='Install' />
+                <SideBarItem value='setup' label='Setup'>
+                  <SideBarSubMenu>
+                    <SideBarItem value='vite' label='Vite' />
+                    <SideBarItem value='next' label='Next.js' />
+                  </SideBarSubMenu>
+                </SideBarItem>
+                <SideBarItem value='theming' label='Theming' />
+              </SideBarSectionContent>
+            </SideBarSection>
+            <SideBarSection value='guides'>
+              <SideBarSectionHeader>
+                <SideBarSectionTitle>Guides</SideBarSectionTitle>
+              </SideBarSectionHeader>
+              <SideBarSectionContent>
+                <SideBarItem value='accessibility' label='Accessibility' />
+                <SideBarItem value='migration' label='Migration' />
+              </SideBarSectionContent>
+            </SideBarSection>
+            <SideBarSection value='components-section'>
+              <SideBarSectionHeader>
+                <SideBarSectionTitle>Components</SideBarSectionTitle>
+              </SideBarSectionHeader>
+              <SideBarSectionContent>
+                <SideBarItem value='card' label='Card' />
+                <SideBarItem value='dialog' label='Dialog' />
+                <SideBarItem value='sidebar' label='Sidebar' />
+                <SideBarItem value='tabs' label='Tabs' />
+              </SideBarSectionContent>
+            </SideBarSection>
+          </SideBarLeading>
+        </SideBar>
+        <div className='flex flex-1 flex-col gap-16 p-24'>
+          <div className='flex items-center gap-8'>
+            {collapsed && (
+              <IconButton
+                appearance='transparent'
+                size='sm'
+                icon={ExpandRight}
+                aria-label='Show sidebar'
+                onClick={() => setCollapsed(false)}
+              />
+            )}
+            <h2 className='heading-4-semi-bold text-base capitalize'>
+              {active}
+            </h2>
+          </div>
+          <p className='body-2 text-muted'>
+            Collapse the sidebar to give the page the full width.
+          </p>
+        </div>
+      </div>
+    );
+  },
 };
