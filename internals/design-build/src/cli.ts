@@ -3,12 +3,12 @@ import {
   createIconModel,
   createLottieModel,
   createTokenModel,
-  LottieValidationError,
   loadTokenSources,
 } from '@lumen/design-sources';
 import { iconTargets, lottieTargets, tokenTargets } from './config.js';
 import { checkRendered, isClean } from './core/check.js';
 import { markdownReport } from './core/diffReport.js';
+import { loadModel } from './core/loadModel.js';
 import type { Target } from './core/target.js';
 import { renderTarget, writeRendered } from './core/writer.js';
 import { sourcesDiff } from './report.js';
@@ -41,22 +41,8 @@ const KINDS: Record<string, Kind> = {
   },
 };
 
-/**
- * Lottie errors are read by designers: list them without a stack trace, and
- * return so `check` still reports the other kinds.
- */
-const load = (kind: Kind): { warnings: string[] } | null => {
-  try {
-    return kind.load();
-  } catch (error) {
-    if (!(error instanceof LottieValidationError)) throw error;
-    error.errors.forEach((message) => console.error(`❌ ${message}`));
-    return null;
-  }
-};
-
 const build = async (kind: Kind, check: boolean): Promise<boolean> => {
-  const model = load(kind);
+  const model = loadModel(kind.load);
   if (!model) return false;
   model.warnings.forEach((warning) => console.warn(`⚠️ ${warning}`));
 
