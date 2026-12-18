@@ -1,0 +1,134 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { withoutLinkNavigation } from '../../../../../.storybook/withoutLinkNavigation';
+import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
+import { getBreadcrumbItems } from './getBreadcrumbItems';
+
+const levels = [
+  'Home',
+  'Portfolio',
+  'Accounts',
+  'Bitcoin',
+  'Native SegWit',
+  'Transactions',
+  'Details',
+];
+
+const meta = {
+  component: Breadcrumb,
+  subcomponents: { BreadcrumbItem },
+  id: 'react-breadcrumb',
+  title: 'Core/Breadcrumb',
+  decorators: [withoutLinkNavigation],
+  parameters: {
+    layout: 'centered',
+    backgrounds: { default: 'light' },
+    docs: {
+      source: {
+        language: 'tsx',
+        format: true,
+        type: 'code',
+      },
+    },
+  },
+} satisfies Meta<typeof Breadcrumb>;
+
+export default meta;
+type Story = StoryObj<typeof Breadcrumb>;
+
+export const Base: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  args: {
+    size: 'md',
+  },
+  render: (args) => (
+    <Breadcrumb {...args}>
+      <BreadcrumbItem href='#'>Home</BreadcrumbItem>
+      <BreadcrumbItem href='#'>Accounts</BreadcrumbItem>
+      <BreadcrumbItem href='#'>Bitcoin</BreadcrumbItem>
+      <BreadcrumbItem>Transactions</BreadcrumbItem>
+    </Breadcrumb>
+  ),
+};
+
+export const SizeShowcase: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  render: () => (
+    <div className='flex flex-col gap-16'>
+      <Breadcrumb size='sm'>
+        {levels.slice(0, 4).map((label, index) => (
+          <BreadcrumbItem key={label} href={index < 3 ? '#' : undefined}>
+            {label}
+          </BreadcrumbItem>
+        ))}
+      </Breadcrumb>
+      <Breadcrumb size='md'>
+        {levels.slice(0, 4).map((label, index) => (
+          <BreadcrumbItem key={label} href={index < 3 ? '#' : undefined}>
+            {label}
+          </BreadcrumbItem>
+        ))}
+      </Breadcrumb>
+    </div>
+  ),
+};
+
+export const MaxItemsShowcase: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  render: () => (
+    <div className='flex flex-col gap-16'>
+      {[undefined, 5, 3, 2].map((maxItems) => (
+        <Breadcrumb key={maxItems ?? 'unset'} maxItems={maxItems}>
+          {levels.map((label, index) => (
+            <BreadcrumbItem
+              key={label}
+              href={index < levels.length - 1 ? '#' : undefined}
+            >
+              {label}
+            </BreadcrumbItem>
+          ))}
+        </Breadcrumb>
+      ))}
+    </div>
+  ),
+};
+
+export const ResponsivenessShowcase: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  render: () => (
+    <div className='w-256 rounded-sm bg-muted p-8'>
+      <Breadcrumb size='sm'>
+        {levels.map((label, index) => (
+          <BreadcrumbItem
+            key={label}
+            href={index < levels.length - 1 ? '#' : undefined}
+          >
+            {label}
+          </BreadcrumbItem>
+        ))}
+      </Breadcrumb>
+    </div>
+  ),
+};
+
+export const WithPathname: Story = {
+  render: () => {
+    const accountNames: Record<string, string> = { '7f3a': 'Main account' };
+    const items = getBreadcrumbItems('/app/accounts/7f3a/transactions?page=2', {
+      basePath: '/app',
+      rootLabel: 'Home',
+      getLabel: (segment) =>
+        accountNames[segment] ??
+        segment.charAt(0).toUpperCase() + segment.slice(1),
+    });
+
+    return (
+      <Breadcrumb>
+        {items.map(({ href, label }) => (
+          <BreadcrumbItem key={href} href={href}>
+            {label}
+          </BreadcrumbItem>
+        ))}
+      </Breadcrumb>
+    );
+  },
+};
