@@ -32,17 +32,18 @@ const itemStyles = cva(
   },
 );
 
-const subItemsTriggerStyles = cn(
-  'inline-flex cursor-pointer rounded-xs text-muted transition-colors',
-  'hover:text-muted-hover active:text-muted-pressed data-popup-open:text-base',
-  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus',
-);
-
 function MutedMoreHorizontal({
   className,
   ...props
 }: ComponentProps<typeof MoreHorizontal>) {
   return <MoreHorizontal className={cn(className, 'text-muted')} {...props} />;
+}
+
+function MutedChevronDown({
+  className,
+  ...props
+}: ComponentProps<typeof ChevronDown>) {
+  return <ChevronDown className={cn(className, 'text-muted')} {...props} />;
 }
 
 function flattenItems(
@@ -236,15 +237,15 @@ export function BreadcrumbItem({
       <Menu>
         <MenuTrigger
           render={
-            <button
-              type='button'
+            <IconButton
               id={triggerId}
+              icon={MutedChevronDown}
+              size='xs'
+              appearance='no-background'
+              className='p-0'
               aria-label={t('components.breadcrumb.subItemsAriaLabel')}
               aria-labelledby={`${itemId} ${triggerId}`}
-              className={subItemsTriggerStyles}
-            >
-              <ChevronDown size={16} aria-hidden='true' />
-            </button>
+            />
           }
         />
         <MenuContent>{subItems}</MenuContent>
