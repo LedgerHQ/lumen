@@ -53,6 +53,8 @@ When an item with sub-items collapses into the overflow menu, its entry links to
 
 The last item is the current page by default. It renders as text with `aria-current="page"`, without a link. Set `active` on an item to override this, for example when the last item is a link to a parent of the current view.
 
+<Canvas of={BreadcrumbStories.WithActiveItem} />
+
 ## Responsiveness
 
 Without `maxItems`, the trail wraps onto as many lines as it needs, and the separator stays with the item it follows.
@@ -83,6 +85,12 @@ Without `maxItems`, the trail wraps onto as many lines as it needs, and the sepa
 ## Sub-items
 
 <Source of={BreadcrumbStories.WithSubItems} />
+
+## Controlling the current page
+
+Drive `active` from your own state to choose which item is the current page. Here, clicking an item makes it the current page; the items after it stay links.
+
+<Source of={BreadcrumbStories.WithActiveItem} />
 
 ## Router links
 

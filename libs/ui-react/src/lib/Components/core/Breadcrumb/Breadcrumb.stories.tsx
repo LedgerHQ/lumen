@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { withoutLinkNavigation } from '../../../../../.storybook/withoutLinkNavigation';
 import { MenuLinkItem } from '../Menu';
 import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
@@ -91,6 +92,39 @@ export const WithClickHandler: Story = {
       <BreadcrumbItem>Bitcoin</BreadcrumbItem>
     </Breadcrumb>
   ),
+};
+
+export const WithActiveItem: Story = {
+  render: () => {
+    const labels: Record<string, string> = {
+      accounts: 'Accounts',
+      bitcoin: 'Bitcoin',
+      transactions: 'Transactions',
+    };
+    const items = getBreadcrumbItems('/accounts/bitcoin/transactions', {
+      rootLabel: 'Home',
+      getLabel: (segment) => labels[segment] ?? segment,
+    });
+    const [activeHref, setActiveHref] = useState('/accounts/bitcoin');
+
+    return (
+      <Breadcrumb>
+        {items.map(({ href, label }) => (
+          <BreadcrumbItem
+            key={href}
+            href={href}
+            active={href === activeHref}
+            onClick={(event) => {
+              event.preventDefault();
+              setActiveHref(href);
+            }}
+          >
+            {label}
+          </BreadcrumbItem>
+        ))}
+      </Breadcrumb>
+    );
+  },
 };
 
 export const MaxItemsShowcase: Story = {
