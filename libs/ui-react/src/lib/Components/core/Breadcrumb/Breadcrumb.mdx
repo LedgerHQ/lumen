@@ -37,7 +37,7 @@ A breadcrumb shows where the current page sits in the navigation hierarchy and l
 
 By default every item is shown and a long trail wraps onto several lines. Set `maxItems` to cap the number of visible items: past it, the middle items collapse into an overflow menu. The first item and the last `maxItems - 1` items stay visible, so the root and the current page are always shown. Collapsed items stay real links in the menu.
 
-Pass items as direct children, as an array (`items.map(…)`) or inside Fragments.
+Pass items as direct children or as an array (`items.map(…)`).
 
 <Canvas of={BreadcrumbStories.MaxItemsShowcase} />
 

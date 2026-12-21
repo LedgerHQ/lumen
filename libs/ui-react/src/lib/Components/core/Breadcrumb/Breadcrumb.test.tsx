@@ -393,14 +393,16 @@ describe('Breadcrumb', () => {
       expect(entry).toHaveAttribute('aria-current', 'page');
     });
 
-    it('should flatten Fragments into individual items', async () => {
+    it('should treat array children as individual items', async () => {
+      const middle = ['B', 'C'];
       render(
         <Breadcrumb maxItems={2}>
           <BreadcrumbItem href='/a'>A</BreadcrumbItem>
-          <>
-            <BreadcrumbItem href='/b'>B</BreadcrumbItem>
-            <BreadcrumbItem href='/c'>C</BreadcrumbItem>
-          </>
+          {middle.map((label) => (
+            <BreadcrumbItem key={label} href={`/${label}`}>
+              {label}
+            </BreadcrumbItem>
+          ))}
           <BreadcrumbItem>Current</BreadcrumbItem>
         </Breadcrumb>,
       );
@@ -409,10 +411,10 @@ describe('Breadcrumb', () => {
 
       expect(
         await screen.findByRole('menuitem', { name: 'B' }),
-      ).toHaveAttribute('href', '/b');
+      ).toHaveAttribute('href', '/B');
       expect(screen.getByRole('menuitem', { name: 'C' })).toHaveAttribute(
         'href',
-        '/c',
+        '/C',
       );
     });
   });

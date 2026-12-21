@@ -1,8 +1,8 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
-import type { ComponentProps, ReactElement, ReactNode } from 'react';
-import { Children, cloneElement, Fragment, isValidElement, useId } from 'react';
+import type { ComponentProps, ReactElement } from 'react';
+import { Children, Fragment, isValidElement, useId } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { useRender } from '../../../../utils/useRender';
 import { ChevronDown, ChevronRight, MoreHorizontal } from '../../symbols';
@@ -41,19 +41,6 @@ function MutedChevronDown({
 
 function BreadcrumbSeparator() {
   return <ChevronRight size={16} className='text-muted rtl:-scale-x-100' />;
-}
-
-function flattenItems(
-  children: ReactNode,
-): ReactElement<BreadcrumbItemProps>[] {
-  return Children.toArray(children).flatMap((child) => {
-    if (!isValidElement<{ children?: ReactNode }>(child)) return [];
-    if (child.type !== Fragment)
-      return [child as ReactElement<BreadcrumbItemProps>];
-    return flattenItems(child.props.children).map((nested) =>
-      cloneElement(nested, { key: `${child.key}/${nested.key}` }),
-    );
-  });
 }
 
 function MutedMoreHorizontal({
@@ -148,7 +135,9 @@ export function Breadcrumb({
   ...props
 }: BreadcrumbProps) {
   const { t } = useCommonTranslation();
-  const items = flattenItems(children);
+  const items = Children.toArray(children).filter(
+    isValidElement<BreadcrumbItemProps>,
+  );
 
   const hiddenCount =
     maxItems === undefined

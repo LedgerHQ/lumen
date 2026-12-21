@@ -4,7 +4,7 @@ import type { WithRenderProp } from '../../../../utils/useRender';
 export type BreadcrumbProps = {
   /**
    * The breadcrumb items, as `BreadcrumbItem` elements in path order. Pass them
-   * as direct children, an array (`items.map(…)`) or inside Fragments.
+   * as direct children or as an array (`items.map(…)`).
    */
   children: ReactNode;
   /**
