@@ -39,6 +39,10 @@ function MutedChevronDown({
   return <ChevronDown className={cn(className, 'text-muted')} {...props} />;
 }
 
+function BreadcrumbSeparator() {
+  return <ChevronRight size={16} className='text-muted rtl:-scale-x-100' />;
+}
+
 function flattenItems(
   children: ReactNode,
 ): ReactElement<BreadcrumbItemProps>[] {
@@ -152,10 +156,6 @@ export function Breadcrumb({
       : items.length - Math.max(Math.floor(maxItems), 2);
   const hiddenItems = hiddenCount > 0 ? items.splice(1, hiddenCount) : [];
 
-  const separator = (
-    <ChevronRight size={16} className='text-muted rtl:-scale-x-100' />
-  );
-
   return (
     <nav
       aria-label={ariaLabel ?? t('components.breadcrumb.navigationAriaLabel')}
@@ -170,12 +170,12 @@ export function Breadcrumb({
                 <BreadcrumbProvider value={{ isLast }}>
                   {item}
                 </BreadcrumbProvider>
-                {!isLast && separator}
+                {!isLast && <BreadcrumbSeparator />}
               </li>
               {index === 0 && hiddenItems.length > 0 && (
                 <li className='flex items-center gap-4'>
                   <BreadcrumbOverflowMenu items={hiddenItems} />
-                  {separator}
+                  <BreadcrumbSeparator />
                 </li>
               )}
             </Fragment>

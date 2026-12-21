@@ -129,13 +129,15 @@ export const ResponsivenessShowcase: Story = {
 
 export const WithPathname: Story = {
   render: () => {
-    const accountNames: Record<string, string> = { '7f3a': 'Main account' };
+    const labels: Record<string, string> = {
+      accounts: 'Accounts',
+      '7f3a': 'Main account',
+      transactions: 'Transactions',
+    };
     const items = getBreadcrumbItems('/app/accounts/7f3a/transactions?page=2', {
       basePath: '/app',
       rootLabel: 'Home',
-      getLabel: (segment) =>
-        accountNames[segment] ??
-        segment.charAt(0).toUpperCase() + segment.slice(1),
+      getLabel: (segment) => labels[segment] ?? segment,
     });
 
     return (
