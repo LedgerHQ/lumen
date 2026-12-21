@@ -4,15 +4,19 @@ import { MenuLinkItem } from '../Menu';
 import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
 import { getBreadcrumbItems } from './getBreadcrumbItems';
 
-const levels = [
-  'Home',
-  'Portfolio',
-  'Accounts',
-  'Bitcoin',
-  'Native SegWit',
-  'Transactions',
-  'Details',
-];
+const levelLabels: Record<string, string> = {
+  portfolio: 'Portfolio',
+  accounts: 'Accounts',
+  bitcoin: 'Bitcoin',
+  'native-segwit': 'Native SegWit',
+  transactions: 'Transactions',
+  details: 'Details',
+};
+
+const levels = getBreadcrumbItems(
+  '/portfolio/accounts/bitcoin/native-segwit/transactions/details',
+  { rootLabel: 'Home', getLabel: (segment) => levelLabels[segment] ?? segment },
+);
 
 const meta = {
   component: Breadcrumb,
@@ -95,11 +99,8 @@ export const MaxItemsShowcase: Story = {
     <div className='flex flex-col gap-16'>
       {[undefined, 5, 3, 2].map((maxItems) => (
         <Breadcrumb key={maxItems ?? 'unset'} maxItems={maxItems}>
-          {levels.map((label, index) => (
-            <BreadcrumbItem
-              key={label}
-              href={index < levels.length - 1 ? '#' : undefined}
-            >
+          {levels.map(({ href, label }) => (
+            <BreadcrumbItem key={href} href={href}>
               {label}
             </BreadcrumbItem>
           ))}
@@ -114,11 +115,8 @@ export const ResponsivenessShowcase: Story = {
   render: () => (
     <div className='w-256 rounded-sm bg-muted p-8'>
       <Breadcrumb>
-        {levels.map((label, index) => (
-          <BreadcrumbItem
-            key={label}
-            href={index < levels.length - 1 ? '#' : undefined}
-          >
+        {levels.map(({ href, label }) => (
+          <BreadcrumbItem key={href} href={href}>
             {label}
           </BreadcrumbItem>
         ))}
