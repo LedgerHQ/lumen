@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import React, {
+import {
   Children,
   isValidElement,
   useCallback,
@@ -36,7 +36,7 @@ export function useSegmentedControlSelectedIndex(
 type UsePillLayoutParams = {
   selectedIndex: number;
   selectedValue: string;
-  children: React.ReactNode;
+  children: ReactNode;
   tabLayout: 'fit' | 'fixed';
 };
 
@@ -64,7 +64,7 @@ export function usePillLayout({
     pillHeight.value = height;
 
     if (tabLayout === 'fixed') {
-      const count = React.Children.count(children);
+      const count = Children.count(children);
       const slotWidth = count > 0 ? width / count : 0;
       pillWidth.value = slotWidth;
 

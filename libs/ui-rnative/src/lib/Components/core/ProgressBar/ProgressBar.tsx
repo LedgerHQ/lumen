@@ -87,13 +87,13 @@ const useTrackStyles = ({
 
 type ProgressTrackProps = Omit<ProgressBarProps, 'label' | 'labelPosition'>;
 
-const ProgressTrack = ({
+function ProgressTrack({
   value,
   appearance = 'base',
   accessibilityLabel,
   style,
   ...props
-}: ProgressTrackProps) => {
+}: ProgressTrackProps) {
   const styles = useTrackStyles({ appearance });
   const animatedFillStyle = useAnimatedProgressWidth(value);
 
@@ -109,7 +109,7 @@ const ProgressTrack = ({
       <Animated.View style={[styles.fill, animatedFillStyle]} />
     </Box>
   );
-};
+}
 
 /**
  * A determinate progress bar showing how far along a task is. An optional label
@@ -125,14 +125,14 @@ const ProgressTrack = ({
  *   labelPosition='start-top'
  * />
  */
-export const ProgressBar = ({
+export function ProgressBar({
   value,
   label,
   labelPosition = 'start-bottom',
   lx,
   style,
   ...props
-}: ProgressBarProps) => {
+}: ProgressBarProps) {
   const hasLabel = label != null && typeof label !== 'boolean';
   const clampedValue = Number.isNaN(value)
     ? 0
@@ -159,4 +159,4 @@ export const ProgressBar = ({
       <ProgressTrack {...props} value={clampedValue} />
     </Box>
   );
-};
+}

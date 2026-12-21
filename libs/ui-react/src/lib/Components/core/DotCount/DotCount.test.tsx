@@ -112,8 +112,4 @@ describe('DotCount', () => {
     render(<DotCount value={3} data-testid='dot-count' id='my-dot' />);
     expect(screen.getByTestId('dot-count')).toHaveAttribute('id', 'my-dot');
   });
-
-  it('should have correct displayName', () => {
-    expect(DotCount.displayName).toBe('DotCount');
-  });
 });

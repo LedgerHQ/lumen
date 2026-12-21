@@ -18,18 +18,20 @@ type CurrencyProps = {
   children: string;
 };
 
-const Currency = ({ style, children }: CurrencyProps) => (
-  <Animated.Text style={style} allowFontScaling={false}>
-    {children}
-  </Animated.Text>
-);
+function Currency({ style, children }: CurrencyProps) {
+  return (
+    <Animated.Text style={style} allowFontScaling={false}>
+      {children}
+    </Animated.Text>
+  );
+}
 
 /**
  * AmountInput component for handling numeric input with currency display.
  * This is a controlled component - both `value` and `onChange` props are required.
  * The currency text can be positioned either on the left or right side of the input.
  */
-export const AmountInput = ({
+export function AmountInput({
   lx = {},
   style,
   size = 'md',
@@ -48,7 +50,7 @@ export const AmountInput = ({
   isInvalid = false,
   ref,
   ...props
-}: AmountInputProps) => {
+}: AmountInputProps) {
   const inputRef = useRef<TextInput>(null);
   const [isFocused, setIsFocused] = useState(false);
 
@@ -145,7 +147,7 @@ export const AmountInput = ({
       </View>
     </Box>
   );
-};
+}
 
 const SIZE_TYPOGRAPHY = {
   md: 'heading0SemiBold',

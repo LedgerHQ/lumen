@@ -16,7 +16,7 @@ import type { SpotNumberProps } from './types';
  *
  * <SpotNumber value={9} />
  */
-export const SpotNumber = ({
+export function SpotNumber({
   appearance = 'base',
   fill = 'transparent',
   value,
@@ -24,7 +24,7 @@ export const SpotNumber = ({
   size = 48,
   className,
   ...rest
-}: SpotNumberProps) => {
+}: SpotNumberProps) {
   const disabled = useDisabledContext({
     consumerName: 'SpotNumber',
     mergeWith: { disabled: disabledProp },
@@ -52,4 +52,4 @@ export const SpotNumber = ({
       </span>
     </div>
   );
-};
+}

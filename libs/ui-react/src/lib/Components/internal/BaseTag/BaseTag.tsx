@@ -44,7 +44,7 @@ const baseTagVariants = cva(
   },
 );
 
-export const BaseTag = ({
+export function BaseTag({
   className,
   appearance,
   size,
@@ -54,7 +54,7 @@ export const BaseTag = ({
   disabled: disabledProp,
   leadingContent,
   ...props
-}: BaseTagProps) => {
+}: BaseTagProps) {
   const disabled = useDisabledContext({
     consumerName,
     mergeWith: { disabled: disabledProp },
@@ -72,4 +72,4 @@ export const BaseTag = ({
       <span className='truncate'>{label}</span>
     </div>
   );
-};
+}

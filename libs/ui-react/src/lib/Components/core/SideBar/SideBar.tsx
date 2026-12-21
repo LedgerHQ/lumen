@@ -89,7 +89,7 @@ const sideBarVariants = {
  *   </SideBarTrailing>
  * </SideBar>
  */
-export const SideBar = <T extends SideBarValue = SideBarValue>({
+export function SideBar<T extends SideBarValue = SideBarValue>({
   collapsed: controlledCollapsed,
   defaultCollapsed = false,
   onCollapsedChange,
@@ -99,7 +99,7 @@ export const SideBar = <T extends SideBarValue = SideBarValue>({
   children,
   className,
   ...props
-}: SideBarProps<T>) => {
+}: SideBarProps<T>) {
   const { t } = useCommonTranslation();
   const [collapsed, setCollapsed] = useControllableState({
     prop: controlledCollapsed,
@@ -128,34 +128,34 @@ export const SideBar = <T extends SideBarValue = SideBarValue>({
       </nav>
     </SideBarProvider>
   );
-};
+}
 
 /**
  * Container for the leading (top) section of the sidebar.
  * Typically contains the main navigation items.
  */
-export const SideBarLeading = ({
+export function SideBarLeading({
   children,
   className,
   ...props
-}: SideBarLeadingProps) => {
+}: SideBarLeadingProps) {
   return (
     <div className={cn(sideBarVariants.section(), className)} {...props}>
       {children}
     </div>
   );
-};
+}
 
 /**
  * Container for the trailing (bottom) section of the sidebar.
  * Typically contains secondary navigation items and settings.
  * Uses `mt-auto` to push itself and the footer to the bottom.
  */
-export const SideBarTrailing = ({
+export function SideBarTrailing({
   children,
   className,
   ...props
-}: SideBarTrailingProps) => {
+}: SideBarTrailingProps) {
   return (
     <div
       className={cn('mt-auto', sideBarVariants.section(), className)}
@@ -164,7 +164,7 @@ export const SideBarTrailing = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * A navigation item within the sidebar.
@@ -188,7 +188,7 @@ export const SideBarTrailing = ({
  *   tooltipContent="Wallet"
  * />
  */
-export const SideBarItem = <T extends SideBarValue = SideBarValue>({
+export function SideBarItem<T extends SideBarValue = SideBarValue>({
   value,
   icon: Icon,
   activeIcon: ActiveIcon,
@@ -198,7 +198,7 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
   className,
   onClick,
   ...props
-}: SideBarItemProps<T>) => {
+}: SideBarItemProps<T>) {
   const disabled = useDisabledContext({
     consumerName: 'SideBarItem',
     mergeWith: { disabled: disabledProp },
@@ -252,7 +252,7 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
       </TooltipContent>
     </Tooltip>
   );
-};
+}
 
 /**
  * Collapse toggle button for the sidebar.
@@ -263,11 +263,11 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
  *   <SideBarCollapseToggle />
  * </SideBarTrailing>
  */
-export const SideBarCollapseToggle = ({
+export function SideBarCollapseToggle({
   className,
   tooltipContent: tooltipContentProp,
   ...props
-}: SideBarCollapseToggleProps) => {
+}: SideBarCollapseToggleProps) {
   const { t } = useCommonTranslation();
   const { collapsed, setCollapsed } = useSideBarContext({
     consumerName: 'SideBarCollapseToggle',
@@ -310,7 +310,7 @@ export const SideBarCollapseToggle = ({
       </TooltipContent>
     </Tooltip>
   );
-};
+}
 
 export function createSideBar<T extends SideBarValue = never>(): {
   SideBar: (props: SideBarProps<T>) => ReactElement;

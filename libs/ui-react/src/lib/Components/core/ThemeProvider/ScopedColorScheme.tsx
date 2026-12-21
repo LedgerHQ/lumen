@@ -16,13 +16,13 @@ import { ThemeProviderContext } from './ThemeProviderContext';
  *   <Card>…</Card>
  * </ScopedColorScheme>
  */
-export const ScopedColorScheme = ({
+export function ScopedColorScheme({
   colorScheme,
   render,
   className,
   ref,
   ...props
-}: ScopedColorSchemeProps) => {
+}: ScopedColorSchemeProps) {
   const element = useRender({
     render,
     props: { ...props, className: cn(colorScheme, className) },
@@ -36,4 +36,4 @@ export const ScopedColorScheme = ({
       </ScopedColorSchemeContext>
     </ThemeProviderContext>
   );
-};
+}

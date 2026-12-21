@@ -21,11 +21,11 @@ import type { DividerProps } from './types';
  * // With custom styling using lx props
  * <Divider lx={{ marginVertical: 's16' }} />
  */
-export const Divider = ({
+export function Divider({
   lx = {},
   orientation = 'horizontal',
   ...props
-}: DividerProps) => {
+}: DividerProps) {
   return (
     <Box
       accessibilityRole='none'
@@ -46,4 +46,4 @@ export const Divider = ({
       {...props}
     />
   );
-};
+}

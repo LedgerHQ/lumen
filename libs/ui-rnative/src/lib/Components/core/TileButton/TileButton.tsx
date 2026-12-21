@@ -2,7 +2,7 @@ import {
   isTextChildren,
   useDisabledContext,
 } from '@ledgerhq/lumen-utils-shared';
-import type { FC, PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
 import { Pressable, Text } from '../../primitives';
@@ -92,7 +92,7 @@ const useStyles = ({
  *   Settings
  * </TileButton>
  */
-export const TileButton = ({
+export function TileButton({
   lx,
   style,
   icon: IconProp,
@@ -102,7 +102,7 @@ export const TileButton = ({
   appearance = 'gray',
   numberOfLines = 2,
   ...props
-}: TileButtonProps) => {
+}: TileButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'TileButton',
     mergeWith: { disabled: disabledProp },
@@ -132,7 +132,7 @@ export const TileButton = ({
       )}
     </Pressable>
   );
-};
+}
 
 type TileButtonContentProps = PropsWithChildren<{
   disabled: boolean;
@@ -143,7 +143,7 @@ type TileButtonContentProps = PropsWithChildren<{
   numberOfLines?: number;
 }>;
 
-const TileButtonContent: FC<TileButtonContentProps> = ({
+function TileButtonContent({
   disabled,
   pressed,
   isFull,
@@ -151,7 +151,7 @@ const TileButtonContent: FC<TileButtonContentProps> = ({
   IconProp,
   numberOfLines,
   children,
-}) => {
+}: TileButtonContentProps) {
   const styles = useStyles({ disabled, pressed, isFull, appearance });
 
   return (
@@ -166,4 +166,4 @@ const TileButtonContent: FC<TileButtonContentProps> = ({
       )}
     </View>
   );
-};
+}

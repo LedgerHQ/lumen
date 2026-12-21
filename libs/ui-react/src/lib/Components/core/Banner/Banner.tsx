@@ -64,7 +64,7 @@ const bannerVariants = {
  *   closeAriaLabel="Close banner"
  * />
  */
-export const Banner = ({
+export function Banner({
   appearance = 'info',
   title,
   description,
@@ -74,7 +74,7 @@ export const Banner = ({
   onClose,
   closeAriaLabel,
   ...props
-}: BannerProps) => {
+}: BannerProps) {
   const { t } = useCommonTranslation();
   const icon = iconMap[appearance];
 
@@ -111,4 +111,4 @@ export const Banner = ({
       )}
     </div>
   );
-};
+}

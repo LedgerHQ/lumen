@@ -25,9 +25,9 @@ const useStyles = () => {
   );
 };
 
-export const CustomHandle = ({
+export function CustomHandle({
   ...props
-}: BottomSheetVariables & { ref?: Ref<ComponentRef<typeof View>> }) => {
+}: BottomSheetVariables & { ref?: Ref<ComponentRef<typeof View>> }) {
   const styles = useStyles();
 
   return (
@@ -35,11 +35,11 @@ export const CustomHandle = ({
       <View style={styles.handle} />
     </View>
   );
-};
+}
 
-export const HiddenHandle = ({
+export function HiddenHandle({
   ...props
-}: BottomSheetVariables & { ref?: Ref<ComponentRef<typeof View>> }) => {
+}: BottomSheetVariables & { ref?: Ref<ComponentRef<typeof View>> }) {
   const styles = useStyles();
 
   return (
@@ -49,4 +49,4 @@ export const HiddenHandle = ({
       testID='bottom-sheet-handle-hidden'
     />
   );
-};
+}

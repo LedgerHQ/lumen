@@ -101,7 +101,7 @@ const listItemVariants = cva(
  *   </ListItemTrailing>
  * </ListItem>
  */
-export const ListItem = ({ onClick, ref, ...props }: ListItemProps) => {
+export function ListItem({ onClick, ref, ...props }: ListItemProps) {
   const {
     children,
     className,
@@ -139,17 +139,17 @@ export const ListItem = ({ onClick, ref, ...props }: ListItemProps) => {
       </ListItemPriorityProvider>
     </DisabledProvider>
   );
-};
+}
 
 /**
  * Container for the leading (left) part of the list item.
  * Contains the visual element (Spot, Avatar, Icon) and the content (title + description).
  */
-export const ListItemLeading = ({
+export function ListItemLeading({
   children,
   className,
   ...props
-}: ListItemLeadingProps) => {
+}: ListItemLeadingProps) {
   const { priority } = useListItemPriorityContext({
     consumerName: 'ListItemLeading',
     contextRequired: false,
@@ -167,16 +167,16 @@ export const ListItemLeading = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Container for the text content (title and description) within the leading area.
  */
-export const ListItemContent = ({
+export function ListItemContent({
   children,
   className,
   ...props
-}: ListItemContentProps) => {
+}: ListItemContentProps) {
   const { priority } = useListItemPriorityContext({
     consumerName: 'ListItemContent',
     contextRequired: false,
@@ -194,17 +194,17 @@ export const ListItemContent = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Horizontal row container within ListItemContent to place a title or description
  * alongside additional inline content (e.g. Tag) while preserving text truncation.
  */
-export const ListItemContentRow = ({
+export function ListItemContentRow({
   children,
   className,
   ...props
-}: ListItemContentRowProps) => {
+}: ListItemContentRowProps) {
   const { isInTrailing } = useListItemTrailingContext({
     consumerName: 'ListItemContentRow',
     contextRequired: false,
@@ -222,16 +222,16 @@ export const ListItemContentRow = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * The main title of the list item.
  */
-export const ListItemTitle = ({
+export function ListItemTitle({
   children,
   className,
   ...props
-}: ListItemTitleProps) => {
+}: ListItemTitleProps) {
   const disabled = useDisabledContext({
     consumerName: 'ListItemTitle',
     contextRequired: true,
@@ -254,17 +254,17 @@ export const ListItemTitle = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Optional description text below the title.
  * Automatically applies disabled styling when the parent ListItem is disabled.
  */
-export const ListItemDescription = ({
+export function ListItemDescription({
   children,
   className,
   ...props
-}: ListItemDescriptionProps) => {
+}: ListItemDescriptionProps) {
   const disabled = useDisabledContext({
     consumerName: 'ListItemDescription',
     contextRequired: true,
@@ -287,17 +287,17 @@ export const ListItemDescription = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Container for the trailing (right) content of the list item.
  * Used for icons, switches, values, tags, chevrons, etc.
  */
-export const ListItemTrailing = ({
+export function ListItemTrailing({
   children,
   className,
   ...props
-}: ListItemTrailingProps) => {
+}: ListItemTrailingProps) {
   const disabled = useDisabledContext({
     consumerName: 'ListItemTrailing',
     contextRequired: true,
@@ -322,4 +322,4 @@ export const ListItemTrailing = ({
       </div>
     </ListItemTrailingProvider>
   );
-};
+}

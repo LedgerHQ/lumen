@@ -101,5 +101,3 @@ export function DotCount({
     </div>
   );
 }
-
-DotCount.displayName = 'DotCount';

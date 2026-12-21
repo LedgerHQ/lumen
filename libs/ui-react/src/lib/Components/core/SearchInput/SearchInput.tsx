@@ -84,13 +84,13 @@ const inputVariants = cva('', {
  *   }}
  * />
  */
-export const SearchInput = ({
+export function SearchInput({
   appearance = 'plain',
   className,
   inputClassName,
   containerClassName,
   ...props
-}: SearchInputProps) => {
+}: SearchInputProps) {
   const searchIcon = (
     <SearchIcon
       size={20}
@@ -113,4 +113,4 @@ export const SearchInput = ({
       {...props}
     />
   );
-};
+}

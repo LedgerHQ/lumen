@@ -111,7 +111,7 @@ const useBaseTagStyles = ({
   );
 };
 
-export const BaseTag = ({
+export function BaseTag({
   appearance = 'accent',
   size = 'md',
   variant,
@@ -122,7 +122,7 @@ export const BaseTag = ({
   lx = {},
   style,
   ...props
-}: BaseTagProps) => {
+}: BaseTagProps) {
   const disabled = useDisabledContext({
     consumerName,
     mergeWith: { disabled: disabledProp },
@@ -142,4 +142,4 @@ export const BaseTag = ({
       </Text>
     </Box>
   );
-};
+}

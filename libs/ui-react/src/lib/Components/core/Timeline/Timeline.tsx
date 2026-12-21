@@ -57,7 +57,7 @@ const indicatorByStatus = {
   ),
 } satisfies Record<TimelineItemStatus, ReactElement>;
 
-const TimelineRail = ({ status }: { status?: TimelineItemStatus }) => {
+function TimelineRail({ status }: { status?: TimelineItemStatus }) {
   return (
     <div
       className='pointer-events-none -my-8 flex w-20 shrink-0 flex-col items-center self-stretch'
@@ -78,7 +78,7 @@ const TimelineRail = ({ status }: { status?: TimelineItemStatus }) => {
       />
     </div>
   );
-};
+}
 
 /**
  * Vertical timeline. Lays out its items and holds no state of its own.
@@ -94,24 +94,24 @@ const TimelineRail = ({ status }: { status?: TimelineItemStatus }) => {
  *   </TimelineItem>
  * </Timeline>
  */
-export const Timeline = ({ children, className, ...props }: TimelineProps) => {
+export function Timeline({ children, className, ...props }: TimelineProps) {
   return (
     <div className={cn('flex w-full min-w-0 flex-col', className)} {...props}>
       {children}
     </div>
   );
-};
+}
 
 /**
  * One row of a timeline. Draws the indicator from `status` and the connector
  * to the neighboring items.
  */
-export const TimelineItem = ({
+export function TimelineItem({
   status,
   children,
   className,
   ...props
-}: TimelineItemProps) => {
+}: TimelineItemProps) {
   return (
     <TimelineItemProvider value={{ status }}>
       <div
@@ -123,16 +123,16 @@ export const TimelineItem = ({
       </div>
     </TimelineItemProvider>
   );
-};
+}
 
 /**
  * Row beside the indicator. Holds the leading column and the trailing slot.
  */
-export const TimelineItemHeader = ({
+export function TimelineItemHeader({
   children,
   className,
   ...props
-}: TimelineItemHeaderProps) => {
+}: TimelineItemHeaderProps) {
   const { status } = useTimelineItemContext({
     consumerName: 'TimelineItemHeader',
     contextRequired: true,
@@ -147,16 +147,16 @@ export const TimelineItemHeader = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Caption, title, and description column.
  */
-export const TimelineItemLeading = ({
+export function TimelineItemLeading({
   children,
   className,
   ...props
-}: TimelineItemLeadingProps) => {
+}: TimelineItemLeadingProps) {
   return (
     <div
       className={cn('flex min-w-0 flex-1 flex-col gap-2', className)}
@@ -165,16 +165,16 @@ export const TimelineItemLeading = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Horizontal row for a title or description beside a tag.
  */
-export const TimelineItemLeadingRow = ({
+export function TimelineItemLeadingRow({
   children,
   className,
   ...props
-}: TimelineItemLeadingRowProps) => {
+}: TimelineItemLeadingRowProps) {
   return (
     <div
       className={cn('flex min-w-0 items-center gap-4', className)}
@@ -183,16 +183,16 @@ export const TimelineItemLeadingRow = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Overline above the title.
  */
-export const TimelineItemCaption = ({
+export function TimelineItemCaption({
   children,
   className,
   ...props
-}: TimelineItemCaptionProps) => {
+}: TimelineItemCaptionProps) {
   return (
     <div
       className={cn('min-w-0 truncate body-4 text-muted', className)}
@@ -201,16 +201,16 @@ export const TimelineItemCaption = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Title. An `idle` item uses the muted tone.
  */
-export const TimelineItemTitle = ({
+export function TimelineItemTitle({
   children,
   className,
   ...props
-}: TimelineItemTitleProps) => {
+}: TimelineItemTitleProps) {
   const { status } = useTimelineItemContext({
     consumerName: 'TimelineItemTitle',
     contextRequired: true,
@@ -224,16 +224,16 @@ export const TimelineItemTitle = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Description under the title.
  */
-export const TimelineItemDescription = ({
+export function TimelineItemDescription({
   children,
   className,
   ...props
-}: TimelineItemDescriptionProps) => {
+}: TimelineItemDescriptionProps) {
   return (
     <div
       className={cn('min-w-0 truncate body-3 text-muted', className)}
@@ -242,16 +242,16 @@ export const TimelineItemDescription = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * End-aligned slot in the header.
  */
-export const TimelineItemTrailing = ({
+export function TimelineItemTrailing({
   children,
   className,
   ...props
-}: TimelineItemTrailingProps) => {
+}: TimelineItemTrailingProps) {
   return (
     <div
       className={cn(
@@ -263,16 +263,16 @@ export const TimelineItemTrailing = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Block under the header, aligned with the header text.
  */
-export const TimelineItemBody = ({
+export function TimelineItemBody({
   children,
   className,
   ...props
-}: TimelineItemBodyProps) => {
+}: TimelineItemBodyProps) {
   return (
     <div
       className={cn('flex min-w-0 gap-8 body-3 text-muted', className)}
@@ -287,4 +287,4 @@ export const TimelineItemBody = ({
       <div className='min-w-0 flex-1 pb-8'>{children}</div>
     </div>
   );
-};
+}

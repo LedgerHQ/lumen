@@ -1,4 +1,3 @@
-import type { FC } from 'react';
 import { useMemo } from 'react';
 import { TranslationsProvider } from '../../../../translations';
 import type { ThemeProviderProps } from './ThemeProvider.types';
@@ -10,11 +9,11 @@ import {
   useRootColorModeSideEffect,
 } from './useRootColorModeSideEffect';
 
-export const ThemeProvider: FC<ThemeProviderProps> = ({
+export function ThemeProvider({
   children,
   colorScheme = COLOR_SCHEMES.system,
   locale,
-}) => {
+}: ThemeProviderProps) {
   const resolvedColorScheme = useResolvedColorScheme(colorScheme);
   useRootColorModeSideEffect(resolvedColorScheme);
 
@@ -30,7 +29,7 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({
       <TranslationsProvider locale={locale}>{children}</TranslationsProvider>
     </ThemeProviderContext>
   );
-};
+}
 
 export const useTheme = () => {
   const theme = useThemeContext({

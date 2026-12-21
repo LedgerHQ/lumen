@@ -5,7 +5,7 @@ import { Box } from '../../primitives';
 import type { SkeletonProps } from './types';
 
 /** Internal base skeleton element */
-const BaseSkeleton = ({ lx, style, ...props }: SkeletonProps) => {
+function BaseSkeleton({ lx, style, ...props }: SkeletonProps) {
   const styles = useStyleSheet(
     (t) => ({ root: { borderRadius: t.borderRadius.md } }),
     [],
@@ -18,9 +18,9 @@ const BaseSkeleton = ({ lx, style, ...props }: SkeletonProps) => {
       {...props}
     />
   );
-};
+}
 
-const ListItemSkeleton = ({ lx, ...props }: SkeletonProps) => {
+function ListItemSkeleton({ lx, ...props }: SkeletonProps) {
   return (
     <Box
       lx={{
@@ -51,9 +51,9 @@ const ListItemSkeleton = ({ lx, ...props }: SkeletonProps) => {
       </Box>
     </Box>
   );
-};
+}
 
-const TileSkeleton = ({ lx, ...props }: SkeletonProps) => {
+function TileSkeleton({ lx, ...props }: SkeletonProps) {
   return (
     <Box
       lx={{
@@ -93,7 +93,7 @@ const TileSkeleton = ({ lx, ...props }: SkeletonProps) => {
       </Box>
     </Box>
   );
-};
+}
 
 const componentsMap = {
   'list-item': ListItemSkeleton,
@@ -114,7 +114,7 @@ const componentsMap = {
  * // Tile variant
  * <Skeleton component='tile' />
  */
-const Skeleton = ({ lx, component, style, ...props }: SkeletonProps) => {
+function Skeleton({ lx, component, style, ...props }: SkeletonProps) {
   /**
    * Check if the component is a valid pre-built variant and return the corresponding component.
    */
@@ -139,6 +139,6 @@ const Skeleton = ({ lx, component, style, ...props }: SkeletonProps) => {
       />
     </Pulse>
   );
-};
+}
 
 export { Skeleton };

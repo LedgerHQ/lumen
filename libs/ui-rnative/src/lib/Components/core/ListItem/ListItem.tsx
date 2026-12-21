@@ -99,7 +99,7 @@ const useRootStyles = ({
  *   </ListItemTrailing>
  * </ListItem>
  */
-export const ListItem = ({
+export function ListItem({
   children,
   lx = {},
   style,
@@ -110,7 +110,7 @@ export const ListItem = ({
   onPress,
   onLongPress,
   ...props
-}: ListItemProps) => {
+}: ListItemProps) {
   const disabled = useDisabledContext({
     consumerName: 'ListItem',
     mergeWith: { disabled: disabledProp },
@@ -163,12 +163,12 @@ export const ListItem = ({
       </Box>
     </DisabledProvider>
   );
-};
+}
 
 /**
  * Internal component to handle pressed state styling
  */
-const ListItemInner = ({
+function ListItemInner({
   pressed,
   density,
   active,
@@ -178,7 +178,7 @@ const ListItemInner = ({
   density: Density;
   active: boolean;
   children: ReactNode;
-}) => {
+}) {
   const disabled = useDisabledContext({
     consumerName: 'ListItemInner',
     contextRequired: false,
@@ -189,18 +189,18 @@ const ListItemInner = ({
       {children}
     </View>
   );
-};
+}
 
 /**
  * Container for the leading (left) part of the list item.
  * Contains the visual element (Spot, Avatar, Icon) and the content (title + description).
  */
-export const ListItemLeading = ({
+export function ListItemLeading({
   children,
   lx = {},
   style,
   ...props
-}: ListItemLeadingProps & { ref?: Ref<View> }) => {
+}: ListItemLeadingProps & { ref?: Ref<View> }) {
   const { priority } = useListItemPriorityContext({
     consumerName: 'ListItemLeading',
     contextRequired: false,
@@ -225,17 +225,17 @@ export const ListItemLeading = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Container for the text content (title and description) within the leading area.
  */
-export const ListItemContent = ({
+export function ListItemContent({
   children,
   lx = {},
   style,
   ...props
-}: ListItemContentProps & { ref?: Ref<View> }) => {
+}: ListItemContentProps & { ref?: Ref<View> }) {
   const { isInTrailing } = useListItemTrailingContext({
     consumerName: 'ListItemContent',
     contextRequired: false,
@@ -264,18 +264,18 @@ export const ListItemContent = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Horizontal row container within ListItemContent to place a title or description
  * alongside additional inline content (e.g. Tag) while preserving text truncation.
  */
-export const ListItemContentRow = ({
+export function ListItemContentRow({
   children,
   lx = {},
   style,
   ...props
-}: ListItemContentRowProps & { ref?: Ref<View> }) => {
+}: ListItemContentRowProps & { ref?: Ref<View> }) {
   const styles = useStyleSheet(
     (t) => ({
       row: {
@@ -293,17 +293,17 @@ export const ListItemContentRow = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * The main title of the list item.
  */
-export const ListItemTitle = ({
+export function ListItemTitle({
   children,
   lx = {},
   style,
   ...props
-}: ListItemTitleProps & { ref?: Ref<ComponentRef<typeof Text>> }) => {
+}: ListItemTitleProps & { ref?: Ref<ComponentRef<typeof Text>> }) {
   const disabled = useDisabledContext({
     consumerName: 'ListItemTitle',
     contextRequired: true,
@@ -340,18 +340,18 @@ export const ListItemTitle = ({
       {children}
     </Text>
   );
-};
+}
 
 /**
  * Optional description text below the title.
  * Automatically applies disabled styling when the parent ListItem is disabled.
  */
-export const ListItemDescription = ({
+export function ListItemDescription({
   children,
   lx = {},
   style,
   ...props
-}: ListItemDescriptionProps & { ref?: Ref<ComponentRef<typeof Text>> }) => {
+}: ListItemDescriptionProps & { ref?: Ref<ComponentRef<typeof Text>> }) {
   const disabled = useDisabledContext({
     consumerName: 'ListItemDescription',
     contextRequired: true,
@@ -388,18 +388,18 @@ export const ListItemDescription = ({
       {children}
     </Text>
   );
-};
+}
 
 /**
  * Container for the trailing (right) content of the list item.
  * Used for icons, switches, values, tags, chevrons, etc.
  */
-export const ListItemTrailing = ({
+export function ListItemTrailing({
   children,
   lx = {},
   style,
   ...props
-}: ListItemTrailingProps & { ref?: Ref<View> }) => {
+}: ListItemTrailingProps & { ref?: Ref<View> }) {
   const { priority } = useListItemPriorityContext({
     consumerName: 'ListItemTrailing',
     contextRequired: false,
@@ -426,4 +426,4 @@ export const ListItemTrailing = ({
       </Box>
     </ListItemTrailingProvider>
   );
-};
+}

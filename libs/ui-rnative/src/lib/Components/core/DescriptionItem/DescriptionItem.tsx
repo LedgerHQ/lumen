@@ -42,14 +42,14 @@ const [DescriptionItemPriorityProvider, useDescriptionItemPriorityContext] =
  *   </DescriptionItemTrailing>
  * </DescriptionItem>
  */
-export const DescriptionItem = ({
+export function DescriptionItem({
   children,
   lx = {},
   style,
   size = 'md',
   priority = 'end',
   ...props
-}: DescriptionItemProps) => {
+}: DescriptionItemProps) {
   const styles = useStyleSheet(
     (t) => ({
       root: {
@@ -75,18 +75,18 @@ export const DescriptionItem = ({
       </DescriptionItemPriorityProvider>
     </DescriptionItemSizeProvider>
   );
-};
+}
 
 /**
  * Layout container for the leading (left) side of the description item.
  * Contains DescriptionItemLabel and an optional info icon sibling.
  */
-export const DescriptionItemLeading = ({
+export function DescriptionItemLeading({
   children,
   lx = {},
   style,
   ...props
-}: DescriptionItemLeadingProps) => {
+}: DescriptionItemLeadingProps) {
   const { priority } = useDescriptionItemPriorityContext({
     consumerName: 'DescriptionItemLeading',
     contextRequired: false,
@@ -111,21 +111,21 @@ export const DescriptionItemLeading = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Typography-bearing label for the leading side.
  * Reads size from DescriptionItemSizeContext to apply the correct typography
  * based on the size of the parent `DescriptionItem`.
  */
-export const DescriptionItemLabel = ({
+export function DescriptionItemLabel({
   children,
   lx = {},
   style,
   numberOfLines = 2,
   ellipsizeMode = 'tail',
   ...props
-}: DescriptionItemLabelProps) => {
+}: DescriptionItemLabelProps) {
   const { size } = useDescriptionItemSizeContext({
     consumerName: 'DescriptionItemLabel',
     contextRequired: false,
@@ -157,18 +157,18 @@ export const DescriptionItemLabel = ({
       {children}
     </Text>
   );
-};
+}
 
 /**
  * Layout container for the trailing (right) side of the description item.
  * Accepts DescriptionItemValue, Tag, Link, or any custom content.
  */
-export const DescriptionItemTrailing = ({
+export function DescriptionItemTrailing({
   children,
   lx = {},
   style,
   ...props
-}: DescriptionItemTrailingProps) => {
+}: DescriptionItemTrailingProps) {
   const { priority } = useDescriptionItemPriorityContext({
     consumerName: 'DescriptionItemTrailing',
     contextRequired: false,
@@ -196,21 +196,21 @@ export const DescriptionItemTrailing = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Typography-bearing value for the trailing side.
  * Reads size from DescriptionItemSizeContext to apply the correct typography
  * based on the size of the parent `DescriptionItem`.
  */
-export const DescriptionItemValue = ({
+export function DescriptionItemValue({
   children,
   lx = {},
   style,
   numberOfLines = 1,
   ellipsizeMode = 'tail',
   ...props
-}: DescriptionItemValueProps) => {
+}: DescriptionItemValueProps) {
   const { size } = useDescriptionItemSizeContext({
     consumerName: 'DescriptionItemValue',
     contextRequired: false,
@@ -244,4 +244,4 @@ export const DescriptionItemValue = ({
       {children}
     </Text>
   );
-};
+}

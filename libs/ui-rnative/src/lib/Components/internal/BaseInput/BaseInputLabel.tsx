@@ -110,7 +110,7 @@ const useFloatingLabelStyles = ({
  *
  * @internal
  */
-export const BaseInputLabel = ({
+export function BaseInputLabel({
   isFocused,
   hasContent,
   showClearButton,
@@ -119,7 +119,7 @@ export const BaseInputLabel = ({
   labelStaysFloatedWithPlaceholder,
   style,
   children,
-}: BaseInputLabelProps) => {
+}: BaseInputLabelProps) {
   const styles = useFloatingLabelStyles({
     isFocused,
     hasContent,
@@ -138,4 +138,4 @@ export const BaseInputLabel = ({
       {children}
     </Animated.Text>
   );
-};
+}

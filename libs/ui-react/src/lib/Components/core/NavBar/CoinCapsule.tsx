@@ -7,12 +7,12 @@ import type { CoinCapsuleProps } from './types';
  * This component is not exported publicly. Use NavBarCoinCapsule instead for NavBar usage.
  * Kept as a separate component for potential future extraction as a standalone component.
  */
-export const CoinCapsule = ({
+export function CoinCapsule({
   ref,
   ticker,
   leadingContent,
   className,
-}: CoinCapsuleProps) => {
+}: CoinCapsuleProps) {
   return (
     <div
       ref={ref}
@@ -28,4 +28,4 @@ export const CoinCapsule = ({
       <span className='body-1 text-base select-none'>{ticker}</span>
     </div>
   );
-};
+}

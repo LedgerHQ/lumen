@@ -136,8 +136,4 @@ describe('DotSymbol Component', () => {
     const el = screen.getByTestId('dot');
     expect(el).toHaveAttribute('id', 'dot-symbol');
   });
-
-  it('should have correct displayName', () => {
-    expect(DotSymbol.displayName).toBe('DotSymbol');
-  });
 });

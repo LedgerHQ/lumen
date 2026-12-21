@@ -8,14 +8,14 @@ import { QrCode } from '../../symbols';
 import { InteractiveIcon } from '../InteractiveIcon';
 import { type AddressInputProps } from './types';
 
-export const AddressInput = ({
+export function AddressInput({
   prefix = 'To:',
   suffix,
   onQrCodeClick,
   disabled: disabledProp,
   multiline = false,
   ...props
-}: AddressInputProps) => {
+}: AddressInputProps) {
   const disabled = useDisabledContext({
     consumerName: 'AddressInput',
     mergeWith: { disabled: disabledProp },
@@ -50,7 +50,7 @@ export const AddressInput = ({
       {...props}
     />
   );
-};
+}
 
 const useStyles = ({
   disabled,

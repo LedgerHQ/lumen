@@ -149,7 +149,7 @@ const useCardStyles = ({
  *   </CardHeader>
  * </Card>
  */
-export const Card = ({
+export function Card({
   ref,
   lx = {},
   style,
@@ -160,7 +160,7 @@ export const Card = ({
   onPress,
   children,
   ...props
-}: CardProps) => {
+}: CardProps) {
   const innerContext = useMemo(
     () => resolveCardInnerContext({ type, expanded, onPress, disabled }),
     [type, expanded, onPress, disabled],
@@ -212,9 +212,9 @@ export const Card = ({
       </DisabledProvider>
     </CardProvider>
   );
-};
+}
 
-const CardInner = ({
+function CardInner({
   outlined,
   pressed,
   disabled,
@@ -226,7 +226,7 @@ const CardInner = ({
   disabled: boolean;
   interactive: boolean;
   children: ReactNode;
-}) => {
+}) {
   const styles = useCardStyles({ pressed, disabled, interactive });
   return (
     <View style={styles.container}>
@@ -240,7 +240,7 @@ const CardInner = ({
       )}
     </View>
   );
-};
+}
 
 const useHeaderStyles = ({ pressed }: { pressed: boolean }) => {
   return useStyleSheet(
@@ -265,12 +265,12 @@ const useHeaderStyles = ({ pressed }: { pressed: boolean }) => {
  * Header row container for the card. Lays out CardLeading and CardTrailing horizontally.
  * When the card `type` is `"expandable"`, the header becomes the press target.
  */
-export const CardHeader = ({
+export function CardHeader({
   children,
   lx = {},
   style,
   ...props
-}: CardHeaderProps) => {
+}: CardHeaderProps) {
   const { disabled, headerPressable, footerExpanded, onHeaderPress } =
     useCardContext({
       consumerName: 'CardHeader',
@@ -314,29 +314,29 @@ export const CardHeader = ({
       <CardHeaderInner pressed={false}>{children}</CardHeaderInner>
     </Box>
   );
-};
+}
 
-const CardHeaderInner = ({
+function CardHeaderInner({
   pressed,
   children,
 }: {
   pressed: boolean;
   children: ReactNode;
-}) => {
+}) {
   const styles = useHeaderStyles({ pressed });
   return <View style={styles.container}>{children}</View>;
-};
+}
 
 /**
  * Leading section container. Wraps icon + CardContent.
  * Reusable inside both CardHeader and CardFooter.
  */
-export const CardLeading = ({
+export function CardLeading({
   children,
   lx = {},
   style,
   ...props
-}: CardLeadingProps & { ref?: Ref<View> }) => {
+}: CardLeadingProps & { ref?: Ref<View> }) {
   const styles = useStyleSheet(
     (t) => ({
       container: {
@@ -359,18 +359,18 @@ export const CardLeading = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Flex column wrapper for CardContentTitle and CardContentDescription.
  * Supports right alignment via context when used inside CardTrailing.
  */
-export const CardContent = ({
+export function CardContent({
   children,
   lx = {},
   style,
   ...props
-}: CardContentProps & { ref?: Ref<View> }) => {
+}: CardContentProps & { ref?: Ref<View> }) {
   const { align } = useCardContentAlignContext({
     consumerName: 'CardContent',
     contextRequired: false,
@@ -402,18 +402,18 @@ export const CardContent = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Horizontal row wrapper for placing a CardContentTitle or CardContentDescription
  * alongside additional inline content (e.g. Tag) while preserving text truncation.
  */
-export const CardContentRow = ({
+export function CardContentRow({
   children,
   lx = {},
   style,
   ...props
-}: CardContentRowProps & { ref?: Ref<View> }) => {
+}: CardContentRowProps & { ref?: Ref<View> }) {
   const { align } = useCardContentAlignContext({
     consumerName: 'CardContentRow',
     contextRequired: false,
@@ -445,19 +445,19 @@ export const CardContentRow = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Primary text of the card. Inherits the disabled state from the parent Card via context.
  */
-export const CardContentTitle = ({
+export function CardContentTitle({
   ref,
   children,
   lx = {},
   style,
   numberOfLines = 1,
   ...props
-}: CardContentTitleProps & { ref?: Ref<View> }) => {
+}: CardContentTitleProps & { ref?: Ref<View> }) {
   const { disabled } = useCardContext({
     consumerName: 'CardContentTitle',
     contextRequired: false,
@@ -513,19 +513,19 @@ export const CardContentTitle = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Secondary text of the card. Inherits the disabled state from the parent Card via context.
  */
-export const CardContentDescription = ({
+export function CardContentDescription({
   ref,
   children,
   lx = {},
   style,
   numberOfLines = 1,
   ...props
-}: CardContentDescriptionProps & { ref?: Ref<View> }) => {
+}: CardContentDescriptionProps & { ref?: Ref<View> }) {
   const { disabled } = useCardContext({
     consumerName: 'CardContentDescription',
     contextRequired: false,
@@ -581,18 +581,18 @@ export const CardContentDescription = ({
       {children}
     </Box>
   );
-};
+}
 
 /**
  * Trailing content container in the header. Used for Button, Tag, or right-aligned CardContent.
  * Inherits the disabled state from the parent Card via context.
  */
-export const CardTrailing = ({
+export function CardTrailing({
   children,
   lx = {},
   style,
   ...props
-}: CardTrailingProps & { ref?: Ref<View> }) => {
+}: CardTrailingProps & { ref?: Ref<View> }) {
   const styles = useStyleSheet(
     (t) => ({
       container: {
@@ -615,7 +615,7 @@ export const CardTrailing = ({
       </Box>
     </CardContentAlignProvider>
   );
-};
+}
 
 const useCardFooterAnimation = ({
   footerExpanded,
@@ -662,13 +662,13 @@ const useCardFooterAnimation = ({
  * Footer container for the card. Collapses with a 300ms animation
  * when `footerExpanded` is `false` (only happens in `"expandable"` mode).
  */
-export const CardFooter = ({
+export function CardFooter({
   children,
   appearance = 'plain',
   lx = {},
   style,
   ...props
-}: CardFooterProps & { ref?: Ref<View> }) => {
+}: CardFooterProps & { ref?: Ref<View> }) {
   const { disabled, footerExpanded } = useCardContext({
     consumerName: 'CardFooter',
     contextRequired: false,
@@ -715,17 +715,17 @@ export const CardFooter = ({
       </View>
     </Animated.View>
   );
-};
+}
 
 /**
  * Horizontal row container for action buttons inside CardFooter.
  */
-export const CardFooterActions = ({
+export function CardFooterActions({
   children,
   lx = {},
   style,
   ...props
-}: CardFooterActionsProps & { ref?: Ref<View> }) => {
+}: CardFooterActionsProps & { ref?: Ref<View> }) {
   const styles = useStyleSheet(
     (t) => ({
       container: {
@@ -746,4 +746,4 @@ export const CardFooterActions = ({
       {children}
     </Box>
   );
-};
+}

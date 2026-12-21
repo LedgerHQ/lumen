@@ -125,7 +125,7 @@ const cardVariants = cva(
  *   </CardHeader>
  * </Card>
  */
-export const Card = ({
+export function Card({
   className,
   type = 'interactive',
   expanded,
@@ -134,7 +134,7 @@ export const Card = ({
   onClick,
   children,
   ...props
-}: CardProps) => {
+}: CardProps) {
   const innerContext = useMemo(
     () =>
       resolveCardInnerContext({
@@ -173,17 +173,13 @@ export const Card = ({
       </DisabledProvider>
     </CardProvider>
   );
-};
+}
 
 /**
  * Header row container for the card. Lays out CardLeading and CardTrailing horizontally.
  * When the card `type` is `"expandable"`, the header becomes the click target with hover/pressed states.
  */
-export const CardHeader = ({
-  children,
-  className,
-  ...props
-}: CardHeaderProps) => {
+export function CardHeader({ children, className, ...props }: CardHeaderProps) {
   const { disabled, headerClickable, footerExpanded, onHeaderClick } =
     useCardContext({
       consumerName: 'CardHeader',
@@ -212,17 +208,17 @@ export const CardHeader = ({
       )}
     </div>
   );
-};
+}
 
 /**
  * Leading section container. Wraps icon + CardContent.
  * Reusable inside both CardHeader and CardFooter.
  */
-export const CardLeading = ({
+export function CardLeading({
   children,
   className,
   ...props
-}: CardLeadingProps) => {
+}: CardLeadingProps) {
   return (
     <div
       className={cn('flex min-w-0 flex-1 items-center gap-12', className)}
@@ -231,17 +227,17 @@ export const CardLeading = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Flex column wrapper for CardContentTitle and CardContentDescription.
  * Supports right alignment via the `align` prop for trailing value displays.
  */
-export const CardContent = ({
+export function CardContent({
   children,
   className,
   ...props
-}: CardContentProps) => {
+}: CardContentProps) {
   const { align } = useCardContentAlignContext({
     consumerName: 'CardContent',
     contextRequired: false,
@@ -258,17 +254,17 @@ export const CardContent = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Horizontal row wrapper for placing a CardContentTitle or CardContentDescription
  * alongside additional inline content (e.g. Tag) while preserving text truncation.
  */
-export const CardContentRow = ({
+export function CardContentRow({
   children,
   className,
   ...props
-}: CardContentRowProps) => {
+}: CardContentRowProps) {
   const { align } = useCardContentAlignContext({
     consumerName: 'CardContentRow',
     contextRequired: false,
@@ -286,17 +282,17 @@ export const CardContentRow = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Primary text of the card. Inherits the disabled state from the parent Card via context.
  */
-export const CardContentTitle = ({
+export function CardContentTitle({
   children,
   className,
   numberOfLines = 1,
   ...props
-}: CardContentTitleProps) => {
+}: CardContentTitleProps) {
   const { disabled } = useCardContext({
     consumerName: 'CardContentTitle',
     contextRequired: false,
@@ -315,17 +311,17 @@ export const CardContentTitle = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Secondary text of the card. Inherits the disabled state from the parent Card via context.
  */
-export const CardContentDescription = ({
+export function CardContentDescription({
   children,
   className,
   numberOfLines = 1,
   ...props
-}: CardContentDescriptionProps) => {
+}: CardContentDescriptionProps) {
   const { disabled } = useCardContext({
     consumerName: 'CardContentDescription',
     contextRequired: false,
@@ -344,17 +340,17 @@ export const CardContentDescription = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Trailing content container in the header. Used for Button, Tag, or right-aligned CardContent.
  * Inherits the disabled state from the parent Card via context.
  */
-export const CardTrailing = ({
+export function CardTrailing({
   children,
   className,
   ...props
-}: CardTrailingProps) => {
+}: CardTrailingProps) {
   const { disabled } = useCardContext({
     consumerName: 'CardTrailing',
     contextRequired: false,
@@ -374,7 +370,7 @@ export const CardTrailing = ({
       </div>
     </CardContentAlignProvider>
   );
-};
+}
 
 const cardFooterVariants = cva(
   'grid flex-1 transition-[grid-template-rows] duration-300',
@@ -395,12 +391,12 @@ const cardFooterVariants = cva(
  * Footer container for the card. Collapses with a 300ms transition
  * when `footerExpanded` is `false` (only happens in `"expandable"` mode).
  */
-export const CardFooter = ({
+export function CardFooter({
   children,
   className,
   appearance = 'plain',
   ...props
-}: CardFooterProps) => {
+}: CardFooterProps) {
   const { disabled, footerExpanded } = useCardContext({
     consumerName: 'CardFooter',
     contextRequired: false,
@@ -427,17 +423,22 @@ export const CardFooter = ({
       </div>
     </div>
   );
-};
+}
 
 /**
  * Horizontal row container for action buttons inside CardFooter.
  */
-export const CardFooterActions = ({
+export function CardFooterActions({
   children,
   className,
   ...props
-}: CardFooterActionsProps) => (
-  <div className={cn('flex flex-row justify-end gap-10', className)} {...props}>
-    {children}
-  </div>
-);
+}: CardFooterActionsProps) {
+  return (
+    <div
+      className={cn('flex flex-row justify-end gap-10', className)}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}

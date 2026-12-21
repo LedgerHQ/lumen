@@ -59,7 +59,7 @@ const thumbVariants = cva(
  * const [selected, setSelected] = useState(false);
  * <Switch size="sm" selected={selected} onChange={(selected) => setSelected(selected)} disabled={someCondition} />
  */
-export const Switch = ({
+export function Switch({
   className,
   selected,
   defaultSelected = false,
@@ -67,7 +67,7 @@ export const Switch = ({
   size = 'md',
   disabled: disabledProp,
   ...props
-}: SwitchProps) => {
+}: SwitchProps) {
   const disabled = useDisabledContext({
     consumerName: 'Switch',
     mergeWith: { disabled: disabledProp },
@@ -114,4 +114,4 @@ export const Switch = ({
       </span>
     </span>
   );
-};
+}

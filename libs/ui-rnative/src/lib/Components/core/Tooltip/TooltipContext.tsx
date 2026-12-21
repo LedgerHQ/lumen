@@ -32,14 +32,14 @@ type TooltipContextProviderProps = {
  * Internal context provider for an individual Tooltip component.
  * This is used automatically by the Tooltip component.
  */
-export const TooltipContextProvider = ({
+export function TooltipContextProvider({
   tooltipId,
   open,
   setOpen,
   contentData,
   setContentData,
   children,
-}: TooltipContextProviderProps) => {
+}: TooltipContextProviderProps) {
   return (
     <TooltipProvider
       value={{
@@ -53,4 +53,4 @@ export const TooltipContextProvider = ({
       {children}
     </TooltipProvider>
   );
-};
+}

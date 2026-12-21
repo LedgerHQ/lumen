@@ -53,7 +53,7 @@ const buttonVariants = cva(
  * // Stroked interactive icon for secondary actions
  * <InteractiveIcon iconType="stroked" icon={Settings} size={20} aria-label="Open settings" onClick={handleSettings} />
  */
-export const InteractiveIcon = ({
+export function InteractiveIcon({
   className,
   iconType,
   icon: Icon,
@@ -61,7 +61,7 @@ export const InteractiveIcon = ({
   appearance = 'muted',
   disabled: disabledProp = false,
   ...props
-}: InteractiveIconProps) => {
+}: InteractiveIconProps) {
   const disabled = useDisabledContext({
     consumerName: 'InteractiveIcon',
     mergeWith: { disabled: disabledProp },
@@ -79,4 +79,4 @@ export const InteractiveIcon = ({
       <Icon size={size} />
     </button>
   );
-};
+}

@@ -1,7 +1,6 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cva } from 'class-variance-authority';
-import type { FC } from 'react';
 import { useCommonTranslation } from '../../../../../translations';
 import { ArrowLeft, Close } from '../../../symbols';
 import { IconButton } from '../../IconButton';
@@ -17,7 +16,7 @@ const dialogHeaderVariants = cva('flex px-24 text-base', {
   },
 });
 
-const BackButton: FC<{ onBack: () => void }> = ({ onBack }) => {
+function BackButton({ onBack }: { onBack: () => void }) {
   const { t } = useCommonTranslation();
 
   return (
@@ -30,9 +29,9 @@ const BackButton: FC<{ onBack: () => void }> = ({ onBack }) => {
       aria-label={t('components.dialogHeader.goBackAriaLabel')}
     />
   );
-};
+}
 
-const CloseButton: FC<{ onClose?: () => void }> = ({ onClose }) => {
+function CloseButton({ onClose }: { onClose?: () => void }) {
   const { t } = useCommonTranslation();
 
   return (
@@ -47,7 +46,7 @@ const CloseButton: FC<{ onClose?: () => void }> = ({ onClose }) => {
       />
     </DialogClose>
   );
-};
+}
 
 /**
  * Internal component for accessible dialog titles.
@@ -57,9 +56,13 @@ const CloseButton: FC<{ onClose?: () => void }> = ({ onClose }) => {
  * accessibility labeling. It ensures screen readers announce the dialog
  * correctly by providing a title element that Radix Dialog requires.
  */
-const DialogTitle: FC<
-  React.ComponentProps<typeof DialogPrimitive.Title> & { hidden?: boolean }
-> = ({ hidden, className, ...props }) => {
+function DialogTitle({
+  hidden,
+  className,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Title> & {
+  hidden?: boolean;
+}) {
   return (
     <DialogPrimitive.Title
       data-slot='dialog-title'
@@ -67,7 +70,7 @@ const DialogTitle: FC<
       {...props}
     />
   );
-};
+}
 
 /**
  * Internal component for accessible dialog descriptions.
@@ -77,11 +80,13 @@ const DialogTitle: FC<
  * accessibility context. It works with DialogTitle to give screen readers
  * a complete understanding of the dialog's purpose.
  */
-const DialogDescription: FC<
-  React.ComponentProps<typeof DialogPrimitive.Description> & {
-    hidden?: boolean;
-  }
-> = ({ hidden, className, ...props }) => {
+function DialogDescription({
+  hidden,
+  className,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Description> & {
+  hidden?: boolean;
+}) {
   return (
     <DialogPrimitive.Description
       data-slot='dialog-description'
@@ -89,9 +94,9 @@ const DialogDescription: FC<
       {...props}
     />
   );
-};
+}
 
-const DialogHeaderComponent = ({
+function DialogHeaderComponent({
   className,
   density = 'compact',
   title,
@@ -99,7 +104,7 @@ const DialogHeaderComponent = ({
   onClose,
   onBack,
   ...props
-}: DialogHeaderProps) => {
+}: DialogHeaderProps) {
   return (
     <div className={dialogHeaderVariants({ density, className })} {...props}>
       {density === 'compact' && (
@@ -144,14 +149,14 @@ const DialogHeaderComponent = ({
       )}
     </div>
   );
-};
+}
 
-export const DialogHeader = ({
+export function DialogHeader({
   title = '',
   description,
   density = 'compact',
   ...props
-}: DialogHeaderProps) => {
+}: DialogHeaderProps) {
   return (
     <>
       <DialogHeaderComponent
@@ -171,4 +176,4 @@ export const DialogHeader = ({
       )}
     </>
   );
-};
+}

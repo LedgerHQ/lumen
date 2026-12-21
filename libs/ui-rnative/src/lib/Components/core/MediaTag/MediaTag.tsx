@@ -23,7 +23,7 @@ import type { MediaTagProps } from './types';
  * // Small MediaTag
  * <MediaTag label='Bitcoin' size='sm' leadingContent={myIcon} />
  */
-export const MediaTag = ({ leadingContent, ...props }: MediaTagProps) => {
+export function MediaTag({ leadingContent, ...props }: MediaTagProps) {
   return (
     <BaseTag
       {...props}
@@ -32,4 +32,4 @@ export const MediaTag = ({ leadingContent, ...props }: MediaTagProps) => {
       renderIcon={() => leadingContent}
     />
   );
-};
+}

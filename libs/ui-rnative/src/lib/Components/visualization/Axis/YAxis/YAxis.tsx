@@ -9,7 +9,7 @@ import type { YAxisProps } from './types';
 
 export const DEFAULT_AXIS_WIDTH = chartConfig.axis.defaultWidth;
 
-export const YAxis = ({
+export function YAxis({
   position = 'start',
   showGrid = false,
   showLine = false,
@@ -18,7 +18,7 @@ export const YAxis = ({
   gridLineStyle = 'dashed',
   ticks: ticksProp,
   tickLabelFormatter,
-}: YAxisProps) => {
+}: YAxisProps) {
   const { getYScale, getYAxisConfig, drawingArea } = useCartesianChartContext();
   const tokens = useChartTokens();
 
@@ -110,4 +110,4 @@ export const YAxis = ({
         ))}
     </G>
   );
-};
+}

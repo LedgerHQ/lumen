@@ -94,7 +94,7 @@ const getPinOffset = (
  *   <MediaImage src="https://example.com/usdc.png" alt="USDC" size={48} />
  * </DotSymbol>
  */
-export const DotSymbol = ({
+export function DotSymbol({
   children,
   src,
   alt,
@@ -105,7 +105,7 @@ export const DotSymbol = ({
   className,
   disabled: disabledProp = false,
   ...rest
-}: DotSymbolProps) => {
+}: DotSymbolProps) {
   const style = useMemo(() => getPinOffset(pin, size), [pin, size]);
   const [error, setError] = useState(false);
   const disabled = useDisabledContext({
@@ -135,6 +135,4 @@ export const DotSymbol = ({
       </div>
     </DisabledProvider>
   );
-};
-
-DotSymbol.displayName = 'DotSymbol';
+}

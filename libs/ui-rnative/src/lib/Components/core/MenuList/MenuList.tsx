@@ -73,9 +73,9 @@ const useItemStyles = ({
  *   <MenuListItem icon={Trash} label="Remove" appearance="red" onPress={handleRemove} />
  * </MenuList>
  */
-export const MenuList = ({ children, ...props }: MenuListProps) => (
-  <Box {...props}>{children}</Box>
-);
+export function MenuList({ children, ...props }: MenuListProps) {
+  return <Box {...props}>{children}</Box>;
+}
 
 /**
  * A single action inside a `MenuList`: a label, an optional leading icon and a
@@ -88,7 +88,7 @@ export const MenuList = ({ children, ...props }: MenuListProps) => (
  * @example
  * <MenuListItem icon={Trash} label="Remove" appearance="red" onPress={handleRemove} />
  */
-export const MenuListItem = ({
+export function MenuListItem({
   label,
   icon: Icon,
   appearance = 'base',
@@ -98,7 +98,7 @@ export const MenuListItem = ({
   lx,
   style,
   ...props
-}: MenuListItemProps) => {
+}: MenuListItemProps) {
   const disabled = useDisabledContext({
     consumerName: 'MenuListItem',
     mergeWith: { disabled: disabledProp },
@@ -128,9 +128,9 @@ export const MenuListItem = ({
       )}
     </Pressable>
   );
-};
+}
 
-const MenuListItemInner = ({
+function MenuListItemInner({
   label,
   icon: Icon,
   appearance,
@@ -142,7 +142,7 @@ const MenuListItemInner = ({
   appearance: MenuListItemAppearance;
   pressed: boolean;
   disabled: boolean;
-}) => {
+}) {
   const styles = useItemStyles({ pressed, disabled, appearance });
 
   return (
@@ -155,7 +155,7 @@ const MenuListItemInner = ({
       </Text>
     </Box>
   );
-};
+}
 
 /**
  * A toggleable action inside a `MenuList`: a label, an optional leading icon
@@ -166,7 +166,7 @@ const MenuListItemInner = ({
  * @example
  * <MenuListSwitchItem label="Notifications" icon={Bell} defaultChecked />
  */
-export const MenuListSwitchItem = ({
+export function MenuListSwitchItem({
   label,
   icon: Icon,
   disabled: disabledProp = false,
@@ -177,7 +177,7 @@ export const MenuListSwitchItem = ({
   lx,
   style,
   ...props
-}: MenuListSwitchItemProps) => {
+}: MenuListSwitchItemProps) {
   const disabled = useDisabledContext({
     consumerName: 'MenuListSwitchItem',
     mergeWith: { disabled: disabledProp },
@@ -216,9 +216,9 @@ export const MenuListSwitchItem = ({
       )}
     </Pressable>
   );
-};
+}
 
-const MenuListSwitchItemInner = ({
+function MenuListSwitchItemInner({
   label,
   icon: Icon,
   pressed,
@@ -230,7 +230,7 @@ const MenuListSwitchItemInner = ({
   pressed: boolean;
   disabled: boolean;
   checked: boolean;
-}) => {
+}) {
   const styles = useItemStyles({ pressed, disabled, appearance: 'base' });
 
   return (
@@ -248,4 +248,4 @@ const MenuListSwitchItemInner = ({
       </View>
     </Box>
   );
-};
+}

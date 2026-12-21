@@ -53,7 +53,7 @@ const buttonVariants = cva('', {
  * </form>
  *
  */
-export const Button = ({
+export function Button({
   className,
   loading,
   disabled,
@@ -61,7 +61,7 @@ export const Button = ({
   size,
   icon,
   ...props
-}: ButtonProps) => {
+}: ButtonProps) {
   return (
     <BaseButton
       size={size}
@@ -74,4 +74,4 @@ export const Button = ({
       {children}
     </BaseButton>
   );
-};
+}

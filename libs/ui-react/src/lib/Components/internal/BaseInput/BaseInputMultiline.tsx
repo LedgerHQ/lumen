@@ -75,7 +75,7 @@ const useScrollToTrailingNewline = (
  *
  * @internal
  */
-export const BaseInputMultiline = ({
+export function BaseInputMultiline({
   ref,
   className,
   hasLabel = false,
@@ -84,7 +84,7 @@ export const BaseInputMultiline = ({
   scrollbarWidth = 'auto',
   onChange,
   ...props
-}: BaseInputMultilineProps) => {
+}: BaseInputMultilineProps) {
   const { textareaRef, shadowRef } = useAutosizeTextarea({
     minLines,
     maxLines,
@@ -125,4 +125,4 @@ export const BaseInputMultiline = ({
       />
     </>
   );
-};
+}

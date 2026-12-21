@@ -191,10 +191,6 @@ describe('DotIcon Component', () => {
     expect(el).toHaveAttribute('id', 'dot-icon');
   });
 
-  it('should have correct displayName', () => {
-    expect(DotIcon.displayName).toBe('DotIcon');
-  });
-
   it('should apply opacity class when disabled', () => {
     const { container } = render(
       <DotIcon appearance='success' icon={ArrowDown} disabled />,

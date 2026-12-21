@@ -49,7 +49,7 @@ const buttonVariants = cva(
  *   appearance="outline"
  * />
  */
-export const CardButton = ({
+export function CardButton({
   className,
   appearance,
   icon,
@@ -58,7 +58,7 @@ export const CardButton = ({
   hideChevron,
   disabled: disabledProp,
   ...props
-}: CardButtonProps) => {
+}: CardButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'CardButton',
     mergeWith: { disabled: disabledProp },
@@ -94,4 +94,4 @@ export const CardButton = ({
       )}
     </button>
   );
-};
+}

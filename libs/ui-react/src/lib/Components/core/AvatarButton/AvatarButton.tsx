@@ -6,7 +6,7 @@ import type { AvatarButtonProps } from './types';
 /**
  * An {@link Avatar} wrapped in a button, for use as an interactive trigger.
  */
-export const AvatarButton = ({
+export function AvatarButton({
   className,
   src,
   alt,
@@ -17,7 +17,7 @@ export const AvatarButton = ({
   appearance,
   disabled: disabledProp = false,
   ...buttonProps
-}: AvatarButtonProps) => {
+}: AvatarButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'AvatarButton',
     mergeWith: { disabled: disabledProp },
@@ -45,4 +45,4 @@ export const AvatarButton = ({
       <span className='pointer-events-none absolute inset-0 rounded-full transition-colors group-hover:bg-base-transparent-hover group-active:bg-base-transparent-pressed' />
     </button>
   );
-};
+}

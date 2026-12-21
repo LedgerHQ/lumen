@@ -1,19 +1,22 @@
 import {
   checkDtcgStandard,
   createIconModel,
+  createLottieModel,
   createTokenModel,
   loadTokenSources,
 } from '@lumen/design-sources';
-import { iconTargets, tokenTargets } from './config.js';
+import { iconTargets, lottieTargets, tokenTargets } from './config.js';
 import { checkRendered, isClean } from './core/check.js';
 import { markdownReport } from './core/diffReport.js';
+import { loadModel } from './core/loadModel.js';
 import type { Target } from './core/target.js';
 import { renderTarget, writeRendered } from './core/writer.js';
 import { sourcesDiff } from './report.js';
 import { assertEveryCollectionBuilt } from './tokens/modes.js';
 
 /**
- * `tokens` / `icons`: rebuild that kind's outputs from the committed sources.
+ * `tokens` / `icons` / `lotties`: rebuild that kind's outputs from the
+ * committed sources (for lotties, the `.lottie` assets in `libs/symbols`).
  * `check`: fail if any committed output differs from what the sources build
  * (a hand edit, or a source change without a rebuild). Writes nothing.
  * `report --before <dir>`: Markdown of what changed since a copy of
@@ -32,10 +35,15 @@ const KINDS: Record<string, Kind> = {
     targets: tokenTargets as Target<never>[],
   },
   icons: { load: createIconModel, targets: iconTargets as Target<never>[] },
+  lotties: {
+    load: () => createLottieModel(),
+    targets: lottieTargets as Target<never>[],
+  },
 };
 
 const build = async (kind: Kind, check: boolean): Promise<boolean> => {
-  const model = kind.load();
+  const model = loadModel(kind.load);
+  if (!model) return false;
   model.warnings.forEach((warning) => console.warn(`⚠️ ${warning}`));
 
   let clean = true;
@@ -88,7 +96,7 @@ if (command === 'check') {
   }
   if (!clean) {
     console.error(
-      '\nRun `npx nx run design-build:tokens` / `:icons` and commit the result; never edit generated files by hand.',
+      '\nRun `npx nx run design-build:tokens` / `:icons` / `:lotties` and commit the result; never edit generated files by hand.',
     );
   }
   process.exit(clean ? 0 : 1);
@@ -96,7 +104,7 @@ if (command === 'check') {
 
 const kind = KINDS[command];
 if (!kind) {
-  console.error('Usage: cli.ts tokens | icons | check');
+  console.error('Usage: cli.ts tokens | icons | lotties | check');
   process.exit(1);
 }
-await build(kind, false);
+process.exit((await build(kind, false)) ? 0 : 1);

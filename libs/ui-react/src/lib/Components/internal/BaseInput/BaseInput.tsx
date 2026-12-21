@@ -58,7 +58,7 @@ const containerVariants = cva(
  * @internal
  */
 
-export const BaseInput = ({
+export function BaseInput({
   ref,
   className,
   containerClassName,
@@ -84,7 +84,7 @@ export const BaseInput = ({
   scrollbarWidth,
   type,
   ...props
-}: BaseInputProps) => {
+}: BaseInputProps) {
   const disabled = useDisabledContext({
     consumerName: 'BaseInput',
     mergeWith: { disabled: disabledProp },
@@ -240,4 +240,4 @@ export const BaseInput = ({
       )}
     </div>
   );
-};
+}

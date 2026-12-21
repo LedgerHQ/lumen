@@ -21,7 +21,7 @@ const iconVariants = cva('inline-block shrink-0', {
   },
 });
 
-export const Icon = ({
+export function Icon({
   ref,
   size = 24,
   className = '',
@@ -29,7 +29,7 @@ export const Icon = ({
   viewBox,
   xmlns,
   ...props
-}: IconProps) => {
+}: IconProps) {
   return createElement(
     'svg',
     {
@@ -43,4 +43,4 @@ export const Icon = ({
     },
     children,
   );
-};
+}

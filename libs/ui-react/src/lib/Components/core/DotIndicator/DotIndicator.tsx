@@ -70,5 +70,3 @@ export function DotIndicator({
     </div>
   );
 }
-
-DotIndicator.displayName = 'DotIndicator';

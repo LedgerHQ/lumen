@@ -127,12 +127,12 @@ const labelStyles = cn(
   'max-w-[calc(100%-var(--size-56))] truncate',
 );
 
-const SelectInputTrigger = ({
+function SelectInputTrigger({
   className,
   labelClassName,
   label,
   ...props
-}: Omit<SelectTriggerProps, 'render'>) => {
+}: Omit<SelectTriggerProps, 'render'>) {
   const { selectedValue } = useSelectContext({
     consumerName: 'SelectInputTrigger',
     contextRequired: true,
@@ -165,13 +165,13 @@ const SelectInputTrigger = ({
       />
     </Combobox.Trigger>
   );
-};
+}
 
-const SelectTrigger = <T extends SelectValue = SelectValue>({
+function SelectTrigger<T extends SelectValue = SelectValue>({
   render,
   disabled,
   ...props
-}: SelectTriggerProps<T>) => {
+}: SelectTriggerProps<T>) {
   const { selectedValue } = useSelectContext({
     consumerName: 'SelectTrigger',
     contextRequired: true,
@@ -193,7 +193,7 @@ const SelectTrigger = <T extends SelectValue = SelectValue>({
   }
 
   return <SelectInputTrigger {...props} disabled={disabled} />;
-};
+}
 
 const contentStyles = cn(
   'group/select-content relative flex max-h-(--available-height) w-(--anchor-width) flex-col overflow-hidden',
@@ -209,7 +209,7 @@ const contentStyles = cn(
   'data-closed:data-[side=right]:animate-slide-out-to-left',
 );
 
-const SelectContent = ({
+function SelectContent({
   className,
   children,
   side = 'bottom',
@@ -217,7 +217,7 @@ const SelectContent = ({
   align = 'start',
   initialFocus = true,
   ...props
-}: SelectContentProps) => {
+}: SelectContentProps) {
   const scopedColorScheme = useScopedColorScheme();
   return (
     <Combobox.Portal data-slot='select-portal'>
@@ -239,16 +239,12 @@ const SelectContent = ({
       </Combobox.Positioner>
     </Combobox.Portal>
   );
-};
+}
 
-const SelectList = <
+function SelectList<
   T extends SelectValue = SelectValue,
   TMeta extends MetaShape = MetaShape,
->({
-  className,
-  renderItem,
-  ...props
-}: SelectListProps<T, TMeta>) => {
+>({ className, renderItem, ...props }: SelectListProps<T, TMeta>) {
   const { isGrouped } = useSelectContext({
     consumerName: 'SelectList',
     contextRequired: true,
@@ -278,15 +274,20 @@ const SelectList = <
         : renderItem}
     </Combobox.List>
   );
-};
+}
 
-const SelectLabel = ({ className, ...props }: SelectLabelProps) => (
-  <Combobox.GroupLabel
-    data-slot='select-label'
-    className={cn('mb-4 px-8 pt-8 pb-0 body-3-semi-bold text-muted', className)}
-    {...props}
-  />
-);
+function SelectLabel({ className, ...props }: SelectLabelProps) {
+  return (
+    <Combobox.GroupLabel
+      data-slot='select-label'
+      className={cn(
+        'mb-4 px-8 pt-8 pb-0 body-3-semi-bold text-muted',
+        className,
+      )}
+      {...props}
+    />
+  );
+}
 
 const itemStyles = cn(
   'group/item flex w-full min-w-0 cursor-pointer items-center gap-12 bg-base-transparent select-none',
@@ -298,68 +299,76 @@ const itemStyles = cn(
   'data-disabled:cursor-not-allowed data-disabled:text-disabled',
 );
 
-const SelectItem = <T extends SelectValue = SelectValue>({
+function SelectItem<T extends SelectValue = SelectValue>({
   className,
   children,
   ...props
-}: SelectItemProps<T>) => (
-  <Combobox.Item
-    data-slot='select-item'
-    className={cn(itemStyles, className)}
-    {...props}
-  >
-    {children}
-    <Combobox.ItemIndicator className='ms-auto flex shrink-0 items-center justify-center'>
-      <Check size={24} className='shrink-0 text-active' />
-    </Combobox.ItemIndicator>
-  </Combobox.Item>
-);
+}: SelectItemProps<T>) {
+  return (
+    <Combobox.Item
+      data-slot='select-item'
+      className={cn(itemStyles, className)}
+      {...props}
+    >
+      {children}
+      <Combobox.ItemIndicator className='ms-auto flex shrink-0 items-center justify-center'>
+        <Check size={24} className='shrink-0 text-active' />
+      </Combobox.ItemIndicator>
+    </Combobox.Item>
+  );
+}
 
-const SelectSeparator = ({ className, ...props }: SelectSeparatorProps) => (
-  <Divider className={cn('mx-8 my-4 w-auto', className)} {...props} />
-);
+function SelectSeparator({ className, ...props }: SelectSeparatorProps) {
+  return <Divider className={cn('mx-8 my-4 w-auto', className)} {...props} />;
+}
 
-const SelectItemText = ({ className, ...props }: SelectItemTextProps) => (
-  <span
-    data-slot='select-item-text'
-    className={cn('truncate body-2', className)}
-    {...props}
-  />
-);
+function SelectItemText({ className, ...props }: SelectItemTextProps) {
+  return (
+    <span
+      data-slot='select-item-text'
+      className={cn('truncate body-2', className)}
+      {...props}
+    />
+  );
+}
 
-const SelectItemContent = ({
+function SelectItemContent({
   className,
   children,
   ...props
-}: SelectItemContentProps) => (
-  <div
-    data-slot='select-item-content'
-    className={cn('flex min-w-0 flex-1 flex-col gap-4', className)}
-    {...props}
-  >
-    {children}
-  </div>
-);
+}: SelectItemContentProps) {
+  return (
+    <div
+      data-slot='select-item-content'
+      className={cn('flex min-w-0 flex-1 flex-col gap-4', className)}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
 
-const SelectItemDescription = ({
+function SelectItemDescription({
   className,
   children,
   ...props
-}: SelectItemDescriptionProps) => (
-  <div
-    data-slot='select-item-description'
-    className={cn(
-      'truncate body-3 text-muted',
-      'group-data-disabled/item:text-disabled',
-      className,
-    )}
-    {...props}
-  >
-    {children}
-  </div>
-);
+}: SelectItemDescriptionProps) {
+  return (
+    <div
+      data-slot='select-item-description'
+      className={cn(
+        'truncate body-3 text-muted',
+        'group-data-disabled/item:text-disabled',
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+}
 
-const SelectSearch = ({
+function SelectSearch({
   className,
   placeholder,
   helperText,
@@ -368,7 +377,7 @@ const SelectSearch = ({
   suffix,
   onClear,
   hideClearButton,
-}: SelectSearchProps) => {
+}: SelectSearchProps) {
   const { registerSearch } = useSelectContext({
     consumerName: 'SelectSearch',
     contextRequired: true,
@@ -396,27 +405,29 @@ const SelectSearch = ({
       )}
     />
   );
-};
+}
 
-const SelectEmptyState = ({
+function SelectEmptyState({
   className,
   title,
   description,
   ...props
-}: SelectEmptyStateProps) => (
-  <Combobox.Empty
-    data-slot='select-empty-state'
-    className={cn(
-      'hidden w-full flex-col items-center gap-8 py-24',
-      'group-data-empty/select-content:flex',
-      className,
-    )}
-    {...props}
-  >
-    <span className='heading-4-semi-bold text-base'>{title}</span>
-    {description && <span className='body-2 text-muted'>{description}</span>}
-  </Combobox.Empty>
-);
+}: SelectEmptyStateProps) {
+  return (
+    <Combobox.Empty
+      data-slot='select-empty-state'
+      className={cn(
+        'hidden w-full flex-col items-center gap-8 py-24',
+        'group-data-empty/select-content:flex',
+        className,
+      )}
+      {...props}
+    >
+      <span className='heading-4-semi-bold text-base'>{title}</span>
+      {description && <span className='body-2 text-muted'>{description}</span>}
+    </Combobox.Empty>
+  );
+}
 
 export {
   Select,

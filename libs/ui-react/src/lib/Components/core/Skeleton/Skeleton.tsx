@@ -5,16 +5,16 @@ import type { SkeletonProps } from './types';
 type BaseSkeletonProps = React.ComponentProps<'div'>;
 
 /** Internal base skeleton element */
-const BaseSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
+function BaseSkeleton({ className, ...props }: BaseSkeletonProps) {
   return (
     <div
       className={cn('animate-pulse rounded-md bg-muted-transparent', className)}
       {...props}
     />
   );
-};
+}
 
-const ListItemSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
+function ListItemSkeleton({ className, ...props }: BaseSkeletonProps) {
   return (
     <div
       data-slot='skeleton'
@@ -28,9 +28,9 @@ const ListItemSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
       </div>
     </div>
   );
-};
+}
 
-const TileSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
+function TileSkeleton({ className, ...props }: BaseSkeletonProps) {
   return (
     <div
       data-slot='skeleton'
@@ -47,9 +47,9 @@ const TileSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
       </div>
     </div>
   );
-};
+}
 
-const TableSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
+function TableSkeleton({ className, ...props }: BaseSkeletonProps) {
   return (
     <div
       data-slot='skeleton'
@@ -79,7 +79,7 @@ const TableSkeleton = ({ className, ...props }: BaseSkeletonProps) => {
       </div>
     </div>
   );
-};
+}
 
 const componentsMap = {
   'list-item': ListItemSkeleton,
@@ -87,7 +87,7 @@ const componentsMap = {
   table: TableSkeleton,
 };
 
-const Skeleton = ({ className, component, ...props }: SkeletonProps) => {
+function Skeleton({ className, component, ...props }: SkeletonProps) {
   /**
    * Check if the component is a valid pre-built variant and return the corresponding component.
    */
@@ -104,6 +104,6 @@ const Skeleton = ({ className, component, ...props }: SkeletonProps) => {
       {...props}
     />
   );
-};
+}
 
 export { Skeleton };

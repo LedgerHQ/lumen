@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useRef } from 'react';
+import type { ComponentProps } from 'react';
 import { chartConfig } from '../config';
 
 import { useDonutLoadingAnimation } from './hooks/useDonutLoadingAnimation';
@@ -8,17 +9,29 @@ import { buildPlaceholderSegments, getDonutViewBox } from './utils';
 
 const { hover } = chartConfig.donut;
 
+type RingSegmentPathProps = ComponentProps<'path'> & {
+  segment: DonutRingSegment;
+};
+
+function RingSegmentPath({ segment, ...props }: RingSegmentPathProps) {
+  return (
+    <path
+      data-testid='donut-segment'
+      data-segment-id={segment.id}
+      d={segment.path}
+      fill={segment.color}
+      {...props}
+    />
+  );
+}
+
 type RingSegmentProps = {
   segment: DonutRingSegment;
   activeId: string | null;
   onSegmentEnter: (id: string) => void;
 };
 
-const RingSegment = ({
-  segment,
-  activeId,
-  onSegmentEnter,
-}: RingSegmentProps) => {
+function RingSegment({ segment, activeId, onSegmentEnter }: RingSegmentProps) {
   const isActive = activeId === segment.id;
   const opacity =
     !segment.hoverEnabled || activeId == null || isActive
@@ -31,11 +44,8 @@ const RingSegment = ({
   }, [segment.id, onSegmentEnter]);
 
   return (
-    <path
-      data-testid='donut-segment'
-      data-segment-id={segment.id}
-      d={segment.path}
-      fill={segment.color}
+    <RingSegmentPath
+      segment={segment}
       role='button'
       aria-label={segment.id}
       aria-pressed={isActive}
@@ -53,9 +63,9 @@ const RingSegment = ({
       }}
     />
   );
-};
+}
 
-const EmptyRing = ({ geometry }: { geometry: DonutGeometry }) => {
+function EmptyRing({ geometry }: { geometry: DonutGeometry }) {
   const segments = useMemo(
     () => buildPlaceholderSegments(geometry),
     [geometry],
@@ -73,9 +83,9 @@ const EmptyRing = ({ geometry }: { geometry: DonutGeometry }) => {
       ))}
     </g>
   );
-};
+}
 
-const LoadingRing = ({ geometry }: { geometry: DonutGeometry }) => {
+function LoadingRing({ geometry }: { geometry: DonutGeometry }) {
   const segments = useMemo(
     () => buildPlaceholderSegments(geometry),
     [geometry],
@@ -102,7 +112,7 @@ const LoadingRing = ({ geometry }: { geometry: DonutGeometry }) => {
       </g>
     </>
   );
-};
+}
 
 type DonutRingProps = {
   segments: DonutRingSegment[];
@@ -110,6 +120,7 @@ type DonutRingProps = {
   ariaLabel?: string;
   activeId: string | null;
   loading?: boolean;
+  interactive?: boolean;
   onSegmentEnter: (id: string) => void;
 };
 
@@ -124,14 +135,15 @@ function useRevealKey(loading: boolean): number {
 }
 
 // Internal, not exported. Segment paths are origin-centered, so the group is translated to the viewBox center.
-export const DonutRing = ({
+export function DonutRing({
   segments,
   geometry,
   ariaLabel,
   activeId,
   loading = false,
+  interactive = true,
   onSegmentEnter,
-}: DonutRingProps) => {
+}: DonutRingProps) {
   const { box } = geometry;
   const center = box / 2;
   const hasSegments = segments.length > 0;
@@ -144,7 +156,7 @@ export const DonutRing = ({
         width={box}
         height={box}
         viewBox={getDonutViewBox(geometry)}
-        role={loading || !hasSegments ? 'img' : 'group'}
+        role={loading || !hasSegments || !interactive ? 'img' : 'group'}
         aria-label={ariaLabel}
         aria-busy={loading || undefined}
         style={{ display: 'block', overflow: 'visible' }}
@@ -153,14 +165,18 @@ export const DonutRing = ({
           {loading ? (
             <LoadingRing geometry={geometry} />
           ) : hasSegments ? (
-            segments.map((segment) => (
-              <RingSegment
-                key={segment.id}
-                segment={segment}
-                activeId={activeId}
-                onSegmentEnter={onSegmentEnter}
-              />
-            ))
+            segments.map((segment) =>
+              interactive ? (
+                <RingSegment
+                  key={segment.id}
+                  segment={segment}
+                  activeId={activeId}
+                  onSegmentEnter={onSegmentEnter}
+                />
+              ) : (
+                <RingSegmentPath key={segment.id} segment={segment} />
+              ),
+            )
           ) : (
             <EmptyRing geometry={geometry} />
           )}
@@ -168,4 +184,4 @@ export const DonutRing = ({
       </svg>
     </RevealAnimation>
   );
-};
+}

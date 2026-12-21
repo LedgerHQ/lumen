@@ -35,7 +35,7 @@ const useLegendItemStyles = (color?: string) =>
  * Internal row: swatch + label. Not exported from the barrel — the legend owns
  * its own row markup.
  */
-export const LegendItem = ({ item }: LegendItemProps) => {
+export function LegendItem({ item }: LegendItemProps) {
   const styles = useLegendItemStyles(item.color);
 
   return (
@@ -46,4 +46,4 @@ export const LegendItem = ({ item }: LegendItemProps) => {
       </Text>
     </View>
   );
-};
+}

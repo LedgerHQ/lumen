@@ -15,10 +15,10 @@ import type { ScopedColorSchemeProps } from './types';
  *   <Card>…</Card>
  * </ScopedColorScheme>
  */
-export const ScopedColorScheme = ({
+export function ScopedColorScheme({
   colorScheme,
   children,
-}: ScopedColorSchemeProps) => {
+}: ScopedColorSchemeProps) {
   const { themes } = useLumenStyleSheetContext({
     consumerName: 'ScopedColorScheme',
     contextRequired: true,
@@ -29,4 +29,4 @@ export const ScopedColorScheme = ({
       {children}
     </LumenStyleSheetProvider>
   );
-};
+}

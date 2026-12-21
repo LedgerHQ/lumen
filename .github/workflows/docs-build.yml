@@ -1,0 +1,119 @@
+name: docs-build
+
+# After a merge to main: build both Storybooks, wrap each static site in an nginx
+# image, push it to JFrog, then deploy both sites with docs-deploy.yml (the image
+# tag just built). docs-deploy.yml can also be run by hand to redeploy or roll back.
+#   react        -> infra-oci-web-apps-prod-green/lumen/react/prod:<version>
+#   react-native -> infra-oci-web-apps-prod-green/lumen/react-native/prod:<version>
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: docs-build-${{ github.ref }}
+  # Never cancel a run that may be in the middle of a deploy; a newer merge waits.
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write # GitHub OIDC -> JFrog
+
+env:
+  REGISTRY: jfrog.ledgerlabs.net
+  IMAGE_BASE: infra-oci-web-apps-prod-green/lumen
+  # The platform React Storybook embeds the platform React Native one.
+  STORYBOOK_RN_URL: https://lumen-storybook-rn.ledger.com/
+
+jobs:
+  # Computed once; build tags the image with it and deploy rolls out the same tag.
+  # Run number keeps tags ordered, the short sha ties an image to a commit.
+  version:
+    runs-on: public-ledgerhq-shared-small
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - id: v
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+          SHA: ${{ github.sha }}
+        run: echo "version=${RUN_NUMBER}-${SHA::7}" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: build (${{ matrix.site }})
+    needs: version
+    runs-on: public-ledgerhq-shared-small
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - site: react
+            project: "@ledgerhq/lumen-ui-react"
+            dir: libs/ui-react
+          - site: react-native
+            project: "@ledgerhq/lumen-ui-rnative"
+            dir: libs/ui-rnative
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
+          set-shas: "false"
+
+      - name: Build Storybook
+        env:
+          NX_NO_CLOUD: true
+          NODE_OPTIONS: "--max-old-space-size=6144"
+          PROJECT: ${{ matrix.project }}
+        run: npx nx run "${PROJECT}:build:storybook"
+
+      - name: JFrog OIDC login
+        id: jfrog
+        uses: jfrog/setup-jfrog-cli@5a4fbe1e30dbb570cc62d2513421c4b9bc3c9959 # v4
+        env:
+          JF_URL: https://${{ env.REGISTRY }}
+        with:
+          oidc-provider-name: github-oidc
+          oidc-audience: jfrog-github # mandatory — else "Invalid audience"
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ steps.jfrog.outputs.oidc-user }}
+          password: ${{ steps.jfrog.outputs.oidc-token }}
+
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: ./Dockerfile
+          build-args: STATIC_DIR=${{ matrix.dir }}/storybook-static
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}/${{ matrix.site }}/prod:${{ needs.version.outputs.version }}
+
+      - name: Summary
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_BASE }}/${{ matrix.site }}/prod:${{ needs.version.outputs.version }}
+        run: |
+          {
+            echo "### Built ${{ matrix.site }}"
+            echo "Image: \`${IMAGE}\`"
+            echo "Deployed by the **deploy** job of this run. To redeploy or roll back, run **docs-deploy**: site=${{ matrix.site }}, app_version=${{ needs.version.outputs.version }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Deploy both sites with the image tag just built (the `version` job output).
+  # Runs only when both builds succeeded.
+  deploy:
+    name: deploy (${{ matrix.site }})
+    needs: [version, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [react, react-native]
+    uses: ./.github/workflows/docs-deploy.yml
+    with:
+      site: ${{ matrix.site }}
+      app_version: ${{ needs.version.outputs.version }}
+    secrets: inherit

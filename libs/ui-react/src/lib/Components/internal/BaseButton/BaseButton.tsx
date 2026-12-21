@@ -80,7 +80,7 @@ const iconVariants = cva('shrink-0', {
   },
 });
 
-export const BaseButton = ({
+export function BaseButton({
   className,
   appearance = 'base',
   size,
@@ -92,7 +92,7 @@ export const BaseButton = ({
   children,
   onClick,
   ...props
-}: BaseButtonProps) => {
+}: BaseButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'BaseButton',
     mergeWith: { disabled: disabledProp },
@@ -140,4 +140,4 @@ export const BaseButton = ({
         ))}
     </Comp>
   );
-};
+}

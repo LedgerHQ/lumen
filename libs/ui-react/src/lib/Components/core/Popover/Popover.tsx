@@ -65,14 +65,14 @@ const popoverOverlayStyles = cn(
  *   );
  * }
  */
-const Popover = <Payload,>({
+function Popover<Payload>({
   open,
   defaultOpen,
   onOpenChange,
   overlay = false,
   handle,
   children,
-}: PopoverProps<Payload>) => {
+}: PopoverProps<Payload>) {
   return (
     <PopoverContextProvider value={{ overlay }}>
       <PopoverPrimitive.Root
@@ -86,7 +86,7 @@ const Popover = <Payload,>({
       </PopoverPrimitive.Root>
     </PopoverContextProvider>
   );
-};
+}
 
 /**
  * The element that toggles the popover.
@@ -94,22 +94,24 @@ const Popover = <Payload,>({
  *
  * @see {@link https://ldls.vercel.app/?path=/docs/react-popover--docs Storybook}
  */
-const PopoverTrigger = <Payload,>({
+function PopoverTrigger<Payload>({
   handle,
   payload,
   render,
   className,
   ...props
-}: PopoverTriggerProps<Payload>) => (
-  <PopoverPrimitive.Trigger
-    data-slot='popover-trigger'
-    handle={handle}
-    payload={payload}
-    render={render}
-    className={cn('data-popup-open:z-menu', className)}
-    {...props}
-  />
-);
+}: PopoverTriggerProps<Payload>) {
+  return (
+    <PopoverPrimitive.Trigger
+      data-slot='popover-trigger'
+      handle={handle}
+      payload={payload}
+      render={render}
+      className={cn('data-popup-open:z-menu', className)}
+      {...props}
+    />
+  );
+}
 
 /**
  * The content panel of the popover. Internally renders the Portal,
@@ -117,7 +119,7 @@ const PopoverTrigger = <Payload,>({
  *
  * @see {@link https://ldls.vercel.app/?path=/docs/react-popover--docs Storybook}
  */
-const PopoverContent = ({
+function PopoverContent({
   side = 'bottom',
   sideOffset = 8,
   align = 'start',
@@ -126,7 +128,7 @@ const PopoverContent = ({
   className,
   children,
   ...props
-}: PopoverContentProps) => {
+}: PopoverContentProps) {
   const scopedColorScheme = useScopedColorScheme();
   const { overlay } = usePopoverContext({
     consumerName: 'PopoverContent',
@@ -163,7 +165,7 @@ const PopoverContent = ({
       </PopoverPrimitive.Positioner>
     </PopoverPrimitive.Portal>
   );
-};
+}
 
 /**
  * Creates a handle for connecting a `Popover` with detached `PopoverTrigger` components.

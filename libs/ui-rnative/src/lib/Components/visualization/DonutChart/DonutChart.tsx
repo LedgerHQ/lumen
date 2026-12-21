@@ -26,6 +26,7 @@ export function DonutChart({
   size = 'md',
   accessibilityLabel,
   loading = false,
+  static: isStatic = false,
   activeId: activeIdProp,
   defaultActiveId = null,
   onActiveIdChange,
@@ -37,11 +38,13 @@ export function DonutChart({
   const { t } = useCommonTranslation();
   const geometry = DONUT_GEOMETRY[size];
 
-  const [activeId, setActiveId] = useControllableState({
+  const [interactiveActiveId, setActiveId] = useControllableState({
     prop: activeIdProp,
     defaultProp: defaultActiveId,
     onChange: onActiveIdChange,
   });
+  const interactive = !isStatic;
+  const activeId = interactive ? interactiveActiveId : null;
 
   const series = useContrastSafeSeries(seriesProp, enableColorContrast);
 
@@ -96,7 +99,7 @@ export function DonutChart({
   );
 
   const hasCenter = renderCenter != null || renderCenterActive != null;
-  const useAnimatedCenter = renderCenterActive != null;
+  const useAnimatedCenter = interactive && renderCenterActive != null;
 
   const renderRestingCenter = useCallback(
     () => renderCenter?.({ series, activeSegment: null }) ?? null,
@@ -125,10 +128,16 @@ export function DonutChart({
         }
         activeId={activeId}
         loading={loading}
+        interactive={interactive}
       />
-      <GestureDetector gesture={tap}>
-        <View testID='donut-gesture-overlay' style={StyleSheet.absoluteFill} />
-      </GestureDetector>
+      {interactive && (
+        <GestureDetector gesture={tap}>
+          <View
+            testID='donut-gesture-overlay'
+            style={StyleSheet.absoluteFill}
+          />
+        </GestureDetector>
+      )}
       {hasCenter && (
         <View
           testID='donut-center'

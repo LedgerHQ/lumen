@@ -42,13 +42,13 @@ const [DescriptionItemPriorityProvider, useDescriptionItemPriorityContext] =
  *   </DescriptionItemTrailing>
  * </DescriptionItem>
  */
-export const DescriptionItem = ({
+export function DescriptionItem({
   children,
   className,
   size = 'md',
   priority = 'end',
   ...props
-}: DescriptionItemProps) => {
+}: DescriptionItemProps) {
   return (
     <DescriptionItemSizeProvider value={{ size }}>
       <DescriptionItemPriorityProvider value={{ priority }}>
@@ -64,17 +64,17 @@ export const DescriptionItem = ({
       </DescriptionItemPriorityProvider>
     </DescriptionItemSizeProvider>
   );
-};
+}
 
 /**
  * Layout container for the leading (left) side of the description item.
  * Contains DescriptionItemLabel and an optional info icon sibling.
  */
-export const DescriptionItemLeading = ({
+export function DescriptionItemLeading({
   children,
   className,
   ...props
-}: DescriptionItemLeadingProps) => {
+}: DescriptionItemLeadingProps) {
   const { priority } = useDescriptionItemPriorityContext({
     consumerName: 'DescriptionItemLeading',
     contextRequired: false,
@@ -92,7 +92,7 @@ export const DescriptionItemLeading = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Typography-bearing label for the leading side.
@@ -100,11 +100,11 @@ export const DescriptionItemLeading = ({
  * Use this instead of a raw string so that size is always applied correctly,
  * even when children is a custom ReactNode.
  */
-export const DescriptionItemLabel = ({
+export function DescriptionItemLabel({
   children,
   className,
   ...props
-}: DescriptionItemLabelProps) => {
+}: DescriptionItemLabelProps) {
   const { size } = useDescriptionItemSizeContext({
     consumerName: 'DescriptionItemLabel',
     contextRequired: false,
@@ -122,17 +122,17 @@ export const DescriptionItemLabel = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Layout container for the trailing (right) side of the description item.
  * Accepts DescriptionItemValue, Tag, Link, CryptoIcon, or any custom content.
  */
-export const DescriptionItemTrailing = ({
+export function DescriptionItemTrailing({
   children,
   className,
   ...props
-}: DescriptionItemTrailingProps) => {
+}: DescriptionItemTrailingProps) {
   const { priority } = useDescriptionItemPriorityContext({
     consumerName: 'DescriptionItemTrailing',
     contextRequired: false,
@@ -150,7 +150,7 @@ export const DescriptionItemTrailing = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Typography-bearing value for the trailing side.
@@ -158,11 +158,11 @@ export const DescriptionItemTrailing = ({
  * Use this for plain text values. For Tag, Link, or other components,
  * place them directly in DescriptionItemTrailing with an explicit size prop.
  */
-export const DescriptionItemValue = ({
+export function DescriptionItemValue({
   children,
   className,
   ...props
-}: DescriptionItemValueProps) => {
+}: DescriptionItemValueProps) {
   const { size } = useDescriptionItemSizeContext({
     consumerName: 'DescriptionItemValue',
     contextRequired: false,
@@ -180,4 +180,4 @@ export const DescriptionItemValue = ({
       {children}
     </div>
   );
-};
+}

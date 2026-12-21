@@ -40,14 +40,14 @@ const tooltipContentStyles = cn(
  *   );
  * }
  */
-export const TooltipProvider = ({
+export function TooltipProvider({
   /**
    * The delay in milliseconds before the tooltip appears.
    * @default 200
    */
   delayDuration = 200,
   ...props
-}: ComponentProps<typeof TooltipPrimitive.Provider>) => {
+}: ComponentProps<typeof TooltipPrimitive.Provider>) {
   return (
     <TooltipPrimitive.Provider
       data-slot='tooltip-provider'
@@ -55,7 +55,7 @@ export const TooltipProvider = ({
       {...props}
     />
   );
-};
+}
 
 /**
  * The root component that manages the tooltip's open/closed state and contains the trigger and content.
@@ -82,13 +82,13 @@ export const TooltipProvider = ({
  *   );
  * }
  */
-export const Tooltip = ({ delayDuration = 200, ...props }: TooltipProps) => {
+export function Tooltip({ delayDuration = 200, ...props }: TooltipProps) {
   return (
     <TooltipProvider delayDuration={delayDuration}>
       <TooltipPrimitive.Root data-slot='tooltip' {...props} />
     </TooltipProvider>
   );
-};
+}
 
 /**
  * The element that triggers the tooltip to appear when interacted with.
@@ -111,9 +111,9 @@ export const Tooltip = ({ delayDuration = 200, ...props }: TooltipProps) => {
  *   <InteractiveIcon icon={InfoIcon} size="sm" />
  * </TooltipTrigger>
  */
-export const TooltipTrigger = ({ ...props }: TooltipTriggerProps) => {
+export function TooltipTrigger({ ...props }: TooltipTriggerProps) {
   return <TooltipPrimitive.Trigger data-slot='tooltip-trigger' {...props} />;
-};
+}
 
 /**
  * The content container that displays the tooltip information.
@@ -135,13 +135,13 @@ export const TooltipTrigger = ({ ...props }: TooltipTriggerProps) => {
  *   <p className="text-accent">This tooltip provides helpful information</p>
  * </TooltipContent>
  */
-export const TooltipContent = ({
+export function TooltipContent({
   className,
   sideOffset = 0,
   side,
   children,
   ...props
-}: TooltipContentProps) => {
+}: TooltipContentProps) {
   const scopedColorScheme = useScopedColorScheme();
 
   return (
@@ -158,4 +158,4 @@ export const TooltipContent = ({
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
   );
-};
+}
