@@ -211,6 +211,31 @@ describe('Breadcrumb', () => {
       expect(link).toHaveClass('body-2');
     });
 
+    it('should call onClick on a link and on a button item', () => {
+      const onLinkClick = vi.fn();
+      const onButtonClick = vi.fn();
+      render(
+        <Breadcrumb>
+          <BreadcrumbItem href='/a' onClick={onLinkClick}>
+            Link
+          </BreadcrumbItem>
+          <BreadcrumbItem
+            render={<button type='button' />}
+            onClick={onButtonClick}
+          >
+            Button
+          </BreadcrumbItem>
+          <BreadcrumbItem>Current</BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      fireEvent.click(screen.getByRole('link', { name: 'Link' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Button' }));
+
+      expect(onLinkClick).toHaveBeenCalledTimes(1);
+      expect(onButtonClick).toHaveBeenCalledTimes(1);
+    });
+
     it('should ignore render on the active item', () => {
       const renderLink = vi.fn(() => <a href='/fn' />);
       render(

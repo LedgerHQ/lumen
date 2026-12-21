@@ -72,6 +72,23 @@ export const WithSubItems: Story = {
   ),
 };
 
+export const WithClickHandler: Story = {
+  render: () => (
+    <Breadcrumb>
+      <BreadcrumbItem href='#' onClick={() => console.log('Home clicked')}>
+        Home
+      </BreadcrumbItem>
+      <BreadcrumbItem
+        render={<button type='button' />}
+        onClick={() => console.log('Accounts clicked')}
+      >
+        Accounts
+      </BreadcrumbItem>
+      <BreadcrumbItem>Bitcoin</BreadcrumbItem>
+    </Breadcrumb>
+  ),
+};
+
 export const MaxItemsShowcase: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (

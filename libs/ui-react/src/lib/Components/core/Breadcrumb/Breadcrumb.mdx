@@ -109,6 +109,12 @@ A function receives the props to spread and the item state (`active`):
 </BreadcrumbItem>
 ```
 
+## Click handlers
+
+`BreadcrumbItem` takes every `<a>` prop, including `onClick`. Keep `href` with it, so the item stays a link that can open in a new tab. For an action with no URL, pass `render={<button type='button' />}`: an `<a>` without `href` is neither focusable nor announced as a link.
+
+<Source of={BreadcrumbStories.WithClickHandler} />
+
 ## Building the trail from the URL
 
 `getBreadcrumbItems` turns a pathname into cumulative `{ href, segment, label }` items: `/a/b/c` gives `/a`, `/a/b` and `/a/b/c`. It ignores the query string, the hash, and trailing or doubled slashes, and decodes each segment.
