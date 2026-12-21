@@ -1,0 +1,77 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Getting Started/Scoped Color Scheme' />
+
+# Scoped Color Scheme
+
+`ThemeProvider` sets the color scheme of the whole page. `ScopedColorScheme` forces light or dark on one part of it, whatever the page's own scheme: a light card on a dark page, or a dark banner on a light one.
+
+Everything inside the scope follows: the color tokens, the components that read `useTheme()` (charts, Lottie), and the Lumen overlays opened from inside it. Use it only for the sections that differ from the page.
+
+## Usage
+
+```tsx
+import { ScopedColorScheme, ThemeProvider } from '@ledgerhq/lumen-ui-react';
+
+function App() {
+  return (
+    <ThemeProvider colorScheme='dark'>
+      <Page>
+        <ScopedColorScheme colorScheme='light'>
+          <PromoCard />
+        </ScopedColorScheme>
+      </Page>
+    </ThemeProvider>
+  );
+}
+```
+
+Inside the scope, `useTheme()` reports the scope's scheme, not the page's.
+
+## Nesting
+
+Scopes nest, and the nearest one wins.
+
+```tsx
+<ScopedColorScheme colorScheme='dark'>
+  <Banner />
+  <ScopedColorScheme colorScheme='light'>
+    <Card />
+  </ScopedColorScheme>
+</ScopedColorScheme>
+```
+
+## Your own element
+
+The scope renders a `div` by default. With `render`, it goes on your own element instead, without an extra wrapper. See [Composition](/?path=/docs/getting-started-composition--docs).
+
+```tsx
+<ScopedColorScheme colorScheme='dark' render={<section className='p-16' />}>
+  <Banner />
+</ScopedColorScheme>
+```
+
+## Overlays and portals
+
+Dialog, Menu, Popover, Select and Tooltip render at the end of `<body>`, outside the scope, yet keep its scheme when opened from inside it.
+
+For your own portaled content, add the class returned by `useScopedColorScheme()`. It is `undefined` outside a scope, so the content then follows the page.
+
+```tsx
+import { useScopedColorScheme } from '@ledgerhq/lumen-ui-react';
+import { createPortal } from 'react-dom';
+
+function MyPortal({ children }) {
+  const scopedColorScheme = useScopedColorScheme();
+  return createPortal(
+    <div className={scopedColorScheme}>{children}</div>,
+    document.body,
+  );
+}
+```
+
+## How it works
+
+The scope adds the `light` or `dark` class to its element. Lumen's theme CSS redeclares every color token under these classes, so any element can switch scheme at any depth.
+
+The `dark:` Tailwind variant does not apply inside a light scope. It cannot tell a dark scope nested in a light scope nested in a dark page, though: prefer color tokens over `dark:` utilities inside scopes.

@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Getting Started/Scoped Color Scheme' />
+
+# Scoped Color Scheme
+
+`ThemeProvider` sets the color scheme of the whole app. `ScopedColorScheme` forces light or dark on one part of the screen, whatever the app's own scheme: a light card on a dark screen, or a dark banner on a light one.
+
+Everything inside the scope follows, `useStyleSheet` and [`useTheme`](/?path=/docs/style-system-usetheme--docs) alike, with the brand themes of the enclosing `ThemeProvider`. Use it only for the sections that differ from the app.
+
+## Usage
+
+```tsx
+import { ScopedColorScheme, ThemeProvider } from '@ledgerhq/lumen-ui-rnative';
+import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
+
+function App() {
+  return (
+    <ThemeProvider themes={ledgerLiveThemes} colorScheme='dark'>
+      <Screen>
+        <ScopedColorScheme colorScheme='light'>
+          <PromoCard />
+        </ScopedColorScheme>
+      </Screen>
+    </ThemeProvider>
+  );
+}
+```
+
+Inside the scope, `useTheme()` reports the scope's scheme, not the app's.
+
+## Nesting
+
+Scopes nest, and the nearest one wins.
+
+```tsx
+<ScopedColorScheme colorScheme='dark'>
+  <Banner />
+  <ScopedColorScheme colorScheme='light'>
+    <Card />
+  </ScopedColorScheme>
+</ScopedColorScheme>
+```
+
+## How it works
+
+The scope provides the other scheme's theme to everything inside it. It renders no view of its own, so it doesn't change the layout.
+
+Sheets rendered at the app's root, such as the global tooltip bottom sheet, keep the app's scheme: they cover the screen rather than sit inside the scoped section.

@@ -70,6 +70,7 @@ const preview: Preview = {
             'Setup',
             'Setup Tailwind',
             'Composition',
+            'Scoped Color Scheme',
             'Changelog',
           ],
           'Foundations',
