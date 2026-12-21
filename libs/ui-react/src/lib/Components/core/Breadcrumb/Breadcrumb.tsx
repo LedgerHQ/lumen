@@ -32,13 +32,6 @@ const itemStyles = cva(
   },
 );
 
-function MutedMoreHorizontal({
-  className,
-  ...props
-}: ComponentProps<typeof MoreHorizontal>) {
-  return <MoreHorizontal className={cn(className, 'text-muted')} {...props} />;
-}
-
 function MutedChevronDown({
   className,
   ...props
@@ -57,6 +50,13 @@ function flattenItems(
       cloneElement(nested, { key: `${child.key}/${nested.key}` }),
     );
   });
+}
+
+function MutedMoreHorizontal({
+  className,
+  ...props
+}: ComponentProps<typeof MoreHorizontal>) {
+  return <MoreHorizontal className={cn(className, 'text-muted')} {...props} />;
 }
 
 /**
@@ -84,6 +84,39 @@ function getHiddenItemProps({
             render(renderProps, { ...state, active: false })
         : render,
   };
+}
+
+/**
+ * The ellipsis button that stands in for the items collapsed by `maxItems`,
+ * opening a menu that links to each of them.
+ */
+function BreadcrumbOverflowMenu({
+  items,
+}: {
+  items: ReactElement<BreadcrumbItemProps>[];
+}) {
+  const { t } = useCommonTranslation();
+
+  return (
+    <Menu>
+      <MenuTrigger
+        render={
+          <IconButton
+            icon={MutedMoreHorizontal}
+            size='xs'
+            appearance='no-background'
+            className='p-0'
+            aria-label={t('components.breadcrumb.showPathAriaLabel')}
+          />
+        }
+      />
+      <MenuContent>
+        {items.map(({ key, props }) => (
+          <MenuLinkItem key={key} {...getHiddenItemProps(props)} />
+        ))}
+      </MenuContent>
+    </Menu>
+  );
 }
 
 /**
@@ -141,29 +174,7 @@ export function Breadcrumb({
               </li>
               {index === 0 && hiddenItems.length > 0 && (
                 <li className='flex items-center gap-4'>
-                  <Menu>
-                    <MenuTrigger
-                      render={
-                        <IconButton
-                          icon={MutedMoreHorizontal}
-                          size='xs'
-                          appearance='no-background'
-                          className='p-0'
-                          aria-label={t(
-                            'components.breadcrumb.showPathAriaLabel',
-                          )}
-                        />
-                      }
-                    />
-                    <MenuContent>
-                      {hiddenItems.map(({ key, props: itemProps }) => (
-                        <MenuLinkItem
-                          key={key}
-                          {...getHiddenItemProps(itemProps)}
-                        />
-                      ))}
-                    </MenuContent>
-                  </Menu>
+                  <BreadcrumbOverflowMenu items={hiddenItems} />
                   {separator}
                 </li>
               )}
