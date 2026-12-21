@@ -84,6 +84,55 @@ describe('getBreadcrumbItems', () => {
     });
   });
 
+  describe('labels', () => {
+    it('should label listed segments, matching the decoded segment', () => {
+      expect(
+        getBreadcrumbItems('/accounts/my%20account', {
+          labels: { accounts: 'Accounts', 'my account': 'Main account' },
+        }),
+      ).toEqual([
+        { href: '/accounts', segment: 'accounts', label: 'Accounts' },
+        {
+          href: '/accounts/my%20account',
+          segment: 'my account',
+          label: 'Main account',
+        },
+      ]);
+    });
+
+    it('should skip a segment mapped to null', () => {
+      expect(
+        getBreadcrumbItems('/accounts/42', { labels: { accounts: null } }),
+      ).toEqual([{ href: '/accounts/42', segment: '42', label: '42' }]);
+    });
+
+    it('should hand unlisted segments to getLabel', () => {
+      const getLabel = vi.fn((segment: string) => segment.toUpperCase());
+
+      expect(
+        getBreadcrumbItems('/accounts/42', {
+          labels: { accounts: 'Accounts' },
+          getLabel,
+        }),
+      ).toEqual([
+        { href: '/accounts', segment: 'accounts', label: 'Accounts' },
+        { href: '/accounts/42', segment: '42', label: '42' },
+      ]);
+      expect(getLabel).toHaveBeenCalledTimes(1);
+      expect(getLabel).toHaveBeenCalledWith('42', '/accounts/42');
+    });
+
+    it('should not match keys inherited from Object.prototype', () => {
+      expect(
+        getBreadcrumbItems('/constructor', {
+          labels: { accounts: 'Accounts' },
+        }),
+      ).toEqual([
+        { href: '/constructor', segment: 'constructor', label: 'constructor' },
+      ]);
+    });
+  });
+
   describe('getLabel', () => {
     it('should map each decoded segment and its href to a label', () => {
       const getLabel = vi.fn((segment: string) => segment.toUpperCase());

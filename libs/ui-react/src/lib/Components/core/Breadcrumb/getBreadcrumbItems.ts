@@ -8,7 +8,7 @@ const toSegments = (path: string): string[] =>
  * `/a/b/c` gives `/a`, `/a/b` and `/a/b/c`.
  *
  * Ignores the query string, the hash, and trailing or doubled slashes. Labels
- * default to the URL-decoded segment; pass `getLabel` to translate slugs and
+ * default to the URL-decoded segment; pass `labels` to translate slugs and
  * IDs, or to skip a segment. There is no default root item, so nothing ships
  * untranslated: pass `rootLabel` to add one.
  *
@@ -16,7 +16,7 @@ const toSegments = (path: string): string[] =>
  * getBreadcrumbItems('/app/accounts/42', {
  *   basePath: '/app',
  *   rootLabel: t('home'),
- *   getLabel: (segment) => (segment === 'accounts' ? t('accounts') : accountName),
+ *   labels: { accounts: t('accounts'), 42: accountName },
  * });
  * // [
  * //   { href: '/app', segment: '', label: 'Home' },
@@ -26,7 +26,12 @@ const toSegments = (path: string): string[] =>
  */
 export function getBreadcrumbItems(
   pathname: string,
-  { rootLabel, basePath = '', getLabel }: GetBreadcrumbItemsOptions = {},
+  {
+    rootLabel,
+    basePath = '',
+    labels = {},
+    getLabel = (segment) => segment,
+  }: GetBreadcrumbItemsOptions = {},
 ): BreadcrumbItemData[] {
   const segments = toSegments(pathname);
   const baseSegments = toSegments(basePath);
@@ -49,7 +54,9 @@ export function getBreadcrumbItems(
     } catch {
       /* show malformed escape */
     }
-    const label = getLabel ? getLabel(segment, href) : segment;
+    const label = Object.hasOwn(labels, segment)
+      ? labels[segment]
+      : getLabel(segment, href);
     if (label !== null) {
       items.push({ href, segment, label });
     }

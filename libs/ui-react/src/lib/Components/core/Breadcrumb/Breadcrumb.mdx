@@ -129,7 +129,8 @@ A function receives the props to spread and the item state (`active`):
 
 - `rootLabel` adds a leading item that links to the root. There is no default, so nothing ships untranslated.
 - `basePath` is a prefix the app is mounted under. It is matched on whole segments, kept in every `href`, and produces no item.
-- `getLabel(segment, href)` maps a slug or an ID to a label. Return `null` to leave the segment out.
+- `labels` maps each decoded segment to its label, for example `{ accounts: t('accounts'), [accountId]: accountName }`. Map a segment to `null` to leave it out. Segments not listed keep their decoded text.
+- `getLabel(segment, href)` labels the segments missing from `labels`, when a static map isn't enough (for example the same ID twice in one path: tell them apart by `href`). Return `null` to leave the segment out.
 
 <Source of={BreadcrumbStories.WithPathname} />
 

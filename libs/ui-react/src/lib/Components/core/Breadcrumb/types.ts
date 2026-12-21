@@ -78,9 +78,15 @@ export type GetBreadcrumbItemsOptions = {
    */
   basePath?: string;
   /**
-   * Maps a decoded segment to its label, for example to turn a slug or an ID
-   * into a readable name. Return `null` to leave the segment out of the trail.
-   * Defaults to the decoded segment itself.
+   * The label of each decoded segment, for example
+   * `{ accounts: t('accounts'), [accountId]: accountName }`. Map a segment to
+   * `null` to leave it out of the trail. Segments not listed go to `getLabel`.
+   */
+  labels?: Record<string, string | null>;
+  /**
+   * Maps a decoded segment missing from `labels` to its label, for segments
+   * a static map can't cover. Return `null` to leave the segment out of the
+   * trail. Defaults to the decoded segment itself.
    */
   getLabel?: (segment: string, href: string) => string | null;
 };

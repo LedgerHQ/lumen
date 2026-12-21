@@ -5,18 +5,19 @@ import { MenuLinkItem } from '../Menu';
 import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
 import { getBreadcrumbItems } from './getBreadcrumbItems';
 
-const levelLabels: Record<string, string> = {
-  portfolio: 'Portfolio',
-  accounts: 'Accounts',
-  bitcoin: 'Bitcoin',
-  'native-segwit': 'Native SegWit',
-  transactions: 'Transactions',
-  details: 'Details',
-};
-
 const levels = getBreadcrumbItems(
   '/portfolio/accounts/bitcoin/native-segwit/transactions/details',
-  { rootLabel: 'Home', getLabel: (segment) => levelLabels[segment] ?? segment },
+  {
+    rootLabel: 'Home',
+    labels: {
+      portfolio: 'Portfolio',
+      accounts: 'Accounts',
+      bitcoin: 'Bitcoin',
+      'native-segwit': 'Native SegWit',
+      transactions: 'Transactions',
+      details: 'Details',
+    },
+  },
 );
 
 const meta = {
@@ -96,14 +97,13 @@ export const WithClickHandler: Story = {
 
 export const WithActiveItem: Story = {
   render: () => {
-    const labels: Record<string, string> = {
-      accounts: 'Accounts',
-      bitcoin: 'Bitcoin',
-      transactions: 'Transactions',
-    };
     const items = getBreadcrumbItems('/accounts/bitcoin/transactions', {
       rootLabel: 'Home',
-      getLabel: (segment) => labels[segment] ?? segment,
+      labels: {
+        accounts: 'Accounts',
+        bitcoin: 'Bitcoin',
+        transactions: 'Transactions',
+      },
     });
     const [activeHref, setActiveHref] = useState('/accounts/bitcoin');
 
@@ -161,15 +161,14 @@ export const ResponsivenessShowcase: Story = {
 
 export const WithPathname: Story = {
   render: () => {
-    const labels: Record<string, string> = {
-      accounts: 'Accounts',
-      '7f3a': 'Main account',
-      transactions: 'Transactions',
-    };
     const items = getBreadcrumbItems('/app/accounts/7f3a/transactions?page=2', {
       basePath: '/app',
       rootLabel: 'Home',
-      getLabel: (segment) => labels[segment] ?? segment,
+      labels: {
+        accounts: 'Accounts',
+        '7f3a': 'Main account',
+        transactions: 'Transactions',
+      },
     });
 
     return (
