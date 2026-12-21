@@ -55,6 +55,29 @@ export type MenuTriggerProps = {
    * @example render={(props) => <IconButton {...props} icon={MoreVertical} aria-label="Open Menu" />}
    */
   render: MenuNamespace.Trigger.Props['render'];
+
+  /**
+   * Whether the menu also opens when the trigger is hovered.
+   *
+   * @default false
+   */
+  openOnHover?: boolean;
+
+  /**
+   * How long to wait before opening the menu on hover, in milliseconds.
+   * Requires `openOnHover`.
+   *
+   * @default 100
+   */
+  delay?: number;
+
+  /**
+   * How long to wait before closing a menu opened on hover, in milliseconds.
+   * Requires `openOnHover`.
+   *
+   * @default 0
+   */
+  closeDelay?: number;
 } & Omit<ComponentPropsWithRef<'button'>, 'children'>;
 
 /**

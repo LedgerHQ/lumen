@@ -173,6 +173,29 @@ describe('Breadcrumb', () => {
       ).toHaveAttribute('href', '/eth');
     });
 
+    it('should open the sub-items menu on hover', async () => {
+      render(
+        <Breadcrumb>
+          <BreadcrumbItem
+            subItems={<MenuLinkItem href='/eth'>Ethereum</MenuLinkItem>}
+          >
+            Bitcoin
+          </BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      const trigger = screen.getByRole('button', {
+        name: `Bitcoin ${SUB_ITEMS}`,
+      });
+      fireEvent.pointerEnter(trigger, { pointerType: 'mouse' });
+      fireEvent.mouseEnter(trigger);
+      fireEvent.mouseMove(trigger);
+
+      expect(
+        await screen.findByRole('menuitem', { name: 'Ethereum' }),
+      ).toBeInTheDocument();
+    });
+
     it('should keep the item a link and render no trigger without subItems', () => {
       render(
         <Breadcrumb>

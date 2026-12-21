@@ -236,6 +236,7 @@ export function BreadcrumbItem({
       {item}
       <Menu>
         <MenuTrigger
+          openOnHover
           render={
             <IconButton
               id={triggerId}
