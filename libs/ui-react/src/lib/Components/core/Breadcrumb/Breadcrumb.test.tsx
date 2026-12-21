@@ -305,6 +305,25 @@ describe('Breadcrumb', () => {
       );
     });
 
+    it('should open the overflow menu on hover', async () => {
+      render(
+        <Breadcrumb maxItems={2}>
+          <BreadcrumbItem href='/a'>A</BreadcrumbItem>
+          <BreadcrumbItem href='/b'>B</BreadcrumbItem>
+          <BreadcrumbItem>Current</BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      const trigger = screen.getByRole('button', { name: SHOW_PATH });
+      fireEvent.pointerEnter(trigger, { pointerType: 'mouse' });
+      fireEvent.mouseEnter(trigger);
+      fireEvent.mouseMove(trigger);
+
+      expect(
+        await screen.findByRole('menuitem', { name: 'B' }),
+      ).toBeInTheDocument();
+    });
+
     it('should treat values below 2 as 2', () => {
       renderTrail(4, 0);
 

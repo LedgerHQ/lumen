@@ -26,8 +26,8 @@ A breadcrumb shows where the current page sits in the navigation hierarchy and l
 - **Item**: a link to an ancestor page, in **body-2** and the muted link style, underlined on hover
 - **Current page**: the last item, as plain text in the base color
 - **Separator**: a chevron between items, mirrored in right-to-left locales
-- **Overflow menu (optional)**: an ellipsis icon button that opens a menu with the collapsed items
-- **Sub-items menu (optional)**: a chevron after an item that opens a menu of related pages
+- **Overflow menu (optional)**: an ellipsis icon button that opens a menu with the collapsed items, on hover or click
+- **Sub-items menu (optional)**: a chevron after an item that opens a menu of related pages, on hover or click
 
 ## Properties
 
@@ -65,7 +65,7 @@ Without `maxItems`, the trail wraps onto as many lines as it needs, and the sepa
 - Items are an ordered list (`<ol>`), so screen readers announce the depth.
 - The current page carries `aria-current="page"`.
 - Separators are decorative and hidden from assistive technology.
-- The overflow trigger is a button with a translated label ("Show path"). A sub-items trigger is named after its item and a translated label ("Bitcoin Subpages"), so each one is distinct. Both menus support arrow-key navigation, typeahead, and close on <kbd>Escape</kbd>.
+- The overflow trigger is a button with a translated label ("Show path"). A sub-items trigger is named after its item and a translated label ("Bitcoin Subpages"), so each one is distinct. Both menus open on hover, click or <kbd>Enter</kbd>, and support arrow-key navigation, typeahead, and close on <kbd>Escape</kbd>.
 
 </Tab>
 <Tab label="Implementation">

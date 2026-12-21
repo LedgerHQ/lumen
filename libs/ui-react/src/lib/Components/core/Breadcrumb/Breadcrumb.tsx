@@ -91,6 +91,7 @@ function BreadcrumbOverflowMenu({
   return (
     <Menu>
       <MenuTrigger
+        openOnHover
         render={
           <IconButton
             icon={MutedMoreHorizontal}
