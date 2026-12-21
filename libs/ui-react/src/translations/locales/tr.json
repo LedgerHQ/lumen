@@ -27,7 +27,8 @@
     },
     "breadcrumb": {
       "navigationAriaLabel": "Gezinti yolu",
-      "showPathAriaLabel": "Yolu göster"
+      "showPathAriaLabel": "Yolu göster",
+      "subItemsAriaLabel": "Alt sayfalar"
     },
     "link": {
       "opensInNewTabAriaLabel": "(yeni sekmede açılır)"

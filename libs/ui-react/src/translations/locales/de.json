@@ -27,7 +27,8 @@
     },
     "breadcrumb": {
       "navigationAriaLabel": "Brotkrümelnavigation",
-      "showPathAriaLabel": "Pfad anzeigen"
+      "showPathAriaLabel": "Pfad anzeigen",
+      "subItemsAriaLabel": "Unterseiten"
     },
     "link": {
       "opensInNewTabAriaLabel": "(Öffnet in neuem Tab)"
