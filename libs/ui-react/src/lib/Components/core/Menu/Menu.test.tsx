@@ -284,6 +284,21 @@ describe('Menu prop forwarding', () => {
     fireEvent.click(content);
     expect(onOutsideClick).not.toHaveBeenCalled();
   });
+
+  it('renders MenuItem through the render prop', () => {
+    render(
+      <Menu open>
+        <MenuTrigger render={<button type='button'>Open Menu</button>} />
+        <MenuContent>
+          <MenuItem render={<section data-custom='' />}>Item 1</MenuItem>
+        </MenuContent>
+      </Menu>,
+    );
+
+    const item = screen.getByRole('menuitem', { name: 'Item 1' });
+    expect(item.tagName).toBe('SECTION');
+    expect(item).toHaveAttribute('data-custom');
+  });
 });
 
 describe('MenuLinkItem', () => {

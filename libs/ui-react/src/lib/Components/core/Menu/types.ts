@@ -110,16 +110,42 @@ export type MenuContentProps = {
 } & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 /**
- * Props for a Menu item component.
- *
- * The component that contains the dropdown menu items.
+ * Props shared by `MenuItem` and `MenuLinkItem`.
  */
-export type MenuItemProps = {
+type BaseMenuItemProps<TRender> = {
   /**
    * Additional CSS class names to apply to the item.
    */
   className?: string;
 
+  /**
+   * The text matched by typeahead. Defaults to the item's text content.
+   */
+  label?: string;
+
+  /**
+   * Whether the menu closes when this item is clicked.
+   *
+   * @default true
+   */
+  closeOnClick?: boolean;
+
+  /**
+   * Replaces the rendered element, for example with a router link.
+   *
+   * @example render={<RouterLink to='/settings' />}
+   */
+  render?: TRender;
+};
+
+/**
+ * Props for a Menu item component.
+ *
+ * The component that contains the dropdown menu items.
+ */
+export type MenuItemProps = BaseMenuItemProps<
+  MenuNamespace.Item.Props['render']
+> & {
   /**
    * The visual appearance of the item, used to signal intent.
    *
@@ -133,21 +159,7 @@ export type MenuItemProps = {
    * @default false
    */
   disabled?: boolean;
-
-  /**
-   * Optional text used for typeahead purposes.
-   * By default, the typeahead behavior will use the `.textContent` of the item.
-   * Use this when the content is complex, or you have non-textual content inside.
-   */
-  label?: string;
-
-  /**
-   * Whether the menu closes when this item is clicked.
-   *
-   * @default true
-   */
-  closeOnClick?: boolean;
-} & ComponentPropsWithRef<'div'>;
+} & Omit<ComponentPropsWithRef<'div'>, 'className'>;
 
 /**
  * Props for a Menu link item component.
@@ -155,34 +167,9 @@ export type MenuItemProps = {
  * An item that navigates to another page. Renders a real `<a>` element, so it
  * keeps link semantics (open in a new tab, copy link address).
  */
-export type MenuLinkItemProps = {
-  /**
-   * Additional CSS class names to apply to the item.
-   */
-  className?: string;
-
-  /**
-   * Optional text used for typeahead purposes.
-   * By default, the typeahead behavior will use the `.textContent` of the item.
-   */
-  label?: string;
-
-  /**
-   * Whether the menu closes when this item is clicked. Keep it on for
-   * client-side navigation, where the page does not reload.
-   *
-   * @default true
-   */
-  closeOnClick?: boolean;
-
-  /**
-   * Replaces the rendered `<a>`, for example with a router link.
-   *
-   * @example render={<RouterLink to='/settings' />}
-   * @example render={(props) => <RouterLink {...props} to='/settings' />}
-   */
-  render?: MenuNamespace.LinkItem.Props['render'];
-
+export type MenuLinkItemProps = BaseMenuItemProps<
+  MenuNamespace.LinkItem.Props['render']
+> & {
   /**
    * The rendered element: the `<a>`, or the one `render` swaps in.
    */
