@@ -5,6 +5,5 @@ export type {
   BreadcrumbItemProps,
   BreadcrumbItemState,
   BreadcrumbItemData,
-  BreadcrumbSize,
   GetBreadcrumbItemsOptions,
 } from './types';

@@ -1,19 +1,12 @@
 import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
 import type { WithRenderProp } from '../../../../utils/useRender';
 
-export type BreadcrumbSize = 'sm' | 'md';
-
 export type BreadcrumbProps = {
   /**
    * The breadcrumb items, as `BreadcrumbItem` elements in path order. Pass them
    * as direct children, an array (`items.map(…)`) or inside Fragments.
    */
   children: ReactNode;
-  /**
-   * The size of the items and separators.
-   * @default md
-   */
-  size?: BreadcrumbSize;
   /**
    * The maximum number of items shown. Past it, the middle items collapse into
    * a menu, keeping the first item and the last `maxItems - 1` items visible.
@@ -45,6 +38,12 @@ export type BreadcrumbItemProps = {
    * @default true on the last item, false otherwise
    */
   active?: boolean;
+  /**
+   * The entries of a menu opened from a chevron after the item, as
+   * `MenuLinkItem` elements (or any other menu item). Use it to jump to a
+   * sibling or child page without leaving the trail.
+   */
+  subItems?: ReactNode;
   /**
    * The rendered element: the link, or the `<span>` of the active item.
    */

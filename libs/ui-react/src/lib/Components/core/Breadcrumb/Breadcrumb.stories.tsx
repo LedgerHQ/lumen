@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { withoutLinkNavigation } from '../../../../../.storybook/withoutLinkNavigation';
+import { MenuLinkItem } from '../Menu';
 import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
 import { getBreadcrumbItems } from './getBreadcrumbItems';
 
@@ -38,7 +39,7 @@ type Story = StoryObj<typeof Breadcrumb>;
 export const Base: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   args: {
-    size: 'md',
+    maxItems: 4,
   },
   render: (args) => (
     <Breadcrumb {...args}>
@@ -50,25 +51,24 @@ export const Base: Story = {
   ),
 };
 
-export const SizeShowcase: Story = {
+export const WithSubItems: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
-    <div className='flex flex-col gap-16'>
-      <Breadcrumb size='sm'>
-        {levels.slice(0, 4).map((label, index) => (
-          <BreadcrumbItem key={label} href={index < 3 ? '#' : undefined}>
-            {label}
-          </BreadcrumbItem>
-        ))}
-      </Breadcrumb>
-      <Breadcrumb size='md'>
-        {levels.slice(0, 4).map((label, index) => (
-          <BreadcrumbItem key={label} href={index < 3 ? '#' : undefined}>
-            {label}
-          </BreadcrumbItem>
-        ))}
-      </Breadcrumb>
-    </div>
+    <Breadcrumb>
+      <BreadcrumbItem href='#'>Home</BreadcrumbItem>
+      <BreadcrumbItem href='#'>Accounts</BreadcrumbItem>
+      <BreadcrumbItem
+        subItems={
+          <>
+            <MenuLinkItem href='#'>Ethereum</MenuLinkItem>
+            <MenuLinkItem href='#'>Solana</MenuLinkItem>
+            <MenuLinkItem href='#'>XRP</MenuLinkItem>
+          </>
+        }
+      >
+        Bitcoin
+      </BreadcrumbItem>
+    </Breadcrumb>
   ),
 };
 
@@ -96,7 +96,7 @@ export const ResponsivenessShowcase: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
     <div className='w-256 rounded-sm bg-muted p-8'>
-      <Breadcrumb size='sm'>
+      <Breadcrumb>
         {levels.map((label, index) => (
           <BreadcrumbItem
             key={label}

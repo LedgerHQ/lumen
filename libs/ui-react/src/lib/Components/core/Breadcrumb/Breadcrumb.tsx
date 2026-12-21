@@ -1,33 +1,28 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
-import type { ReactElement, ReactNode } from 'react';
-import { Children, cloneElement, Fragment, isValidElement } from 'react';
+import type { ComponentProps, ReactElement, ReactNode } from 'react';
+import { Children, cloneElement, Fragment, isValidElement, useId } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { useRender } from '../../../../utils/useRender';
-import { ChevronRight, MoreHorizontal } from '../../symbols';
+import { ChevronDown, ChevronRight, MoreHorizontal } from '../../symbols';
+import { IconButton } from '../IconButton';
 import { Menu, MenuContent, MenuLinkItem, MenuTrigger } from '../Menu';
 import type { MenuLinkItemProps } from '../Menu';
 import type {
   BreadcrumbItemProps,
   BreadcrumbItemState,
   BreadcrumbProps,
-  BreadcrumbSize,
 } from './types';
 
 const [BreadcrumbProvider, useBreadcrumbContext] = createSafeContext<{
-  size: BreadcrumbSize;
   isLast: boolean;
 }>('Breadcrumb');
 
 const itemStyles = cva(
-  'inline-flex max-w-full items-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus',
+  'inline-flex max-w-full items-center gap-4 body-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus',
   {
     variants: {
-      size: {
-        sm: 'gap-4 body-2-semi-bold',
-        md: 'gap-8 body-1-semi-bold',
-      },
       active: {
         true: 'text-base',
         false:
@@ -36,6 +31,19 @@ const itemStyles = cva(
     },
   },
 );
+
+const subItemsTriggerStyles = cn(
+  'inline-flex cursor-pointer rounded-xs text-muted transition-colors',
+  'hover:text-muted-hover active:text-muted-pressed data-popup-open:text-base',
+  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus',
+);
+
+function MutedMoreHorizontal({
+  className,
+  ...props
+}: ComponentProps<typeof MoreHorizontal>) {
+  return <MoreHorizontal className={cn(className, 'text-muted')} {...props} />;
+}
 
 function flattenItems(
   children: ReactNode,
@@ -59,6 +67,7 @@ function getHiddenItemProps({
   render,
   active,
   className: _className,
+  subItems: _subItems,
   href,
   ...linkProps
 }: BreadcrumbItemProps): MenuLinkItemProps {
@@ -96,23 +105,21 @@ function getHiddenItemProps({
  */
 export function Breadcrumb({
   children,
-  size = 'md',
   maxItems,
   'aria-label': ariaLabel,
   ...props
 }: BreadcrumbProps) {
   const { t } = useCommonTranslation();
   const items = flattenItems(children);
-  // The first item stays visible, so it takes one of the `maxItems` slots.
+
   const hiddenCount =
     maxItems === undefined
       ? 0
       : items.length - Math.max(Math.floor(maxItems), 2);
   const hiddenItems = hiddenCount > 0 ? items.splice(1, hiddenCount) : [];
 
-  const iconSize = size === 'sm' ? 12 : 16;
   const separator = (
-    <ChevronRight size={iconSize} className='text-muted rtl:-scale-x-100' />
+    <ChevronRight size={16} className='text-muted rtl:-scale-x-100' />
   );
 
   return (
@@ -120,42 +127,40 @@ export function Breadcrumb({
       aria-label={ariaLabel ?? t('components.breadcrumb.navigationAriaLabel')}
       {...props}
     >
-      <ol className='flex flex-wrap items-center gap-x-8 gap-y-4'>
+      <ol className='flex flex-wrap items-center gap-4'>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
             <Fragment key={item.key}>
-              <li className='flex items-center gap-8'>
-                <BreadcrumbProvider value={{ size, isLast }}>
+              <li className='flex items-center gap-4'>
+                <BreadcrumbProvider value={{ isLast }}>
                   {item}
                 </BreadcrumbProvider>
                 {!isLast && separator}
               </li>
               {index === 0 && hiddenItems.length > 0 && (
-                <li className='flex items-center gap-8'>
+                <li className='flex items-center gap-4'>
                   <Menu>
                     <MenuTrigger
                       render={
-                        <button
-                          type='button'
+                        <IconButton
+                          icon={MutedMoreHorizontal}
+                          size='xs'
+                          appearance='no-background'
+                          className='p-0'
                           aria-label={t(
                             'components.breadcrumb.showPathAriaLabel',
                           )}
-                          className={itemStyles({ size, active: false })}
-                        >
-                          <MoreHorizontal size={iconSize} aria-hidden='true' />
-                        </button>
+                        />
                       }
                     />
                     <MenuContent>
-                      {hiddenItems.map(({ key, props: itemProps }) => {
-                        return (
-                          <MenuLinkItem
-                            key={key}
-                            {...getHiddenItemProps(itemProps)}
-                          />
-                        );
-                      })}
+                      {hiddenItems.map(({ key, props: itemProps }) => (
+                        <MenuLinkItem
+                          key={key}
+                          {...getHiddenItemProps(itemProps)}
+                        />
+                      ))}
                     </MenuContent>
                   </Menu>
                   {separator}
@@ -174,37 +179,76 @@ export function Breadcrumb({
  * `aria-current="page"` when it is the current page (by default, the last item).
  *
  * Pass `render` to swap the link for a router link; the same value renders the
- * item's entry when it is collapsed into the overflow menu.
+ * item's entry when it is collapsed into the overflow menu. Pass `subItems` to
+ * add a chevron that opens a menu of related pages.
  *
  * @example
  * <BreadcrumbItem href='/accounts'>Accounts</BreadcrumbItem>
  *
  * // With a router link
  * <BreadcrumbItem render={<RouterLink to='/accounts' />}>Accounts</BreadcrumbItem>
+ *
+ * // With sub-items
+ * <BreadcrumbItem
+ *   subItems={<MenuLinkItem href='/accounts/eth'>Ethereum</MenuLinkItem>}
+ * >
+ *   Bitcoin
+ * </BreadcrumbItem>
  */
 export function BreadcrumbItem({
   href,
   active: activeProp,
+  subItems,
   render,
   className,
   ref,
+  id,
   ...props
 }: BreadcrumbItemProps) {
-  const { size, isLast } = useBreadcrumbContext({
+  const { t } = useCommonTranslation();
+  const { isLast } = useBreadcrumbContext({
     consumerName: 'BreadcrumbItem',
     contextRequired: true,
   });
+  const generatedId = useId();
+  const itemId = id ?? generatedId;
   const active = activeProp ?? isLast;
 
-  return useRender<BreadcrumbItemState, HTMLElement>({
+  const item = useRender<BreadcrumbItemState, HTMLElement>({
     render: active ? undefined : render,
     defaultTagName: active ? 'span' : 'a',
     ref,
     state: { active },
     props: {
       ...props,
+      id: itemId,
       ...(active ? { 'aria-current': 'page' } : { href }),
-      className: cn(itemStyles({ size, active }), className),
+      className: cn(itemStyles({ active }), className),
     },
   });
+
+  if (!subItems) return item;
+
+  const triggerId = `${itemId}-sub-items`;
+  return (
+    <span className='inline-flex items-center gap-4'>
+      {item}
+      <Menu>
+        <MenuTrigger
+          render={
+            <button
+              type='button'
+              id={triggerId}
+              aria-label={t('components.breadcrumb.subItemsAriaLabel')}
+              aria-labelledby={`${itemId} ${triggerId}`}
+              className={subItemsTriggerStyles}
+            >
+              <ChevronDown size={16} aria-hidden='true' />
+            </button>
+          }
+        />
+        <MenuContent>{subItems}</MenuContent>
+      </Menu>
+    </span>
+  );
 }

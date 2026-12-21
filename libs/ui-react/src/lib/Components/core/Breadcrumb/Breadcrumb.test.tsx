@@ -5,11 +5,13 @@ import { describe, expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom';
 
 import type { RenderProp } from '../../../../utils/useRender';
+import { MenuLinkItem } from '../Menu';
 import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
 import type { BreadcrumbItemState } from './types';
 
 const NAVIGATION_LABEL = 'components.breadcrumb.navigationAriaLabel';
 const SHOW_PATH = 'components.breadcrumb.showPathAriaLabel';
+const SUB_ITEMS = 'components.breadcrumb.subItemsAriaLabel';
 
 const openMenu = (trigger: HTMLElement): void => {
   fireEvent.mouseDown(trigger);
@@ -147,20 +149,48 @@ describe('Breadcrumb', () => {
     });
   });
 
-  describe('Sizes', () => {
-    it.each([
-      ['sm', 'body-2-semi-bold'],
-      ['md', 'body-1-semi-bold'],
-    ] as const)('should apply the %s typography', (size, className) => {
+  describe('subItems', () => {
+    it('should open a menu of sub-items from a trigger named after the item', async () => {
       render(
-        <Breadcrumb size={size}>
-          <BreadcrumbItem href='/a'>A</BreadcrumbItem>
-          <BreadcrumbItem>B</BreadcrumbItem>
+        <Breadcrumb>
+          <BreadcrumbItem href='/accounts'>Accounts</BreadcrumbItem>
+          <BreadcrumbItem
+            subItems={<MenuLinkItem href='/eth'>Ethereum</MenuLinkItem>}
+          >
+            Bitcoin
+          </BreadcrumbItem>
         </Breadcrumb>,
       );
 
-      expect(screen.getByRole('link', { name: 'A' })).toHaveClass(className);
-      expect(screen.getByText('B')).toHaveClass(className);
+      expect(screen.getByText('Bitcoin')).toHaveAttribute(
+        'aria-current',
+        'page',
+      );
+      openMenu(screen.getByRole('button', { name: `Bitcoin ${SUB_ITEMS}` }));
+
+      expect(
+        await screen.findByRole('menuitem', { name: 'Ethereum' }),
+      ).toHaveAttribute('href', '/eth');
+    });
+
+    it('should keep the item a link and render no trigger without subItems', () => {
+      render(
+        <Breadcrumb>
+          <BreadcrumbItem
+            href='/accounts'
+            subItems={<MenuLinkItem href='/eth'>Ethereum</MenuLinkItem>}
+          >
+            Accounts
+          </BreadcrumbItem>
+          <BreadcrumbItem>Bitcoin</BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      expect(screen.getByRole('link', { name: 'Accounts' })).toHaveAttribute(
+        'href',
+        '/accounts',
+      );
+      expect(screen.getAllByRole('button')).toHaveLength(1);
     });
   });
 
@@ -178,7 +208,7 @@ describe('Breadcrumb', () => {
       const link = screen.getByRole('link', { name: 'Routed' });
       expect(link).toHaveAttribute('href', '/routed');
       expect(link).toHaveAttribute('data-router');
-      expect(link).toHaveClass('body-1-semi-bold');
+      expect(link).toHaveClass('body-2');
     });
 
     it('should ignore render on the active item', () => {

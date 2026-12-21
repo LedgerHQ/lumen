@@ -23,20 +23,15 @@ A breadcrumb shows where the current page sits in the navigation hierarchy and l
 
 <Canvas of={BreadcrumbStories.Base} />
 
-- **Item**: a link to an ancestor page, in the muted link style, underlined on hover
+- **Item**: a link to an ancestor page, in **body-2** and the muted link style, underlined on hover
 - **Current page**: the last item, as plain text in the base color
 - **Separator**: a chevron between items, mirrored in right-to-left locales
-- **Overflow menu (optional)**: an ellipsis that opens a menu with the collapsed items
+- **Overflow menu (optional)**: an ellipsis icon button that opens a menu with the collapsed items
+- **Sub-items menu (optional)**: a chevron after an item that opens a menu of related pages
 
 ## Properties
 
 <Controls of={BreadcrumbStories.Base} />
-
-### Size
-
-`size` matches the `Link` sizes: `md` (default) uses **body-1**, `sm` uses **body-2**.
-
-<Canvas of={BreadcrumbStories.SizeShowcase} />
 
 ### Max items
 
@@ -45,6 +40,14 @@ By default every item is shown and a long trail wraps onto several lines. Set `m
 Pass items as direct children, as an array (`items.map(…)`) or inside Fragments.
 
 <Canvas of={BreadcrumbStories.MaxItemsShowcase} />
+
+### Sub-items
+
+Pass `subItems` to let users jump to a sibling or child page straight from the trail, for example to switch to another account. A chevron after the item opens a menu listing them. Pass `MenuLinkItem` elements, so each entry is a real link that also takes a `render` for router links. The item itself stays a link, and the current page can have sub-items too.
+
+When an item with sub-items collapses into the overflow menu, its entry links to the item only, without its sub-items.
+
+<Canvas of={BreadcrumbStories.WithSubItems} />
 
 ### Current page
 
@@ -62,7 +65,7 @@ Without `maxItems`, the trail wraps onto as many lines as it needs, and the sepa
 - Items are an ordered list (`<ol>`), so screen readers announce the depth.
 - The current page carries `aria-current="page"`.
 - Separators are decorative and hidden from assistive technology.
-- The overflow trigger is a button with a translated label ("Show path"); its menu supports arrow-key navigation, typeahead, and closes on <kbd>Escape</kbd>.
+- The overflow trigger is a button with a translated label ("Show path"). A sub-items trigger is named after its item and a translated label ("Bitcoin Subpages"), so each one is distinct. Both menus support arrow-key navigation, typeahead, and close on <kbd>Escape</kbd>.
 
 </Tab>
 <Tab label="Implementation">
@@ -76,6 +79,10 @@ Without `maxItems`, the trail wraps onto as many lines as it needs, and the sepa
 ## Collapsing a long trail
 
 <Source of={BreadcrumbStories.MaxItemsShowcase} />
+
+## Sub-items
+
+<Source of={BreadcrumbStories.WithSubItems} />
 
 ## Router links
 
