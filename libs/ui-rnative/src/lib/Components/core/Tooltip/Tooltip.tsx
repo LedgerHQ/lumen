@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback, useId } from 'react';
-import type { GestureResponderEvent, View } from 'react-native';
-import type { StyledPressableProps } from '../../../../styles';
+import type { GestureResponderEvent } from 'react-native';
 import { useControllableState } from '../../../utils';
 import { useRender } from '../../../utils/useRender';
 import { Pressable } from '../../primitives';
@@ -13,7 +12,6 @@ import {
 import type {
   TooltipProps,
   TooltipTriggerProps,
-  TooltipTriggerRenderState,
   TooltipContentProps,
 } from './types';
 
@@ -108,7 +106,7 @@ export function TooltipTrigger({
     onPress?.(e);
   };
 
-  return useRender<TooltipTriggerRenderState, StyledPressableProps, View>({
+  return useRender({
     render,
     defaultComponent: Pressable,
     ref,

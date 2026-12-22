@@ -5,11 +5,10 @@ import {
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import type { StyledPressableProps } from '../../../../styles';
 import { useRender } from '../../../utils/useRender';
 import { Pressable, Text } from '../../primitives';
 import type { IconSize } from '../../symbols/Icon';
-import type { TileButtonProps, TileButtonRenderState } from './types';
+import type { TileButtonProps } from './types';
 
 const ICON_SIZE: IconSize = 20;
 
@@ -113,7 +112,7 @@ export function TileButton({
   });
   const rootStyles = useRootStyles({ isFull });
 
-  return useRender<TileButtonRenderState, StyledPressableProps, View>({
+  return useRender({
     render,
     defaultComponent: Pressable,
     ref,

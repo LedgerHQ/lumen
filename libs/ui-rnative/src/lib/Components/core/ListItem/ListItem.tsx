@@ -18,7 +18,6 @@ import type {
   ListItemDescriptionProps,
   ListItemLeadingProps,
   ListItemProps,
-  ListItemRenderState,
   ListItemTitleProps,
   ListItemTrailingProps,
 } from './types';
@@ -123,11 +122,7 @@ export function ListItem({
 
   const isInteractive = !!onPress || !!onLongPress || !!render;
 
-  const pressableRoot = useRender<
-    ListItemRenderState,
-    StyledPressableProps,
-    View
-  >({
+  const pressableRoot = useRender({
     render,
     defaultComponent: Pressable,
     ref,

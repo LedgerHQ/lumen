@@ -25,7 +25,7 @@ export type TooltipTriggerProps = {
    */
   children?: ReactNode;
   ref?: Ref<View>;
-} & WithRenderProp<TooltipTriggerRenderState> &
+} & WithRenderProp<TooltipTriggerRenderState, StyledPressableProps> &
   Omit<StyledPressableProps, 'children' | 'ref'>;
 
 export type TooltipContentProps = {

@@ -27,7 +27,7 @@ const TestButton = ({
   children,
   ...props
 }: TestButtonProps) =>
-  useRender<State, PressableProps, View>({
+  useRender({
     render: renderProp,
     ref,
     state: { disabled },

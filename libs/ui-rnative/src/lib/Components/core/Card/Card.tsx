@@ -32,7 +32,6 @@ import type {
   CardHeaderProps,
   CardLeadingProps,
   CardProps,
-  CardRenderState,
   CardTrailingProps,
   CardType,
 } from './types';
@@ -176,7 +175,7 @@ export function Card({
   const { cardPressable } = innerContext;
   const rootProps = props as Omit<StyledPressableProps, 'style'>;
 
-  const root = useRender<CardRenderState, StyledPressableProps, View>({
+  const root = useRender({
     render,
     // Box takes a subset of Pressable's props, so either root accepts them.
     defaultComponent: (cardPressable ? Pressable : Box) as ComponentType<

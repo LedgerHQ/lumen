@@ -4,7 +4,7 @@ import type {
   StyledTextProps,
   StyledViewProps,
 } from '../../../../styles';
-import type { WithRenderProp } from '../../../utils/useRender';
+import type { RenderProp } from '../../../utils/useRender';
 
 export type ListItemRenderState = {
   disabled: boolean;
@@ -50,7 +50,7 @@ export type ListItemProps = {
    * Replaces the pressable root element. Passing it makes the list item
    * interactive even without `onPress`.
    */
-  render?: WithRenderProp<ListItemRenderState, StyledPressableProps>['render'];
+  render?: RenderProp<ListItemRenderState, StyledPressableProps>;
 } & Omit<StyledViewProps, 'disabled' | 'children'>;
 
 /**

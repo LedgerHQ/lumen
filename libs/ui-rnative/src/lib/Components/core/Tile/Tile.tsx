@@ -6,14 +6,12 @@ import {
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import type { StyledPressableProps } from '../../../../styles';
 import { useRender } from '../../../utils/useRender';
 import { Box, Pressable, Text } from '../../primitives';
 import type {
   TileContentProps,
   TileDescriptionProps,
   TileProps,
-  TileRenderState,
   TileTitleProps,
   TileTrailingContentProps,
 } from './types';
@@ -126,37 +124,32 @@ export function Tile({
     mergeWith: { disabled: disabledProp },
   });
 
-  return (
-    <DisabledProvider value={{ disabled }}>
-      {useRender<TileRenderState, StyledPressableProps, View>({
-        render,
-        defaultComponent: Pressable,
-        ref,
-        state: { disabled: !!disabled },
-        props: {
-          lx,
-          style: StyleSheet.flatten([
-            { width: '100%', overflow: 'hidden' },
-            style,
-          ]),
-          disabled,
-          accessibilityRole: 'button',
-          accessibilityState: { disabled },
-          ...props,
-          children: ({ pressed }) => (
-            <TilePressableContent
-              appearance={appearance}
-              disabled={!!disabled}
-              pressed={pressed}
-              centered={centered}
-            >
-              {children}
-            </TilePressableContent>
-          ),
-        },
-      })}
-    </DisabledProvider>
-  );
+  const root = useRender({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    state: { disabled: !!disabled },
+    props: {
+      lx,
+      style: StyleSheet.flatten([{ width: '100%', overflow: 'hidden' }, style]),
+      disabled,
+      accessibilityRole: 'button',
+      accessibilityState: { disabled },
+      ...props,
+      children: ({ pressed }) => (
+        <TilePressableContent
+          appearance={appearance}
+          disabled={!!disabled}
+          pressed={pressed}
+          centered={centered}
+        >
+          {children}
+        </TilePressableContent>
+      ),
+    },
+  });
+
+  return <DisabledProvider value={{ disabled }}>{root}</DisabledProvider>;
 }
 
 function TilePressableContent({

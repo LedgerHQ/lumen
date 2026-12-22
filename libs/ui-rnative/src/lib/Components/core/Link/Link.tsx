@@ -1,18 +1,15 @@
 import { Children, useState } from 'react';
-import type { GestureResponderEvent, Text as RNText } from 'react-native';
+import type { GestureResponderEvent } from 'react-native';
 import { Linking, StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import type {
-  LumenTypographyTokenName,
-  StyledTextProps,
-} from '../../../../styles';
+import type { LumenTypographyTokenName } from '../../../../styles';
 import { useHapticFeedbackWithPressIn } from '../../../Haptics';
 import type { HapticFeedback } from '../../../Haptics/types';
 import { useRender } from '../../../utils/useRender';
 import { Text } from '../../primitives/Text';
 import { ExternalLink } from '../../symbols';
 import type { IconSize } from '../../symbols/Icon';
-import type { LinkProps, LinkRenderState } from './types';
+import type { LinkProps } from './types';
 
 type Appearance = NonNullable<LinkProps['appearance']>;
 type Size = NonNullable<LinkProps['size']>;
@@ -181,7 +178,26 @@ export function Link({
     }
   };
 
-  return useRender<LinkRenderState, StyledTextProps, RNText>({
+  // An array, not a fragment, keeps the icons direct children of the Text.
+  const content = Children.toArray([
+    IconComponent && (
+      <View style={styles.leadingIconWrapper}>
+        <IconComponent size={calculatedIconSize} style={styles.icon} />
+      </View>
+    ),
+    children,
+    isExternal && (
+      <View style={styles.trailingIconWrapper}>
+        <ExternalLink
+          size={calculatedIconSize}
+          style={styles.icon}
+          accessible={false}
+        />
+      </View>
+    ),
+  ]);
+
+  return useRender({
     render,
     defaultComponent: Text,
     ref,
@@ -196,24 +212,7 @@ export function Link({
       numberOfLines,
       accessibilityRole: 'link',
       ...props,
-      // An array, not a fragment, keeps the icons direct children of the Text.
-      children: Children.toArray([
-        IconComponent && (
-          <View style={styles.leadingIconWrapper}>
-            <IconComponent size={calculatedIconSize} style={styles.icon} />
-          </View>
-        ),
-        children,
-        isExternal && (
-          <View style={styles.trailingIconWrapper}>
-            <ExternalLink
-              size={calculatedIconSize}
-              style={styles.icon}
-              accessible={false}
-            />
-          </View>
-        ),
-      ]),
+      children: content,
     },
   });
 }

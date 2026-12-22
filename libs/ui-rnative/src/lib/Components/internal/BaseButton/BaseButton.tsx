@@ -2,12 +2,11 @@ import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import type { StyledPressableProps } from '../../../../styles';
 import { useRender } from '../../../utils/useRender';
 import { Spinner } from '../../core/Spinner';
 import { Pressable } from '../../primitives';
 import type { IconSize } from '../../symbols/Icon';
-import type { BaseButtonProps, BaseButtonRenderState } from './types';
+import type { BaseButtonProps } from './types';
 
 type Appearance = NonNullable<BaseButtonProps['appearance']>;
 type Size = NonNullable<BaseButtonProps['size']>;
@@ -166,7 +165,7 @@ export function BaseButton({
   });
   const rootStyles = useRootStyles({ isFull });
 
-  return useRender<BaseButtonRenderState, StyledPressableProps, View>({
+  return useRender({
     render,
     defaultComponent: Pressable,
     ref,

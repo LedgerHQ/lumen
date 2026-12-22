@@ -1,12 +1,11 @@
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import type { StyledPressableProps } from '../../../../styles';
 import { useRender } from '../../../utils/useRender';
 import { Pressable } from '../../primitives';
 import { ChevronRight } from '../../symbols';
 
-import type { CardButtonProps, CardButtonRenderState } from './types';
+import type { CardButtonProps } from './types';
 
 type Appearance = NonNullable<CardButtonProps['appearance']>;
 
@@ -142,7 +141,7 @@ export function CardButton({
     mergeWith: { disabled: disabledProp },
   });
 
-  return useRender<CardButtonRenderState, StyledPressableProps, View>({
+  return useRender({
     render,
     defaultComponent: Pressable,
     ref,

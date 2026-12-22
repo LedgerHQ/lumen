@@ -1,17 +1,12 @@
 import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import type { StyledPressableProps } from '../../../../styles';
 import { useCommonTranslation } from '../../../../translations';
 import { useRender } from '../../../utils/useRender';
 import { LinearGradient, Pressable, Text } from '../../primitives';
 import { Close } from '../../symbols';
 import { InteractiveIcon } from '../InteractiveIcon';
-import type {
-  MediaCardProps,
-  MediaCardRenderState,
-  MediaCardTitleProps,
-} from './types';
+import type { MediaCardProps, MediaCardTitleProps } from './types';
 
 const CARD_HEIGHT = 164;
 
@@ -147,7 +142,7 @@ export function MediaCard({
 
   const styles = useStyles();
 
-  return useRender<MediaCardRenderState, StyledPressableProps, View>({
+  return useRender({
     render,
     defaultComponent: Pressable,
     ref,

@@ -1,11 +1,10 @@
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import type { StyledPressableProps } from '../../../../styles';
 import { useRender } from '../../../utils/useRender';
 import { Pressable } from '../../primitives';
 import { ChevronDown } from '../../symbols';
-import type { MediaButtonProps, MediaButtonRenderState } from './types';
+import type { MediaButtonProps } from './types';
 
 type Appearance = NonNullable<MediaButtonProps['appearance']>;
 type Size = NonNullable<MediaButtonProps['size']>;
@@ -168,7 +167,7 @@ export function MediaButton({
     ? leadingContentShape
     : 'none';
 
-  return useRender<MediaButtonRenderState, StyledPressableProps, View>({
+  return useRender({
     render,
     defaultComponent: Pressable,
     ref,
