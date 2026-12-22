@@ -38,6 +38,9 @@ export const NO_ARBITRARY_VALUES_OPTIONS = deepFreeze({
     'max-w-[calc(*',
     'w-[calc(*',
     '[-webkit-mask-clip:no-clip]',
+    '[anchor-name:*',
+    '*-[anchor(*',
+    '*-[anchor-size(*',
   ],
   componentImports: LUMEN_COMPONENTS,
 });

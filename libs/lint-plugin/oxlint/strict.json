@@ -56,7 +56,10 @@
           "rounded-[inherit]",
           "max-w-[calc(*",
           "w-[calc(*",
-          "[-webkit-mask-clip:no-clip]"
+          "[-webkit-mask-clip:no-clip]",
+          "[anchor-name:*",
+          "*-[anchor(*",
+          "*-[anchor-size(*"
         ],
         "componentImports": ["^@ledgerhq/lumen-ui-react(/|$)"]
       }
