@@ -38,7 +38,13 @@ const preview: Preview = {
       storySort: {
         order: [
           'Getting Started',
-          ['Setup', 'Composition', 'Scoped Color Scheme', 'Changelog'],
+          [
+            'Setup',
+            'Composition',
+            'Theme Provider',
+            ['Overview', 'Scoped Color Scheme'],
+            'Changelog',
+          ],
           'Style System',
           ['Style System', 'useTheme', 'useStyleSheet', 'lx'],
           'Symbols',

@@ -1,12 +1,17 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as ScopedColorSchemeStories from './scoped-color-scheme.stories';
 
-<Meta title='Getting Started/Scoped Color Scheme' />
+<Meta of={ScopedColorSchemeStories} />
 
 # Scoped Color Scheme
 
 `ThemeProvider` sets the color scheme of the whole app. `ScopedColorScheme` forces light or dark on one part of the screen, whatever the app's own scheme: a light card on a dark screen, or a dark banner on a light one.
 
 Everything inside the scope follows, `useStyleSheet` and [`useTheme`](/?path=/docs/style-system-usetheme--docs) alike, with the brand themes of the enclosing `ThemeProvider`. Use it only for the sections that differ from the app.
+
+<Canvas of={ScopedColorSchemeStories.Base} />
+
+<Controls of={ScopedColorSchemeStories.Base} />
 
 ## Usage
 

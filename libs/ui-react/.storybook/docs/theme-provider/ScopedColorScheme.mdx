@@ -1,12 +1,17 @@
-import { Meta } from '@storybook/addon-docs/blocks';
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as ScopedColorSchemeStories from './ScopedColorScheme.stories';
 
-<Meta title='Getting Started/Scoped Color Scheme' />
+<Meta of={ScopedColorSchemeStories} />
 
 # Scoped Color Scheme
 
 `ThemeProvider` sets the color scheme of the whole page. `ScopedColorScheme` forces light or dark on one part of it, whatever the page's own scheme: a light card on a dark page, or a dark banner on a light one.
 
 Everything inside the scope follows: the color tokens, the components that read `useTheme()` (charts, Lottie), and the Lumen overlays opened from inside it. Use it only for the sections that differ from the page.
+
+<Canvas of={ScopedColorSchemeStories.Base} />
+
+<Controls of={ScopedColorSchemeStories.Base} />
 
 ## Usage
 
