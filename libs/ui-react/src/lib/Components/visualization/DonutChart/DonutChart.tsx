@@ -21,6 +21,7 @@ export function DonutChart({
   size = 'md',
   ariaLabel,
   loading = false,
+  static: isStatic = false,
   activeId: activeIdProp,
   defaultActiveId = null,
   onActiveIdChange,
@@ -36,11 +37,13 @@ export function DonutChart({
 
   const series = useContrastSafeSeries(seriesProp, enableColorContrast);
 
-  const [activeId, setActiveId] = useControllableState({
+  const [interactiveActiveId, setActiveId] = useControllableState({
     prop: activeIdProp,
     defaultProp: defaultActiveId,
     onChange: onActiveIdChange,
   });
+  const interactive = !isStatic;
+  const activeId = interactive ? interactiveActiveId : null;
 
   const segments = useMemo(
     () => buildRingSegments(series, geometry),
@@ -77,7 +80,7 @@ export function DonutChart({
   };
 
   const hasCenter = renderCenter != null || renderCenterActive != null;
-  const useAnimatedCenter = renderCenterActive != null;
+  const useAnimatedCenter = interactive && renderCenterActive != null;
 
   return (
     <div
@@ -91,14 +94,22 @@ export function DonutChart({
         width: geometry.box,
         height: geometry.box,
       }}
-      onMouseLeave={(event) => {
-        resetActiveId();
-        onMouseLeave?.(event);
-      }}
-      onBlur={(event) => {
-        handleRingBlur(event);
-        onBlur?.(event);
-      }}
+      onMouseLeave={
+        interactive
+          ? (event) => {
+              resetActiveId();
+              onMouseLeave?.(event);
+            }
+          : onMouseLeave
+      }
+      onBlur={
+        interactive
+          ? (event) => {
+              handleRingBlur(event);
+              onBlur?.(event);
+            }
+          : onBlur
+      }
     >
       <DonutRing
         segments={segments}
@@ -110,6 +121,7 @@ export function DonutChart({
         }
         activeId={activeId}
         loading={loading}
+        interactive={interactive}
         onSegmentEnter={setActiveId}
       />
       {hasCenter && (

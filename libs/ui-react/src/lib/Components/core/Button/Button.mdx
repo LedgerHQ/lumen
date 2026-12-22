@@ -1,7 +1,11 @@
 import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as ButtonStories from './Button.stories';
 import { Button } from './Button';
-import { CustomTabs, Tab, SetupNote } from '../../../../../.storybook/components';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
 
 <Meta title='Core/Button' of={ButtonStories} />
 
@@ -80,11 +84,13 @@ On the native `<button>` render path, the Button defaults to `type="button"`, so
 ```tsx
 <form onSubmit={handleSubmit}>
   <Button type='submit'>Save</Button>
-  <Button type='reset' appearance='gray'>Reset</Button>
+  <Button type='reset' appearance='gray'>
+    Reset
+  </Button>
 </form>
 ```
 
-When `asChild` is used, no `type` is injected, since the rendered element (e.g. an anchor) is not a native button.
+When `render` is used, no `type` is injected, since the rendered element (e.g. an anchor) is not a native button.
 
 ## Responsive Layout
 
@@ -102,14 +108,14 @@ When a label is too long, it's truncated to 2 lines, with a maximum width of the
 
 <Canvas of={ButtonStories.InteractiveLoadingStates} />
 
-## As Child
+## Render
 
-<Canvas of={ButtonStories.AsChild} />
+<Canvas of={ButtonStories.RenderProp} />
 
 <p className='mb-4 text-base body-2-semi-bold'>Important Notes:</p>
 <ul className='space-y-2 text-base body-2'>
-  <li>When using asChild, the child element receives all button styles</li>
-  <li>Icon and loading props are still applied to the child element.</li>
+  <li>The render element receives all button styles and props</li>
+  <li>The icon, loading spinner and label are still rendered inside it</li>
   <li>Perfect for navigation links that should look like buttons</li>
   <li>
     Maintains semantic HTML (e.g., &lt;a&gt; for links, &lt;button&gt; for
@@ -120,12 +126,10 @@ When a label is too long, it's truncated to 2 lines, with a maximum width of the
 </Tab> <Tab label="Implementation">
 
 ```bash
-npm install @ledgerhq/lumen-ui-react @radix-ui/react-slot
+npm install @ledgerhq/lumen-ui-react
 ```
 
 <SetupNote />
-
-The `@radix-ui/react-slot` dependency enables the `asChild` composition pattern, allowing the Button to merge its props with child elements when needed.
 
 ### Basic Usage
 
@@ -153,11 +157,11 @@ The `loading` and `disabled` props are **independent**: `disabled` deactivates a
 
 <Source of={ButtonStories.StatesShowcase} />
 
-### Using with Routers (asChild)
+### Using with Routers (render)
 
-The `asChild` prop merges Button styles with a child element, ideal for routing libraries. The child handles its own content; `icon` and `loading` are applied to the child.
+Pass the router link as `render`, e.g. `render={<Link to='/dashboard' />}`. The Button merges its styles and props onto it and keeps its own content (label, `icon`, `loading`).
 
-<Source of={ButtonStories.AsChild} />
+<Source of={ButtonStories.RenderProp} />
 
 ### Custom Styling
 

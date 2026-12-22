@@ -127,6 +127,26 @@ describe('DotIndicator', () => {
     expect(toJSON()).toBeTruthy();
   });
 
+  it('should render with green appearance', () => {
+    const { toJSON } = render(
+      <TestWrapper>
+        <DotIndicator appearance='green' />
+      </TestWrapper>,
+    );
+
+    expect(toJSON()).toBeTruthy();
+  });
+
+  it('should render with yellow appearance', () => {
+    const { toJSON } = render(
+      <TestWrapper>
+        <DotIndicator appearance='yellow' />
+      </TestWrapper>,
+    );
+
+    expect(toJSON()).toBeTruthy();
+  });
+
   it('should render with disabled state', () => {
     const { toJSON } = render(
       <TestWrapper>

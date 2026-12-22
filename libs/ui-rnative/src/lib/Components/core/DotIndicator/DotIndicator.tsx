@@ -70,6 +70,8 @@ const useStyles = ({
       const bgColorMap = {
         base: { backgroundColor: t.colors.bg.interactive },
         red: { backgroundColor: t.colors.bg.errorStrong },
+        green: { backgroundColor: t.colors.bg.successStrong },
+        yellow: { backgroundColor: t.colors.bg.warningStrong },
       };
 
       return {

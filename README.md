@@ -44,13 +44,6 @@ The brand themes are `ledger-live.css`, `enterprise.css` and `websites.css`
 
 3. Use components:
 
-```bash
-# Install peer dependency related to the button component
-npm install @radix-ui/react-slot
-```
-
-`@radix-ui/react-slot`: This dependency is used internally by the Button component to enable flexible composition patterns. It allows the Button to merge its props with child elements when needed.
-
 ```tsx
 import { Button } from '@ledgerhq/lumen-ui-react';
 

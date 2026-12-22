@@ -10,7 +10,7 @@ export type DotIndicatorProps = {
    * The appearance of the dot indicator.
    * @default 'base'
    */
-  appearance?: 'base' | 'red';
+  appearance?: 'base' | 'red' | 'green' | 'yellow';
   /**
    * Whether the dot indicator should show a disabled appearance.
    * @default false

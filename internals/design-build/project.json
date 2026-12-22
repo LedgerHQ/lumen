@@ -28,6 +28,12 @@
         "command": "npx tsx internals/design-build/src/cli.ts icons"
       }
     },
+    "lotties": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx tsx internals/design-build/src/cli.ts lotties"
+      }
+    },
     "check": {
       "executor": "nx:run-commands",
       "options": {

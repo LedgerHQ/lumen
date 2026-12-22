@@ -1,4 +1,61 @@
 {
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ldls.vercel.app"
+        }
+      ],
+      "destination": "https://lumen-storybook-react.ledger.com/$1",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ldls-ledgerhq.vercel.app"
+        }
+      ],
+      "destination": "https://lumen-storybook-react.ledger.com/$1",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "lumen-ldls.vercel.app"
+        }
+      ],
+      "destination": "https://lumen-storybook-react.ledger.com/$1",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ldls-react-native.vercel.app"
+        }
+      ],
+      "destination": "https://lumen-storybook-rn.ledger.com/$1",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ldls-react-native-ledgerhq.vercel.app"
+        }
+      ],
+      "destination": "https://lumen-storybook-rn.ledger.com/$1",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

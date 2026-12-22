@@ -1,7 +1,8 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
-import { fireEvent, render } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
+import { Pressable } from 'react-native';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import { MediaCard, MediaCardTitle } from './MediaCard';
 
@@ -121,5 +122,28 @@ describe('MediaCard', () => {
     );
 
     expect(getByTestId('media-card').props.accessibilityRole).toBeUndefined();
+  });
+
+  describe('Render prop', () => {
+    it('should render the given element, keep the children and merge onPress', () => {
+      const onPress = jest.fn();
+      const onElementPress = jest.fn();
+      render(
+        <TestWrapper>
+          <MediaCard
+            imageUrl='https://example.com/image.jpg'
+            onPress={onPress}
+            render={<Pressable testID='custom-root' onPress={onElementPress} />}
+          >
+            <MediaCardTitle>Title</MediaCardTitle>
+          </MediaCard>
+        </TestWrapper>,
+      );
+
+      expect(screen.getByText('Title')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('custom-root'));
+      expect(onElementPress).toHaveBeenCalledTimes(1);
+      expect(onPress).toHaveBeenCalledTimes(1);
+    });
   });
 });

@@ -26,12 +26,14 @@ export type WithRenderProp<
   Props = RenderPropProps,
 > = BaseWithRenderProp<State, Props>;
 
+// `render` and `ref` alone infer the types (hence `NoInfer` on the rest), so a
+// call needs no type arguments and its props are checked against `render`.
 export type UseRenderParams<State, Props, El> = {
   render?: RenderProp<State, Props>;
   /** Component rendered when no `render` is given. */
-  defaultComponent?: ComponentType<Props & { ref?: Ref<El> }>;
-  props?: Props;
+  defaultComponent?: ComponentType<NoInfer<Props> & { ref?: Ref<El> }>;
+  props?: NoInfer<Props>;
   ref?: Ref<El>;
   /** Passed to the render function. */
-  state?: State;
+  state?: NoInfer<State>;
 };

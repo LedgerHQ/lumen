@@ -10,6 +10,7 @@ tokens/
 └─ code/*.tokens.json    hand-written: values Figma variables can't hold
 src/tokens/              load, validate, Terrazzo conformance, model
 src/icons/model.ts       load and validate libs/design-core/symbols/icons/
+src/lotties/model.ts     load and validate libs/symbols/src/lotties/assets/
 ```
 
 A file is `<order>.<collection>[.<mode>].tokens.json` (`2.theme.dark`).
@@ -27,3 +28,4 @@ Validated by `npx nx run design-build:check`, as in CI. Tests:
 - **Errors name the file and token path** and fail the build. Naming issues
   and icon issues (non-kebab-case names, hard-coded colors) are warnings.
 - **It writes nothing and imports no other stage** (Nx tag `stage:sources`).
+- **Lotties:** the `.lottie` files committed in `libs/symbols` are the source. Every animation needs a light and a dark dotLottie file named `<name>.<theme>.lottie` in kebab-case. Themes that differ in size, frame rate or duration are a warning.

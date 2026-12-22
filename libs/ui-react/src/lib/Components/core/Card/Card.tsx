@@ -2,11 +2,11 @@ import { cn } from '@ledgerhq/lumen-design-core/cn';
 import {
   createSafeContext,
   DisabledProvider,
-  getButtonA11yProps,
 } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useMemo } from 'react';
 import { getNumberOfLinesClass } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import { ChevronDown, ChevronUp } from '../../symbols';
 import type {
   CardContentAlignContextValue,
@@ -124,14 +124,19 @@ const cardVariants = cva(
  *     </CardLeading>
  *   </CardHeader>
  * </Card>
+ *
+ * // The whole card as a router link (type="interactive" only)
+ * <Card render={<RouterLink to="/assets/btc" />}>…</Card>
  */
 export function Card({
+  ref,
   className,
   type = 'interactive',
   expanded,
   outlined = false,
   disabled = false,
   onClick,
+  render,
   children,
   ...props
 }: CardProps) {
@@ -146,21 +151,22 @@ export function Card({
     [type, expanded, onClick, disabled],
   );
 
-  return (
-    <CardProvider value={innerContext}>
-      <DisabledProvider value={{ disabled }}>
-        <div
-          {...(innerContext.cardClickable &&
-            getButtonA11yProps({ onClick, disabled }))}
-          className={cn(
-            cardVariants({
-              interactive: innerContext.cardClickable,
-              disabled,
-            }),
-            className,
-          )}
-          {...props}
-        >
+  // A `render` root on an interactive card is pressable even without
+  // `onClick` (a router link), so it keeps the disabled handling.
+  const interactive =
+    innerContext.cardClickable || (type === 'interactive' && !!render);
+  const card = useButtonRender({
+    render,
+    ref,
+    defaultTagName: 'div',
+    disabled,
+    interactive,
+    props: {
+      onClick: innerContext.cardClickable ? onClick : undefined,
+      className: cn(cardVariants({ interactive, disabled }), className),
+      ...props,
+      children: (
+        <>
           {children}
           {outlined && (
             <span
@@ -169,8 +175,14 @@ export function Card({
               aria-hidden='true'
             />
           )}
-        </div>
-      </DisabledProvider>
+        </>
+      ),
+    },
+  });
+
+  return (
+    <CardProvider value={innerContext}>
+      <DisabledProvider value={{ disabled }}>{card}</DisabledProvider>
     </CardProvider>
   );
 }
@@ -179,35 +191,48 @@ export function Card({
  * Header row container for the card. Lays out CardLeading and CardTrailing horizontally.
  * When the card `type` is `"expandable"`, the header becomes the click target with hover/pressed states.
  */
-export function CardHeader({ children, className, ...props }: CardHeaderProps) {
+export function CardHeader({
+  ref,
+  children,
+  className,
+  ...props
+}: CardHeaderProps) {
   const { disabled, headerClickable, footerExpanded, onHeaderClick } =
     useCardContext({
       consumerName: 'CardHeader',
       contextRequired: false,
     });
 
-  return (
-    <div
-      aria-expanded={onHeaderClick ? footerExpanded : undefined}
-      {...getButtonA11yProps({ onClick: onHeaderClick, disabled })}
-      className={cn(
+  return useButtonRender({
+    ref,
+    defaultTagName: 'div',
+    disabled,
+    interactive: !!onHeaderClick,
+    props: {
+      'aria-expanded': onHeaderClick ? footerExpanded : undefined,
+      onClick: onHeaderClick,
+      className: cn(
         'flex items-center gap-12 p-12',
         headerClickable &&
           'cursor-pointer -outline-offset-6 transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-focus active:bg-surface-pressed',
         className,
-      )}
-      {...props}
-    >
-      {children}
-
-      {onHeaderClick && (
+      ),
+      ...props,
+      children: (
         <>
-          {footerExpanded && <ChevronUp className='text-muted' size={20} />}
-          {!footerExpanded && <ChevronDown className='text-muted' size={20} />}
+          {children}
+          {onHeaderClick && (
+            <>
+              {footerExpanded && <ChevronUp className='text-muted' size={20} />}
+              {!footerExpanded && (
+                <ChevronDown className='text-muted' size={20} />
+              )}
+            </>
+          )}
         </>
-      )}
-    </div>
-  );
+      ),
+    },
+  });
 }
 
 /**

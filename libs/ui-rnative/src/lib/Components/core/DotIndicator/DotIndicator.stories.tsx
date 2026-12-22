@@ -27,7 +27,7 @@ const meta = {
     },
     appearance: {
       control: 'radio',
-      options: ['base', 'red'],
+      options: ['base', 'red', 'green', 'yellow'],
     },
   },
 } satisfies Meta<typeof DotIndicator>;
@@ -60,6 +60,8 @@ export const AppearanceShowcase: Story = {
     <Box lx={{ flexDirection: 'row', alignItems: 'center', gap: 's12' }}>
       <DotIndicator appearance='base' />
       <DotIndicator appearance='red' />
+      <DotIndicator appearance='green' />
+      <DotIndicator appearance='yellow' />
       <DotIndicator disabled />
     </Box>
   ),

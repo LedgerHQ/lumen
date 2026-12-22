@@ -48,6 +48,7 @@ export const useButtonRender = <
 >({
   disabled = false,
   focusableWhenDisabled,
+  interactive,
   kind,
   render,
   defaultTagName = 'button',
@@ -58,6 +59,7 @@ export const useButtonRender = <
   const { getButtonProps, ref: buttonRef } = useButton({
     disabled,
     focusableWhenDisabled,
+    interactive,
     render,
     defaultTagName,
     kind,

@@ -1,5 +1,6 @@
 import type * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import type { ComponentProps, ReactNode } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 
 export type TooltipProps = {
   /**
@@ -18,7 +19,8 @@ export type TooltipTriggerProps = {
    * Additional custom CSS classes to apply. Do not use this prop to modify the component's core appearance.
    */
   className?: string;
-} & ComponentProps<typeof TooltipPrimitive.Trigger>;
+} & WithRenderProp &
+  Omit<ComponentProps<typeof TooltipPrimitive.Trigger>, 'asChild'>;
 
 export type TooltipContentProps = {
   /**

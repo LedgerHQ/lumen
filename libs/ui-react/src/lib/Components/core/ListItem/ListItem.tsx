@@ -2,12 +2,12 @@ import { cn } from '@ledgerhq/lumen-design-core/cn';
 import {
   createSafeContext,
   DisabledProvider,
-  getButtonA11yProps,
   type Priority,
   useDisabledContext,
 } from '@ledgerhq/lumen-utils-shared';
 
 import { cva } from 'class-variance-authority';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 
 import type {
   ListItemContentProps,
@@ -100,8 +100,11 @@ const listItemVariants = cva(
  *     <ChevronRight size={24} />
  *   </ListItemTrailing>
  * </ListItem>
+ *
+ * // Rendered as a router link
+ * <ListItem render={<RouterLink to="/accounts" />}>…</ListItem>
  */
-export function ListItem({ onClick, ref, ...props }: ListItemProps) {
+export function ListItem({ onClick, ref, render, ...props }: ListItemProps) {
   const {
     children,
     className,
@@ -116,26 +119,35 @@ export function ListItem({ onClick, ref, ...props }: ListItemProps) {
     mergeWith: { disabled: disabledProp },
   });
 
+  const interactive = !!onClick || !!render;
+  const item = useButtonRender({
+    render,
+    ref,
+    defaultTagName: 'div',
+    disabled,
+    interactive,
+    state: { active },
+    props: {
+      onClick,
+      'aria-selected': active || undefined,
+      className: cn(
+        listItemVariants({
+          density,
+          interactive,
+          active,
+          disabled,
+        }),
+        className,
+      ),
+      ...buttonProps,
+      children,
+    },
+  });
+
   return (
     <DisabledProvider value={{ disabled }}>
       <ListItemPriorityProvider value={{ priority }}>
-        <div
-          ref={ref}
-          {...getButtonA11yProps({ onClick, disabled })}
-          aria-selected={active || undefined}
-          className={cn(
-            listItemVariants({
-              density,
-              interactive: !!onClick,
-              active,
-              disabled,
-            }),
-            className,
-          )}
-          {...buttonProps}
-        >
-          {children}
-        </div>
+        {item}
       </ListItemPriorityProvider>
     </DisabledProvider>
   );
