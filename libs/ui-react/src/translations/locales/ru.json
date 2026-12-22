@@ -27,8 +27,7 @@
     },
     "breadcrumb": {
       "navigationAriaLabel": "Навигационная цепочка",
-      "showPathAriaLabel": "Показать путь",
-      "subItemsAriaLabel": "Подстраницы"
+      "showPathAriaLabel": "Показать путь"
     },
     "link": {
       "opensInNewTabAriaLabel": "(открывается в новой вкладке)"

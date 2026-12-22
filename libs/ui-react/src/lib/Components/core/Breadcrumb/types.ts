@@ -39,9 +39,9 @@ export type BreadcrumbItemProps = {
    */
   active?: boolean;
   /**
-   * The entries of a menu opened from a chevron after the item, as
-   * `MenuLinkItem` elements (or any other menu item). Use it to jump to a
-   * sibling or child page without leaving the trail.
+   * The entries of a menu opened from the item, as `MenuLinkItem` elements (or
+   * any other menu item). Use it to jump to a sibling page without leaving the
+   * trail. The menu opens on hover; a click still follows `href`.
    */
   subItems?: ReactNode;
   /**

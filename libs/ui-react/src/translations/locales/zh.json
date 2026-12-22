@@ -27,8 +27,7 @@
     },
     "breadcrumb": {
       "navigationAriaLabel": "面包屑导航",
-      "showPathAriaLabel": "显示路径",
-      "subItemsAriaLabel": "子页面"
+      "showPathAriaLabel": "显示路径"
     },
     "link": {
       "opensInNewTabAriaLabel": "（在新选项卡中打开）"

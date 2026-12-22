@@ -27,8 +27,7 @@
     },
     "breadcrumb": {
       "navigationAriaLabel": "탐색 경로",
-      "showPathAriaLabel": "경로 표시",
-      "subItemsAriaLabel": "하위 페이지"
+      "showPathAriaLabel": "경로 표시"
     },
     "link": {
       "opensInNewTabAriaLabel": "(새 탭에서 열기)"

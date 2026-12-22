@@ -27,8 +27,7 @@
     },
     "breadcrumb": {
       "navigationAriaLabel": "パンくずリスト",
-      "showPathAriaLabel": "パスを表示",
-      "subItemsAriaLabel": "サブページ"
+      "showPathAriaLabel": "パスを表示"
     },
     "link": {
       "opensInNewTabAriaLabel": "（新しいタブで開く）"

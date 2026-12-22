@@ -27,8 +27,7 @@
     },
     "breadcrumb": {
       "navigationAriaLabel": "เส้นทางการนำทาง",
-      "showPathAriaLabel": "แสดงเส้นทาง",
-      "subItemsAriaLabel": "หน้าย่อย"
+      "showPathAriaLabel": "แสดงเส้นทาง"
     },
     "link": {
       "opensInNewTabAriaLabel": "(เปิดในแท็บใหม่)"
