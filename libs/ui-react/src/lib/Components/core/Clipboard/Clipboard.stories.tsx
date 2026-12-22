@@ -27,7 +27,7 @@ const meta = {
   subcomponents: { ClipboardInput },
   decorators: [
     (Story) => (
-      <div className='w-320'>
+      <div className='w-xs'>
         <Story />
       </div>
     ),

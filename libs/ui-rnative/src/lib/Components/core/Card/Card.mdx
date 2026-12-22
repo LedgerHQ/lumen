@@ -13,10 +13,7 @@ import {
   CardFooter,
   CardFooterActions,
 } from './Card';
-import {
-  CustomTabs,
-  Tab,
-} from '../../../../../.storybook/components';
+import { CustomTabs, Tab } from '../../../../../.storybook/components';
 
 <Meta title='Core/Card' of={CardStories} />
 
@@ -83,7 +80,7 @@ Set `type="expandable"` with the `expanded` and `onPress` props. Only the header
 
 ## Layout
 
-Cards default to full width. Use `lx` prop to control sizing: `maxWidth: 's320'` for a fixed width, or let it fill its parent.
+Cards default to full width. Use `lx` prop to control sizing: `maxWidth: 'sXs'` for a fixed width, or let it fill its parent.
 
 <Canvas of={CardStories.LayoutShowcase} />
 
@@ -149,7 +146,7 @@ import {
 <Card onPress={() => console.log('Pressed!')}>
   <CardHeader>
     <CardLeading>
-      <CryptoIcon ledgerId="bitcoin" ticker="BTC" size="48px" />
+      <CryptoIcon ledgerId='bitcoin' ticker='BTC' size='48px' />
       <CardContent>
         <CardContentTitle>Bitcoin</CardContentTitle>
         <CardContentDescription>BTC</CardContentDescription>
@@ -190,7 +187,7 @@ function ExpandableCard() {
 
   return (
     <Card
-      type="expandable"
+      type='expandable'
       expanded={expanded}
       onPress={() => setExpanded(!expanded)}
     >
@@ -205,10 +202,10 @@ function ExpandableCard() {
       <CardFooter>
         <CardContentDescription>Fee: 0.001 ETH</CardContentDescription>
         <CardFooterActions>
-          <Button isFull appearance="transparent" size="sm">
+          <Button isFull appearance='transparent' size='sm'>
             Cancel
           </Button>
-          <Button isFull appearance="base" size="sm">
+          <Button isFull appearance='base' size='sm'>
             Confirm
           </Button>
         </CardFooterActions>
@@ -221,10 +218,10 @@ function ExpandableCard() {
 ## Example: Info Card with Footer Actions
 
 ```tsx
-<Card type="info">
+<Card type='info'>
   <CardHeader>
     <CardLeading>
-      <CryptoIcon ledgerId="bitcoin" ticker="BTC" size="48px" />
+      <CryptoIcon ledgerId='bitcoin' ticker='BTC' size='48px' />
       <CardContent>
         <CardContentTitle>Staking</CardContentTitle>
         <CardContentDescription>Earn rewards</CardContentDescription>
@@ -239,7 +236,9 @@ function ExpandableCard() {
   </CardHeader>
   <CardFooter>
     <CardFooterActions>
-      <Button appearance="base" isFull size="sm">Stake Now</Button>
+      <Button appearance='base' isFull size='sm'>
+        Stake Now
+      </Button>
     </CardFooterActions>
   </CardFooter>
 </Card>
@@ -263,20 +262,20 @@ import {
 <Card onPress={() => console.log('Pressed!')}>
   <CardHeader>
     <CardLeading>
-      <CryptoIcon ledgerId="bitcoin" ticker="BTC" size="48px" />
+      <CryptoIcon ledgerId='bitcoin' ticker='BTC' size='48px' />
       <CardContent>
         <CardContentRow>
           <CardContentTitle>Bitcoin</CardContentTitle>
-          <Tag size="sm" label="Staking" appearance="base" />
+          <Tag size='sm' label='Staking' appearance='base' />
         </CardContentRow>
         <CardContentRow>
           <CardContentDescription>BTC</CardContentDescription>
-          <Tag size="sm" label="5.2% APY" appearance="warning" />
+          <Tag size='sm' label='5.2% APY' appearance='warning' />
         </CardContentRow>
       </CardContent>
     </CardLeading>
   </CardHeader>
-</Card>
+</Card>;
 ```
 
 ## Custom Styling
@@ -284,7 +283,7 @@ import {
 Use `lx` prop for layout purposes only, such as maximum width:
 
 ```tsx
-<Card lx={{ maxWidth: 's320' }} onPress={handlePress}>
+<Card lx={{ maxWidth: 'sXs' }} onPress={handlePress}>
   <CardHeader>
     <CardLeading>
       <CardContent>
@@ -297,7 +296,6 @@ Use `lx` prop for layout purposes only, such as maximum width:
   </CardHeader>
 </Card>
 ```
-
 
 </Tab>
 </CustomTabs>

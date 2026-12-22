@@ -11,6 +11,7 @@ The `lx` prop is a type-safe styling API that provides autocomplete for design t
 Instead of writing raw style values, `lx` constrains you to design system tokens, ensuring consistency across your app.
 
 The `lx` prop is available on utility components that already integrate it:
+
 - [**Box**](/?path=/docs/rnative-box--docs) - Layout container (wraps `View`)
 - [**Text**](/?path=/docs/rnative-text--docs) - Typography (wraps `Text`)
 - [**Pressable**](/?path=/docs/rnative-pressable--docs) - Interactive container (wraps `Pressable`)
@@ -19,8 +20,10 @@ The `lx` prop is available on utility components that already integrate it:
 import { Box, Text } from '@ledgerhq/lumen-ui-rnative';
 
 <Box lx={{ padding: 's16', backgroundColor: 'accent', borderRadius: 'md' }}>
-  <Text typography='body1' lx={{ color: 'onAccent' }}>Hello</Text>
-</Box>
+  <Text typography='body1' lx={{ color: 'onAccent' }}>
+    Hello
+  </Text>
+</Box>;
 ```
 
 ---
@@ -34,12 +37,14 @@ These tokens are available on `Box` and `Pressable` (and the `lx` prop of `Text`
 Used for `padding`, `margin`, `gap`, and positioning (`top`, `left`, etc.):
 
 ```tsx
-<Box lx={{ 
-  padding: 's16',
-  marginTop: 's8',
-  gap: 's12',
-  paddingHorizontal: 's24',
-}} />
+<Box
+  lx={{
+    padding: 's16',
+    marginTop: 's8',
+    gap: 's12',
+    paddingHorizontal: 's24',
+  }}
+/>
 ```
 
 #### Sizes
@@ -47,7 +52,7 @@ Used for `padding`, `margin`, `gap`, and positioning (`top`, `left`, etc.):
 Used for `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`:
 
 ```tsx
-<Box lx={{ width: 's48', height: 's48', maxWidth: 's320' }} />
+<Box lx={{ width: 's48', height: 's48', maxWidth: 'sXs' }} />
 ```
 
 #### Background Colors
@@ -61,11 +66,13 @@ Used for `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`:
 #### Border
 
 ```tsx
-<Box lx={{ 
-  borderRadius: 'md',
-  borderWidth: 's1',
-  borderColor: 'base',
-}} />
+<Box
+  lx={{
+    borderRadius: 'md',
+    borderWidth: 's1',
+    borderColor: 'base',
+  }}
+/>
 ```
 
 #### Flex Layout
@@ -73,12 +80,14 @@ Used for `width`, `height`, `minWidth`, `maxWidth`, `minHeight`, `maxHeight`:
 Standard React Native flex properties are passed through:
 
 ```tsx
-<Box lx={{
-  flex: 1,
-  flexDirection: 'row',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-}} />
+<Box
+  lx={{
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  }}
+/>
 ```
 
 ---
@@ -121,7 +130,7 @@ Preset font size, weight, line height, and letter spacing:
 For values not covered by tokens, use the `style` prop:
 
 ```tsx
-<Box 
+<Box
   lx={{ padding: 's16', borderRadius: 'md' }}
   style={{ width: 127, shadowOpacity: 0.1 }}
 />
@@ -141,4 +150,3 @@ For `Pressable`, the `lx` prop only accepts static objects. Use the `style` prop
 ```
 
 See [Pressable documentation](/?path=/docs/rnative-pressable--docs) for more details.
-

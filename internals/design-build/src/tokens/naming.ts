@@ -60,6 +60,14 @@ export const outputSegment = (segment: string): string =>
 export const stepKey = (key: string): string =>
   /^\d+$/.test(key) ? `s${key}` : key;
 
+const TSHIRT_SIZE = /^(\d*x[sl]|sm|md|lg)$/;
+
+/** `16` → `s16`, `md` → `sMd`, `3xs` → `s3Xs`; words such as `full` stay as they are. */
+export const prefixedStepKey = (key: string): string => {
+  if (!TSHIRT_SIZE.test(key)) return stepKey(key);
+  return `s${key.replace(/[a-z]+/, (word) => word[0].toUpperCase() + word.slice(1))}`;
+};
+
 /** `canvas-muted` → `canvasMuted`, `aion-0` → `aion0`: digits join the previous word. */
 export const semanticKey = (rest: string): string =>
   rest

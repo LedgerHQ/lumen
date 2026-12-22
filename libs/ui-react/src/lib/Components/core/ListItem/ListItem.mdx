@@ -72,7 +72,7 @@ When disabled, the ListItem becomes non-interactive. The disabled state is autom
 
 ### Active State
 
-When `active` is `true`, the background uses the muted token to indicate a selected or highlighted item. 
+When `active` is `true`, the background uses the muted token to indicate a selected or highlighted item.
 
 <Canvas of={ListItemStories.ActiveState} />
 
@@ -396,7 +396,7 @@ import { Settings } from '@ledgerhq/lumen-ui-react/symbols';
   <ListItemTrailing>
     <Switch selected={false} disabled />
   </ListItemTrailing>
-</ListItem>
+</ListItem>;
 ```
 
 ### Active State
@@ -426,7 +426,7 @@ import { Settings, ChevronRight } from '@ledgerhq/lumen-ui-react/symbols';
   <ListItemTrailing>
     <ChevronRight size={24} />
   </ListItemTrailing>
-</ListItem>
+</ListItem>;
 ```
 
 ### Responsive Layout
@@ -460,7 +460,7 @@ import { User, ChevronRight } from '@ledgerhq/lumen-ui-react/symbols';
       <ChevronRight size={24} />
     </ListItemTrailing>
   </ListItem>
-</div>
+</div>;
 ```
 
 ### Custom Styling
@@ -490,7 +490,7 @@ import { ChevronRight } from '@ledgerhq/lumen-ui-react/symbols';
   <ListItemTrailing>
     <ChevronRight size={24} />
   </ListItemTrailing>
-</ListItem>
+</ListItem>;
 ```
 
 ### Virtual Lists
@@ -520,7 +520,7 @@ function VirtualListItemList({ items }) {
   });
 
   return (
-    <div ref={parentRef} className='h-400 overflow-auto'>
+    <div ref={parentRef} className='h-md overflow-auto'>
       <div
         className='relative w-full'
         style={{ height: `${virtualizer.getTotalSize()}px` }}
@@ -535,7 +535,9 @@ function VirtualListItemList({ items }) {
               <ListItemLeading>
                 <Spot icon={User} />
                 <ListItemContent>
-                  <ListItemTitle>{items[virtualItem.index].title}</ListItemTitle>
+                  <ListItemTitle>
+                    {items[virtualItem.index].title}
+                  </ListItemTitle>
                   <ListItemDescription>
                     {items[virtualItem.index].description}
                   </ListItemDescription>
@@ -554,7 +556,6 @@ function VirtualListItemList({ items }) {
 ```
 
 > 📦 Install with `npm install @tanstack/react-virtual`. See the [TanStack Virtual documentation](https://tanstack.com/virtual/latest/docs/introduction) for more details.
-
 
 </Tab>
 </CustomTabs>

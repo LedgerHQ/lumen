@@ -186,7 +186,7 @@ import { Settings, MoreVertical } from '@ledgerhq/lumen-ui-react/symbols';
     <TileTitle>Item with Spot and Description</TileTitle>
     <TileDescription>Additional information</TileDescription>
   </TileContent>
-</Tile>
+</Tile>;
 ```
 
 ### With Trailing Content (Tags, etc.)
@@ -256,7 +256,7 @@ import { ChevronRight } from '@ledgerhq/lumen-ui-react/symbols';
       <TileTitle>Show more</TileTitle>
     </TileContent>
   </Tile>
-</div>
+</div>;
 ```
 
 ### With Coin Icon
@@ -321,7 +321,7 @@ function VirtualTileList({ items }) {
   });
 
   return (
-    <div ref={parentRef} className='h-400 overflow-auto'>
+    <div ref={parentRef} className='h-md overflow-auto'>
       <div
         className='relative w-full'
         style={{ height: `${virtualizer.getTotalSize()}px` }}

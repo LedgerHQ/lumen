@@ -1,4 +1,5 @@
 import type { Token } from '@lumen/design-sources';
+import { prefixedStepKey, stepKey } from './naming.js';
 
 /**
  * Every group reaches the web outputs (CSS and Tailwind). React Native reads
@@ -13,6 +14,8 @@ export type Group = {
   tailwindPrefix?: string;
   /** Where the React Native theme puts the group, from `t`. */
   reactNative?: string;
+  /** Prefixes named steps too (`md` → `sMd`), so every lx value of the group starts with `s`. */
+  reactNativePrefixedSteps?: boolean;
 };
 
 const THEME_LAYER =
@@ -25,7 +28,6 @@ const SIZE_NAMESPACES = [
   '--min-width',
   '--min-height',
   '--max-height',
-  '--columns',
 ];
 const BACKGROUND_NAMESPACES = [
   '--background-color',
@@ -61,7 +63,11 @@ export const GROUPS: Record<string, Group> = {
   'spot-width': { reactNative: 'spot.width' },
   'spot-height': { reactNative: 'spot.height' },
   'spinner-border-width': { reactNative: 'spinner.borderWidth' },
-  size: { tailwind: SIZE_NAMESPACES, reactNative: 'sizes' },
+  size: {
+    tailwind: SIZE_NAMESPACES,
+    reactNative: 'sizes',
+    reactNativePrefixedSteps: true,
+  },
   'border-radius': { tailwind: ['--radius'], reactNative: 'borderRadius' },
   stroke: { reactNative: 'stroke' },
   'border-width': { reactNative: 'borderWidth' },
@@ -138,3 +144,7 @@ export const groupOf = (token: Token): { key: string; group: Group } => {
   );
   return { key, group: GROUPS[key] };
 };
+
+/** How a group names its steps in the React Native theme (`16` → `s16`). */
+export const reactNativeStepKey = (group: Group): ((key: string) => string) =>
+  group.reactNativePrefixedSteps ? prefixedStepKey : stepKey;

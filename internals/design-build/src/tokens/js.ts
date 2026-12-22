@@ -7,7 +7,12 @@ import {
 } from '@lumen/design-sources';
 import type { OutputFile, Target } from '../core/target.js';
 import { colorToHex } from './cssLayers.js';
-import { GROUPS, groupOf, parseGroupKey } from './groups.js';
+import {
+  GROUPS,
+  groupOf,
+  parseGroupKey,
+  reactNativeStepKey,
+} from './groups.js';
 import {
   breakpointLayers,
   layerTokens,
@@ -20,7 +25,6 @@ import {
   cssVariableName,
   outputSegment,
   semanticKey,
-  stepKey,
   typographyStyles,
 } from './naming.js';
 
@@ -112,7 +116,7 @@ const layoutTokens = (
     setPath(layout, jsPath, {});
     for (const token of tokens) {
       if (token.path.length !== 2 || groupOf(token).key !== row) continue;
-      const step = stepKey(token.path[1]);
+      const step = reactNativeStepKey(group)(token.path[1]);
       used.set(token, themePath([...jsPath, step]));
       setPath(layout, [...jsPath, step], px(resolve(token)));
     }

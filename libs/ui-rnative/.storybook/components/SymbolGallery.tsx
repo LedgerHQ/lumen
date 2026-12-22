@@ -63,7 +63,7 @@ export const SymbolGallery = ({
       }}
     >
       <Box lx={{ marginBottom: 's32' }}>
-        <Box lx={{ marginBottom: 's8', maxWidth: 's320' }}>
+        <Box lx={{ marginBottom: 's8', maxWidth: 'sXs' }}>
           <SearchInput
             placeholder={`Search ${label}...`}
             value={searchTerm}

@@ -4,6 +4,7 @@ import {
   cssReference,
   cssVariableName,
   semanticKey,
+  prefixedStepKey,
   stepKey,
 } from './naming.js';
 
@@ -35,6 +36,10 @@ describe('React Native keys', () => {
     [stepKey, '16', 's16'],
     [stepKey, 'md', 'md'],
     [stepKey, '2xl', '2xl'],
+    [prefixedStepKey, '16', 's16'],
+    [prefixedStepKey, 'md', 'sMd'],
+    [prefixedStepKey, '3xs', 's3Xs'],
+    [prefixedStepKey, 'full', 'full'],
     [semanticKey, 'canvas-muted', 'canvasMuted'],
     [semanticKey, 'aion-0', 'aion0'],
   ])('%o(%s) → %s', (rule, key, expected) => {

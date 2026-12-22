@@ -45,7 +45,7 @@ export const Base: Story = {
         render={<Button appearance='gray'>Open Popover</Button>}
       />
 
-      <PopoverContent className='w-400'>
+      <PopoverContent className='w-md'>
         <div className='flex flex-col gap-24'>
           <div className='flex items-center gap-12'>
             <Avatar
@@ -100,11 +100,11 @@ export const WidthShowcase: Story = {
       <Popover>
         <PopoverTrigger
           render={
-            <Button appearance='gray'>Fit (with custom width w-256)</Button>
+            <Button appearance='gray'>Fit (with custom width w-3xs)</Button>
           }
         />
 
-        <PopoverContent width='fit' className='w-256'>
+        <PopoverContent width='fit' className='w-3xs'>
           <p className='body-2 text-base'>
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam,
             quos.
@@ -114,7 +114,7 @@ export const WidthShowcase: Story = {
 
       <Popover>
         <PopoverTrigger
-          render={<Button appearance='gray'>Fixed (max-w 400px)</Button>}
+          render={<Button appearance='gray'>Fixed (w-md)</Button>}
         />
 
         <PopoverContent width='fixed'>
@@ -146,7 +146,7 @@ export const PositionShowcase: Story = {
                   }
                 />
 
-                <PopoverContent side={side} align={align} className='w-256'>
+                <PopoverContent side={side} align={align} className='w-3xs'>
                   <div>
                     Lorem ipsum dolor sit amet consectetur adipisicing elit.
                     Quisquam, quos.
@@ -287,7 +287,7 @@ export const WithControlledState: Story = {
           />
 
           <PopoverContent>
-            <div className='flex w-400 flex-col gap-16'>
+            <div className='flex w-md flex-col gap-16'>
               <div className='flex flex-col gap-24'>
                 <div className='flex items-center gap-12'>
                   <Avatar
@@ -381,7 +381,7 @@ export const WithDefaultOpen: Story = {
       <PopoverTrigger
         render={<Button appearance='gray'>Open Popover</Button>}
       />
-      <PopoverContent className='w-400'>
+      <PopoverContent className='w-md'>
         <div className='flex flex-col gap-8'>
           <p className='heading-4-semi-bold text-base'>Notifications</p>
           <p className='body-2 text-muted'>
@@ -400,7 +400,7 @@ export const WithDefaultOpenOverlay: Story = {
       <PopoverTrigger
         render={<Button appearance='gray'>Open Popover</Button>}
       />
-      <PopoverContent className='w-400'>
+      <PopoverContent className='w-md'>
         <div className='flex flex-col gap-8'>
           <p className='heading-4-semi-bold text-base'>Notifications</p>
           <p className='body-2 text-muted'>

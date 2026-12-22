@@ -1,10 +1,10 @@
 import { createTokenModel } from '@lumen/design-sources';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { type CssLayers, cssLayers } from './cssLayers.js';
-import { GROUPS, parseGroupKey } from './groups.js';
+import { GROUPS, parseGroupKey, reactNativeStepKey } from './groups.js';
 import { type JsTheme, jsTheme } from './js.js';
 import { orderedBreakpoints } from './modes.js';
-import { cssVariableName, semanticKey, stepKey } from './naming.js';
+import { cssVariableName, semanticKey } from './naming.js';
 
 /**
  * `check` proves each output matches its generator; it can't prove two
@@ -107,20 +107,23 @@ describe('CSS and JS targets agree', () => {
       const group = path
         .split('.')
         .reduce<Json>((node, key) => node[key] as Json, core);
-      for (const [key, value] of Object.entries(group)) {
-        const tokenPath = `${path}.${key}`;
-        const variable = `${prefix}${key.replace(/^s(?=\d)/, '')}`;
-        if (!(variable in primitives)) continue; // code-only, e.g. sizes.full
-        const cssValue = asPx(resolve(variable, primitives));
-        if (cssValue !== value) {
-          issues.push(`${tokenPath}: CSS=${cssValue}, JS=${String(value)}`);
-        }
-      }
+      const row = Object.values(GROUPS).find((g) => g.reactNative === path);
+      if (!row) throw new Error(`No group for ${path}`);
+      const stepOf = reactNativeStepKey(row);
+      // From CSS to JS: code-only JS steps (sizes.full) have no variable.
       for (const variable of Object.keys(primitives)) {
         if (!variable.startsWith(prefix)) continue;
-        const suffix = variable.slice(prefix.length);
-        const key = stepKey(suffix);
-        if (!(key in group)) issues.push(`${path}.${key}: missing in JS`);
+        const key = stepOf(variable.slice(prefix.length));
+        if (!(key in group)) {
+          issues.push(`${path}.${key}: missing in JS`);
+          continue;
+        }
+        const cssValue = asPx(resolve(variable, primitives));
+        if (cssValue !== group[key]) {
+          issues.push(
+            `${path}.${key}: CSS=${cssValue}, JS=${String(group[key])}`,
+          );
+        }
       }
     }
 
