@@ -35,9 +35,7 @@ export const Base: Story = {
         }}
       >
         <Tooltip {...args}>
-          <TooltipTrigger asChild>
-            <Button>Press me</Button>
-          </TooltipTrigger>
+          <TooltipTrigger render={<Button>Press me</Button>} />
           <TooltipContent
             title='My tooltip title'
             content={<Text typography='body2'>This is a helpful tooltip</Text>}
@@ -65,9 +63,7 @@ export const WithCustomContent: Story = {
         }}
       >
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button>Press me</Button>
-          </TooltipTrigger>
+          <TooltipTrigger render={<Button>Press me</Button>} />
           <TooltipContent
             title='My tooltip title'
             content={
@@ -108,9 +104,7 @@ export const WithMultipleTooltips: Story = {
         }}
       >
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button>Tooltip 1</Button>
-          </TooltipTrigger>
+          <TooltipTrigger render={<Button>Tooltip 1</Button>} />
           <TooltipContent
             title='First'
             content={<Text typography='body2'>First tooltip content</Text>}
@@ -118,9 +112,7 @@ export const WithMultipleTooltips: Story = {
         </Tooltip>
 
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button>Tooltip 2</Button>
-          </TooltipTrigger>
+          <TooltipTrigger render={<Button>Tooltip 2</Button>} />
           <TooltipContent
             title='Second'
             content={<Text typography='body2'>Second tooltip content</Text>}
@@ -128,13 +120,15 @@ export const WithMultipleTooltips: Story = {
         </Tooltip>
 
         <Tooltip>
-          <TooltipTrigger asChild>
-            <InteractiveIcon
-              iconType='filled'
-              icon={Information}
-              accessibilityLabel='Info'
-            />
-          </TooltipTrigger>
+          <TooltipTrigger
+            render={
+              <InteractiveIcon
+                iconType='filled'
+                icon={Information}
+                accessibilityLabel='Info'
+              />
+            }
+          />
           <TooltipContent
             title='Third'
             content={<Text typography='body2'>Third tooltip content</Text>}
@@ -165,9 +159,7 @@ export const WithChangeCallback: Story = {
           <Tooltip
             onOpenChange={(newOpen) => alert(`Opened changes to: ${newOpen}`)}
           >
-            <TooltipTrigger asChild>
-              <Button>Press me</Button>
-            </TooltipTrigger>
+            <TooltipTrigger render={<Button>Press me</Button>} />
             <TooltipContent
               title='My tooltip title'
               content={

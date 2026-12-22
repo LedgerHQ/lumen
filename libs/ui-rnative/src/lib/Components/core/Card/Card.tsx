@@ -3,7 +3,7 @@ import {
   DisabledProvider,
   isTextChildren,
 } from '@ledgerhq/lumen-utils-shared';
-import type { ComponentRef, ReactNode, Ref } from 'react';
+import type { ComponentRef, ComponentType, ReactNode, Ref } from 'react';
 import { useCallback, useEffect, useMemo } from 'react';
 import type { LayoutChangeEvent, ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
@@ -13,6 +13,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useStyleSheet } from '../../../../styles';
+import type { StyledPressableProps } from '../../../../styles';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { useTimingConfig } from '../../animations/useTimingConfig';
 import { Box, Text, Pressable } from '../../primitives';
 import { ChevronDown, ChevronUp } from '../../symbols';
@@ -39,16 +41,18 @@ const resolveCardInnerContext = ({
   expanded,
   onPress,
   disabled,
+  hasRender,
 }: {
   type: CardType;
   expanded: CardProps['expanded'];
   onPress: CardProps['onPress'];
   disabled: CardProps['disabled'];
+  hasRender: boolean;
 }): CardContextValue => {
   switch (type) {
     case 'interactive':
       return {
-        cardPressable: !!onPress,
+        cardPressable: !!onPress || hasRender,
         headerPressable: false,
         footerExpanded: true,
         disabled: !!disabled,
@@ -159,57 +163,64 @@ export function Card({
   disabled = false,
   onPress,
   children,
+  render,
   ...props
 }: CardProps) {
+  const hasRender = !!render;
   const innerContext = useMemo(
-    () => resolveCardInnerContext({ type, expanded, onPress, disabled }),
-    [type, expanded, onPress, disabled],
+    () =>
+      resolveCardInnerContext({ type, expanded, onPress, disabled, hasRender }),
+    [type, expanded, onPress, disabled, hasRender],
   );
+  const { cardPressable } = innerContext;
+  const rootProps = props as Omit<StyledPressableProps, 'style'>;
 
-  if (innerContext.cardPressable) {
-    return (
-      <CardProvider value={innerContext}>
-        <DisabledProvider value={{ disabled }}>
-          <Pressable
-            ref={ref}
-            lx={lx}
-            style={style as ViewStyle}
-            onPress={onPress}
-            disabled={disabled}
-            accessibilityRole='button'
-            accessibilityState={{ disabled }}
-            {...props}
-          >
-            {({ pressed }) => (
-              <CardInner
-                outlined={outlined}
-                pressed={pressed}
-                disabled={disabled}
-                interactive
-              >
-                {children}
-              </CardInner>
-            )}
-          </Pressable>
-        </DisabledProvider>
-      </CardProvider>
-    );
-  }
+  const root = useButtonRender({
+    render,
+    // Box takes a subset of Pressable's props, so either root accepts them.
+    defaultComponent: (cardPressable ? Pressable : Box) as ComponentType<
+      StyledPressableProps & { ref?: Ref<View> }
+    >,
+    ref,
+    disabled,
+    interactive: cardPressable,
+    props: cardPressable
+      ? {
+          lx,
+          style: style as ViewStyle,
+          onPress,
+          ...rootProps,
+          children: ({ pressed }) => (
+            <CardInner
+              outlined={outlined}
+              pressed={pressed}
+              disabled={disabled}
+              interactive
+            >
+              {children}
+            </CardInner>
+          ),
+        }
+      : {
+          lx,
+          style: style as ViewStyle,
+          ...rootProps,
+          children: (
+            <CardInner
+              outlined={outlined}
+              pressed={false}
+              disabled={disabled}
+              interactive={false}
+            >
+              {children}
+            </CardInner>
+          ),
+        },
+  });
 
   return (
     <CardProvider value={innerContext}>
-      <DisabledProvider value={{ disabled }}>
-        <Box lx={lx} style={style} {...props}>
-          <CardInner
-            outlined={outlined}
-            pressed={false}
-            disabled={disabled}
-            interactive={false}
-          >
-            {children}
-          </CardInner>
-        </Box>
-      </DisabledProvider>
+      <DisabledProvider value={{ disabled }}>{root}</DisabledProvider>
     </CardProvider>
   );
 }

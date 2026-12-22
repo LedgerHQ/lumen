@@ -377,4 +377,20 @@ describe('Tile Component', () => {
       }
     });
   });
+
+  describe('Render Prop', () => {
+    it('should render the main action as the given element', () => {
+      render(
+        <Tile render={<a href='/earn' />}>
+          <TileContent>
+            <TileTitle>Earn</TileTitle>
+          </TileContent>
+        </Tile>,
+      );
+      expect(screen.getByRole('link', { name: 'Earn' })).toHaveAttribute(
+        'href',
+        '/earn',
+      );
+    });
+  });
 });

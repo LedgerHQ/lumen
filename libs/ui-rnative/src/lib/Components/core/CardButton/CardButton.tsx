@@ -1,6 +1,7 @@
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { Pressable } from '../../primitives';
 import { ChevronRight } from '../../symbols';
 
@@ -131,6 +132,8 @@ export function CardButton({
   description,
   hideChevron,
   disabled: disabledProp = false,
+  ref,
+  render,
   ...props
 }: CardButtonProps) {
   const disabled = useDisabledContext({
@@ -138,16 +141,16 @@ export function CardButton({
     mergeWith: { disabled: disabledProp },
   });
 
-  return (
-    <Pressable
-      lx={lx}
-      style={StyleSheet.flatten([style, { flex: 1 }])}
-      disabled={disabled}
-      accessibilityRole='button'
-      accessibilityState={{ disabled }}
-      {...props}
-    >
-      {({ pressed }) => (
+  return useButtonRender({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    disabled,
+    props: {
+      lx,
+      style: StyleSheet.flatten([style, { flex: 1 }]),
+      ...props,
+      children: ({ pressed }) => (
         <CardButtonContent
           appearance={appearance}
           disabled={disabled}
@@ -157,9 +160,9 @@ export function CardButton({
           description={description}
           hideChevron={hideChevron}
         />
-      )}
-    </Pressable>
-  );
+      ),
+    },
+  });
 }
 
 type CardButtonContentProps = {

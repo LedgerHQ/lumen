@@ -269,7 +269,7 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
           />
         )}
         <Tooltip open={rail ? undefined : false}>
-          <TooltipTrigger asChild>{action}</TooltipTrigger>
+          <TooltipTrigger render={action} />
           <TooltipContent side='right' sideOffset={8}>
             {tooltipContent}
           </TooltipContent>

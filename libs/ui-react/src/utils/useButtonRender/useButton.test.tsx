@@ -12,6 +12,7 @@ type TestButtonProps = ComponentPropsWithRef<'button'> &
     kind?: ButtonKind;
     defaultTagName?: 'button' | 'a' | 'div';
     focusableWhenDisabled?: boolean;
+    interactive?: boolean;
   };
 
 const TestButton = ({
@@ -19,6 +20,7 @@ const TestButton = ({
   kind,
   defaultTagName,
   focusableWhenDisabled,
+  interactive,
   disabled,
   ref,
   ...props
@@ -28,6 +30,7 @@ const TestButton = ({
     kind,
     defaultTagName,
     focusableWhenDisabled,
+    interactive,
     disabled,
     ref,
     props,
@@ -215,6 +218,21 @@ describe('useButton', () => {
       expect(onClick).not.toHaveBeenCalled();
       expect(el).toHaveAttribute('aria-disabled', 'true');
       expect(el).toHaveAttribute('tabindex', '-1');
+    });
+  });
+
+  describe('Not interactive', () => {
+    it('should pass the props through without button behavior', () => {
+      render(
+        <TestButton defaultTagName='div' interactive={false} disabled>
+          Info
+        </TestButton>,
+      );
+      const el = screen.getByText('Info');
+      expect(el.tagName).toBe('DIV');
+      expect(el).not.toHaveAttribute('role');
+      expect(el).not.toHaveAttribute('tabindex');
+      expect(el).not.toHaveAttribute('aria-disabled');
     });
   });
 

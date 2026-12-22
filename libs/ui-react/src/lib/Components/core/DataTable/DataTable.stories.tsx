@@ -839,9 +839,10 @@ export const WithCustomHeader: Story = {
             align: 'end',
             headerTrailingContent: (
               <Tooltip>
-                <TooltipTrigger aria-label='Open tooltip' asChild>
-                  <TableInfoIcon />
-                </TooltipTrigger>
+                <TooltipTrigger
+                  aria-label='Open tooltip'
+                  render={<TableInfoIcon />}
+                />
                 <TooltipContent>Total market capitalization</TooltipContent>
               </Tooltip>
             ),
@@ -855,9 +856,10 @@ export const WithCustomHeader: Story = {
             align: 'end',
             headerTrailingContent: (
               <Tooltip>
-                <TooltipTrigger aria-label='Open tooltip' asChild>
-                  <TableInfoIcon />
-                </TooltipTrigger>
+                <TooltipTrigger
+                  aria-label='Open tooltip'
+                  render={<TableInfoIcon />}
+                />
                 <TooltipContent>
                   Price evolution of the last 7 days
                 </TooltipContent>

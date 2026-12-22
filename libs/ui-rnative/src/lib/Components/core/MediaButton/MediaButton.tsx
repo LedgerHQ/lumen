@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { Pressable } from '../../primitives';
 import { ChevronDown } from '../../symbols';
 import type { MediaButtonProps } from './types';
@@ -158,22 +159,24 @@ export function MediaButton({
   leadingContentShape = 'flat',
   hideChevron = false,
   children: label,
+  ref,
+  render,
   ...props
 }: MediaButtonProps) {
   const effectiveLeadingContentShape: LeadingContentShape = leadingContent
     ? leadingContentShape
     : 'none';
 
-  return (
-    <Pressable
-      lx={lx}
-      style={style}
-      disabled={disabled}
-      accessibilityRole='button'
-      accessibilityState={{ disabled }}
-      {...props}
-    >
-      {({ pressed }) => (
+  return useButtonRender({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    disabled,
+    props: {
+      lx,
+      style,
+      ...props,
+      children: ({ pressed }) => (
         <MediaButtonContent
           appearance={appearance}
           size={size}
@@ -185,9 +188,9 @@ export function MediaButton({
         >
           {label}
         </MediaButtonContent>
-      )}
-    </Pressable>
-  );
+      ),
+    },
+  });
 }
 
 type MediaButtonContentProps = PropsWithChildren<{

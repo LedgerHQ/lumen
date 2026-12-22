@@ -23,9 +23,6 @@ const meta = {
       control: 'select',
       options: ['flat', 'rounded'],
     },
-    asChild: {
-      control: false,
-    },
   },
 } satisfies Meta<typeof MediaButton>;
 

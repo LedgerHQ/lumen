@@ -6,6 +6,7 @@ import {
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { Box, Pressable, Text } from '../../primitives';
 import type {
   TileContentProps,
@@ -114,6 +115,8 @@ export function Tile({
   disabled: disabledProp = false,
   centered = false,
   children,
+  ref,
+  render,
   ...props
 }: TileProps) {
   const disabled = useDisabledContext({
@@ -121,32 +124,29 @@ export function Tile({
     mergeWith: { disabled: disabledProp },
   });
 
-  return (
-    <DisabledProvider value={{ disabled }}>
-      <Pressable
-        lx={lx}
-        style={StyleSheet.flatten([
-          { width: '100%', overflow: 'hidden' },
-          style,
-        ])}
-        disabled={disabled}
-        accessibilityRole='button'
-        accessibilityState={{ disabled }}
-        {...props}
-      >
-        {({ pressed }) => (
-          <TilePressableContent
-            appearance={appearance}
-            disabled={!!disabled}
-            pressed={pressed}
-            centered={centered}
-          >
-            {children}
-          </TilePressableContent>
-        )}
-      </Pressable>
-    </DisabledProvider>
-  );
+  const root = useButtonRender({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    disabled,
+    props: {
+      lx,
+      style: StyleSheet.flatten([{ width: '100%', overflow: 'hidden' }, style]),
+      ...props,
+      children: ({ pressed }) => (
+        <TilePressableContent
+          appearance={appearance}
+          disabled={!!disabled}
+          pressed={pressed}
+          centered={centered}
+        >
+          {children}
+        </TilePressableContent>
+      ),
+    },
+  });
+
+  return <DisabledProvider value={{ disabled }}>{root}</DisabledProvider>;
 }
 
 function TilePressableContent({

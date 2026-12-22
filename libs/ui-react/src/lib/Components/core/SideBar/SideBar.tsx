@@ -282,7 +282,7 @@ export function SideBarCollapseToggle({
 
   return (
     <Tooltip open={rail ? undefined : false}>
-      <TooltipTrigger asChild>{buttonContent}</TooltipTrigger>
+      <TooltipTrigger render={buttonContent} />
       <TooltipContent side='right' sideOffset={8}>
         {tooltipContent}
       </TooltipContent>
