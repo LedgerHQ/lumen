@@ -42,7 +42,11 @@ When a sticky header covers the top of the scroll container, give the sections a
 
 ### URL hash
 
-A click sets the URL hash to the section's id, so the link can be shared and the back button returns to the previous section. Pass `replaceHash` to replace the history entry instead of adding one. When the page opens on a shared link, the browser jumps to the section on its own, and only `scroll-margin-top` keeps it below a sticky header.
+A click sets the URL hash to the section's id, so the link can be shared and the back button returns to the previous section. Pass `replaceHash` to replace the history entry instead of adding one.
+
+When the page opens on a shared link, the table of contents jumps to that section and marks it active, even if the page renders after the browser looked for it. It does nothing when the hash is not one of its sections, or when the page has already moved: the browser restored the previous position or jumped there itself. A section that only appears after loading data is not reached; scroll to it from your app once it renders.
+
+<Canvas of={TableOfContentsStories.WithInitialSection} />
 
 ### Controlled value
 
@@ -67,7 +71,7 @@ It returns:
 - `activeId`: the `activeId` you passed, otherwise the section in view. Before the first measurement, the first id.
 - `scrollTo(id)`: scrolls the section to the top of the container, then marks it active. Tracking pauses until the scroll ends, so the active id does not pass through the sections in between. Returns false when no element has this id.
 
-`scrollTo` only scrolls. Unlike a `TableOfContentsItem` click, it does not change the URL hash or move focus.
+`scrollTo` only scrolls. Unlike a `TableOfContentsItem` click, it does not change the URL hash or move focus. Like the table of contents, the hook opens on the section in the URL hash.
 
 <Canvas of={TableOfContentsStories.WithScrollSpyHook} />
 
@@ -91,6 +95,10 @@ It returns:
 ### With a fixed header
 
 <Source of={TableOfContentsStories.WithOffset} />
+
+### Opening on a shared link
+
+<Source of={TableOfContentsStories.WithInitialSection} />
 
 ### Controlled
 

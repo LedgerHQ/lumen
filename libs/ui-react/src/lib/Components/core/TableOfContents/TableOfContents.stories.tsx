@@ -182,6 +182,59 @@ export const WithOffset: Story = {
   },
 };
 
+export const WithInitialSection: Story = {
+  beforeEach: () => {
+    window.history.replaceState(null, '', '#initial-fees');
+    return () => {
+      const { pathname, search } = window.location;
+      window.history.replaceState(null, '', pathname + search);
+    };
+  },
+  render: () => {
+    const scrollContainerRef = useRef<HTMLDivElement>(null);
+    const sections = [
+      { id: 'initial-buy', title: 'Buy crypto' },
+      { id: 'initial-pay', title: 'Choose a payment method' },
+      { id: 'initial-fees', title: 'Understand the fees' },
+      { id: 'initial-faq', title: 'FAQ' },
+    ];
+
+    return (
+      <div className='flex gap-48'>
+        <div
+          ref={scrollContainerRef}
+          className='h-560 scrollbar-custom w-480 overflow-y-auto pe-24 text-base'
+        >
+          <article className='flex flex-col gap-16 pb-24'>
+            <h1 className='heading-2-semi-bold'>Buy crypto with Ledger</h1>
+            {sections.map((section) => (
+              <Fragment key={section.id}>
+                <h2 id={section.id} className='mt-16 heading-4-semi-bold'>
+                  {section.title}
+                </h2>
+                <div className='h-256 rounded-md bg-muted' />
+              </Fragment>
+            ))}
+          </article>
+        </div>
+        <TableOfContents
+          scrollContainerRef={scrollContainerRef}
+          className='w-256'
+        >
+          <TableOfContentsTitle>On this page</TableOfContentsTitle>
+          <TableOfContentsList>
+            {sections.map((section) => (
+              <TableOfContentsItem key={section.id} value={section.id}>
+                {section.title}
+              </TableOfContentsItem>
+            ))}
+          </TableOfContentsList>
+        </TableOfContents>
+      </div>
+    );
+  },
+};
+
 export const WithControlledValue: Story = {
   render: () => {
     const scrollContainerRef = useRef<HTMLDivElement>(null);
