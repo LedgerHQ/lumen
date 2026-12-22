@@ -15,7 +15,7 @@ import {
 
 ## Introduction
 
-The Avatar component displays a circular user profile image with automatic fallback (initials or a User icon) when the image is unavailable or fails to load. It supports an optional notification indicator and six size variants.
+The Avatar component displays a circular user profile image with automatic fallback (initials or a User icon) when the image is unavailable or fails to load, and a pulsing skeleton while the image is loading. It supports an optional notification indicator and six size variants.
 
 > View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=10546-614&p=f&m=dev).
 
@@ -63,7 +63,6 @@ import { Avatar, resolveAvatarColor } from '@ledgerhq/lumen-ui-react';
 
 <Canvas of={AvatarStories.FallbackShowcase} />
 
-
 ### Appearance
 
 Use `appearance` to display an inset ring around the avatar. Two variants are available:
@@ -80,13 +79,17 @@ Omit the prop (or leave it `undefined`) for no ring.
 To show a status or alert dot, wrap the Avatar in a `DotIndicator` and derive the dot props from the avatar size with the `getDotIndicatorProps` helper:
 
 ```tsx
-import { Avatar, DotIndicator, getDotIndicatorProps } from '@ledgerhq/lumen-ui-react';
+import {
+  Avatar,
+  DotIndicator,
+  getDotIndicatorProps,
+} from '@ledgerhq/lumen-ui-react';
 
 <DotIndicator
   {...getDotIndicatorProps('avatar', 'md')}
-  aria-label="New notifications"
+  aria-label='New notifications'
 >
-  <Avatar src="https://example.com/photo.jpg" size="md" />
+  <Avatar src='https://example.com/photo.jpg' size='md' />
 </DotIndicator>;
 ```
 
@@ -124,7 +127,7 @@ npm install @ledgerhq/lumen-ui-react
 import { Avatar } from '@ledgerhq/lumen-ui-react';
 
 function MyComponent() {
-  return <Avatar src="https://example.com/photo.jpg" size="md" />;
+  return <Avatar src='https://example.com/photo.jpg' size='md' />;
 }
 ```
 
@@ -139,7 +142,7 @@ import { Avatar } from '@ledgerhq/lumen-ui-react';
 
 function MyComponent() {
   // Fallback will be shown automatically
-  return <Avatar size="md" alt="User profile" />;
+  return <Avatar size='md' alt='User profile' />;
 }
 ```
 
@@ -148,12 +151,19 @@ function MyComponent() {
 Wrap the Avatar in a `DotIndicator` to show a status or alert dot, using `getDotIndicatorProps` to match the dot to the avatar size:
 
 ```tsx
-import { Avatar, DotIndicator, getDotIndicatorProps } from '@ledgerhq/lumen-ui-react';
+import {
+  Avatar,
+  DotIndicator,
+  getDotIndicatorProps,
+} from '@ledgerhq/lumen-ui-react';
 
 function MyComponent() {
   return (
-    <DotIndicator {...getDotIndicatorProps('avatar', 'md')} aria-label="New notifications">
-      <Avatar src="https://example.com/photo.jpg" size="md" />
+    <DotIndicator
+      {...getDotIndicatorProps('avatar', 'md')}
+      aria-label='New notifications'
+    >
+      <Avatar src='https://example.com/photo.jpg' size='md' />
     </DotIndicator>
   );
 }
@@ -168,11 +178,11 @@ import { Avatar } from '@ledgerhq/lumen-ui-react';
 
 function MyComponent() {
   return (
-    <div className="flex items-center gap-8">
-      <Avatar src="https://example.com/photo.jpg" size="sm" />
-      <Avatar src="https://example.com/photo.jpg" size="md" />
-      <Avatar src="https://example.com/photo.jpg" size="lg" />
-      <Avatar src="https://example.com/photo.jpg" size="xl" />
+    <div className='flex items-center gap-8'>
+      <Avatar src='https://example.com/photo.jpg' size='sm' />
+      <Avatar src='https://example.com/photo.jpg' size='md' />
+      <Avatar src='https://example.com/photo.jpg' size='lg' />
+      <Avatar src='https://example.com/photo.jpg' size='xl' />
     </div>
   );
 }
@@ -183,8 +193,17 @@ function MyComponent() {
 Avatars are commonly used as interactive triggers for menus, dropdowns, or navigation. Wrap the Avatar in a semantic HTML element (`<button>` or `<a>`) and add appropriate hover states:
 
 ```tsx
-import { Avatar, DotIndicator, getDotIndicatorProps } from '@ledgerhq/lumen-ui-react';
-import { Menu, MenuTrigger, MenuContent, MenuItem } from '@ledgerhq/lumen-ui-react';
+import {
+  Avatar,
+  DotIndicator,
+  getDotIndicatorProps,
+} from '@ledgerhq/lumen-ui-react';
+import {
+  Menu,
+  MenuTrigger,
+  MenuContent,
+  MenuItem,
+} from '@ledgerhq/lumen-ui-react';
 
 function UserMenu() {
   return (
@@ -192,17 +211,17 @@ function UserMenu() {
       <MenuTrigger
         render={
           <button
-            type="button"
-            className="cursor-pointer rounded-full transition-colors hover:bg-muted-hover"
+            type='button'
+            className='cursor-pointer rounded-full transition-colors hover:bg-muted-hover'
           >
             <DotIndicator
               {...getDotIndicatorProps('avatar', 'md')}
-              aria-label="New notifications"
+              aria-label='New notifications'
             >
               <Avatar
-                src="https://example.com/photo.jpg"
-                size="md"
-                alt="User menu"
+                src='https://example.com/photo.jpg'
+                size='md'
+                alt='User menu'
               />
             </DotIndicator>
           </button>
@@ -219,6 +238,7 @@ function UserMenu() {
 ```
 
 **Key points:**
+
 - Wrap Avatar in a semantic interactive element (`<button>` for actions, `<a>` for navigation)
 - Use `rounded-full` to maintain circular hover area
 - Add `transition-colors` and `hover:bg-muted-hover` for visual feedback
@@ -235,12 +255,12 @@ import { Avatar } from '@ledgerhq/lumen-ui-react';
 
 function UserList() {
   return (
-    <div className="flex flex-col gap-8">
+    <div className='flex flex-col gap-8'>
       {users.map((user) => (
         <Avatar
           key={user.id}
           src={user.avatarUrl}
-          imgLoading="lazy"
+          imgLoading='lazy'
           alt={user.name}
         />
       ))}
@@ -255,9 +275,9 @@ import { Avatar } from '@ledgerhq/lumen-ui-react';
 function UserProfile() {
   return (
     <Avatar
-      src="https://example.com/photo.jpg"
-      imgLoading="eager"
-      alt="Current user profile"
+      src='https://example.com/photo.jpg'
+      imgLoading='eager'
+      alt='Current user profile'
     />
   );
 }
@@ -277,13 +297,12 @@ Use the `appearance` prop to display a predefined inset ring:
 While the component comes with predefined styles, you can extend them for layout purposes using Tailwind classes:
 
 ```tsx
-<Avatar 
-  src="https://example.com/photo.jpg" 
-  size="md" 
-  className="mr-8" // Layout positioning only
+<Avatar
+  src='https://example.com/photo.jpg'
+  size='md'
+  className='mr-8' // Layout positioning only
 />
 ```
-
 
 </Tab>
 </CustomTabs>

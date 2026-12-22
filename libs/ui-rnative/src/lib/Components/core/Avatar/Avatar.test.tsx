@@ -1,6 +1,6 @@
 import { describe, it, expect } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
-import { render, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import type { ReactTestRendererJSON } from 'react-test-renderer';
 import { DotIndicator, getDotIndicatorProps } from '../DotIndicator';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
@@ -243,6 +243,53 @@ describe('Avatar Component', () => {
       expect(queryByTestId('avatar-image')).toBeNull();
       expect(getByTestId('avatar-fallback-icon')).toBeTruthy();
     });
+  });
+
+  it('should show a skeleton until the image has loaded', () => {
+    const { getByTestId, queryByTestId } = render(
+      <TestWrapper>
+        <Avatar src={testSrc} />
+      </TestWrapper>,
+    );
+
+    expect(getByTestId('avatar-skeleton')).toBeTruthy();
+    expect(getByTestId('avatar-image').props.style.opacity).toBe(0);
+
+    fireEvent(getByTestId('avatar-image'), 'load');
+
+    expect(queryByTestId('avatar-skeleton')).toBeNull();
+    expect(getByTestId('avatar-image').props.style.opacity).toBe(1);
+  });
+
+  it('should show the skeleton again when src changes', () => {
+    const { getByTestId, queryByTestId, rerender } = render(
+      <TestWrapper>
+        <Avatar src={testSrc} />
+      </TestWrapper>,
+    );
+    fireEvent(getByTestId('avatar-image'), 'load');
+    expect(queryByTestId('avatar-skeleton')).toBeNull();
+
+    rerender(
+      <TestWrapper>
+        <Avatar src='https://example.com/other.jpg' />
+      </TestWrapper>,
+    );
+
+    expect(getByTestId('avatar-skeleton')).toBeTruthy();
+  });
+
+  it('should not show a skeleton when falling back', () => {
+    const { getByTestId, queryByTestId } = render(
+      <TestWrapper>
+        <Avatar src={testSrc} />
+      </TestWrapper>,
+    );
+
+    act(() => getByTestId('avatar-image').props.onError());
+
+    expect(queryByTestId('avatar-skeleton')).toBeNull();
+    expect(getByTestId('avatar-fallback-icon')).toBeTruthy();
   });
 
   it('should reset error state when src changes', async () => {

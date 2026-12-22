@@ -13,7 +13,7 @@ import { Box } from '../../primitives';
 
 ## Introduction
 
-The Avatar component displays a circular user profile image with automatic fallback (initials or a User icon) when the image is unavailable or fails to load. It supports an optional notification indicator and six size variants.
+The Avatar component displays a circular user profile image with automatic fallback (initials or a User icon) when the image is unavailable or fails to load, and a pulsing skeleton while the image is loading. It supports an optional notification indicator and six size variants.
 
 > View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=10546-614&p=f&m=dev).
 
@@ -60,13 +60,17 @@ Omit the prop (or leave it `undefined`) for no ring.
 To show a status or alert dot, wrap the Avatar in a `DotIndicator` and derive the dot props from the avatar size with the `getDotIndicatorProps` helper:
 
 ```tsx
-import { Avatar, DotIndicator, getDotIndicatorProps } from '@ledgerhq/lumen-ui-rnative';
+import {
+  Avatar,
+  DotIndicator,
+  getDotIndicatorProps,
+} from '@ledgerhq/lumen-ui-rnative';
 
 <DotIndicator
   {...getDotIndicatorProps('avatar', 'md')}
-  accessibilityLabel="New notifications"
+  accessibilityLabel='New notifications'
 >
-  <Avatar src="https://example.com/photo.jpg" size="md" />
+  <Avatar src='https://example.com/photo.jpg' size='md' />
 </DotIndicator>;
 ```
 
@@ -91,7 +95,7 @@ Install and set up the library with our [Setup Guide →](?path=/docs/getting-st
 import { Avatar } from '@ledgerhq/lumen-ui-rnative';
 
 function MyComponent() {
-  return <Avatar src="https://example.com/photo.jpg" size="md" />;
+  return <Avatar src='https://example.com/photo.jpg' size='md' />;
 }
 ```
 
@@ -116,18 +120,22 @@ function UserAvatar({ user }) {
 ## With Notification
 
 ```tsx
-import { Avatar, DotIndicator, getDotIndicatorProps } from '@ledgerhq/lumen-ui-rnative';
+import {
+  Avatar,
+  DotIndicator,
+  getDotIndicatorProps,
+} from '@ledgerhq/lumen-ui-rnative';
 
 function MyComponent() {
   return (
     <DotIndicator
       {...getDotIndicatorProps('avatar', 'md')}
-      accessibilityLabel="New notifications"
+      accessibilityLabel='New notifications'
     >
       <Avatar
-        src="https://example.com/photo.jpg"
-        size="md"
-        alt="User profile"
+        src='https://example.com/photo.jpg'
+        size='md'
+        alt='User profile'
       />
     </DotIndicator>
   );
@@ -151,12 +159,12 @@ import { Avatar, Box } from '@ledgerhq/lumen-ui-rnative';
 function MyComponent() {
   return (
     <Box lx={{ flexDirection: 'row', alignItems: 'center', gap: 's8' }}>
-      <Avatar src="https://example.com/photo.jpg" size="xs" />
-      <Avatar src="https://example.com/photo.jpg" size="sm" />
-      <Avatar src="https://example.com/photo.jpg" size="md" />
-      <Avatar src="https://example.com/photo.jpg" size="lg" />
-      <Avatar src="https://example.com/photo.jpg" size="xl" />
-      <Avatar src="https://example.com/photo.jpg" size="2xl" />
+      <Avatar src='https://example.com/photo.jpg' size='xs' />
+      <Avatar src='https://example.com/photo.jpg' size='sm' />
+      <Avatar src='https://example.com/photo.jpg' size='md' />
+      <Avatar src='https://example.com/photo.jpg' size='lg' />
+      <Avatar src='https://example.com/photo.jpg' size='xl' />
+      <Avatar src='https://example.com/photo.jpg' size='2xl' />
     </Box>
   );
 }

@@ -3,6 +3,7 @@ import { cva } from 'class-variance-authority';
 import { useState, useEffect } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { User } from '../../symbols';
+import { Skeleton } from '../Skeleton';
 import { getAvatarFallbackTextColor } from './resolveAvatarColor';
 import type { AvatarProps } from './types';
 
@@ -72,6 +73,7 @@ function FallbackContent({
 /**
  * A circular avatar component that displays a user image or fallback icon.
  *
+ * While the image loads, a pulsing skeleton is shown instead of the partially painted image.
  * When the image fails to load or no src is provided, displays a User icon fallback.
  * Supports an optional notification indicator.
  *
@@ -95,8 +97,11 @@ export function Avatar({
 }: AvatarProps) {
   const { t } = useCommonTranslation();
   const [error, setError] = useState<boolean>(false);
+  // Keyed on src so a new src starts unloaded without waiting for an effect.
+  const [loadedSrc, setLoadedSrc] = useState<string>();
 
   const shouldFallback = !src || error;
+  const isLoading = !shouldFallback && loadedSrc !== src;
 
   const resolvedAlt = alt || t('components.avatar.defaultAriaLabel');
 
@@ -124,11 +129,26 @@ export function Avatar({
         />
       ) : (
         <img
+          // An image already complete (cached, or loaded before hydration) fires no load event React can see.
+          ref={(img) => {
+            if (img?.complete && img.naturalWidth > 0) setLoadedSrc(src);
+          }}
           src={src}
           alt=''
           loading={imgLoading}
+          onLoad={() => setLoadedSrc(src)}
           onError={() => setError(true)}
-          className='size-full overflow-hidden rounded-full object-cover'
+          className={cn(
+            'size-full overflow-hidden rounded-full object-cover',
+            isLoading && 'opacity-0',
+          )}
+          aria-hidden='true'
+        />
+      )}
+      {isLoading && (
+        <Skeleton
+          className='absolute inset-0 rounded-full'
+          data-testid='avatar-skeleton'
           aria-hidden='true'
         />
       )}

@@ -11,6 +11,7 @@ import { useCommonTranslation } from '../../../../translations';
 import { Box } from '../../primitives';
 import { User } from '../../symbols';
 import type { IconSize, IconProps } from '../../symbols/Icon';
+import { Skeleton } from '../Skeleton';
 import type { AvatarProps } from './types';
 
 type Size = NonNullable<AvatarProps['size']>;
@@ -41,12 +42,14 @@ const useStyles = ({
   fallbackColor,
   decorativeKey,
   shouldFallback,
+  isLoading,
   appearance,
 }: {
   size: Size;
   fallbackColor?: string;
   decorativeKey: (typeof DECORATIVE_KEYS)[number] | undefined;
   shouldFallback: boolean;
+  isLoading: boolean;
   appearance?: 'thin' | 'thick';
 }) => {
   return useStyleSheet(
@@ -99,6 +102,15 @@ const useStyles = ({
           left: 0,
           right: 0,
           bottom: 0,
+          opacity: isLoading ? 0 : 1,
+        },
+        skeleton: {
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          borderRadius: 9999,
         },
         insetBorder: {
           position: 'absolute',
@@ -118,7 +130,7 @@ const useStyles = ({
         },
       };
     },
-    [size, fallbackColor, decorativeKey, shouldFallback, appearance],
+    [size, fallbackColor, decorativeKey, shouldFallback, isLoading, appearance],
   );
 };
 
@@ -150,6 +162,7 @@ function FallbackContent({
 /**
  * A circular avatar component that displays a user image or fallback icon.
  *
+ * While the image loads, a pulsing skeleton is shown in its place.
  * When the image fails to load or no src is provided, displays either the
  * `fallbackText` (e.g. initials) or a User icon fallback.
  *
@@ -174,7 +187,10 @@ export function Avatar({
   const { t } = useCommonTranslation();
   const { theme } = useTheme();
   const [error, setError] = useState<boolean>(false);
+  // Keyed on src so a new src starts unloaded without waiting for an effect.
+  const [loadedSrc, setLoadedSrc] = useState<string>();
   const shouldFallback = !src || error;
+  const isLoading = !shouldFallback && loadedSrc !== src;
   const decorativeKey = findDecorativeKey(theme.colors, fallbackColor);
   const fallbackIconColor: IconProps['color'] = decorativeKey
     ? `decorativeStrong${decorativeKey}`
@@ -186,6 +202,7 @@ export function Avatar({
     fallbackColor,
     decorativeKey,
     shouldFallback,
+    isLoading,
     appearance,
   });
 
@@ -216,9 +233,13 @@ export function Avatar({
           style={styles.image}
           accessible={false}
           accessibilityIgnoresInvertColors
+          onLoad={() => setLoadedSrc(src)}
           onError={() => setError(true)}
           testID='avatar-image'
         />
+      )}
+      {isLoading && (
+        <Skeleton style={styles.skeleton} testID='avatar-skeleton' />
       )}
       {appearance && <View style={styles.insetBorder} pointerEvents='none' />}
     </Box>

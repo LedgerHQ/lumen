@@ -42,6 +42,34 @@ describe('Avatar Component', () => {
     expect(svg).toBeInTheDocument();
   });
 
+  it('should show a skeleton until the image has loaded', () => {
+    render(<Avatar src={validSrc} />);
+
+    const img = screen.getByAltText('');
+    expect(screen.getByTestId('avatar-skeleton')).toBeInTheDocument();
+    expect(img).toHaveClass('opacity-0');
+
+    fireEvent.load(img);
+
+    expect(screen.queryByTestId('avatar-skeleton')).not.toBeInTheDocument();
+    expect(img).not.toHaveClass('opacity-0');
+  });
+
+  it('should show the skeleton again when src changes', () => {
+    const { rerender } = render(<Avatar src={validSrc} />);
+    fireEvent.load(screen.getByAltText(''));
+
+    rerender(<Avatar src='https://example.com/other.jpg' />);
+
+    expect(screen.getByTestId('avatar-skeleton')).toBeInTheDocument();
+  });
+
+  it('should not show a skeleton when falling back', () => {
+    render(<Avatar src='' />);
+
+    expect(screen.queryByTestId('avatar-skeleton')).not.toBeInTheDocument();
+  });
+
   it('should render with md size by default', () => {
     const { container } = render(<Avatar src={validSrc} />);
 
