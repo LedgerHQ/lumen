@@ -21,24 +21,14 @@ const [BreadcrumbProvider, useBreadcrumbContext] = createSafeContext<{
 }>('Breadcrumb');
 
 const itemStyles = cva(
-  'inline-flex max-w-full items-center rounded-xs px-4 body-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+  'inline-flex max-w-full cursor-pointer items-center rounded-xs px-4 body-2 transition-colors hover:bg-base-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:bg-base-pressed',
   {
     variants: {
       active: {
         true: 'text-base',
-        false: 'text-muted',
-      },
-      interactive: {
-        true: 'cursor-pointer hover:bg-base-hover active:bg-base-pressed',
+        false: 'text-muted hover:text-muted-hover active:text-muted-pressed',
       },
     },
-    compoundVariants: [
-      {
-        active: false,
-        interactive: true,
-        class: 'hover:text-muted-hover active:text-muted-pressed',
-      },
-    ],
   },
 );
 
@@ -240,10 +230,7 @@ export function BreadcrumbItem({
       ...props,
       ...(active ? { 'aria-current': 'page' } : { href }),
       ...(hasMenu && { role: props.role }),
-      className: cn(
-        itemStyles({ active, interactive: !active || hasMenu }),
-        className,
-      ),
+      className: cn(itemStyles({ active }), className),
     },
   });
 

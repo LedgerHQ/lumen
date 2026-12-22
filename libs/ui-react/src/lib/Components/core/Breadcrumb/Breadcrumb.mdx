@@ -24,7 +24,7 @@ A breadcrumb shows where the current page sits in the navigation hierarchy and l
 <Canvas of={BreadcrumbStories.Base} />
 
 - **Item**: a link to an ancestor page, in **body-2** and the muted style, with a background on hover and press
-- **Current page**: the last item, as plain text in the base color
+- **Current page**: the last item, in the base color and marked `aria-current="page"`, without a link
 - **Separator**: a chevron between items, mirrored in right-to-left locales
 - **Overflow menu (optional)**: an ellipsis icon button that opens a menu with the collapsed items, on hover or click
 - **Sub-items menu (optional)**: a menu of related pages that opens on hover over an item; a click still follows the item
@@ -51,7 +51,7 @@ When an item with sub-items collapses into the overflow menu, its entry links to
 
 ### Current page
 
-The last item is the current page by default. It renders as text with `aria-current="page"`, without a link. Set `active` on an item to override this, for example when the last item is a link to a parent of the current view.
+The last item is the current page by default. It stands out in the base color, keeps the same hover and press backgrounds as the other items, and carries `aria-current="page"` without a link. Set `active` on an item to override this, for example when the last item is a link to a parent of the current view.
 
 <Canvas of={BreadcrumbStories.WithActiveItem} />
 
