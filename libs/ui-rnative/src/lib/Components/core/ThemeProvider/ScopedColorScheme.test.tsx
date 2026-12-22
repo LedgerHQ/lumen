@@ -48,6 +48,29 @@ describe('ScopedColorScheme', () => {
     expect(screen.getByTestId('inner')).toHaveTextContent(/^dark /);
   });
 
+  it('shares one resolved theme between scopes of the same scheme', () => {
+    const themes: unknown[] = [];
+    const Capture = () => {
+      themes.push(useTheme().theme);
+      return null;
+    };
+
+    render(
+      <ThemeProvider themes={ledgerLiveThemes} colorScheme='light'>
+        <Capture />
+        <ScopedColorScheme colorScheme='light'>
+          <Capture />
+        </ScopedColorScheme>
+        <ScopedColorScheme colorScheme='light'>
+          <Capture />
+        </ScopedColorScheme>
+      </ThemeProvider>,
+    );
+
+    expect(themes.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(themes).size).toBe(1);
+  });
+
   it('throws outside a ThemeProvider', () => {
     expect(() =>
       render(
