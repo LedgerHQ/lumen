@@ -11,7 +11,7 @@ import { CustomTabs, Tab } from '../../../../../.storybook/components';
 
     ## Introduction
 
-    DotIndicator is a small colored dot used to signal status or draw attention without displaying a number. It supports two appearances (`base` and `red`) and can be pinned to the top-right of a child element.
+    DotIndicator is a small colored dot used to signal status or draw attention without displaying a number. It supports four appearances (`base`, `red`, `green` and `yellow`) and can be pinned to the top-right of a child element.
 
     > View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=16470-25597).
 
@@ -33,10 +33,12 @@ import { CustomTabs, Tab } from '../../../../../.storybook/components';
 
     ## Appearances
 
-    Two color schemes are available:
+    Four color schemes are available:
 
     - **base** (default) - neutral dot for general-purpose indicators.
     - **red** - high-visibility dot, typically used for unread or alert states.
+    - **green** - positive status, such as online or success.
+    - **yellow** - warning status, such as pending or attention needed.
 
     <Canvas of={DotIndicatorStories.AppearanceShowcase} />
 
