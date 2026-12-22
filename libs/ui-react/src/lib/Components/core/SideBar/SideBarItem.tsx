@@ -3,7 +3,7 @@ import type { Density } from '@ledgerhq/lumen-utils-shared';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import type { MouseEvent, ReactNode } from 'react';
 import { Children, useCallback, useId } from 'react';
-import { useRender } from '../../../../utils/useRender';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import { ChevronRight } from '../../symbols';
 import { InteractiveIcon } from '../InteractiveIcon';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip/Tooltip';
@@ -188,28 +188,21 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
 
   const handleClick = useCallback(
     (event: MouseEvent<HTMLElement>) => {
-      if (disabled) {
-        event.preventDefault();
-        return;
-      }
       onClick?.(event);
       onActiveChange?.(value);
       if (isGroup) setGroupExpanded(value, true);
     },
-    [disabled, onClick, onActiveChange, value, isGroup, setGroupExpanded],
+    [onClick, onActiveChange, value, isGroup, setGroupExpanded],
   );
 
   const handleToggle = useCallback(() => {
     setGroupExpanded(value, !expanded);
   }, [setGroupExpanded, value, expanded]);
 
-  const action = useRender({
+  const action = useButtonRender({
     render,
-    defaultTagName: 'button',
+    disabled,
     props: {
-      ...(render
-        ? { tabIndex: disabled ? -1 : undefined }
-        : { type: 'button', disabled }),
       'aria-disabled': disabled || undefined,
       'data-sidebar-action': '',
       'aria-current': isActive ? 'page' : undefined,

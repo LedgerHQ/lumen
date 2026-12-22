@@ -945,6 +945,65 @@ describe('SideBar Component', () => {
       expect(event.defaultPrevented).toBe(true);
       expect(handleActiveChange).not.toHaveBeenCalled();
     });
+
+    it('should not submit a form from a button render element', () => {
+      const handleSubmit = vi.fn((event: SubmitEvent) =>
+        event.preventDefault(),
+      );
+      render(
+        <form
+          onSubmit={(event) => handleSubmit(event.nativeEvent as SubmitEvent)}
+        >
+          <SideBar>
+            <SideBarLeading>
+              <SideBarItem value='home' label='Home' render={<button />} />
+            </SideBarLeading>
+          </SideBar>
+        </form>,
+      );
+
+      const button = screen.getByRole('button', { name: 'Home' });
+      expect(button).toHaveAttribute('type', 'button');
+
+      fireEvent.click(button);
+      expect(handleSubmit).not.toHaveBeenCalled();
+    });
+
+    it('should keep an explicit type on a button render element', () => {
+      render(
+        <SideBar>
+          <SideBarLeading>
+            <SideBarItem
+              value='home'
+              label='Home'
+              render={<button type='submit' />}
+            />
+          </SideBarLeading>
+        </SideBar>,
+      );
+
+      expect(screen.getByRole('button', { name: 'Home' })).toHaveAttribute(
+        'type',
+        'submit',
+      );
+    });
+
+    it('should disable a button render element natively', () => {
+      render(
+        <SideBar>
+          <SideBarLeading>
+            <SideBarItem
+              value='home'
+              label='Home'
+              disabled
+              render={<button />}
+            />
+          </SideBarLeading>
+        </SideBar>,
+      );
+
+      expect(screen.getByRole('button', { name: 'Home' })).toBeDisabled();
+    });
   });
 
   describe('SubMenu', () => {
