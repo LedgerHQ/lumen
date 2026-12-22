@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import { useControllableState } from '../../../../../utils/useControllableState';
 import type { UseScrollSpyOptions, UseScrollSpyResult } from '../types';
 import { findActiveId } from '../utils/measure';
 import { scrollToSection } from '../utils/navigation';
@@ -7,37 +8,54 @@ import { useNavigationLock } from './useNavigationLock';
 
 /**
  * Tracks which section is active from the scroll position, and scrolls to a
- * section on demand.
+ * section on demand. Controlled when `activeId` is passed: a new `activeId`
+ * the spy did not report scrolls to that section.
  */
 export const useScrollSpy = ({
   ids,
-  shownId,
+  activeId: activeIdProp,
   offset = 0,
   scrollContainerRef,
   onActiveIdChange,
 }: UseScrollSpyOptions): UseScrollSpyResult => {
-  const [activeId, setActiveId] = useState<string | undefined>(ids[0]);
-  const activeIdRef = useRef(activeId);
-  activeIdRef.current ??= shownId ?? ids[0];
-  const onActiveIdChangeRef = useRef(onActiveIdChange);
-  onActiveIdChangeRef.current = onActiveIdChange;
+  const [activeId, setActiveId] = useControllableState<string | undefined>({
+    prop: activeIdProp,
+    defaultProp: undefined,
+    onChange: (id) => {
+      if (id !== undefined) onActiveIdChange?.(id);
+    },
+  });
+  const shownIdRef = useRef<string | undefined>(undefined);
+  shownIdRef.current ??= activeIdProp ?? ids[0];
   const { lock, release, isLocked } = useNavigationLock();
 
-  useEffect(() => {
-    if (shownId !== undefined) activeIdRef.current = shownId;
-  }, [shownId]);
-
-  const reportActiveId = useCallback((id: string): void => {
-    activeIdRef.current = id;
-    setActiveId(id);
-    onActiveIdChangeRef.current?.(id);
-  }, []);
+  const reportActiveId = useCallback(
+    (id: string): void => {
+      shownIdRef.current = id;
+      setActiveId(id);
+    },
+    [setActiveId],
+  );
 
   const commitActiveId = useCallback(
     (id: string): void => {
-      if (id !== activeIdRef.current) reportActiveId(id);
+      if (id !== shownIdRef.current) reportActiveId(id);
     },
     [reportActiveId],
+  );
+
+  const scrollToId = useCallback(
+    (id: string): boolean => {
+      const target = document.getElementById(id);
+      if (!target) return false;
+
+      const scrollRoot = scrollContainerRef?.current ?? null;
+      release();
+      const distance = scrollToSection(target, scrollRoot, offset);
+      if (Math.abs(distance) >= 1) lock(scrollRoot ?? window);
+      return true;
+    },
+    [offset, scrollContainerRef, lock, release],
   );
 
   const idsKey = ids.join('\n');
@@ -59,14 +77,19 @@ export const useScrollSpy = ({
     );
   }, [idsKey, offset, scrollContainerRef, commitActiveId, isLocked]);
 
-  const scrollTo = (id: string): boolean => {
-    const target = document.getElementById(id);
-    if (!target) return false;
+  const lastPropRef = useRef(activeIdProp);
 
-    const scrollRoot = scrollContainerRef?.current ?? null;
-    release();
-    const distance = scrollToSection(target, scrollRoot, offset);
-    if (Math.abs(distance) >= 1) lock(scrollRoot ?? window);
+  useEffect(() => {
+    const changed = activeIdProp !== lastPropRef.current;
+    lastPropRef.current = activeIdProp;
+    if (!changed || activeIdProp === undefined) return;
+    if (activeIdProp === shownIdRef.current) return;
+    shownIdRef.current = activeIdProp;
+    scrollToId(activeIdProp);
+  }, [activeIdProp, scrollToId]);
+
+  const scrollTo = (id: string): boolean => {
+    if (!scrollToId(id)) return false;
     reportActiveId(id);
     return true;
   };

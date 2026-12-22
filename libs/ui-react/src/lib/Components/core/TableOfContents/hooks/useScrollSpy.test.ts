@@ -188,6 +188,60 @@ describe('useScrollSpy', () => {
     });
   });
 
+  describe('Controlled', () => {
+    it('should not scroll on mount', () => {
+      renderHook(() => useScrollSpy({ ids, activeId: 'setup' }));
+
+      expect(window.scrollBy).not.toHaveBeenCalled();
+    });
+
+    it('should scroll to a new id it did not report', () => {
+      const onActiveIdChange = vi.fn();
+      const { result, rerender } = renderHook(
+        ({ activeId }) => useScrollSpy({ ids, activeId, onActiveIdChange }),
+        { initialProps: { activeId: 'intro' } },
+      );
+
+      rerender({ activeId: 'setup' });
+
+      expect(window.scrollBy).toHaveBeenCalledWith({
+        top: 500,
+        behavior: 'smooth',
+      });
+      expect(onActiveIdChange).not.toHaveBeenCalled();
+      expect(result.current.activeId).toBe('setup');
+    });
+
+    it('should pause tracking while it scrolls to a new id', () => {
+      const onActiveIdChange = vi.fn();
+      const { rerender } = renderHook(
+        ({ activeId }) => useScrollSpy({ ids, activeId, onActiveIdChange }),
+        { initialProps: { activeId: 'intro' } },
+      );
+
+      rerender({ activeId: 'faq' });
+      scrollPage(500);
+
+      expect(onActiveIdChange).not.toHaveBeenCalled();
+    });
+
+    it('should not scroll to an id it reported', () => {
+      const { rerender } = renderHook(
+        ({ activeId }) =>
+          useScrollSpy({
+            ids,
+            activeId,
+            onActiveIdChange: (id) => rerender({ activeId: id }),
+          }),
+        { initialProps: { activeId: 'intro' } },
+      );
+
+      scrollPage(500);
+
+      expect(window.scrollBy).not.toHaveBeenCalled();
+    });
+  });
+
   describe('Tracking', () => {
     it('should start on the first section', () => {
       const { result } = renderHook(() => useScrollSpy({ ids }));
@@ -267,10 +321,10 @@ describe('useScrollSpy', () => {
       expect(result.current.activeId).toBe('setup');
     });
 
-    it('should report the section in view when the shown id differs', () => {
+    it('should report the section in view when the controlled id differs', () => {
       const onActiveIdChange = vi.fn();
       renderHook(() =>
-        useScrollSpy({ ids, shownId: 'setup', onActiveIdChange }),
+        useScrollSpy({ ids, activeId: 'setup', onActiveIdChange }),
       );
 
       scrollPage(10);
@@ -278,10 +332,10 @@ describe('useScrollSpy', () => {
       expect(onActiveIdChange).toHaveBeenCalledWith('intro');
     });
 
-    it('should report once when the caller keeps its shown id', () => {
+    it('should report once when the caller keeps its controlled id', () => {
       const onActiveIdChange = vi.fn();
       renderHook(() =>
-        useScrollSpy({ ids, shownId: 'setup', onActiveIdChange }),
+        useScrollSpy({ ids, activeId: 'setup', onActiveIdChange }),
       );
 
       scrollPage(10);

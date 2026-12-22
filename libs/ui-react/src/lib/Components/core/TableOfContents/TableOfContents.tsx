@@ -120,7 +120,7 @@ export function TableOfContents({
   const [hasTitle, registerTitle] = useRegisteredTitle();
   const { activeId, scrollTo } = useScrollSpy({
     ids,
-    shownId: value,
+    activeId: value,
     offset,
     scrollContainerRef,
     onActiveIdChange: onValueChange,
@@ -136,7 +136,7 @@ export function TableOfContents({
   return (
     <TableOfContentsProvider
       value={{
-        value: value ?? activeId,
+        value: activeId,
         navigate,
         register,
         titleId,

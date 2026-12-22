@@ -266,6 +266,21 @@ describe('TableOfContents', () => {
       );
     });
 
+    it('should scroll to a new controlled value without moving focus or the hash', () => {
+      const { rerender } = render(<Example value='intro' />);
+      const next = screen.getByRole('link', { name: 'Intro' });
+      next.focus();
+
+      rerender(<Example value='setup-device' />);
+
+      expect(window.scrollBy).toHaveBeenCalledWith({
+        top: 800,
+        behavior: 'smooth',
+      });
+      expect(document.activeElement).toBe(next);
+      expect(window.location.hash).toBe('');
+    });
+
     it('should report a click on the section the spy already tracks', () => {
       const onValueChange = vi.fn();
       render(<Example value='setup' onValueChange={onValueChange} />);

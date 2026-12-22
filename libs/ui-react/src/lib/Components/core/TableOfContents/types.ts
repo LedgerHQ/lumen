@@ -7,11 +7,10 @@ export type UseScrollSpyOptions = {
    */
   ids: string[];
   /**
-   * The id shown as active when the caller owns that state, such as a
-   * controlled value. The next measurement reports the section in view
-   * whenever it differs from this id.
+   * The active section, when you own that state. Setting an id the hook did
+   * not report scrolls to that section.
    */
-  shownId?: string;
+  activeId?: string;
   /**
    * Height in px of a fixed header covering the top of the scroll container.
    * Adds to each section's `scroll-margin-top`.
@@ -65,7 +64,8 @@ export type TableOfContentsContextValue = {
 export type TableOfContentsProps = {
   /**
    * The id of the active section. When provided, the component becomes controlled.
-   * Scroll tracking still runs and reports changes through `onValueChange`.
+   * Scroll tracking still runs and reports changes through `onValueChange`, and
+   * setting an id it did not report scrolls to that section.
    */
   value?: string;
   /**
