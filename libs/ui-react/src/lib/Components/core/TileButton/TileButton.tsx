@@ -1,8 +1,5 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import {
-  useDisabledContext,
-  resolveRenderLabel,
-} from '@ledgerhq/lumen-utils-shared';
+import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useButtonRender } from '../../../../utils/useButtonRender';
 import type { TileButtonProps } from './types';
@@ -90,8 +87,6 @@ export function TileButton({
     mergeWith: { disabled: disabledProp },
   });
 
-  const label = resolveRenderLabel(children, render);
-
   return useButtonRender({
     render,
     ref,
@@ -105,7 +100,7 @@ export function TileButton({
       children: (
         <>
           <Icon size={20} className={iconVariants({ disabled, appearance })} />
-          <span className='line-clamp-2 text-center'>{label}</span>
+          <span className='line-clamp-2 text-center'>{children}</span>
         </>
       ),
     },

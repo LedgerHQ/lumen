@@ -167,15 +167,6 @@ describe('BaseButton Component', () => {
       expect(onPress).toHaveBeenCalledTimes(1);
     });
 
-    it('should use the render element children as the label when it has none', () => {
-      renderWithProvider(
-        <BaseButton
-          render={<Pressable testID='custom-root'>Click me</Pressable>}
-        />,
-      );
-      expect(screen.getByText('Click me')).toBeTruthy();
-    });
-
     it('should pass the disabled and loading state to a render function', () => {
       const renderSpy = jest.fn();
       renderWithProvider(

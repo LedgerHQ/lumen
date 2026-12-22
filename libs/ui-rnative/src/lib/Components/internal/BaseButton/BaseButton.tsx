@@ -1,7 +1,4 @@
-import {
-  useDisabledContext,
-  resolveRenderLabel,
-} from '@ledgerhq/lumen-utils-shared';
+import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
@@ -168,8 +165,6 @@ export function BaseButton({
   });
   const rootStyles = useRootStyles({ isFull });
 
-  const label = resolveRenderLabel(children, render);
-
   return useButtonRender({
     render,
     defaultComponent: Pressable,
@@ -190,7 +185,7 @@ export function BaseButton({
           loading={loading}
           IconProp={IconProp}
         >
-          {label}
+          {children}
         </BaseButtonContent>
       ),
     },

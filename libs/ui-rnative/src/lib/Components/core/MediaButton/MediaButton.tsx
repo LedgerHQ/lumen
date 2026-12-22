@@ -1,4 +1,3 @@
-import { resolveRenderLabel } from '@ledgerhq/lumen-utils-shared';
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
@@ -187,7 +186,7 @@ export function MediaButton({
           leadingContentShape={effectiveLeadingContentShape}
           hideChevron={hideChevron}
         >
-          {resolveRenderLabel(label, render)}
+          {label}
         </MediaButtonContent>
       ),
     },

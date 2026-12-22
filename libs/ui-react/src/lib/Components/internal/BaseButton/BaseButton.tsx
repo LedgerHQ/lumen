@@ -1,8 +1,5 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import {
-  useDisabledContext,
-  resolveRenderLabel,
-} from '@ledgerhq/lumen-utils-shared';
+import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useButtonRender } from '../../../../utils/useButtonRender';
 import { Spinner } from '../../core/Spinner';
@@ -109,8 +106,6 @@ export function BaseButton({
 
   const calculatedIconSize = size ? iconSizeMap[size] : 24;
 
-  const label = resolveRenderLabel(children, render);
-
   return useButtonRender({
     render,
     ref,
@@ -136,7 +131,9 @@ export function BaseButton({
               className={iconVariants({ appearance, disabled })}
             />
           )}
-          {label && <span className='line-clamp-2 text-start'>{label}</span>}
+          {children && (
+            <span className='line-clamp-2 text-start'>{children}</span>
+          )}
         </>
       ),
     },

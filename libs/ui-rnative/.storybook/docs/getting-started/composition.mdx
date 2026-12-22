@@ -47,7 +47,9 @@ const SwapButton = () => {
 };
 ```
 
-The element's `onPressIn` and `onPressOut` run together with the button's own handlers, and its style is combined with the button's. If the element you pass has children of its own, the component's children take precedence over them.
+The element's `onPressIn` and `onPressOut` run together with the button's own handlers, and its style is combined with the button's.
+
+The label is always the component's children. Children written inside the element are ignored, so pass `Swap` to the `Button`, not to the element.
 
 ## Triggers take the whole element
 
@@ -74,7 +76,7 @@ The component's props and the element's props end up on one element:
 - **`style`**: combined, with the element's style last. Style functions of `Pressable` are supported.
 - **Press handlers** (`onPress`, `onPressIn`, …): both run.
 - **`ref`**: both refs point to the same element.
-- **`children`**: the component's children win, unless the component has none.
+- **`children`**: a component that renders its own content (buttons, `Link`) ignores the element's children. A trigger keeps them.
 - **Other props**: the element's value wins.
 
 Set `disabled` on the component. On the element, it replaces the prop without updating the component's state, so styles and behavior no longer match.

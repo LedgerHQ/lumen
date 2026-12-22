@@ -1,7 +1,6 @@
 import {
   isTextChildren,
   useDisabledContext,
-  resolveRenderLabel,
 } from '@ledgerhq/lumen-utils-shared';
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -113,8 +112,6 @@ export function TileButton({
   });
   const rootStyles = useRootStyles({ isFull });
 
-  const label = resolveRenderLabel(children, render);
-
   return useButtonRender({
     render,
     defaultComponent: Pressable,
@@ -133,7 +130,7 @@ export function TileButton({
           IconProp={IconProp}
           numberOfLines={numberOfLines}
         >
-          {label}
+          {children}
         </TileButtonContent>
       ),
     },

@@ -114,18 +114,5 @@ describe('BaseButton', () => {
       render(<BaseButton render={<a href='/home' />}>Link</BaseButton>);
       expect(screen.getByRole('link')).not.toHaveAttribute('type');
     });
-
-    it('should use the render element children as the label when it has none', () => {
-      render(<BaseButton render={<a href='/home'>Home</a>} />);
-      expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
-    });
-
-    it('should prefer its own children over the render element children', () => {
-      render(
-        <BaseButton render={<a href='/home'>Ignored</a>}>Home</BaseButton>,
-      );
-      expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument();
-      expect(screen.queryByText('Ignored')).not.toBeInTheDocument();
-    });
   });
 });
