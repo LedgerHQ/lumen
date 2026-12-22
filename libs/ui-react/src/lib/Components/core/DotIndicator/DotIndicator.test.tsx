@@ -60,6 +60,16 @@ describe('DotIndicator', () => {
     expect(container.firstChild).toBeInTheDocument();
   });
 
+  it('should render with green appearance', () => {
+    const { container } = render(<DotIndicator appearance='green' />);
+    expect(container.firstChild).toBeInTheDocument();
+  });
+
+  it('should render with yellow appearance', () => {
+    const { container } = render(<DotIndicator appearance='yellow' />);
+    expect(container.firstChild).toBeInTheDocument();
+  });
+
   it('should render with disabled state', () => {
     const { container } = render(<DotIndicator disabled />);
     expect(container.firstChild).toBeInTheDocument();
