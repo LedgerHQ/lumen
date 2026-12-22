@@ -10,6 +10,7 @@ changes:
       - { pattern: '\bscrollbar-custom\b' }
       - { pattern: '\b(trackSize|scrollbarSize)\b', expect: review }
       - { pattern: '\boffsetWidth\s*-\s*[\w.]*clientWidth\b', expect: review }
+      - { pattern: '\bscrollbarWidth:\s*[''"`]', expect: review }
 ---
 
 ## Before → after
@@ -44,11 +45,15 @@ const barWidth = list.offsetWidth - list.clientWidth;
 
 <div className='overflow-y-auto scrollbar-custom' style={{ paddingRight: 20 - trackSize }}>…</div>
 <div className='overflow-y-auto hide-scrollbar'>…</div>
+<div className='overflow-x-auto [&::-webkit-scrollbar]:hidden'>…</div>
+<div style={{ scrollbarWidth: 'none' }}>…</div>
 ```
 
 ```tsx after
 <div className='overflow-y-auto px-20 scrollbar-gutter-stable'>…</div>
 <div className='overflow-y-auto scrollbar-none'>…</div>
+<div className='overflow-x-auto scrollbar-none'>…</div>
+<div className='scrollbar-none'>…</div>
 ```
 
 ## Decide
@@ -59,16 +64,25 @@ track. Rely on it and remove the app's own scrollbar styling. Default for
 every hit: delete it, and use the Lumen utilities below for the cases that
 still need something.
 
-- **`::-webkit-scrollbar` rules no longer apply.** In Chromium 121+ (Chrome,
+- **`::-webkit-scrollbar` rules no longer apply**, wherever they sit (`*`,
+  `@layer base`, a class, styled-components). In Chromium 121+ (Chrome,
   Edge, Electron 29+), an element with a `scrollbar-width` or
   `scrollbar-color` other than `auto` ignores every `::-webkit-scrollbar`
   rule, even unlayered ones that win the cascade. Custom widths, colors,
   hover thumbs and `display: none` hides on webkit pseudo-elements stop
   working. Delete them. Default: the Lumen scrollbar.
-- **Hiding a scrollbar**: use the `scrollbar-none` class (or
-  `scrollbar-width: none` in CSS-in-JS). A webkit-only hide now shows an
-  11px bar on Windows and on macOS with "Always show scroll bars", and the
-  content rewraps.
+- **Hiding a scrollbar**: use the `scrollbar-none` class. Replace the app's
+  own hide utilities (`no-scrollbar`, `hide-scrollbar`…), Tailwind arbitrary
+  classes (`[scrollbar-width:none]`, `[&::-webkit-scrollbar]:hidden`) and
+  inline `scrollbarWidth: 'none'` styles with it, then delete the utility. A
+  webkit-only hide now shows an 11px bar on Windows and on macOS with
+  "Always show scroll bars", and the content rewraps. To hide every
+  scrollbar in a media query (touch layouts), keep `* { scrollbar-width:
+none }` there and drop its `::-webkit-scrollbar` part.
+- **Utilities that restyle the scrollbar** (`scrollbar-always-visible`,
+  thin or colored variants): delete them and the classes that use them.
+  The Lumen scrollbar is the default. Standard CSS can't keep a macOS
+  overlay scrollbar visible, so these never did in Chromium 121+ either.
 - **Layout built on the scrollbar width** (`trackSize`-style constants,
   `padding-right: calc(X - barWidth)`, negative margins that cancel the bar,
   JS that measures `offsetWidth - clientWidth`): the bar is now 0px on macOS
@@ -91,6 +105,8 @@ still need something.
   page now get the Lumen scrollbar too. Delete overrides written to make them
   match the app.
 - **Firefox** now shows the thin Lumen scrollbar as well.
+- **Shadow DOM** (web components): the rule reaches a shadow root only where
+  the Lumen theme CSS is loaded inside it, as for every Lumen class.
 - **Screenshot tests** that hide scrollbars with `::-webkit-scrollbar` now
   capture them. Hide them with `* { scrollbar-width: none !important; }` in
   the test setup instead, then update the baselines.
