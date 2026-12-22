@@ -1,8 +1,7 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
-import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
-import { useCallback } from 'react';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import type { TileButtonProps } from './types';
 
 const tileButtonVariants = cva(
@@ -65,61 +64,45 @@ const iconVariants = cva('shrink-0', {
  * </TileButton>
  *
  * @example
- * // Using with router (asChild pattern)
+ * // Rendered as a router link
  * import { Link } from 'react-router-dom';
  *
- * <TileButton asChild icon={Settings}>
- *   <Link to="/settings">Settings</Link>
+ * <TileButton render={<Link to="/settings" />} icon={Settings}>
+ *   Settings
  * </TileButton>
  */
 export function TileButton({
+  ref,
   icon: Icon,
   children,
-  onClick,
   disabled: disabledProp = false,
   isFull = false,
   appearance = 'gray',
   className,
-  asChild = false,
-  'aria-label': ariaLabel,
+  render,
   ...props
 }: TileButtonProps) {
   const disabled = useDisabledContext({
     consumerName: 'TileButton',
     mergeWith: { disabled: disabledProp },
   });
-  const handleClick = useCallback(
-    (event: React.MouseEvent<HTMLButtonElement>) => {
-      if (disabled) {
-        event.preventDefault();
-        return;
-      }
-      onClick?.(event);
-    },
-    [disabled, onClick],
-  );
 
-  const Comp = asChild ? Slot : 'button';
-
-  return (
-    <Comp
-      type={asChild ? undefined : 'button'}
-      className={cn(
+  return useButtonRender({
+    render,
+    ref,
+    disabled,
+    props: {
+      className: cn(
         tileButtonVariants({ disabled, isFull, appearance }),
         className,
-      )}
-      onClick={handleClick}
-      disabled={disabled}
-      data-disabled={disabled || undefined}
-      aria-label={ariaLabel}
-      {...props}
-    >
-      <Icon size={20} className={iconVariants({ disabled, appearance })} />
-      {asChild ? (
-        <Slottable>{children}</Slottable>
-      ) : (
-        <span className='line-clamp-2 text-center'>{children}</span>
-      )}
-    </Comp>
-  );
+      ),
+      ...props,
+      children: (
+        <>
+          <Icon size={20} className={iconVariants({ disabled, appearance })} />
+          <span className='line-clamp-2 text-center'>{children}</span>
+        </>
+      ),
+    },
+  });
 }

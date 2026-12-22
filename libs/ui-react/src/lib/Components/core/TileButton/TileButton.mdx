@@ -74,14 +74,14 @@ TileButton is ideal for grid-based action menus:
 
 <Canvas of={TileButtonStories.GridLayout} />
 
-## As Child
+## Render
 
-<Canvas of={TileButtonStories.AsChild} />
+<Canvas of={TileButtonStories.RenderProp} />
 
 <p className='mb-4 text-base body-2-semi-bold'>Important Notes:</p>
 <ul className='space-y-2 text-base body-2'>
-  <li>When using asChild, the child element receives all TileButton styles</li>
-  <li>Icon is still rendered above the child content</li>
+  <li>The render element receives all TileButton styles and props</li>
+  <li>The icon and label are still rendered inside it</li>
   <li>Perfect for navigation links that should look like tile buttons</li>
   <li>
     Maintains semantic HTML (e.g., &lt;a&gt; for links, &lt;button&gt; for
@@ -102,12 +102,10 @@ TileButton is ideal for grid-based action menus:
 ## Installation
 
 ```bash
-npm install @ledgerhq/lumen-ui-react @radix-ui/react-slot
+npm install @ledgerhq/lumen-ui-react
 ```
 
 <SetupNote />
-
-The `@radix-ui/react-slot` dependency enables flexible composition patterns, allowing the TileButton to merge its props with child elements when needed.
 
 ## Basic Usage
 
@@ -133,10 +131,18 @@ import { Settings, Plus, User, Apps } from '@ledgerhq/lumen-ui-react/symbols';
 function ActionGrid() {
   return (
     <div className='grid grid-cols-3 gap-8'>
-      <TileButton icon={Plus} onClick={() => {}}>Buy</TileButton>
-      <TileButton icon={Settings} onClick={() => {}}>Settings</TileButton>
-      <TileButton icon={User} onClick={() => {}}>Profile</TileButton>
-      <TileButton icon={Apps} onClick={() => {}}>Apps</TileButton>
+      <TileButton icon={Plus} onClick={() => {}}>
+        Buy
+      </TileButton>
+      <TileButton icon={Settings} onClick={() => {}}>
+        Settings
+      </TileButton>
+      <TileButton icon={User} onClick={() => {}}>
+        Profile
+      </TileButton>
+      <TileButton icon={Apps} onClick={() => {}}>
+        Apps
+      </TileButton>
     </div>
   );
 }
@@ -152,9 +158,9 @@ Use the `isFull` prop to make the button take the full width of its container:
 </TileButton>
 ```
 
-## Using with Routers (asChild)
+## Using with Routers (render)
 
-The `asChild` prop allows integration with routing libraries by merging TileButton styles with child elements:
+Pass the router link as `render`. The TileButton merges its styles and props onto it:
 
 ```tsx
 import { TileButton } from '@ledgerhq/lumen-ui-react';
@@ -163,26 +169,25 @@ import { Link } from 'react-router-dom';
 
 function MyComponent() {
   return (
-    <TileButton asChild icon={Settings}>
-      <Link to='/settings'>Settings</Link>
+    <TileButton render={<Link to='/settings' />} icon={Settings}>
+      Settings
     </TileButton>
   );
 }
 ```
 
-<Canvas of={TileButtonStories.AsChild} />
+<Canvas of={TileButtonStories.RenderProp} />
 
 <p className='mb-4 text-base body-2-semi-bold'>Important Notes:</p>
 <ul className='space-y-2 text-base body-2'>
-  <li>When using asChild, the child element receives all TileButton styles</li>
-  <li>Icon is still rendered above the child content</li>
+  <li>The render element receives all TileButton styles and props</li>
+  <li>The icon and label are still rendered inside it</li>
   <li>Perfect for navigation links that should look like tile buttons</li>
   <li>
     Maintains semantic HTML (e.g., &lt;a&gt; for links, &lt;button&gt; for
     actions)
   </li>
 </ul>
-
 
 </Tab>
 </CustomTabs>

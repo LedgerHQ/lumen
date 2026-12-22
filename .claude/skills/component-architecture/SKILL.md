@@ -31,7 +31,8 @@ Components sit in one of a few layers; put new code in the right one.
   consumer appears — don't pre-abstract.
 - **`primitives/`** (React Native only) — token-constrained styled wrappers
   (`Box`, `Text`, `Pressable`) that core RN components build on. Web has no
-  primitive layer; it composes semantic HTML + Tailwind + Radix/Base UI `Slot`.
+  primitive layer; it composes semantic HTML + Tailwind, and swaps a root
+  through the `render` prop.
 - **`symbols/`** — the icon registry and generated icon components.
 
 ## BaseProps vs Props
@@ -46,9 +47,9 @@ export type BaseButtonProps = {
   size?: 'xs' | 'sm' | 'md' | 'lg';
   isFull?: boolean;
   loading?: boolean;
-  asChild?: boolean;
   icon?: ComponentType<{ size?: IconSize; className?: string }>;
-} & ComponentPropsWithRef<'button'>;
+} & WithRenderProp &
+  ComponentPropsWithRef<'button'>;
 
 // core/Button/types.ts — narrows and constrains it
 export type ButtonProps = {
@@ -66,6 +67,31 @@ lands on both platforms.
 
 Both types live in the component's `types.ts` (see `component-anatomy`). Prefer
 `Omit`/`Pick` over redefining shared props.
+
+## Swapping the rendered element: `render`, never `asChild`
+
+A component whose root may need to be another element (a router link, an
+anchor) takes a `render` prop: add `WithRenderProp` to its props and call the
+internal `useRender` hook in place of the root JSX (`src/utils/useRender` on
+web, `src/lib/utils/useRender` on React Native). Pass the root's props,
+including `children`, through `props`; the component keeps its own content,
+and the render element only replaces the outer element.
+
+- Element: `<Button render={<RouterLink to='/x' />}>Go</Button>`.
+- Trigger parts (`DialogTrigger`, `TooltipTrigger`, `MenuTrigger`) take the
+  whole element: `<DialogTrigger render={<Button>Open</Button>} />`.
+- A root the user presses (buttons, pressable cards and tiles) uses
+  `useButtonRender` on web instead: it sets `type`, `disabled`, `role` and
+  keyboard activation to match whatever element `render` mounts. Don't set
+  them by hand.
+- A root that is pressable only sometimes (a `div` card or list item with an
+  optional `onClick`) still calls `useButtonRender`, with
+  `defaultTagName: 'div'` and `interactive: !!onClick`: it stays a plain
+  element without a handler, and keeps the disabled handling when `render`
+  mounts a link.
+- On React Native, Lumen-only props (`lx`, `typography`) reach a render element
+  as-is: pass a Lumen primitive (`Pressable`, `Text`) to `render`, not the
+  react-native one.
 
 ## Compound components + `createSafeContext`
 

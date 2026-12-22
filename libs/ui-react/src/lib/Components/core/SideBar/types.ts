@@ -4,6 +4,7 @@ import type {
   MouseEventHandler,
   ReactNode,
 } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
 
 export type SideBarValue = string;
@@ -138,7 +139,8 @@ export type SideBarItemProps<T extends SideBarValue = SideBarValue> = {
    * Additional CSS classes for the item.
    */
   className?: string;
-} & Omit<ComponentPropsWithRef<'button'>, 'children' | 'onClick'>;
+} & WithRenderProp &
+  Omit<ComponentPropsWithRef<'button'>, 'children' | 'onClick'>;
 
 /**
  * Internal props for the collapse toggle component

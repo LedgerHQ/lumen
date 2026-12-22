@@ -4,6 +4,7 @@ import type {
   MouseEventHandler,
   ReactNode,
 } from 'react';
+import type { WithRenderProp } from '../../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
 
 export type TileButtonProps = {
@@ -43,10 +44,5 @@ export type TileButtonProps = {
    * Accessible label for the button.
    */
   'aria-label'?: string;
-  /**
-   * Optional prop to render the button as a child element.
-   * When true, TileButton merges its props with its child element.
-   * @default false
-   */
-  asChild?: boolean;
-} & Omit<ComponentPropsWithRef<'button'>, 'onClick' | 'children'>;
+} & WithRenderProp &
+  Omit<ComponentPropsWithRef<'button'>, 'onClick' | 'children'>;

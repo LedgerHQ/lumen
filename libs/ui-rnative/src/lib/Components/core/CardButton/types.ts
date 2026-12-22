@@ -1,5 +1,7 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 import type { StyledPressableProps } from '../../../../styles';
+import type { ButtonRenderState } from '../../../utils/useButtonRender';
+import type { WithRenderProp } from '../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
 
 export type CardButtonProps = {
@@ -27,4 +29,5 @@ export type CardButtonProps = {
    * If true, hides the chevron arrow on the right side.
    */
   hideChevron?: boolean;
-} & Omit<StyledPressableProps, 'disabled'>;
+} & WithRenderProp<ButtonRenderState, StyledPressableProps> &
+  Omit<StyledPressableProps, 'disabled'>;

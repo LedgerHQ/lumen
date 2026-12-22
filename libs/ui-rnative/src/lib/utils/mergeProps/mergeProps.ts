@@ -11,9 +11,9 @@ type Style = PressableProps['style'] | StyleProp<ImageStyle>;
 type CombinedStyle = Style | ((state: PressableStateCallbackType) => unknown);
 
 /**
- * Merges the props a component sets onto an element it does not own (a Slot
- * child or a `render` element). The element's props win, except event
- * handlers, which both run (element first), and `style`, which is combined.
+ * Merges the props a component sets onto an element it does not own (a
+ * `render` element). The element's props win, except event handlers, which
+ * both run (element first), and `style`, which is combined.
  */
 export const mergeProps = (
   ownProps: AnyProps,

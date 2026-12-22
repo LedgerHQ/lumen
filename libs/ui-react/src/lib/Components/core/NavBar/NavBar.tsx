@@ -46,12 +46,16 @@ export function NavBarCoinCapsule({
  *
  * @example
  * <NavBarBackButton onClick={() => navigate(-1)} />
+ *
+ * // As a link to the parent page
+ * <NavBarBackButton render={<RouterLink to="/accounts" />} />
  */
 export function NavBarBackButton({
   ref,
   onClick,
   'aria-label': ariaLabel,
   className,
+  render,
 }: NavBarBackButtonProps) {
   const { t } = useCommonTranslation();
 
@@ -62,6 +66,7 @@ export function NavBarBackButton({
       size='sm'
       icon={ArrowLeft}
       onClick={onClick}
+      render={render}
       className={cn('shrink-0', className)}
       aria-label={ariaLabel ?? t('components.navBar.goBackAriaLabel')}
       data-slot='navbar-back-button'

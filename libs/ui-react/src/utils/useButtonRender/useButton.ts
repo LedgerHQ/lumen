@@ -22,6 +22,12 @@ export type UseButtonParams = {
    * @default false
    */
   focusableWhenDisabled?: boolean;
+  /**
+   * Set to `false` for a root that is only sometimes pressable (a card without
+   * `onClick`): the props then pass through untouched.
+   * @default true
+   */
+  interactive?: boolean;
   /** The `render` prop of the component, used to work out the kind of root. */
   render?: unknown;
   /**
@@ -99,6 +105,7 @@ const staticKind = ({
 export const useButton = ({
   disabled = false,
   focusableWhenDisabled = false,
+  interactive = true,
   render,
   defaultTagName,
   kind: kindProp,
@@ -119,6 +126,9 @@ export const useButton = ({
   const getButtonProps = (
     externalProps: ExternalProps = {},
   ): Record<string, unknown> => {
+    if (!interactive) {
+      return { ...externalProps };
+    }
     const {
       onClick,
       onAuxClick,

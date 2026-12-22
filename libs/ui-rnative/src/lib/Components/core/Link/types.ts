@@ -2,7 +2,12 @@ import type { PropsWithChildren } from 'react';
 import type { StyleProp, TextStyle } from 'react-native';
 import type { StyledTextProps } from '../../../../styles';
 import type { ImpactFeedbackStyle } from '../../../Haptics';
+import type { WithRenderProp } from '../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
+
+export type LinkRenderState = {
+  pressed: boolean;
+};
 
 export type LinkProps = {
   /**
@@ -48,4 +53,5 @@ export type LinkProps = {
    */
   hapticFeedback?: ImpactFeedbackStyle | true;
 } & PropsWithChildren &
+  WithRenderProp<LinkRenderState, StyledTextProps> &
   Omit<StyledTextProps, 'onPress' | 'children'>;

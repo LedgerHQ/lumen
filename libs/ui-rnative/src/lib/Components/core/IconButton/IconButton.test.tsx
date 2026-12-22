@@ -1,6 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { Pressable } from 'react-native';
 
 import { Settings, Plus } from '../../symbols';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
@@ -135,6 +136,26 @@ describe('IconButton Component', () => {
 
       fireEvent.press(screen.getByTestId('icon-button'));
       expect(handlePress).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('Render prop', () => {
+    it('should render the given element, keep the icon and merge onPress', () => {
+      const onPress = jest.fn();
+      const onElementPress = jest.fn();
+      renderWithProvider(
+        <IconButton
+          icon={Settings}
+          accessibilityLabel='Settings'
+          onPress={onPress}
+          render={<Pressable testID='custom-root' onPress={onElementPress} />}
+        />,
+      );
+
+      expect(screen.getByTestId('base-button-content')).toBeTruthy();
+      fireEvent.press(screen.getByTestId('custom-root'));
+      expect(onElementPress).toHaveBeenCalledTimes(1);
+      expect(onPress).toHaveBeenCalledTimes(1);
     });
   });
 });

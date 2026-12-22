@@ -1,6 +1,7 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { render, screen, fireEvent } from '@testing-library/react-native';
+import { Pressable } from 'react-native';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import {
   NavBar,
@@ -415,6 +416,23 @@ describe('NavBar', () => {
       }).toThrow();
 
       console.error = originalError;
+    });
+  });
+
+  describe('NavBarBackButton render prop', () => {
+    it('should render the given element and merge onPress', () => {
+      const onPress = jest.fn();
+      const onElementPress = jest.fn();
+      renderWithProvider(
+        <NavBarBackButton
+          onPress={onPress}
+          render={<Pressable testID='custom-root' onPress={onElementPress} />}
+        />,
+      );
+
+      fireEvent.press(screen.getByTestId('custom-root'));
+      expect(onElementPress).toHaveBeenCalledTimes(1);
+      expect(onPress).toHaveBeenCalledTimes(1);
     });
   });
 });
