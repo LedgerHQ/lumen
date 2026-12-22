@@ -188,6 +188,54 @@ describe('useScrollSpy', () => {
     });
   });
 
+  describe('URL hash', () => {
+    afterEach(() => {
+      window.history.replaceState(null, '', '/');
+    });
+
+    it('should open on the section in the hash', () => {
+      window.history.replaceState(null, '', '#setup');
+      const onActiveIdChange = vi.fn();
+      const { result } = renderHook(() =>
+        useScrollSpy({ ids, onActiveIdChange }),
+      );
+
+      expect(window.scrollBy).toHaveBeenCalledWith({
+        top: 500,
+        behavior: 'instant',
+      });
+      expect(onActiveIdChange).toHaveBeenCalledWith('setup');
+      expect(result.current.activeId).toBe('setup');
+    });
+
+    it('should ignore a hash that is not a tracked section', () => {
+      window.history.replaceState(null, '', '#/accounts');
+      renderHook(() => useScrollSpy({ ids }));
+
+      expect(window.scrollBy).not.toHaveBeenCalled();
+    });
+
+    it('should keep a position the page already has', () => {
+      window.history.replaceState(null, '', '#setup');
+      scrolled = 200;
+      renderHook(() => useScrollSpy({ ids }));
+
+      expect(window.scrollBy).not.toHaveBeenCalled();
+    });
+
+    it('should only jump when the first ids register', () => {
+      window.history.replaceState(null, '', '#setup');
+      const { rerender } = renderHook(
+        ({ trackedIds }) => useScrollSpy({ ids: trackedIds }),
+        { initialProps: { trackedIds: ['intro'] } },
+      );
+
+      rerender({ trackedIds: ids });
+
+      expect(window.scrollBy).not.toHaveBeenCalled();
+    });
+  });
+
   describe('Controlled', () => {
     it('should not scroll on mount', () => {
       renderHook(() => useScrollSpy({ ids, activeId: 'setup' }));

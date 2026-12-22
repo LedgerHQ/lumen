@@ -3,6 +3,7 @@ import {
   findLastPassedIndex,
   getSectionsInDocumentOrder,
   isScrolledToBottom,
+  isScrolledToTop,
   resolveActiveId,
 } from './measure';
 
@@ -55,6 +56,24 @@ describe('getSectionsInDocumentOrder', () => {
     document.body.innerHTML = '<h2 id="intro"></h2>';
 
     expect(getSectionsInDocumentOrder(['intro', 'missing'])).toHaveLength(1);
+  });
+});
+
+describe('isScrolledToTop', () => {
+  it('should be true at the start, ignoring sub-pixel offsets', () => {
+    expect(
+      isScrolledToTop({
+        scrollTop: 0.5,
+        clientHeight: 600,
+        scrollHeight: 1400,
+      }),
+    ).toBe(true);
+  });
+
+  it('should be false once the area has moved', () => {
+    expect(
+      isScrolledToTop({ scrollTop: 1, clientHeight: 600, scrollHeight: 1400 }),
+    ).toBe(false);
   });
 });
 

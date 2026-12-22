@@ -4,12 +4,14 @@ import type { UseScrollSpyOptions, UseScrollSpyResult } from '../types';
 import { findActiveId } from '../utils/measure';
 import { scrollToSection } from '../utils/navigation';
 import { getResizeTargets, onScrollFrame } from '../utils/scrollEvents';
+import { useJumpToHash } from './useJumpToHash';
 import { useNavigationLock } from './useNavigationLock';
 
 /**
  * Tracks which section is active from the scroll position, and scrolls to a
  * section on demand. Controlled when `activeId` is passed: a new `activeId`
- * the spy did not report scrolls to that section.
+ * the spy did not report scrolls to that section. Opens on the section in the
+ * URL hash.
  */
 export const useScrollSpy = ({
   ids,
@@ -45,13 +47,13 @@ export const useScrollSpy = ({
   );
 
   const scrollToId = useCallback(
-    (id: string): boolean => {
+    (id: string, instant = false): boolean => {
       const target = document.getElementById(id);
       if (!target) return false;
 
       const scrollRoot = scrollContainerRef?.current ?? null;
       release();
-      const distance = scrollToSection(target, scrollRoot, offset);
+      const distance = scrollToSection(target, scrollRoot, offset, instant);
       if (Math.abs(distance) >= 1) lock(scrollRoot ?? window);
       return true;
     },
@@ -87,6 +89,15 @@ export const useScrollSpy = ({
     shownIdRef.current = activeIdProp;
     scrollToId(activeIdProp);
   }, [activeIdProp, scrollToId]);
+
+  const jumpTo = useCallback(
+    (id: string): void => {
+      if (scrollToId(id, true)) reportActiveId(id);
+    },
+    [scrollToId, reportActiveId],
+  );
+
+  useJumpToHash({ ids, scrollContainerRef, jumpTo });
 
   const scrollTo = (id: string): boolean => {
     if (!scrollToId(id)) return false;

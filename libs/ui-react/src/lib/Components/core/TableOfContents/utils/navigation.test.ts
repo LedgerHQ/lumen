@@ -34,6 +34,16 @@ describe('scrollToSection', () => {
       expect.objectContaining({ behavior: 'instant' }),
     );
   });
+
+  it('should jump at once when instant', () => {
+    window.scrollBy = vi.fn();
+
+    scrollToSection(document.createElement('h2'), null, 0, true);
+
+    expect(window.scrollBy).toHaveBeenCalledWith(
+      expect.objectContaining({ behavior: 'instant' }),
+    );
+  });
 });
 
 describe('watchNavigation', () => {

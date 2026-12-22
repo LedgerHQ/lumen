@@ -5,6 +5,20 @@
 export const toHash = (id: string): string => `#${encodeURIComponent(id)}`;
 
 /**
+ * The section id in the URL hash, decoded. Undefined when there is no hash or
+ * it is not valid percent-encoding.
+ */
+export const getHashId = (): string | undefined => {
+  const hash = window.location.hash.slice(1);
+  if (!hash) return undefined;
+  try {
+    return decodeURIComponent(hash);
+  } catch {
+    return undefined;
+  }
+};
+
+/**
  * Sets the URL hash to the section without scrolling. Replaces the entry when
  * the hash is already there, so repeated clicks don't stack history.
  */

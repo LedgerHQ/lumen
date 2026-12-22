@@ -38,6 +38,13 @@ export const getScrollMetrics = (
 };
 
 /**
+ * Whether a scroll area has not moved from its start, as before the browser
+ * restores a position or jumps to a hash.
+ */
+export const isScrolledToTop = ({ scrollTop }: ScrollMetrics): boolean =>
+  scrollTop < 1;
+
+/**
  * Absorbs sub-pixel scroll positions on high-density screens and zoom levels.
  */
 const BOTTOM_TOLERANCE_PX = 2;

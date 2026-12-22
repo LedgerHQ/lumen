@@ -3,12 +3,14 @@ import { listen } from './scrollEvents';
 
 /**
  * Scrolls so the section lands `offset` px below the top of the scroll root.
- * Jumps at once under prefers-reduced-motion. Returns the distance to scroll.
+ * Jumps at once when `instant` or under prefers-reduced-motion. Returns the
+ * distance to scroll.
  */
 export const scrollToSection = (
   element: Element,
   scrollRoot: HTMLElement | null,
   offset: number,
+  instant = false,
 ): number => {
   const top = getSectionTop(element, getRootTop(scrollRoot)) - offset;
   const reduceMotion = window.matchMedia(
@@ -16,7 +18,7 @@ export const scrollToSection = (
   ).matches;
   (scrollRoot ?? window).scrollBy({
     top,
-    behavior: reduceMotion ? 'instant' : 'smooth',
+    behavior: instant || reduceMotion ? 'instant' : 'smooth',
   });
   return top;
 };

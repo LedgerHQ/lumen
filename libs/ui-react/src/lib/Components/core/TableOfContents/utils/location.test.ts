@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { focusSection, updateHash } from './location';
+import { focusSection, getHashId, updateHash } from './location';
 
 describe('updateHash', () => {
   afterEach(() => {
@@ -45,5 +45,27 @@ describe('focusSection', () => {
 
   it('should do nothing when the section does not exist', () => {
     expect(() => focusSection('missing')).not.toThrow();
+  });
+});
+
+describe('getHashId', () => {
+  afterEach(() => {
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('should decode the section id in the hash', () => {
+    window.history.replaceState(null, '', '#r%C3%A9sum%C3%A9');
+
+    expect(getHashId()).toBe('résumé');
+  });
+
+  it('should return undefined without a hash', () => {
+    expect(getHashId()).toBeUndefined();
+  });
+
+  it('should return undefined for malformed encoding', () => {
+    window.history.replaceState(null, '', '#%E0%A4%A');
+
+    expect(getHashId()).toBeUndefined();
   });
 });
