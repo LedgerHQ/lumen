@@ -11,7 +11,6 @@ import type { BreadcrumbItemState } from './types';
 
 const NAVIGATION_LABEL = 'components.breadcrumb.navigationAriaLabel';
 const SHOW_PATH = 'components.breadcrumb.showPathAriaLabel';
-const SUB_ITEMS = 'components.breadcrumb.subItemsAriaLabel';
 
 const openMenu = (trigger: HTMLElement): void => {
   fireEvent.mouseDown(trigger);
@@ -150,53 +149,13 @@ describe('Breadcrumb', () => {
   });
 
   describe('subItems', () => {
-    it('should open a menu of sub-items from a trigger named after the item', async () => {
-      render(
-        <Breadcrumb>
-          <BreadcrumbItem href='/accounts'>Accounts</BreadcrumbItem>
-          <BreadcrumbItem
-            subItems={<MenuLinkItem href='/eth'>Ethereum</MenuLinkItem>}
-          >
-            Bitcoin
-          </BreadcrumbItem>
-        </Breadcrumb>,
-      );
+    const hover = (element: HTMLElement): void => {
+      fireEvent.pointerEnter(element, { pointerType: 'mouse' });
+      fireEvent.mouseEnter(element);
+      fireEvent.mouseMove(element);
+    };
 
-      expect(screen.getByText('Bitcoin')).toHaveAttribute(
-        'aria-current',
-        'page',
-      );
-      openMenu(screen.getByRole('button', { name: `Bitcoin ${SUB_ITEMS}` }));
-
-      expect(
-        await screen.findByRole('menuitem', { name: 'Ethereum' }),
-      ).toHaveAttribute('href', '/eth');
-    });
-
-    it('should open the sub-items menu on hover', async () => {
-      render(
-        <Breadcrumb>
-          <BreadcrumbItem
-            subItems={<MenuLinkItem href='/eth'>Ethereum</MenuLinkItem>}
-          >
-            Bitcoin
-          </BreadcrumbItem>
-        </Breadcrumb>,
-      );
-
-      const trigger = screen.getByRole('button', {
-        name: `Bitcoin ${SUB_ITEMS}`,
-      });
-      fireEvent.pointerEnter(trigger, { pointerType: 'mouse' });
-      fireEvent.mouseEnter(trigger);
-      fireEvent.mouseMove(trigger);
-
-      expect(
-        await screen.findByRole('menuitem', { name: 'Ethereum' }),
-      ).toBeInTheDocument();
-    });
-
-    it('should keep the item a link and render no trigger without subItems', () => {
+    it('should open the sub-items menu on hover and keep the item a link', async () => {
       render(
         <Breadcrumb>
           <BreadcrumbItem
@@ -209,11 +168,56 @@ describe('Breadcrumb', () => {
         </Breadcrumb>,
       );
 
-      expect(screen.getByRole('link', { name: 'Accounts' })).toHaveAttribute(
-        'href',
-        '/accounts',
+      const link = screen.getByRole('link', { name: 'Accounts' });
+      expect(link).toHaveAttribute('href', '/accounts');
+      expect(link).toHaveAttribute('aria-haspopup', 'menu');
+      hover(link);
+
+      expect(
+        await screen.findByRole('menuitem', { name: 'Ethereum' }),
+      ).toHaveAttribute('href', '/eth');
+    });
+
+    it('should not open the sub-items menu on click', () => {
+      const onClick = vi.fn((event: MouseEvent) => event.preventDefault());
+      render(
+        <Breadcrumb>
+          <BreadcrumbItem
+            href='/accounts'
+            onClick={onClick}
+            subItems={<MenuLinkItem href='/eth'>Ethereum</MenuLinkItem>}
+          >
+            Accounts
+          </BreadcrumbItem>
+          <BreadcrumbItem>Bitcoin</BreadcrumbItem>
+        </Breadcrumb>,
       );
-      expect(screen.getAllByRole('button')).toHaveLength(1);
+
+      openMenu(screen.getByRole('link', { name: 'Accounts' }));
+
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    });
+
+    it('should open the sub-items menu from the current page on hover', async () => {
+      render(
+        <Breadcrumb>
+          <BreadcrumbItem
+            subItems={<MenuLinkItem href='/eth'>Ethereum</MenuLinkItem>}
+          >
+            Bitcoin
+          </BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      const current = screen.getByText('Bitcoin');
+      expect(current).toHaveAttribute('aria-current', 'page');
+      expect(current).not.toHaveAttribute('role');
+      hover(current);
+
+      expect(
+        await screen.findByRole('menuitem', { name: 'Ethereum' }),
+      ).toBeInTheDocument();
     });
   });
 

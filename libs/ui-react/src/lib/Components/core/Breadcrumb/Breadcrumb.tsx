@@ -1,14 +1,15 @@
+import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import type { ComponentProps, ReactElement } from 'react';
-import { Children, Fragment, isValidElement, useId } from 'react';
+import { Children, Fragment, isValidElement } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { useRender } from '../../../../utils/useRender';
-import { ChevronDown, ChevronRight, MoreHorizontal } from '../../symbols';
+import { ChevronRight, MoreHorizontal } from '../../symbols';
 import { IconButton } from '../IconButton';
 import { Menu, MenuContent, MenuLinkItem, MenuTrigger } from '../Menu';
-import type { MenuLinkItemProps } from '../Menu';
+import type { MenuLinkItemProps, MenuProps } from '../Menu';
 import type {
   BreadcrumbItemProps,
   BreadcrumbItemState,
@@ -20,23 +21,32 @@ const [BreadcrumbProvider, useBreadcrumbContext] = createSafeContext<{
 }>('Breadcrumb');
 
 const itemStyles = cva(
-  'inline-flex max-w-full items-center gap-4 body-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus',
+  'inline-flex max-w-full items-center rounded-xs px-4 body-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
   {
     variants: {
       active: {
         true: 'text-base',
-        false:
-          'cursor-pointer text-muted underline-offset-2 hover:text-muted-hover hover:underline active:text-muted-pressed',
+        false: 'text-muted',
+      },
+      interactive: {
+        true: 'cursor-pointer hover:bg-base-hover active:bg-base-pressed',
       },
     },
+    compoundVariants: [
+      {
+        active: false,
+        interactive: true,
+        class: 'hover:text-muted-hover active:text-muted-pressed',
+      },
+    ],
   },
 );
 
-function MutedChevronDown({
-  className,
-  ...props
-}: ComponentProps<typeof ChevronDown>) {
-  return <ChevronDown className={cn(className, 'text-muted')} {...props} />;
+function keepPressForNavigation(
+  open: boolean,
+  eventDetails: Parameters<NonNullable<MenuProps['onOpenChange']>>[1],
+): void {
+  if (open && eventDetails.reason === 'trigger-press') eventDetails.cancel();
 }
 
 function BreadcrumbSeparator() {
@@ -47,7 +57,15 @@ function MutedMoreHorizontal({
   className,
   ...props
 }: ComponentProps<typeof MoreHorizontal>) {
-  return <MoreHorizontal className={cn(className, 'text-muted')} {...props} />;
+  return (
+    <MoreHorizontal
+      className={cn(
+        className,
+        'text-muted group-hover:text-muted-hover group-active:text-muted-pressed',
+      )}
+      {...props}
+    />
+  );
 }
 
 /**
@@ -97,7 +115,7 @@ function BreadcrumbOverflowMenu({
             icon={MutedMoreHorizontal}
             size='xs'
             appearance='no-background'
-            className='p-0'
+            className='group size-20 p-2 hover:bg-base-hover active:bg-base-pressed'
             aria-label={t('components.breadcrumb.showPathAriaLabel')}
           />
         }
@@ -182,7 +200,7 @@ export function Breadcrumb({
  *
  * Pass `render` to swap the link for a router link; the same value renders the
  * item's entry when it is collapsed into the overflow menu. Pass `subItems` to
- * add a chevron that opens a menu of related pages.
+ * open a menu of related pages on hover; a click still follows the link.
  *
  * @example
  * <BreadcrumbItem href='/accounts'>Accounts</BreadcrumbItem>
@@ -204,17 +222,14 @@ export function BreadcrumbItem({
   render,
   className,
   ref,
-  id,
   ...props
 }: BreadcrumbItemProps) {
-  const { t } = useCommonTranslation();
   const { isLast } = useBreadcrumbContext({
     consumerName: 'BreadcrumbItem',
     contextRequired: true,
   });
-  const generatedId = useId();
-  const itemId = id ?? generatedId;
   const active = activeProp ?? isLast;
+  const hasMenu = subItems != null;
 
   const item = useRender<BreadcrumbItemState, HTMLElement>({
     render: active ? undefined : render,
@@ -223,35 +238,27 @@ export function BreadcrumbItem({
     state: { active },
     props: {
       ...props,
-      id: itemId,
       ...(active ? { 'aria-current': 'page' } : { href }),
-      className: cn(itemStyles({ active }), className),
+      ...(hasMenu && { role: props.role }),
+      className: cn(
+        itemStyles({ active, interactive: !active || hasMenu }),
+        className,
+      ),
     },
   });
 
-  if (!subItems) return item;
+  if (!hasMenu) return item;
 
-  const triggerId = `${itemId}-sub-items`;
   return (
-    <span className='inline-flex items-center gap-4'>
-      {item}
-      <Menu>
-        <MenuTrigger
-          openOnHover
-          render={
-            <IconButton
-              id={triggerId}
-              icon={MutedChevronDown}
-              size='xs'
-              appearance='no-background'
-              className='p-0'
-              aria-label={t('components.breadcrumb.subItemsAriaLabel')}
-              aria-labelledby={`${itemId} ${triggerId}`}
-            />
-          }
-        />
-        <MenuContent>{subItems}</MenuContent>
-      </Menu>
-    </span>
+    <Menu onOpenChange={keepPressForNavigation}>
+      {/* Base UI's trigger, for `nativeButton`: the item is a link or text. */}
+      <MenuPrimitive.Trigger
+        openOnHover
+        nativeButton={false}
+        render={item}
+        className='data-popup-open:z-menu'
+      />
+      <MenuContent>{subItems}</MenuContent>
+    </Menu>
   );
 }
