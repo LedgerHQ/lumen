@@ -50,9 +50,29 @@ export const Base: Story = {
   render: (args) => (
     <Breadcrumb {...args}>
       <BreadcrumbItem href='#'>Home</BreadcrumbItem>
+      <BreadcrumbItem href='#'>Portfolio</BreadcrumbItem>
       <BreadcrumbItem href='#'>Accounts</BreadcrumbItem>
-      <BreadcrumbItem href='#'>Bitcoin</BreadcrumbItem>
-      <BreadcrumbItem>Transactions</BreadcrumbItem>
+      <BreadcrumbItem
+        href='#'
+        subItems={
+          <>
+            <MenuLinkItem href='#'>Ethereum</MenuLinkItem>
+            <MenuLinkItem href='#'>Solana</MenuLinkItem>
+          </>
+        }
+      >
+        Bitcoin
+      </BreadcrumbItem>
+      <BreadcrumbItem
+        subItems={
+          <>
+            <MenuLinkItem href='#'>Overview</MenuLinkItem>
+            <MenuLinkItem href='#'>Staking</MenuLinkItem>
+          </>
+        }
+      >
+        Transactions
+      </BreadcrumbItem>
     </Breadcrumb>
   ),
 };
