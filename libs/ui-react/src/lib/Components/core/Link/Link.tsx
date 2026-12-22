@@ -1,5 +1,8 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
+import {
+  useDisabledContext,
+  resolveRenderLabel,
+} from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useCommonTranslation } from '../../../../translations';
 import { useRender } from '../../../../utils/useRender';
@@ -100,6 +103,8 @@ export function Link({
   const calculatedIconSize = size ? iconSizeMap[size] : 20;
   const IconComponent = icon;
 
+  const label = resolveRenderLabel(children, render);
+
   return useRender({
     render,
     defaultTagName: 'a',
@@ -121,7 +126,7 @@ export function Link({
       children: (
         <>
           {IconComponent && <IconComponent size={calculatedIconSize} />}
-          <span className='min-w-0 truncate'>{children}</span>
+          <span className='min-w-0 truncate'>{label}</span>
           {isExternal && (
             <>
               <ExternalLink size={calculatedIconSize} aria-hidden='true' />

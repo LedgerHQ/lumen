@@ -1,3 +1,4 @@
+import { resolveRenderLabel } from '@ledgerhq/lumen-utils-shared';
 import { Children, useState } from 'react';
 import type { GestureResponderEvent } from 'react-native';
 import { Linking, StyleSheet, View } from 'react-native';
@@ -185,7 +186,7 @@ export function Link({
         <IconComponent size={calculatedIconSize} style={styles.icon} />
       </View>
     ),
-    children,
+    resolveRenderLabel(children, render),
     isExternal && (
       <View style={styles.trailingIconWrapper}>
         <ExternalLink

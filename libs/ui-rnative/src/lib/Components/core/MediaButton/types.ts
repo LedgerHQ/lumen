@@ -1,11 +1,8 @@
 import type { ReactNode } from 'react';
 import type { StyledPressableProps } from '../../../../styles';
+import type { ButtonRenderState } from '../../../utils/useButtonRender';
 import type { WithRenderProp } from '../../../utils/useRender';
 import type { BaseButtonProps } from '../../internal/BaseButton';
-
-export type MediaButtonRenderState = {
-  disabled: boolean;
-};
 
 export type MediaButtonProps = {
   /**
@@ -42,5 +39,5 @@ export type MediaButtonProps = {
    */
   children: ReactNode;
 } & Pick<BaseButtonProps, 'disabled'> &
-  WithRenderProp<MediaButtonRenderState, StyledPressableProps> &
+  WithRenderProp<ButtonRenderState, StyledPressableProps> &
   Omit<StyledPressableProps, 'children'>;

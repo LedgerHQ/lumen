@@ -14,7 +14,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useStyleSheet } from '../../../../styles';
 import type { StyledPressableProps } from '../../../../styles';
-import { useRender } from '../../../utils/useRender';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { useTimingConfig } from '../../animations/useTimingConfig';
 import { Box, Text, Pressable } from '../../primitives';
 import { ChevronDown, ChevronUp } from '../../symbols';
@@ -175,22 +175,20 @@ export function Card({
   const { cardPressable } = innerContext;
   const rootProps = props as Omit<StyledPressableProps, 'style'>;
 
-  const root = useRender({
+  const root = useButtonRender({
     render,
     // Box takes a subset of Pressable's props, so either root accepts them.
     defaultComponent: (cardPressable ? Pressable : Box) as ComponentType<
       StyledPressableProps & { ref?: Ref<View> }
     >,
     ref,
-    state: { disabled },
+    disabled,
+    interactive: cardPressable,
     props: cardPressable
       ? {
           lx,
           style: style as ViewStyle,
           onPress,
-          disabled,
-          accessibilityRole: 'button',
-          accessibilityState: { disabled },
           ...rootProps,
           children: ({ pressed }) => (
             <CardInner

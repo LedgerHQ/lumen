@@ -113,9 +113,9 @@ child element, children included, to `render`, like `MenuTrigger`.
   spinner, label wrapper and, for `Link`, the `isExternal` icon and
   `target`/`rel`. Move the child's text to the component's children and drop
   any icon you re-created inside the child; set `icon` instead.
-- A label left inside the `render` element is dropped, and the button renders
-  empty with no type error: `<Button render={<a href='/x'>Label</a>} />`
-  shows no text. Keep the label as the component's children.
+- A label left inside the `render` element is shown only when the component
+  has no children of its own; children win when both are set. Prefer moving
+  the label to the component's children.
 - The label now sits in Lumen's own wrapper. `Button` clamps it to two lines,
   start-aligned; a trailing icon stays in the children, inside that wrapper.
   `Link` truncates it to one line, so a long link inside a sentence ends with

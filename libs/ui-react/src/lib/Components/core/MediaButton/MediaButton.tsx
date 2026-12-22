@@ -1,5 +1,8 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
+import {
+  useDisabledContext,
+  resolveRenderLabel,
+} from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useButtonRender } from '../../../../utils/useButtonRender';
 import { baseButtonVariants } from '../../internal/BaseButton';
@@ -133,6 +136,8 @@ export function MediaButton({
     ? leadingContentShape
     : 'none';
 
+  const label = resolveRenderLabel(children, render);
+
   return useButtonRender({
     render,
     ref,
@@ -160,7 +165,7 @@ export function MediaButton({
             </span>
           )}
           <span className='flex items-center gap-2'>
-            <span className='line-clamp-1 text-start'>{children}</span>
+            <span className='line-clamp-1 text-start'>{label}</span>
             {!hideChevron && <ChevronDown size={size === 'md' ? 24 : 20} />}
           </span>
         </>

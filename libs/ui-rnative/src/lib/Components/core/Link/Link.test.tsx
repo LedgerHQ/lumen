@@ -241,5 +241,10 @@ describe('Link Component', () => {
       expect(onPress).toHaveBeenCalledTimes(1);
       expect(mockOpenURL).not.toHaveBeenCalled();
     });
+
+    it('should use the render element children as the label when it has none', () => {
+      renderWithProvider(<Link render={<Text>Dashboard</Text>} />);
+      expect(screen.getByText('Dashboard')).toBeTruthy();
+    });
   });
 });

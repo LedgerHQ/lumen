@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
 import { useCommonTranslation } from '../../../../translations';
-import { useRender } from '../../../utils/useRender';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { LinearGradient, Pressable, Text } from '../../primitives';
 import { Close } from '../../symbols';
 import { InteractiveIcon } from '../InteractiveIcon';
@@ -142,14 +142,14 @@ export function MediaCard({
 
   const styles = useStyles();
 
-  return useRender({
+  return useButtonRender({
     render,
     defaultComponent: Pressable,
     ref,
+    interactive: !!onPress,
     props: {
       lx,
       style: StyleSheet.flatten([styles.root, style]),
-      accessibilityRole: onPress ? 'button' : undefined,
       onPress,
       ...pressableProps,
       children: ({ pressed }) => (

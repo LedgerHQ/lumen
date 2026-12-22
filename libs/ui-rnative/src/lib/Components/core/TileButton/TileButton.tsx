@@ -1,11 +1,12 @@
 import {
   isTextChildren,
   useDisabledContext,
+  resolveRenderLabel,
 } from '@ledgerhq/lumen-utils-shared';
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import { useRender } from '../../../utils/useRender';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { Pressable, Text } from '../../primitives';
 import type { IconSize } from '../../symbols/Icon';
 import type { TileButtonProps } from './types';
@@ -112,17 +113,16 @@ export function TileButton({
   });
   const rootStyles = useRootStyles({ isFull });
 
-  return useRender({
+  const label = resolveRenderLabel(children, render);
+
+  return useButtonRender({
     render,
     defaultComponent: Pressable,
     ref,
-    state: { disabled },
+    disabled,
     props: {
       lx,
       style: StyleSheet.flatten([style, rootStyles.root]),
-      disabled,
-      accessibilityRole: 'button',
-      accessibilityState: { disabled },
       ...props,
       children: ({ pressed }) => (
         <TileButtonContent
@@ -133,7 +133,7 @@ export function TileButton({
           IconProp={IconProp}
           numberOfLines={numberOfLines}
         >
-          {children}
+          {label}
         </TileButtonContent>
       ),
     },

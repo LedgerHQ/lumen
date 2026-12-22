@@ -4,12 +4,8 @@ import type {
   StyledTextProps,
   StyledViewProps,
 } from '../../../../styles';
+import type { ButtonRenderState } from '../../../utils/useButtonRender';
 import type { RenderProp } from '../../../utils/useRender';
-
-export type ListItemRenderState = {
-  disabled: boolean;
-  active: boolean;
-};
 
 /**
  * Props for the ListItem root component
@@ -50,7 +46,10 @@ export type ListItemProps = {
    * Replaces the pressable root element. Passing it makes the list item
    * interactive even without `onPress`.
    */
-  render?: RenderProp<ListItemRenderState, StyledPressableProps>;
+  render?: RenderProp<
+    ButtonRenderState<{ active: boolean }>,
+    StyledPressableProps
+  >;
 } & Omit<StyledViewProps, 'disabled' | 'children'>;
 
 /**

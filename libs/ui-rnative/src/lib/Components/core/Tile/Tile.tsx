@@ -6,7 +6,7 @@ import {
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import { useRender } from '../../../utils/useRender';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { Box, Pressable, Text } from '../../primitives';
 import type {
   TileContentProps,
@@ -124,17 +124,14 @@ export function Tile({
     mergeWith: { disabled: disabledProp },
   });
 
-  const root = useRender({
+  const root = useButtonRender({
     render,
     defaultComponent: Pressable,
     ref,
-    state: { disabled: !!disabled },
+    disabled,
     props: {
       lx,
       style: StyleSheet.flatten([{ width: '100%', overflow: 'hidden' }, style]),
-      disabled,
-      accessibilityRole: 'button',
-      accessibilityState: { disabled },
       ...props,
       children: ({ pressed }) => (
         <TilePressableContent

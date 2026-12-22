@@ -1,7 +1,8 @@
+import { resolveRenderLabel } from '@ledgerhq/lumen-utils-shared';
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import { useRender } from '../../../utils/useRender';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { Pressable } from '../../primitives';
 import { ChevronDown } from '../../symbols';
 import type { MediaButtonProps } from './types';
@@ -167,17 +168,14 @@ export function MediaButton({
     ? leadingContentShape
     : 'none';
 
-  return useRender({
+  return useButtonRender({
     render,
     defaultComponent: Pressable,
     ref,
-    state: { disabled },
+    disabled,
     props: {
       lx,
       style,
-      disabled,
-      accessibilityRole: 'button',
-      accessibilityState: { disabled },
       ...props,
       children: ({ pressed }) => (
         <MediaButtonContent
@@ -189,7 +187,7 @@ export function MediaButton({
           leadingContentShape={effectiveLeadingContentShape}
           hideChevron={hideChevron}
         >
-          {label}
+          {resolveRenderLabel(label, render)}
         </MediaButtonContent>
       ),
     },

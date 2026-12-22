@@ -5,6 +5,7 @@ import type {
   StyledTextProps,
   StyledViewProps,
 } from '../../../../styles';
+import type { ButtonRenderState } from '../../../utils/useButtonRender';
 import type { RenderProp } from '../../../utils/useRender';
 
 export type CardType = 'interactive' | 'expandable' | 'info';
@@ -19,10 +20,6 @@ export type CardContextValue = {
 
 export type CardContentAlignContextValue = {
   align?: 'left' | 'right';
-};
-
-export type CardRenderState = {
-  disabled: boolean;
 };
 
 export type CardProps = {
@@ -64,7 +61,7 @@ export type CardProps = {
    * Replaces the root element. With `type="interactive"`, passing it makes the
    * whole card pressable even without `onPress`.
    */
-  render?: RenderProp<CardRenderState, StyledPressableProps>;
+  render?: RenderProp<ButtonRenderState, StyledPressableProps>;
 } & Omit<StyledViewProps, 'onPress' | 'disabled' | 'children'>;
 
 export type CardHeaderProps = {

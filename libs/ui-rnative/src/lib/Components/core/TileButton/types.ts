@@ -1,12 +1,9 @@
 import type { ComponentType, ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import type { StyledPressableProps } from '../../../../styles';
+import type { ButtonRenderState } from '../../../utils/useButtonRender';
 import type { WithRenderProp } from '../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
-
-export type TileButtonRenderState = {
-  disabled: boolean;
-};
 
 export type TileButtonProps = {
   /**
@@ -39,5 +36,5 @@ export type TileButtonProps = {
    * @default 2
    */
   numberOfLines?: number;
-} & WithRenderProp<TileButtonRenderState, StyledPressableProps> &
+} & WithRenderProp<ButtonRenderState, StyledPressableProps> &
   Omit<StyledPressableProps, 'children'>;

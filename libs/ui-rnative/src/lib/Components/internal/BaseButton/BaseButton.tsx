@@ -1,8 +1,11 @@
-import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
+import {
+  useDisabledContext,
+  resolveRenderLabel,
+} from '@ledgerhq/lumen-utils-shared';
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
-import { useRender } from '../../../utils/useRender';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { Spinner } from '../../core/Spinner';
 import { Pressable } from '../../primitives';
 import type { IconSize } from '../../symbols/Icon';
@@ -165,17 +168,17 @@ export function BaseButton({
   });
   const rootStyles = useRootStyles({ isFull });
 
-  return useRender({
+  const label = resolveRenderLabel(children, render);
+
+  return useButtonRender({
     render,
     defaultComponent: Pressable,
     ref,
-    state: { disabled, loading },
+    disabled,
+    state: { loading },
     props: {
       lx,
       style: StyleSheet.flatten([style, rootStyles.root]),
-      disabled,
-      accessibilityRole: 'button',
-      accessibilityState: { disabled },
       ...props,
       children: ({ pressed }) => (
         <BaseButtonContent
@@ -187,7 +190,7 @@ export function BaseButton({
           loading={loading}
           IconProp={IconProp}
         >
-          {children}
+          {label}
         </BaseButtonContent>
       ),
     },

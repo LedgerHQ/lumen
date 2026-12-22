@@ -1,13 +1,9 @@
 import type { ComponentType, ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import type { StyledPressableProps } from '../../../../styles';
+import type { ButtonRenderState } from '../../../utils/useButtonRender';
 import type { WithRenderProp } from '../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
-
-export type BaseButtonRenderState = {
-  disabled: boolean;
-  loading: boolean;
-};
 
 export type BaseButtonProps = {
   /**
@@ -46,5 +42,8 @@ export type BaseButtonProps = {
    * The content to display inside the button.
    */
   children?: ReactNode;
-} & WithRenderProp<BaseButtonRenderState, StyledPressableProps> &
+} & WithRenderProp<
+  ButtonRenderState<{ loading: boolean }>,
+  StyledPressableProps
+> &
   Omit<StyledPressableProps, 'children'>;

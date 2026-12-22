@@ -10,7 +10,7 @@ import type { ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
 import type { StyledPressableProps } from '../../../../styles';
-import { useRender } from '../../../utils/useRender';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { Box, Pressable, Text } from '../../primitives';
 import type {
   ListItemContentProps,
@@ -122,19 +122,18 @@ export function ListItem({
 
   const isInteractive = !!onPress || !!onLongPress || !!render;
 
-  const pressableRoot = useRender({
+  const pressableRoot = useButtonRender({
     render,
     defaultComponent: Pressable,
     ref,
-    state: { disabled, active },
+    disabled,
+    state: { active },
     props: {
       lx,
       style: style as ViewStyle,
-      disabled,
       onPress,
       onLongPress,
-      accessibilityRole: 'button',
-      accessibilityState: { disabled, selected: active },
+      accessibilityState: { selected: active },
       ...(props as Omit<StyledPressableProps, 'style'>),
       children: ({ pressed }) => (
         <ListItemPriorityProvider value={{ priority }}>
