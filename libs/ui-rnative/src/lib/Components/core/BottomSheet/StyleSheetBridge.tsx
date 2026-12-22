@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { useSyncExternalStore } from 'react';
 import {
   LumenStyleSheetContextProvider,
-  type LumenStyleSheetContextValue,
+  type LumenStyleSheetInternalContextValue,
 } from '../../../../styles/provider';
 
 /**
@@ -11,13 +11,13 @@ import {
  * `@gorhom/portal`, which sit under the app's portal host instead.
  */
 export type StyleSheetBridge = {
-  get: () => LumenStyleSheetContextValue;
-  set: (value: LumenStyleSheetContextValue) => void;
+  get: () => LumenStyleSheetInternalContextValue;
+  set: (value: LumenStyleSheetInternalContextValue) => void;
   subscribe: (listener: () => void) => () => void;
 };
 
 export const createStyleSheetBridge = (
-  initial: LumenStyleSheetContextValue,
+  initial: LumenStyleSheetInternalContextValue,
 ): StyleSheetBridge => {
   let value = initial;
   const listeners = new Set<() => void>();

@@ -1,5 +1,7 @@
+import { useMemo } from 'react';
 import {
-  LumenStyleSheetProvider,
+  getStylesheetTheme,
+  LumenStyleSheetContextProvider,
   useLumenStyleSheetContext,
 } from '../../../../styles/provider';
 import type { ScopedColorSchemeProps } from './types';
@@ -24,9 +26,20 @@ export function ScopedColorScheme({
     contextRequired: true,
   });
 
+  // Provides the context directly rather than nesting a LumenStyleSheetProvider,
+  // which would also listen to OS scheme changes a forced scope never uses.
+  const value = useMemo(
+    () => ({
+      theme: getStylesheetTheme(themes[colorScheme]),
+      colorScheme,
+      themes,
+    }),
+    [themes, colorScheme],
+  );
+
   return (
-    <LumenStyleSheetProvider themes={themes} colorScheme={colorScheme}>
+    <LumenStyleSheetContextProvider value={value}>
       {children}
-    </LumenStyleSheetProvider>
+    </LumenStyleSheetContextProvider>
   );
 }

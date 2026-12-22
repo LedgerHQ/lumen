@@ -16,7 +16,7 @@ const DEFAULT_COLOR_SCHEME = COLOR_SCHEMES.dark;
 // per theme object instead of rebuilding it for each scope.
 const stylesheetThemeCache = new WeakMap<LumenTheme, LumenStyleSheetTheme>();
 
-const getStylesheetTheme = (theme: LumenTheme): LumenStyleSheetTheme => {
+export const getStylesheetTheme = (theme: LumenTheme): LumenStyleSheetTheme => {
   let stylesheetTheme = stylesheetThemeCache.get(theme);
   if (!stylesheetTheme) {
     stylesheetTheme = createStylesheetTheme(theme);
@@ -28,12 +28,21 @@ const getStylesheetTheme = (theme: LumenTheme): LumenStyleSheetTheme => {
 export type LumenStyleSheetContextValue = {
   theme: LumenStyleSheetTheme;
   colorScheme: ColorSchemeName;
-  /** Both color schemes, so a nested scope can switch without being given them again. */
-  themes: LumenThemes;
 };
 
+/**
+ * Also carries both color schemes, so a nested `ScopedColorScheme` can switch
+ * without being given them again. Kept off the public `useTheme` type.
+ */
+export type LumenStyleSheetInternalContextValue =
+  LumenStyleSheetContextValue & {
+    themes: LumenThemes;
+  };
+
 const [LumenStyleSheetContextProvider, _useLumenStyleSheetContext] =
-  createSafeContext<LumenStyleSheetContextValue>('LumenStyleSheetProvider');
+  createSafeContext<LumenStyleSheetInternalContextValue>(
+    'LumenStyleSheetProvider',
+  );
 
 export const useLumenStyleSheetContext = _useLumenStyleSheetContext;
 

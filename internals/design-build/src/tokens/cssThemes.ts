@@ -79,18 +79,33 @@ export const cssThemesTarget = (outDir: string): Target<TokenModel> => ({
       file(
         'all-brands.css',
         'Every brand, picked by a .<brand> class on a parent; light or dark under .light or .dark.',
-        brands.flatMap((brand) => [
-          // `:where` keeps an outer brand's scope below a nearer brand's own
-          // rules, so `.enterprise.light` inside `.ledger-live` stays enterprise.
-          rule(
-            `.${brand}, .${brand}.light, .${brand} :where(.light)`,
-            themeOf(brand, 'light'),
-          ),
-          rule(
-            `.${brand}.dark, .${brand} :where(.dark)`,
-            themeOf(brand, 'dark'),
-          ),
-        ]),
+        brands.flatMap((brand) => {
+          const others = brands
+            .filter((other) => other !== brand)
+            .map((other) => `.${other}`)
+            .join(', ');
+          const anyBrand = brands.map((other) => `.${other}`).join(', ');
+          // `:where` keeps a brand's scope below a nearer brand's own rules, so
+          // `.enterprise.light` inside `.ledger-live` stays enterprise. The
+          // `:is(<others>)` selector lifts a brand nested in another one above
+          // the outer brand, which would otherwise win by file order alone.
+          // Deeper nesting falls back to file order: CSS has no nearest-ancestor
+          // selector short of `@scope`.
+          const scheme = (name: 'light' | 'dark'): string[] => [
+            `.${brand} :where(.${name})`,
+            `:is(${others}) .${brand} :where(.${name}:not(${anyBrand}))`,
+          ];
+          return [
+            rule(
+              [`.${brand}`, `.${brand}.light`, ...scheme('light')].join(', '),
+              themeOf(brand, 'light'),
+            ),
+            rule(
+              [`.${brand}.dark`, ...scheme('dark')].join(', '),
+              themeOf(brand, 'dark'),
+            ),
+          ];
+        }),
       ),
     ];
   },

@@ -1,4 +1,5 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
+import { useMemo } from 'react';
 import { useRender } from '../../../../utils/useRender';
 import type { ScopedColorSchemeProps } from './ScopedColorScheme.types';
 import { ScopedColorSchemeContext } from './ScopedColorSchemeContext';
@@ -29,9 +30,16 @@ export function ScopedColorScheme({
     ref,
   });
 
+  // Stable values, so `useTheme` readers re-render only when the scheme changes.
+  const themeValue = useMemo(
+    () => ({ colorScheme }) as ThemeProviderState,
+    [colorScheme],
+  );
+  const scopeValue = useMemo(() => ({ colorScheme }), [colorScheme]);
+
   return (
-    <ThemeProviderContext value={{ colorScheme } as ThemeProviderState}>
-      <ScopedColorSchemeContext value={{ colorScheme }}>
+    <ThemeProviderContext value={themeValue}>
+      <ScopedColorSchemeContext value={scopeValue}>
         {element}
       </ScopedColorSchemeContext>
     </ThemeProviderContext>

@@ -1435,7 +1435,10 @@
 
 .enterprise,
 .enterprise.light,
-.enterprise :where(.light) {
+.enterprise :where(.light),
+:is(.ledger-live, .websites)
+  .enterprise
+  :where(.light:not(.enterprise, .ledger-live, .websites)) {
   --color-background-canvas: var(--color-light-grey-050);
   --color-background-canvas-muted: var(--color-light-grey-100);
   --color-background-canvas-sheet: var(--color-light-grey-050);
@@ -2091,7 +2094,10 @@
 }
 
 .enterprise.dark,
-.enterprise :where(.dark) {
+.enterprise :where(.dark),
+:is(.ledger-live, .websites)
+  .enterprise
+  :where(.dark:not(.enterprise, .ledger-live, .websites)) {
   --color-background-canvas: var(--color-dark-grey-050);
   --color-background-canvas-muted: var(--color-dark-grey-050);
   --color-background-canvas-sheet: var(--color-dark-grey-075);
@@ -2734,7 +2740,10 @@
 
 .ledger-live,
 .ledger-live.light,
-.ledger-live :where(.light) {
+.ledger-live :where(.light),
+:is(.enterprise, .websites)
+  .ledger-live
+  :where(.light:not(.enterprise, .ledger-live, .websites)) {
   --color-background-canvas: var(--color-light-grey-050);
   --color-background-canvas-muted: var(--color-light-grey-100);
   --color-background-canvas-sheet: var(--color-light-grey-050);
@@ -3390,7 +3399,10 @@
 }
 
 .ledger-live.dark,
-.ledger-live :where(.dark) {
+.ledger-live :where(.dark),
+:is(.enterprise, .websites)
+  .ledger-live
+  :where(.dark:not(.enterprise, .ledger-live, .websites)) {
   --color-background-canvas: var(--color-dark-grey-050);
   --color-background-canvas-muted: var(--color-dark-grey-050);
   --color-background-canvas-sheet: var(--color-dark-grey-075);
@@ -4033,7 +4045,10 @@
 
 .websites,
 .websites.light,
-.websites :where(.light) {
+.websites :where(.light),
+:is(.enterprise, .ledger-live)
+  .websites
+  :where(.light:not(.enterprise, .ledger-live, .websites)) {
   --color-background-canvas: var(--color-light-grey-050);
   --color-background-canvas-muted: var(--color-light-grey-100);
   --color-background-canvas-sheet: var(--color-light-grey-050);
@@ -4685,7 +4700,10 @@
 }
 
 .websites.dark,
-.websites :where(.dark) {
+.websites :where(.dark),
+:is(.enterprise, .ledger-live)
+  .websites
+  :where(.dark:not(.enterprise, .ledger-live, .websites)) {
   --color-background-canvas: var(--color-dark-grey-050);
   --color-background-canvas-muted: var(--color-dark-grey-050);
   --color-background-canvas-sheet: var(--color-dark-grey-075);

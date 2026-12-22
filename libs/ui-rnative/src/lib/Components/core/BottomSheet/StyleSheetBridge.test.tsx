@@ -3,7 +3,10 @@ import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { act, render, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { useTheme } from '../../../../styles';
-import type { LumenStyleSheetContextValue } from '../../../../styles/provider';
+import {
+  useLumenStyleSheetContext,
+  type LumenStyleSheetInternalContextValue,
+} from '../../../../styles/provider';
 import { ScopedColorScheme } from '../ThemeProvider/ScopedColorScheme';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import {
@@ -16,9 +19,12 @@ const ReportScheme = () => {
   return <Text testID='scheme'>{colorScheme}</Text>;
 };
 
-let captured: LumenStyleSheetContextValue | undefined;
+let captured: LumenStyleSheetInternalContextValue | undefined;
 const Capture = () => {
-  captured = useTheme();
+  captured = useLumenStyleSheetContext({
+    consumerName: 'Capture',
+    contextRequired: true,
+  });
   return null;
 };
 
@@ -30,7 +36,7 @@ const captureContext = (colorScheme: 'light' | 'dark') => {
       </ScopedColorScheme>
     </ThemeProvider>,
   );
-  return captured as LumenStyleSheetContextValue;
+  return captured as LumenStyleSheetInternalContextValue;
 };
 
 describe('withStyleSheetBridge', () => {

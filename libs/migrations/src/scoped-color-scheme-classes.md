@@ -38,8 +38,9 @@ changes:
 - `dark:` now also applies on the element carrying `.dark`, not only below it.
 - A `.dark` nested inside a `.light` that is itself inside `.dark` gets dark
   tokens but no `dark:` utilities. Use tokens rather than `dark:` there.
-- In `all-brands.css`, a nested `.light` or `.dark` keeps the nearest brand
-  class on the same element, else the outer brand.
+- In `all-brands.css`, a nested `.light` or `.dark` takes the brand class on
+  the same element, else the nearest brand around it (up to two nested brands;
+  deeper, the brand that comes last in the file wins).
 
 ## Verify
 

@@ -39,13 +39,17 @@ describe('cssThemesTarget', () => {
   });
 
   it('picks the brand by class in all-brands.css', () => {
+    const anyBrand = '.enterprise, .ledger-live, .websites';
+    const nested = (others: string, brand: string, scheme: string): string =>
+      `:is(${others}) .${brand} :where(.${scheme}:not(${anyBrand}))`;
+
     expect(selectors(contents('all-brands.css')).slice(-6)).toEqual([
-      '.enterprise, .enterprise.light, .enterprise :where(.light)',
-      '.enterprise.dark, .enterprise :where(.dark)',
-      '.ledger-live, .ledger-live.light, .ledger-live :where(.light)',
-      '.ledger-live.dark, .ledger-live :where(.dark)',
-      '.websites, .websites.light, .websites :where(.light)',
-      '.websites.dark, .websites :where(.dark)',
+      `.enterprise, .enterprise.light, .enterprise :where(.light), ${nested('.ledger-live, .websites', 'enterprise', 'light')}`,
+      `.enterprise.dark, .enterprise :where(.dark), ${nested('.ledger-live, .websites', 'enterprise', 'dark')}`,
+      `.ledger-live, .ledger-live.light, .ledger-live :where(.light), ${nested('.enterprise, .websites', 'ledger-live', 'light')}`,
+      `.ledger-live.dark, .ledger-live :where(.dark), ${nested('.enterprise, .websites', 'ledger-live', 'dark')}`,
+      `.websites, .websites.light, .websites :where(.light), ${nested('.enterprise, .ledger-live', 'websites', 'light')}`,
+      `.websites.dark, .websites :where(.dark), ${nested('.enterprise, .ledger-live', 'websites', 'dark')}`,
     ]);
   });
 
