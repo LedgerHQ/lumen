@@ -46,14 +46,24 @@ describe('Avatar Component', () => {
     expect(getByTestId('avatar-id').props.style.height).toBe(sizes.s48);
   });
 
+  it('should render with 2xs size when specified', () => {
+    const { getByTestId } = render(
+      <TestWrapper>
+        <Avatar testID='avatar-id' size='2xs' />
+      </TestWrapper>,
+    );
+    expect(getByTestId('avatar-id').props.style.width).toBe(sizes.s24);
+    expect(getByTestId('avatar-id').props.style.height).toBe(sizes.s24);
+  });
+
   it('should render with xs size when specified', () => {
     const { getByTestId } = render(
       <TestWrapper>
         <Avatar testID='avatar-id' size='xs' />
       </TestWrapper>,
     );
-    expect(getByTestId('avatar-id').props.style.width).toBe(sizes.s24);
-    expect(getByTestId('avatar-id').props.style.height).toBe(sizes.s24);
+    expect(getByTestId('avatar-id').props.style.width).toBe(sizes.s32);
+    expect(getByTestId('avatar-id').props.style.height).toBe(sizes.s32);
   });
 
   it('should render with 2xl size when specified', () => {

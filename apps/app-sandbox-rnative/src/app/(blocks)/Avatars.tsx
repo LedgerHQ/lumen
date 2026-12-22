@@ -30,7 +30,7 @@ export default function Avatars() {
           alignItems: 'flex-end',
         }}
       >
-        {(['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
+        {(['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
           <Avatar key={size} src={exampleSrc} size={size} />
         ))}
       </Box>
@@ -43,7 +43,7 @@ export default function Avatars() {
           alignItems: 'flex-end',
         }}
       >
-        {(['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
+        {(['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
           <Avatar key={size} size={size} fallbackText='AB' />
         ))}
       </Box>

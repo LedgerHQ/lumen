@@ -12,7 +12,8 @@ const avatarVariants = {
     {
       variants: {
         size: {
-          xs: 'size-24',
+          '2xs': 'size-24',
+          xs: 'size-32',
           sm: 'size-40',
           md: 'size-48',
           lg: 'size-56',
@@ -28,7 +29,8 @@ const avatarVariants = {
   text: cva('select-none', {
     variants: {
       size: {
-        xs: 'body-4-semi-bold',
+        '2xs': 'body-4-semi-bold',
+        xs: 'body-3-semi-bold',
         sm: 'body-1-semi-bold',
         md: 'heading-5-semi-bold',
         lg: 'heading-4-semi-bold',
@@ -40,7 +42,8 @@ const avatarVariants = {
 };
 
 const fallbackSizes = {
-  xs: 12,
+  '2xs': 12,
+  xs: 16,
   sm: 16,
   md: 24,
   lg: 32,
