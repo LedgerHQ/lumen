@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { Button } from '../Button';
 import { SegmentedControl, SegmentedControlButton } from '../SegmentedControl';
 import { useScrollSpy } from './hooks/useScrollSpy';
@@ -185,25 +185,14 @@ export const WithOffset: Story = {
 export const WithControlledValue: Story = {
   render: () => {
     const scrollContainerRef = useRef<HTMLDivElement>(null);
-    const [value, setValue] = useState('controlled-install');
-    const ids = [
-      'controlled-install',
-      'controlled-update',
-      'controlled-storage',
-      'controlled-faq',
+    const sections = [
+      { id: 'controlled-install', title: 'Install an app' },
+      { id: 'controlled-update', title: 'Update your apps' },
+      { id: 'controlled-storage', title: 'Free up storage' },
+      { id: 'controlled-faq', title: 'FAQ' },
     ];
-    const index = ids.indexOf(value);
-    const scrollToSection = (id: string): void => {
-      const container = scrollContainerRef.current;
-      const section = document.getElementById(id);
-      if (!container || !section) return;
-      container.scrollBy({
-        top:
-          section.getBoundingClientRect().top -
-          container.getBoundingClientRect().top,
-        behavior: 'smooth',
-      });
-    };
+    const [value, setValue] = useState(sections[0].id);
+    const index = sections.findIndex((section) => section.id === value);
 
     return (
       <div className='flex gap-48'>
@@ -213,26 +202,14 @@ export const WithControlledValue: Story = {
         >
           <article className='flex flex-col gap-16 pb-24'>
             <h1 className='heading-2-semi-bold'>Manage apps on your device</h1>
-
-            <h2 id='controlled-install' className='mt-16 heading-4-semi-bold'>
-              Install an app
-            </h2>
-            <div className='h-256 rounded-md bg-muted' />
-
-            <h2 id='controlled-update' className='mt-16 heading-4-semi-bold'>
-              Update your apps
-            </h2>
-            <div className='h-256 rounded-md bg-muted' />
-
-            <h2 id='controlled-storage' className='mt-16 heading-4-semi-bold'>
-              Free up storage
-            </h2>
-            <div className='h-256 rounded-md bg-muted' />
-
-            <h2 id='controlled-faq' className='mt-16 heading-4-semi-bold'>
-              FAQ
-            </h2>
-            <div className='h-256 rounded-md bg-muted' />
+            {sections.map((section) => (
+              <Fragment key={section.id}>
+                <h2 id={section.id} className='mt-16 heading-4-semi-bold'>
+                  {section.title}
+                </h2>
+                <div className='h-256 rounded-md bg-muted' />
+              </Fragment>
+            ))}
           </article>
         </div>
         <div className='flex w-256 flex-col gap-16'>
@@ -243,18 +220,11 @@ export const WithControlledValue: Story = {
           >
             <TableOfContentsTitle>On this page</TableOfContentsTitle>
             <TableOfContentsList>
-              <TableOfContentsItem value='controlled-install'>
-                Install an app
-              </TableOfContentsItem>
-              <TableOfContentsItem value='controlled-update'>
-                Update your apps
-              </TableOfContentsItem>
-              <TableOfContentsItem value='controlled-storage'>
-                Free up storage
-              </TableOfContentsItem>
-              <TableOfContentsItem value='controlled-faq'>
-                FAQ
-              </TableOfContentsItem>
+              {sections.map((section) => (
+                <TableOfContentsItem key={section.id} value={section.id}>
+                  {section.title}
+                </TableOfContentsItem>
+              ))}
             </TableOfContentsList>
           </TableOfContents>
           <div className='flex gap-8'>
@@ -262,15 +232,15 @@ export const WithControlledValue: Story = {
               appearance='gray'
               size='sm'
               disabled={index <= 0}
-              onClick={() => scrollToSection(ids[index - 1])}
+              onClick={() => setValue(sections[index - 1].id)}
             >
               Previous
             </Button>
             <Button
               appearance='gray'
               size='sm'
-              disabled={index >= ids.length - 1}
-              onClick={() => scrollToSection(ids[index + 1])}
+              disabled={index >= sections.length - 1}
+              onClick={() => setValue(sections[index + 1].id)}
             >
               Next
             </Button>
@@ -284,27 +254,30 @@ export const WithControlledValue: Story = {
 export const WithScrollSpyHook: Story = {
   render: () => {
     const scrollContainerRef = useRef<HTMLDivElement>(null);
-    const ids = ['hook-receive', 'hook-verify', 'hook-share', 'hook-faq'];
-    const { activeId, scrollTo } = useScrollSpy({ ids, scrollContainerRef });
+    const sections = [
+      { id: 'hook-receive', tab: 'Receive', title: 'Get your address' },
+      { id: 'hook-verify', tab: 'Verify', title: 'Verify it on your device' },
+      { id: 'hook-share', tab: 'Share', title: 'Share it with the sender' },
+      { id: 'hook-faq', tab: 'FAQ', title: 'FAQ' },
+    ];
+    const { activeId, scrollTo } = useScrollSpy({
+      ids: sections.map((section) => section.id),
+      scrollContainerRef,
+    });
 
     return (
       <div className='flex w-480 flex-col gap-16'>
         <SegmentedControl
           tabLayout='fit'
-          selectedValue={activeId ?? ids[0]}
+          selectedValue={activeId ?? sections[0].id}
           onSelectedChange={scrollTo}
           className='w-fit'
         >
-          <SegmentedControlButton value='hook-receive'>
-            Receive
-          </SegmentedControlButton>
-          <SegmentedControlButton value='hook-verify'>
-            Verify
-          </SegmentedControlButton>
-          <SegmentedControlButton value='hook-share'>
-            Share
-          </SegmentedControlButton>
-          <SegmentedControlButton value='hook-faq'>FAQ</SegmentedControlButton>
+          {sections.map((section) => (
+            <SegmentedControlButton key={section.id} value={section.id}>
+              {section.tab}
+            </SegmentedControlButton>
+          ))}
         </SegmentedControl>
         <div
           ref={scrollContainerRef}
@@ -312,26 +285,14 @@ export const WithScrollSpyHook: Story = {
         >
           <article className='flex flex-col gap-16 pb-24'>
             <h1 className='heading-2-semi-bold'>Receive crypto</h1>
-
-            <h2 id='hook-receive' className='mt-16 heading-4-semi-bold'>
-              Get your address
-            </h2>
-            <div className='h-256 rounded-md bg-muted' />
-
-            <h2 id='hook-verify' className='mt-16 heading-4-semi-bold'>
-              Verify it on your device
-            </h2>
-            <div className='h-256 rounded-md bg-muted' />
-
-            <h2 id='hook-share' className='mt-16 heading-4-semi-bold'>
-              Share it with the sender
-            </h2>
-            <div className='h-256 rounded-md bg-muted' />
-
-            <h2 id='hook-faq' className='mt-16 heading-4-semi-bold'>
-              FAQ
-            </h2>
-            <div className='h-256 rounded-md bg-muted' />
+            {sections.map((section) => (
+              <Fragment key={section.id}>
+                <h2 id={section.id} className='mt-16 heading-4-semi-bold'>
+                  {section.title}
+                </h2>
+                <div className='h-256 rounded-md bg-muted' />
+              </Fragment>
+            ))}
           </article>
         </div>
       </div>
