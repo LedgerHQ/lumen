@@ -84,7 +84,7 @@ const listItemVariants = cva(
  * A flexible list item component that provides a composable structure for displaying
  * interactive list items with leading content, title, description, and trailing content.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-listitem--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-listitem--docs Guidelines}
  *
  * @example
  *

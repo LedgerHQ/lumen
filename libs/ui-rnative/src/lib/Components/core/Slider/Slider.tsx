@@ -135,7 +135,7 @@ const useSliderStyles = ({
  * The title and the current value are not part of the component: compose them around it.
  * Dragging needs `react-native-gesture-handler`'s `GestureHandlerRootView` at the root of the app.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-slider--docs Guidelines}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-slider--docs Guidelines}
  *
  * @warning The `lx` prop should only be used for layout adjustments like margins or positioning.
  *

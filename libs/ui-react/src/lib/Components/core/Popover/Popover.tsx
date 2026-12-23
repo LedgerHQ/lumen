@@ -48,7 +48,7 @@ const popoverOverlayStyles = cn(
  * The root component that manages the popover's open/closed state and
  * provides configuration to child components via context.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-popover--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-popover--docs Storybook}
  *
  * @example
  * import { Popover, PopoverTrigger, PopoverContent } from '@ledgerhq/lumen-ui-react';
@@ -91,7 +91,7 @@ function Popover<Payload>({
  * The element that toggles the popover.
  * Requires the `render` prop to compose trigger behavior onto your component.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-popover--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-popover--docs Storybook}
  */
 function PopoverTrigger<Payload>({
   handle,
@@ -116,7 +116,7 @@ function PopoverTrigger<Payload>({
  * The content panel of the popover. Internally renders the Portal,
  * optional Backdrop, Positioner, and Popup.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-popover--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-popover--docs Storybook}
  */
 function PopoverContent({
   side = 'bottom',

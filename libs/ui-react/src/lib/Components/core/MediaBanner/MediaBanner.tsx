@@ -27,7 +27,7 @@ const mediaBannerVariants = cva(
 /**
  * A promotional banner with a background image, title, description, and an optional close button.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-mediabanner--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-mediabanner--docs Storybook}
  */
 export function MediaBanner({
   ref,

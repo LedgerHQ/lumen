@@ -44,7 +44,7 @@ type ThumbState = NonNullable<VariantProps<typeof thumbVariants>['state']>;
  *
  * The title and the current value are not part of the component: compose them around it.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-slider--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-slider--docs Guidelines}
  *
  * @warning The `className` prop is applied to the root element. Use it for layout adjustments only.
  *

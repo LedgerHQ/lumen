@@ -3,7 +3,7 @@
 <h3 align="center">A cross-platform design system for React and React Native applications</h3>
 
 <p align="center">
-  <a href="https://ldls.vercel.app" target="_blank">📚 View Storybook</a> |
+  <a href="https://lumen-storybook-react.ledger.com" target="_blank">📚 View Storybook</a> |
   <a href="https://github.com/LedgerHQ/lumen/releases">📋 Changelog</a>
 </p>
 

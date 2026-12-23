@@ -95,7 +95,7 @@ const useToastStyles = ({
  * This is the presentational piece. For the queue, timing and imperative API,
  * use `Toaster` + `toast`.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-toast--docs Guidelines}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-toast--docs Guidelines}
  *
  * @example
  * import { Toast } from '@ledgerhq/lumen-ui-rnative';

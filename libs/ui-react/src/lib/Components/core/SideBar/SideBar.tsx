@@ -74,7 +74,7 @@ const sideBarVariants = {
  * A responsive sidebar navigation component with collapsible functionality.
  * Uses a composite pattern for maximum flexibility with value-based selection.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-sidebar--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-sidebar--docs Storybook}
  *
  * @example
  * const [active, setActive] = useState('home');

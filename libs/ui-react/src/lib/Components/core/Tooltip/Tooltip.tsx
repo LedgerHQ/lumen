@@ -27,7 +27,7 @@ const tooltipContentStyles = cn(
  * to enable tooltip functionality throughout the component tree. It manages global tooltip
  * state and configuration.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-tooltip--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-tooltip--docs Storybook}
  *
  * @example
  * import { TooltipProvider } from '@ledgerhq/lumen-ui-react';
@@ -64,7 +64,7 @@ export function TooltipProvider({
  * if one is not already present in the component tree. It manages the tooltip's visibility
  * state and coordinates between the trigger and content components.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-tooltip--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-tooltip--docs Storybook}
  *
  * @example
  * import { Tooltip, TooltipTrigger, TooltipContent } from '@ledgerhq/lumen-ui-react';
@@ -94,7 +94,7 @@ export function Tooltip({ delayDuration = 200, ...props }: TooltipProps) {
  * Renders a `button` by default. Use `render` to make another element the
  * trigger (a Lumen button, a link, an icon); its props and behavior are merged.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-tooltip--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-tooltip--docs Storybook}
  *
  * @example
  * import { TooltipTrigger, Button } from '@ledgerhq/lumen-ui-react';
@@ -127,7 +127,7 @@ export function TooltipTrigger({ ref, render, ...props }: TooltipTriggerProps) {
  * positioned relative to the trigger and handles collision detection to stay within
  * the viewport boundaries.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-tooltip--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-tooltip--docs Storybook}
  *
  * @warning The `className` prop should only be used for layout adjustments like margins or positioning.
  * Do not use it to modify the tooltip's core appearance (colors, padding, etc).

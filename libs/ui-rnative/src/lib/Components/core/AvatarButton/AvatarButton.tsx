@@ -8,7 +8,7 @@ import type { AvatarButtonProps } from './types';
 /**
  * An {@link Avatar} wrapped in a Pressable, for use as an interactive trigger.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-avatar-button--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-avatar-button--docs Storybook}
  *
  * @example
  * import { AvatarButton } from '@ledgerhq/lumen-ui-rnative';

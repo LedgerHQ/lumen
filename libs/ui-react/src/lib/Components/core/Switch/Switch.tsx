@@ -45,7 +45,7 @@ const thumbVariants = cva(
  *
  * When disabled, it shows disabled styles for both track and thumb.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-switch--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-switch--docs Guidelines}
  *
  * @warning The `className` prop is applied to the wrapper element. Use it for layout adjustments only.
  *

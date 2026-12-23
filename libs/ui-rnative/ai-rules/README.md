@@ -93,6 +93,6 @@ By referencing the file from node_modules instead of copying:
 
 ## Learn More
 
-- [Lumen Documentation](https://ldls.vercel.app)
+- [Lumen Documentation](https://lumen-storybook-react.ledger.com)
 - [Package README](../README.md)
 - [Main Repository](https://github.com/LedgerHQ/lumen)
