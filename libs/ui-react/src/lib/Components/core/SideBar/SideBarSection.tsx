@@ -51,13 +51,13 @@ const [SideBarSectionProvider, useSideBarSectionContext] =
  *   </SideBarLeading>
  * </SideBar>
  */
-export const SideBarSection = <T extends SideBarValue = SideBarValue>({
+export function SideBarSection<T extends SideBarValue = SideBarValue>({
   value,
   collapsible = true,
   children,
   className,
   ...props
-}: SideBarSectionProps<T>) => {
+}: SideBarSectionProps<T>) {
   const { density, isExpanded, setGroupExpanded, registerGroup } =
     useSideBarContext({
       consumerName: 'SideBarSection',
@@ -91,30 +91,32 @@ export const SideBarSection = <T extends SideBarValue = SideBarValue>({
       </div>
     </SideBarSectionProvider>
   );
-};
+}
 
 /**
  * The header row of a SideBarSection: its title and an optional trailing action.
  */
-export const SideBarSectionHeader = ({
+export function SideBarSectionHeader({
   children,
   className,
   ...props
-}: SideBarSectionHeaderProps) => (
-  <div className={cn(sideBarVariants.sectionHeader(), className)} {...props}>
-    {children}
-  </div>
-);
+}: SideBarSectionHeaderProps) {
+  return (
+    <div className={cn(sideBarVariants.sectionHeader(), className)} {...props}>
+      {children}
+    </div>
+  );
+}
 
 /**
  * The title of a SideBarSection. Opens and closes it when the section is collapsible.
  */
-export const SideBarSectionTitle = ({
+export function SideBarSectionTitle({
   children,
   className,
   ref,
   ...props
-}: SideBarSectionTitleProps) => {
+}: SideBarSectionTitleProps) {
   const { open, collapsible, titleId, contentId, toggle } =
     useSideBarSectionContext({
       consumerName: 'SideBarSectionTitle',
@@ -161,29 +163,31 @@ export const SideBarSectionTitle = ({
       />
     </button>
   );
-};
+}
 
 /**
  * An action at the end of a SideBarSectionHeader, such as an InteractiveIcon.
  */
-export const SideBarSectionTrailing = ({
+export function SideBarSectionTrailing({
   children,
   className,
   ...props
-}: SideBarSectionTrailingProps) => (
-  <div className={cn('flex shrink-0 items-center', className)} {...props}>
-    {children}
-  </div>
-);
+}: SideBarSectionTrailingProps) {
+  return (
+    <div className={cn('flex shrink-0 items-center', className)} {...props}>
+      {children}
+    </div>
+  );
+}
 
 /**
  * The items of a SideBarSection.
  */
-export const SideBarSectionContent = ({
+export function SideBarSectionContent({
   children,
   className,
   ...props
-}: SideBarSectionContentProps) => {
+}: SideBarSectionContentProps) {
   const { density } = useSideBarContext({
     consumerName: 'SideBarSectionContent',
     contextRequired: true,
@@ -210,4 +214,4 @@ export const SideBarSectionContent = ({
       </div>
     </Disclosure>
   );
-};
+}

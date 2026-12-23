@@ -137,11 +137,11 @@ export function SideBar<T extends SideBarValue = SideBarValue>({
 /**
  * Top of the sidebar, above the items: search, collapse toggle, divider. Stays in view while the items scroll. Hidden in the rail.
  */
-export const SideBarHeader = ({
+export function SideBarHeader({
   children,
   className,
   ...props
-}: SideBarHeaderProps) => {
+}: SideBarHeaderProps) {
   const { density, rail } = useSideBarContext({
     consumerName: 'SideBarHeader',
     contextRequired: true,
@@ -159,7 +159,7 @@ export const SideBarHeader = ({
       {children}
     </div>
   );
-};
+}
 
 /**
  * Container for the leading (top) section of the sidebar.

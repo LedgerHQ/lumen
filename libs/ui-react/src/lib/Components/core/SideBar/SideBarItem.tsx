@@ -26,27 +26,29 @@ type SideBarItemContentProps = {
   rail: boolean;
 };
 
-const SideBarItemContent = ({
+function SideBarItemContent({
   leading,
   label,
   labelId,
   trailing,
   rail,
-}: SideBarItemContentProps) => (
-  <>
-    {leading}
-    {label != null && (
-      <span id={labelId} className='min-w-0 flex-1 truncate'>
-        {label}
-      </span>
-    )}
-    {trailing != null && (
-      <span className={cn('flex shrink-0 items-center', rail && 'hidden')}>
-        {trailing}
-      </span>
-    )}
-  </>
-);
+}: SideBarItemContentProps) {
+  return (
+    <>
+      {leading}
+      {label != null && (
+        <span id={labelId} className='min-w-0 flex-1 truncate'>
+          {label}
+        </span>
+      )}
+      {trailing != null && (
+        <span className={cn('flex shrink-0 items-center', rail && 'hidden')}>
+          {trailing}
+        </span>
+      )}
+    </>
+  );
+}
 
 type SideBarItemSlotProps = {
   leading: ReactNode;
@@ -60,7 +62,7 @@ type SideBarItemSlotProps = {
   onToggle: () => void;
 };
 
-const SideBarItemSlot = ({
+function SideBarItemSlot({
   leading,
   isGroup,
   expanded,
@@ -70,7 +72,7 @@ const SideBarItemSlot = ({
   density,
   rail,
   onToggle,
-}: SideBarItemSlotProps) => {
+}: SideBarItemSlotProps) {
   const withLeading = leading != null;
   return (
     <span
@@ -106,7 +108,7 @@ const SideBarItemSlot = ({
       )}
     </span>
   );
-};
+}
 
 /**
  * A navigation item within the sidebar.
@@ -132,7 +134,7 @@ const SideBarItemSlot = ({
  *   </SideBarSubMenu>
  * </SideBarItem>
  */
-export const SideBarItem = <T extends SideBarValue = SideBarValue>({
+export function SideBarItem<T extends SideBarValue = SideBarValue>({
   value,
   icon: Icon,
   activeIcon: ActiveIcon,
@@ -145,7 +147,7 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
   onClick,
   children,
   ...props
-}: SideBarItemProps<T>) => {
+}: SideBarItemProps<T>) {
   const disabled = useDisabledContext({
     consumerName: 'SideBarItem',
     mergeWith: { disabled: disabledProp },
@@ -283,4 +285,4 @@ export const SideBarItem = <T extends SideBarValue = SideBarValue>({
       )}
     </div>
   );
-};
+}

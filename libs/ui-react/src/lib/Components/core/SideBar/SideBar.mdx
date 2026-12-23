@@ -51,7 +51,7 @@ SideBar is a responsive navigation component with collapsible functionality. It 
 
 ### Router links
 
-Use `render` to replace the item's `<button>` with your router's link. The item keeps rendering its icon, label and trailing content inside it, and merges its classes, ref and click handler with the element's.
+Use `render` to replace the item's `<button>` with your router's link. The item keeps rendering its icon, label and trailing content inside it, and merges its classes and click handler with the element's. Its `ref` stays on the item root, so put a ref for the link on the element itself.
 
 <Canvas of={SideBarStories.WithRenderLink} />
 

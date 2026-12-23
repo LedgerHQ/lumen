@@ -20,11 +20,11 @@ import type { SideBarSubMenuProps } from './types';
  *   </SideBarSubMenu>
  * </SideBarItem>
  */
-export const SideBarSubMenu = ({
+export function SideBarSubMenu({
   children,
   className,
   ...props
-}: SideBarSubMenuProps) => {
+}: SideBarSubMenuProps) {
   const { density, rail } = useSideBarContext({
     consumerName: 'SideBarSubMenu',
     contextRequired: true,
@@ -54,4 +54,4 @@ export const SideBarSubMenu = ({
       </div>
     </Disclosure>
   );
-};
+}
