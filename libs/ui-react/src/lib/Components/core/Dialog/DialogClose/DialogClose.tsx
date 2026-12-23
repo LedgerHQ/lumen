@@ -9,7 +9,7 @@ import type { DialogCloseProps } from '../types';
  * "Cancel" or "Done" button. Renders a `button` by default; use `render` to
  * close from another element, such as a Lumen `Button`.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-dialog--docs Storybook}
  *
  * @example
  * import { DialogClose, Button } from '@ledgerhq/lumen-ui-react';

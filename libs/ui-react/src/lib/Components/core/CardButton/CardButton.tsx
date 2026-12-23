@@ -28,7 +28,7 @@ const buttonVariants = cva(
  *
  * @deprecated Use Card instead.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-cardbutton--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-cardbutton--docs Guidelines}
  *
  * @warning The `className` prop should only be used for layout adjustments like margins or positioning.
  * Do not use it to modify the card button's core appearance (colors, padding, etc). Use the `appearance` prop instead.

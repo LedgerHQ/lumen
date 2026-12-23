@@ -30,7 +30,7 @@ const [DescriptionItemPriorityProvider, useDescriptionItemPriorityContext] =
  * and DescriptionItemTrailing / DescriptionItemValue (value side).
  *
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-descriptionitem--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-descriptionitem--docs Storybook}
  *
  * @example
  * <DescriptionItem size="md">

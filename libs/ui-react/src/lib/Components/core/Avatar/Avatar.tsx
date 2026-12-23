@@ -75,7 +75,7 @@ function FallbackContent({
  * When the image fails to load or no src is provided, displays a User icon fallback.
  * Supports an optional notification indicator.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-avatar--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-avatar--docs Storybook}
  *
  * @example
  * import { Avatar } from '@ledgerhq/lumen-ui-react';

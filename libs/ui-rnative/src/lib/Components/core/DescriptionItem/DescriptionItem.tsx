@@ -30,7 +30,7 @@ const [DescriptionItemPriorityProvider, useDescriptionItemPriorityContext] =
  * Composed with DescriptionItemLeading / DescriptionItemLabel (key side)
  * and DescriptionItemTrailing / DescriptionItemValue (value side).
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-descriptionitem--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-descriptionitem--docs Storybook}
  *
  * @example
  * <DescriptionItem size="md">

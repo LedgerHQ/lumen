@@ -83,7 +83,7 @@ const useStyles = ({
  * A compact button component displaying an icon above a label in a vertical layout.
  * Ideal for grids, toolbars, or quick action menus.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-tilebutton--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-tilebutton--docs Storybook}
  *
  * @example
  * import { TileButton } from '@ledgerhq/lumen-ui-rnative';

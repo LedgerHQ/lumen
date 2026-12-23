@@ -26,11 +26,11 @@ NEVER edit files or write to Figma before the developer accepts the report. If t
 
 ## Canonical scheme
 
-- React docs: `https://ldls.vercel.app/?path=/docs/react-<slug>--docs`
-- React Native docs: `https://ldls-react-native.vercel.app/?path=/docs/rnative-<slug>--docs`
+- React docs: `https://lumen-storybook-react.ledger.com/?path=/docs/react-<slug>--docs`
+- React Native docs: `https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-<slug>--docs`
 - Icon gallery stories: `…/?path=/story/<prefix>-icon--base&args=name:<IconName>` (the `Base` story; `<prefix>` = `react` or `rnative`)
 - `<slug>` = the component story's stable meta `id` minus the platform prefix (e.g. `react-amountinput` -> slug `amountinput`). Slugs are lowercase, no separators.
-- Platform is decided by file path / library: anything under `libs/ui-rnative` -> `rnative-` on `ldls-react-native.vercel.app`; otherwise `react-` on `ldls.vercel.app`.
+- Platform is decided by file path / library: anything under `libs/ui-rnative` -> `rnative-` on `lumen-storybook-rn.ledger.com`; otherwise `react-` on `lumen-storybook-react.ledger.com`.
 
 ## Source of truth (build this first, every run)
 
@@ -52,7 +52,7 @@ Leave ids starting with `foundations-`, `getting-started-`, or `style-system-` e
 
 - `core-<slug>` / `primitives-<slug>` / any old-taxonomy id (`action-`, `communication-`, `containment-`, `selection-`, `navigation-`, `layout-`, `media-graphics-`, `input-`, `text-`) -> take the slug (last hyphen segment; overrides: `addressfieldinput->addressinput`, `search->searchinput`) and emit `<prefix>-<slug>`.
 - `symbols-interface-icons` -> `<prefix>-icon`; `symbols-crypto-icons` -> `react-cryptoicon`.
-- Legacy hosts/prefixes: `lumen-ldls.vercel.app` and `react-native_…` -> canonical host + `rnative-<slug>`.
+- Legacy hosts/prefixes: `ldls.vercel.app`, `lumen-ldls.vercel.app`, `ldls-react-native.vercel.app` and `react-native_…` -> the canonical host of the platform (`rnative-<slug>` for React Native).
 - Always validate a computed target id against the source-of-truth set. If the target id does not exist, do NOT rewrite — list it under "needs manual review".
 
 ---
@@ -74,7 +74,7 @@ Note any story missing an `id`, or carrying one that does not match `<platform>-
 Find stale links. ripgrep skips dotfiles, so pass `--hidden` to catch `.storybook/`.
 
 ```bash
-rg --hidden -n '(/docs/(core|primitives)-|symbols-interface-icons|symbols-crypto-icons|lumen-ldls\.vercel\.app|react-native_|/docs/(action|communication|containment|selection|navigation|layout|media-graphics|input|text)-)' libs
+rg --hidden -n '(/docs/(core|primitives)-|symbols-interface-icons|symbols-crypto-icons|(lumen-)?ldls(-react-native)?\.vercel\.app|react-native_|/docs/(action|communication|containment|selection|navigation|layout|media-graphics|input|text)-)' libs
 ```
 
 For each hit, compute the canonical replacement (mapping rules above), preserving query args (`&args=name:...`) and the relative-vs-absolute form. Collect `(file, old -> new)`.
@@ -92,7 +92,7 @@ Token needs scopes `file_dev_resources:read` + `file_dev_resources:write`. File 
 Note: the Figma MCP `use_figma` runtime does NOT implement `getDevResourcesAsync` ("not yet supported"), and `documentationLinks` is capped at 1. Dev links MUST be read/written via the REST `dev_resources` API. Use `use_figma` (read-only) only to enumerate component nodes/names when REST is insufficient.
 
 - `GET /v1/files/:key/dev_resources` and `GET /v1/files/:key/component_sets` (name + node_id).
-- For each Storybook dev link, parse slug + platform (RN if host is `ldls-react-native.vercel.app`, or url has `react-native_`, or name contains "RN"; else React). For component sets with no link, match the set name (normalize: lowercase + strip non-alphanumeric; aliases `tilebuttons->tilebutton`, `dialogsheet->dialog`) to a slug.
+- For each Storybook dev link, parse slug + platform (RN if host is `lumen-storybook-rn.ledger.com`, or url has `react-native_`, or name contains "RN"; else React). For component sets with no link, match the set name (normalize: lowercase + strip non-alphanumeric; aliases `tilebuttons->tilebutton`, `dialogsheet->dialog`) to a slug.
 - Desired per node: a React link if the slug exists on React, an RN link if it exists on RN. Names `"<Component> React - Storybook"` / `"<Component> RN - Storybook"`.
 - Compute the diff vs current: creates / updates / deletes, plus skipped (non-Storybook links and unmatched legacy components like `counter`, `radio`, `slider`, `snackbar` — never touched). DO NOT call POST/PUT/DELETE in this phase.
 
@@ -152,7 +152,7 @@ Back up first (`GET /v1/files/:key/dev_resources` saved to disk), then reconcile
 # Phase 3 — Verify & final report
 
 ```bash
-rg --hidden -n '(/docs/(core|primitives)-|symbols-interface-icons|symbols-crypto-icons|lumen-ldls\.vercel\.app|react-native_)' libs   # expect none
+rg --hidden -n '(/docs/(core|primitives)-|symbols-interface-icons|symbols-crypto-icons|(lumen-)?ldls(-react-native)?\.vercel\.app|react-native_)' libs   # expect none
 npx nx run-many -t lint -p @ledgerhq/lumen-ui-react @ledgerhq/lumen-ui-rnative
 ```
 

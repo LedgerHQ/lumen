@@ -16,7 +16,7 @@ const iconSizeMap: Record<SpotSize, IconSize> = {
 /**
  * A circular icon container. `appearance` selects the color palette and `fill` selects whether that palette paints only the icon or the circle as well.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-spot--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-spot--docs Storybook}
  *
  * @warning The `lx` prop should only be used for layout adjustments like margins or positioning.
  * Do not use it to modify the spot's core appearance (colors, size, etc). Use the `appearance` and `fill` props instead.

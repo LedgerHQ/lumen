@@ -2,7 +2,7 @@
 
 **React UI component library for Ledger Design System (Lumen)** - A comprehensive collection of accessible, customizable React components built with Tailwind CSS and Radix UI primitives.
 
-## 🎨 [View Components in Storybook →](https://ldls.vercel.app)
+## 🎨 [View Components in Storybook →](https://lumen-storybook-react.ledger.com)
 
 ---
 
@@ -173,7 +173,7 @@ Each component exports:
 - **Props interface** - TypeScript interface for props
 - **Variants** - Available styling variants
 
-For detailed API documentation, visit our [Storybook](https://ldls.vercel.app).
+For detailed API documentation, visit our [Storybook](https://lumen-storybook-react.ledger.com).
 
 ---
 
@@ -191,8 +191,8 @@ To contribute:
 
 ## 🔗 Links
 
-- [📚 Storybook Documentation](https://ldls.vercel.app)
+- [📚 Storybook Documentation](https://lumen-storybook-react.ledger.com)
 - [🏠 Main Repository](https://github.com/LedgerHQ/lumen)
 - [📦 npm Package](https://www.npmjs.com/package/@ledgerhq/lumen-ui-react)
-- [🎨 Design System SetUp Guide](https://ldls.vercel.app/?path=/docs/getting-started-setup-tailwind--docs)
+- [🎨 Design System SetUp Guide](https://lumen-storybook-react.ledger.com/?path=/docs/getting-started-setup-tailwind--docs)
 - [🐛 Report Issues](https://github.com/LedgerHQ/lumen/issues)

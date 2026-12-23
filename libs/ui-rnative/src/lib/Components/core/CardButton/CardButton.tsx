@@ -100,7 +100,7 @@ const useStyles = ({
  *
  * @deprecated Use Card instead.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-cardbutton--docs Guidelines}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-cardbutton--docs Guidelines}
  *
  * @warning The `lx` prop should only be used for layout adjustments like margins or positioning.
  * Do not use it to modify the card button's core appearance (colors, padding, etc). Use the `appearance` prop instead.

@@ -85,7 +85,7 @@ const indicatorClassName = cn(
  * a section when its link is clicked. Each link targets the element whose `id`
  * equals its `value`.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-tableofcontents--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-tableofcontents--docs Guidelines}
  *
  * @example
  * import {

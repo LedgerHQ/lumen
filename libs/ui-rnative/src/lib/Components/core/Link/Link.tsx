@@ -99,7 +99,7 @@ const useStyles = ({ appearance, size, underline, pressed }: StyleParams) => {
  * Rendered as a `Text`, so it can be nested inside a paragraph of text and flows
  * with it (no extra line height) as well as used on its own.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-link--docs Guidelines}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-link--docs Guidelines}
  *
  * @warning The `lx` prop should only be used for layout adjustments like margins or positioning.
  * Do not use it to modify the link's core appearance (colors, padding, etc). Use the `appearance` and `underline` props instead.

@@ -153,7 +153,7 @@ function FallbackContent({
  * When the image fails to load or no src is provided, displays either the
  * `fallbackText` (e.g. initials) or a User icon fallback.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-avatar--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-avatar--docs Storybook}
  *
  * @example
  * import { Avatar } from '@ledgerhq/lumen-ui-rnative';

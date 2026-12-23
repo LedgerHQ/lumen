@@ -7,7 +7,7 @@
     "url": "git+https://github.com/LedgerHQ/lumen.git",
     "directory": "libs/ui-rnative"
   },
-  "homepage": "https://lumen-ldls.vercel.app/",
+  "homepage": "https://lumen-storybook-react.ledger.com/",
   "bugs": {
     "url": "https://github.com/LedgerHQ/lumen/issues"
   },
