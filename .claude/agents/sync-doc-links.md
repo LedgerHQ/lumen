@@ -92,7 +92,7 @@ Token needs scopes `file_dev_resources:read` + `file_dev_resources:write`. File 
 Note: the Figma MCP `use_figma` runtime does NOT implement `getDevResourcesAsync` ("not yet supported"), and `documentationLinks` is capped at 1. Dev links MUST be read/written via the REST `dev_resources` API. Use `use_figma` (read-only) only to enumerate component nodes/names when REST is insufficient.
 
 - `GET /v1/files/:key/dev_resources` and `GET /v1/files/:key/component_sets` (name + node_id).
-- For each Storybook dev link, parse slug + platform (RN if host is `lumen-storybook-rn.ledger.com`, or url has `react-native_`, or name contains "RN"; else React). For component sets with no link, match the set name (normalize: lowercase + strip non-alphanumeric; aliases `tilebuttons->tilebutton`, `dialogsheet->dialog`) to a slug.
+- For each Storybook dev link, parse slug + platform (RN if host is `lumen-storybook-rn.ledger.com` or `ldls-react-native.vercel.app`, or url has `react-native_`, or name contains "RN"; else React). For component sets with no link, match the set name (normalize: lowercase + strip non-alphanumeric; aliases `tilebuttons->tilebutton`, `dialogsheet->dialog`) to a slug.
 - Desired per node: a React link if the slug exists on React, an RN link if it exists on RN. Names `"<Component> React - Storybook"` / `"<Component> RN - Storybook"`.
 - Compute the diff vs current: creates / updates / deletes, plus skipped (non-Storybook links and unmatched legacy components like `counter`, `radio`, `slider`, `snackbar` — never touched). DO NOT call POST/PUT/DELETE in this phase.
 
