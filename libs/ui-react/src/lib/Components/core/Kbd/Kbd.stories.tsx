@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Search } from '../../symbols';
 import { Button } from '../Button';
+import { SearchInput } from '../SearchInput';
 import { Kbd } from './Kbd';
 
 const meta = {
@@ -68,6 +69,19 @@ export const WithPlatformKeys: Story = {
   ),
 };
 
+export const WithSearchInput: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  render: () => (
+    <SearchInput
+      className='w-320'
+      placeholder='Search'
+      aria-label='Search'
+      aria-keyshortcuts='Meta+K Control+K'
+      suffix={<Kbd keys={['mod', 'k']} />}
+    />
+  ),
+};
+
 export const WithButton: Story = {
   render: () => (
     <Button
@@ -76,7 +90,7 @@ export const WithButton: Story = {
       icon={Search}
       aria-keyshortcuts='Meta+K Control+K'
     >
-      Search <Kbd keys={['mod', 'k']} size='sm' />
+      Search <Kbd keys={['mod', 'k']} size='sm' className='ms-4' />
     </Button>
   ),
 };
