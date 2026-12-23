@@ -1,24 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { withoutLinkNavigation } from '../../../../../.storybook/withoutLinkNavigation';
-import { MenuLinkItem } from '../Menu';
 import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
 import { getBreadcrumbItems } from './getBreadcrumbItems';
 
-const levels = getBreadcrumbItems(
-  '/portfolio/accounts/bitcoin/native-segwit/transactions/details',
-  {
-    rootLabel: 'Home',
-    labels: {
-      portfolio: 'Portfolio',
-      accounts: 'Accounts',
-      bitcoin: 'Bitcoin',
-      'native-segwit': 'Native SegWit',
-      transactions: 'Transactions',
-      details: 'Details',
-    },
+const levels = getBreadcrumbItems({
+  pattern:
+    '/portfolio/accounts/:currency/:addressType/transactions/:transactionId',
+  pathname: '/portfolio/accounts/bitcoin/native-segwit/transactions/details',
+  rootLabel: 'Home',
+  labels: {
+    portfolio: 'Portfolio',
+    accounts: 'Accounts',
+    currency: 'Bitcoin',
+    addressType: 'Native SegWit',
+    transactions: 'Transactions',
+    transactionId: 'Details',
   },
-);
+});
 
 const meta = {
   component: Breadcrumb,
@@ -54,22 +53,18 @@ export const Base: Story = {
       <BreadcrumbItem href='#'>Accounts</BreadcrumbItem>
       <BreadcrumbItem
         href='#'
-        subItems={
-          <>
-            <MenuLinkItem href='#'>Ethereum</MenuLinkItem>
-            <MenuLinkItem href='#'>Solana</MenuLinkItem>
-          </>
-        }
+        subItems={[
+          { label: 'Ethereum', href: '#' },
+          { label: 'Solana', href: '#' },
+        ]}
       >
         Bitcoin
       </BreadcrumbItem>
       <BreadcrumbItem
-        subItems={
-          <>
-            <MenuLinkItem href='#'>Overview</MenuLinkItem>
-            <MenuLinkItem href='#'>Staking</MenuLinkItem>
-          </>
-        }
+        subItems={[
+          { label: 'Overview', href: '#' },
+          { label: 'Staking', href: '#' },
+        ]}
       >
         Transactions
       </BreadcrumbItem>
@@ -84,13 +79,11 @@ export const WithSubItems: Story = {
       <BreadcrumbItem href='#'>Home</BreadcrumbItem>
       <BreadcrumbItem href='#'>Accounts</BreadcrumbItem>
       <BreadcrumbItem
-        subItems={
-          <>
-            <MenuLinkItem href='#'>Ethereum</MenuLinkItem>
-            <MenuLinkItem href='#'>Solana</MenuLinkItem>
-            <MenuLinkItem href='#'>XRP</MenuLinkItem>
-          </>
-        }
+        subItems={[
+          { label: 'Ethereum', href: '#' },
+          { label: 'Solana', href: '#' },
+          { label: 'XRP', href: '#' },
+        ]}
       >
         Bitcoin
       </BreadcrumbItem>
@@ -117,11 +110,13 @@ export const WithClickHandler: Story = {
 
 export const WithActiveItem: Story = {
   render: () => {
-    const items = getBreadcrumbItems('/accounts/bitcoin/transactions', {
+    const items = getBreadcrumbItems({
+      pattern: '/accounts/:accountId/transactions',
+      pathname: '/accounts/bitcoin/transactions',
       rootLabel: 'Home',
       labels: {
         accounts: 'Accounts',
-        bitcoin: 'Bitcoin',
+        accountId: 'Bitcoin',
         transactions: 'Transactions',
       },
     });
@@ -181,12 +176,15 @@ export const ResponsivenessShowcase: Story = {
 
 export const WithPathname: Story = {
   render: () => {
-    const items = getBreadcrumbItems('/app/accounts/7f3a/transactions?page=2', {
+    const accountNames: Record<string, string> = { '7f3a': 'Main account' };
+    const items = getBreadcrumbItems({
+      pattern: '/accounts/:accountId/transactions',
+      pathname: '/app/accounts/7f3a/transactions?page=2',
       basePath: '/app',
       rootLabel: 'Home',
       labels: {
         accounts: 'Accounts',
-        '7f3a': 'Main account',
+        accountId: ({ accountId }) => accountNames[accountId] ?? accountId,
         transactions: 'Transactions',
       },
     });

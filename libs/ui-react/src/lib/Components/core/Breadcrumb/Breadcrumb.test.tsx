@@ -5,7 +5,6 @@ import { describe, expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom';
 
 import type { RenderProp } from '../../../../utils/useRender';
-import { MenuLinkItem } from '../Menu';
 import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
 import type { BreadcrumbItemState } from './types';
 
@@ -160,7 +159,7 @@ describe('Breadcrumb', () => {
         <Breadcrumb>
           <BreadcrumbItem
             href='/accounts'
-            subItems={<MenuLinkItem href='/eth'>Ethereum</MenuLinkItem>}
+            subItems={[{ label: 'Ethereum', href: '/eth' }]}
           >
             Accounts
           </BreadcrumbItem>
@@ -185,7 +184,7 @@ describe('Breadcrumb', () => {
           <BreadcrumbItem
             href='/accounts'
             onClick={onClick}
-            subItems={<MenuLinkItem href='/eth'>Ethereum</MenuLinkItem>}
+            subItems={[{ label: 'Ethereum', href: '/eth' }]}
           >
             Accounts
           </BreadcrumbItem>
@@ -202,9 +201,7 @@ describe('Breadcrumb', () => {
     it('should open the sub-items menu from the current page on hover', async () => {
       render(
         <Breadcrumb>
-          <BreadcrumbItem
-            subItems={<MenuLinkItem href='/eth'>Ethereum</MenuLinkItem>}
-          >
+          <BreadcrumbItem subItems={[{ label: 'Ethereum', href: '/eth' }]}>
             Bitcoin
           </BreadcrumbItem>
         </Breadcrumb>,
@@ -218,6 +215,44 @@ describe('Breadcrumb', () => {
       expect(
         await screen.findByRole('menuitem', { name: 'Ethereum' }),
       ).toBeInTheDocument();
+    });
+
+    it('should render a sub-item through its render element', async () => {
+      render(
+        <Breadcrumb>
+          <BreadcrumbItem
+            subItems={[
+              {
+                label: 'Ethereum',
+                render: <a href='/routed-eth' data-router='' />,
+              },
+            ]}
+          >
+            Bitcoin
+          </BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      hover(screen.getByText('Bitcoin'));
+
+      const entry = await screen.findByRole('menuitem', { name: 'Ethereum' });
+      expect(entry).toHaveAttribute('href', '/routed-eth');
+      expect(entry).toHaveAttribute('data-router');
+    });
+
+    it('should not add a menu for an empty sub-items array', () => {
+      render(
+        <Breadcrumb>
+          <BreadcrumbItem href='/accounts' subItems={[]}>
+            Accounts
+          </BreadcrumbItem>
+          <BreadcrumbItem>Bitcoin</BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      expect(
+        screen.getByRole('link', { name: 'Accounts' }),
+      ).not.toHaveAttribute('aria-haspopup');
     });
   });
 

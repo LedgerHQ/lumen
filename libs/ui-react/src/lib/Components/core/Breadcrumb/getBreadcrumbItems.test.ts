@@ -3,16 +3,30 @@ import { getBreadcrumbItems } from './getBreadcrumbItems';
 
 describe('getBreadcrumbItems', () => {
   it('should build cumulative items from a pathname', () => {
-    expect(getBreadcrumbItems('/a/b/c')).toEqual([
+    expect(
+      getBreadcrumbItems({ pattern: '/a/b/c', pathname: '/a/b/c' }),
+    ).toEqual([
       { href: '/a', segment: 'a', label: 'a' },
       { href: '/a/b', segment: 'b', label: 'b' },
       { href: '/a/b/c', segment: 'c', label: 'c' },
     ]);
   });
 
+  it('should fill dynamic segments from the pathname', () => {
+    expect(
+      getBreadcrumbItems({
+        pattern: '/accounts/:accountId',
+        pathname: '/accounts/42',
+      }),
+    ).toEqual([
+      { href: '/accounts', segment: 'accounts', label: 'accounts' },
+      { href: '/accounts/42', segment: '42', label: '42' },
+    ]);
+  });
+
   it('should return no items for the root path', () => {
-    expect(getBreadcrumbItems('/')).toEqual([]);
-    expect(getBreadcrumbItems('')).toEqual([]);
+    expect(getBreadcrumbItems({ pattern: '/', pathname: '/' })).toEqual([]);
+    expect(getBreadcrumbItems({ pattern: '', pathname: '' })).toEqual([]);
   });
 
   it.each([
@@ -22,14 +36,33 @@ describe('getBreadcrumbItems', () => {
     ['hash', '/a/b#section/2'],
     ['query string and hash', '/a/b?tab=1#top'],
   ])('should ignore a %s', (_, pathname) => {
-    expect(getBreadcrumbItems(pathname).map(({ href }) => href)).toEqual([
-      '/a',
-      '/a/b',
-    ]);
+    expect(
+      getBreadcrumbItems({ pattern: '/a/:id', pathname }).map(
+        ({ href }) => href,
+      ),
+    ).toEqual(['/a', '/a/b']);
+  });
+
+  describe('pattern matching', () => {
+    it.each([
+      ['a shorter pathname', '/accounts'],
+      ['a longer pathname', '/accounts/42/history'],
+      ['a different static segment', '/wallets/42'],
+    ])('should return no items for %s', (_, pathname) => {
+      expect(
+        getBreadcrumbItems({
+          pattern: '/accounts/:accountId',
+          pathname,
+          rootLabel: 'Home',
+        }),
+      ).toEqual([]);
+    });
   });
 
   it('should prepend a root item when rootLabel is set', () => {
-    expect(getBreadcrumbItems('/a', { rootLabel: 'Home' })).toEqual([
+    expect(
+      getBreadcrumbItems({ pattern: '/a', pathname: '/a', rootLabel: 'Home' }),
+    ).toEqual([
       { href: '/', segment: '', label: 'Home' },
       { href: '/a', segment: 'a', label: 'a' },
     ]);
@@ -38,7 +71,12 @@ describe('getBreadcrumbItems', () => {
   describe('basePath', () => {
     it('should keep the base path in hrefs without an item for it', () => {
       expect(
-        getBreadcrumbItems('/app/a/b', { basePath: '/app', rootLabel: 'Home' }),
+        getBreadcrumbItems({
+          pattern: '/a/:id',
+          pathname: '/app/a/b',
+          basePath: '/app',
+          rootLabel: 'Home',
+        }),
       ).toEqual([
         { href: '/app', segment: '', label: 'Home' },
         { href: '/app/a', segment: 'a', label: 'a' },
@@ -48,15 +86,22 @@ describe('getBreadcrumbItems', () => {
 
     it('should match the base path on whole segments only', () => {
       expect(
-        getBreadcrumbItems('/application/a', { basePath: '/app' }).map(
-          ({ href }) => href,
-        ),
+        getBreadcrumbItems({
+          pattern: '/application/a',
+          pathname: '/application/a',
+          basePath: '/app',
+        }).map(({ href }) => href),
       ).toEqual(['/application', '/application/a']);
     });
 
     it('should ignore a base path the pathname does not start with', () => {
       expect(
-        getBreadcrumbItems('/a', { basePath: '/app', rootLabel: 'Home' }),
+        getBreadcrumbItems({
+          pattern: '/a',
+          pathname: '/a',
+          basePath: '/app',
+          rootLabel: 'Home',
+        }),
       ).toEqual([
         { href: '/', segment: '', label: 'Home' },
         { href: '/a', segment: 'a', label: 'a' },
@@ -66,18 +111,29 @@ describe('getBreadcrumbItems', () => {
 
   describe('decoding', () => {
     it('should decode segments while keeping hrefs encoded', () => {
-      expect(getBreadcrumbItems('/my%20wallet/caf%C3%A9')).toEqual([
+      expect(
+        getBreadcrumbItems({
+          pattern: '/:wallet/:name',
+          pathname: '/my%20wallet/caf%C3%A9',
+        }),
+      ).toEqual([
         { href: '/my%20wallet', segment: 'my wallet', label: 'my wallet' },
-        {
-          href: '/my%20wallet/caf%C3%A9',
-          segment: 'café',
-          label: 'café',
-        },
+        { href: '/my%20wallet/caf%C3%A9', segment: 'café', label: 'café' },
+      ]);
+    });
+
+    it('should match static segments against the decoded pathname', () => {
+      expect(
+        getBreadcrumbItems({ pattern: '/my wallet', pathname: '/my%20wallet' }),
+      ).toEqual([
+        { href: '/my%20wallet', segment: 'my wallet', label: 'my wallet' },
       ]);
     });
 
     it('should keep a malformed escape as typed', () => {
-      expect(getBreadcrumbItems('/a/%E0%A4%A')).toEqual([
+      expect(
+        getBreadcrumbItems({ pattern: '/a/:id', pathname: '/a/%E0%A4%A' }),
+      ).toEqual([
         { href: '/a', segment: 'a', label: 'a' },
         { href: '/a/%E0%A4%A', segment: '%E0%A4%A', label: '%E0%A4%A' },
       ]);
@@ -85,91 +141,71 @@ describe('getBreadcrumbItems', () => {
   });
 
   describe('labels', () => {
-    it('should label listed segments, matching the decoded segment', () => {
+    it('should label static segments by text and dynamic ones by param name', () => {
       expect(
-        getBreadcrumbItems('/accounts/my%20account', {
-          labels: { accounts: 'Accounts', 'my account': 'Main account' },
+        getBreadcrumbItems({
+          pattern: '/accounts/:accountId',
+          pathname: '/accounts/42',
+          labels: { accounts: 'Accounts', accountId: 'Main account' },
         }),
       ).toEqual([
         { href: '/accounts', segment: 'accounts', label: 'Accounts' },
-        {
-          href: '/accounts/my%20account',
-          segment: 'my account',
-          label: 'Main account',
-        },
+        { href: '/accounts/42', segment: '42', label: 'Main account' },
       ]);
     });
 
-    it('should skip a segment mapped to null', () => {
+    it('should tell apart two params holding the same value', () => {
       expect(
-        getBreadcrumbItems('/accounts/42', { labels: { accounts: null } }),
-      ).toEqual([{ href: '/accounts/42', segment: '42', label: '42' }]);
+        getBreadcrumbItems({
+          pattern: '/accounts/:accountId/transactions/:transactionId',
+          pathname: '/accounts/7/transactions/7',
+          labels: {
+            accountId: ({ accountId }) => `Account ${accountId}`,
+            transactionId: ({ transactionId }) => `Tx ${transactionId}`,
+          },
+        }).map(({ label }) => label),
+      ).toEqual(['accounts', 'Account 7', 'transactions', 'Tx 7']);
     });
 
-    it('should hand unlisted segments to getLabel', () => {
-      const getLabel = vi.fn((segment: string) => segment.toUpperCase());
+    it('should call label functions with every decoded param', () => {
+      const getLabel = vi.fn(() => 'Account');
 
-      expect(
-        getBreadcrumbItems('/accounts/42', {
-          labels: { accounts: 'Accounts' },
-          getLabel,
-        }),
-      ).toEqual([
-        { href: '/accounts', segment: 'accounts', label: 'Accounts' },
-        { href: '/accounts/42', segment: '42', label: '42' },
-      ]);
+      getBreadcrumbItems({
+        pattern: '/accounts/:accountId/:tab',
+        pathname: '/accounts/my%20account/history',
+        labels: { accountId: getLabel },
+      });
+
       expect(getLabel).toHaveBeenCalledTimes(1);
-      expect(getLabel).toHaveBeenCalledWith('42', '/accounts/42');
+      expect(getLabel).toHaveBeenCalledWith({
+        accountId: 'my account',
+        tab: 'history',
+      });
+    });
+
+    it('should skip a segment labeled null, keeping later hrefs cumulative', () => {
+      expect(
+        getBreadcrumbItems({
+          pattern: '/accounts/:accountId/history',
+          pathname: '/accounts/42/history',
+          labels: { accountId: () => null },
+        }),
+      ).toEqual([
+        { href: '/accounts', segment: 'accounts', label: 'accounts' },
+        { href: '/accounts/42/history', segment: 'history', label: 'history' },
+      ]);
     });
 
     it('should not match keys inherited from Object.prototype', () => {
       expect(
-        getBreadcrumbItems('/constructor', {
+        getBreadcrumbItems({
+          pattern: '/constructor',
+          pathname: '/constructor',
           labels: { accounts: 'Accounts' },
         }),
       ).toEqual([
         { href: '/constructor', segment: 'constructor', label: 'constructor' },
       ]);
-    });
-  });
-
-  describe('getLabel', () => {
-    it('should map each decoded segment and its href to a label', () => {
-      const getLabel = vi.fn((segment: string) => segment.toUpperCase());
-
-      expect(
-        getBreadcrumbItems('/app/my%20a/b', { basePath: '/app', getLabel }),
-      ).toEqual([
-        { href: '/app/my%20a', segment: 'my a', label: 'MY A' },
-        { href: '/app/my%20a/b', segment: 'b', label: 'B' },
-      ]);
-      expect(getLabel).toHaveBeenCalledTimes(2);
-      expect(getLabel).toHaveBeenNthCalledWith(1, 'my a', '/app/my%20a');
-      expect(getLabel).toHaveBeenNthCalledWith(2, 'b', '/app/my%20a/b');
-    });
-
-    it('should skip a segment when it returns null, keeping later hrefs cumulative', () => {
-      expect(
-        getBreadcrumbItems('/accounts/42/history', {
-          getLabel: (segment) => (segment === '42' ? null : segment),
-        }),
-      ).toEqual([
-        { href: '/accounts', segment: 'accounts', label: 'accounts' },
-        {
-          href: '/accounts/42/history',
-          segment: 'history',
-          label: 'history',
-        },
-      ]);
-    });
-
-    it('should not be called for the root item', () => {
-      const getLabel = vi.fn((segment: string) => segment);
-
-      getBreadcrumbItems('/a', { rootLabel: 'Home', getLabel });
-
-      expect(getLabel).toHaveBeenCalledTimes(1);
-      expect(getLabel).toHaveBeenCalledWith('a', '/a');
     });
   });
 });

@@ -200,7 +200,10 @@ export function Breadcrumb({
  *
  * // With sub-items
  * <BreadcrumbItem
- *   subItems={<MenuLinkItem href='/accounts/eth'>Ethereum</MenuLinkItem>}
+ *   subItems={[
+ *     { label: 'Ethereum', href: '/accounts/eth' },
+ *     { label: 'Solana', href: '/accounts/sol' },
+ *   ]}
  * >
  *   Bitcoin
  * </BreadcrumbItem>
@@ -219,7 +222,7 @@ export function BreadcrumbItem({
     contextRequired: true,
   });
   const active = activeProp ?? isLast;
-  const hasMenu = subItems != null;
+  const hasMenu = subItems !== undefined && subItems.length > 0;
 
   const item = useRender<BreadcrumbItemState, HTMLElement>({
     render: active ? undefined : render,
@@ -245,7 +248,18 @@ export function BreadcrumbItem({
         render={item}
         className='data-popup-open:z-menu'
       />
-      <MenuContent>{subItems}</MenuContent>
+      <MenuContent>
+        {subItems.map(({ label, href, render: subItemRender }, index) => (
+          <MenuLinkItem
+            // The list is static per render and hrefs may repeat.
+            key={index}
+            href={href}
+            render={subItemRender}
+          >
+            {label}
+          </MenuLinkItem>
+        ))}
+      </MenuContent>
     </Menu>
   );
 }

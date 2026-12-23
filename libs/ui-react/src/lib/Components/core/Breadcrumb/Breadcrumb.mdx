@@ -43,7 +43,7 @@ Pass items as direct children or as an array (`items.map(…)`).
 
 ### Sub-items
 
-Pass `subItems` to an item to let users jump to a sibling page straight from the trail, for example to switch to another account. Hovering the item opens a menu listing them, and a click still follows its link. Pass `MenuLinkItem` elements, so each entry is a real link that also takes a `render` for router links. Any item can take sub-items; the typical place is the current page.
+Pass `subItems` to an item to let users jump to a sibling page straight from the trail, for example to switch to another account. Hovering the item opens a menu listing them, and a click still follows its link. Pass an array of `{ label, href }`: each entry renders as a real link in the menu, and takes a `render` for router links. Any item can take sub-items; the typical place is the current page.
 
 When an item with sub-items collapses into the overflow menu, its entry links to the item only, without its sub-items.
 
@@ -125,12 +125,27 @@ A function receives the props to spread and the item state (`active`):
 
 ## Building the trail from the URL
 
-`getBreadcrumbItems` turns a pathname into cumulative `{ href, segment, label }` items: `/a/b/c` gives `/a`, `/a/b` and `/a/b/c`. It ignores the query string, the hash, and trailing or doubled slashes, and decodes each segment.
+`getBreadcrumbItems` turns the current pathname into cumulative `{ href, segment, label }` items, using the route pattern it matches: `/accounts/:accountId` on `/accounts/42` gives `/accounts` and `/accounts/42`. It ignores the query string, the hash, and trailing or doubled slashes, and decodes each segment.
 
+- `pattern` is the route the page is mounted on, with `:name` for each dynamic segment, as in your router. A pathname that doesn't match it returns no item.
+- `pathname` is the current URL path, for example `location.pathname`.
+- `labels` is keyed by the pattern, not by the URL: a static segment by its text (`accounts`), a dynamic one by its param name (`accountId`). A label is a string, or a function that receives the decoded params, so the map doesn't depend on the current IDs and two params holding the same value never collide. Use `null` (or return it) to leave a segment out. Segments not listed keep their decoded text.
 - `rootLabel` adds a leading item that links to the root. There is no default, so nothing ships untranslated.
 - `basePath` is a prefix the app is mounted under. It is matched on whole segments, kept in every `href`, and produces no item.
-- `labels` maps each decoded segment to its label, for example `{ accounts: t('accounts'), [accountId]: accountName }`. Map a segment to `null` to leave it out. Segments not listed keep their decoded text.
-- `getLabel(segment, href)` labels the segments missing from `labels`, when a static map isn't enough (for example the same ID twice in one path: tell them apart by `href`). Return `null` to leave the segment out.
+
+```tsx
+const items = getBreadcrumbItems({
+  pattern: '/accounts/:accountId/transactions/:transactionId',
+  pathname: location.pathname,
+  rootLabel: t('nav.home'),
+  labels: {
+    accounts: t('nav.accounts'),
+    accountId: ({ accountId }) => getAccountName(accountId),
+    transactions: t('nav.transactions'),
+    transactionId: ({ transactionId }) => getTransactionId(transactionId),
+  },
+});
+```
 
 <Source of={BreadcrumbStories.WithPathname} />
 
