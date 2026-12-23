@@ -7,8 +7,11 @@ export const COLOR_SCHEMES = {
   dark: 'dark',
 } as const;
 
+export type TextDirection = 'ltr' | 'rtl';
+
 export type LumenStyleSheetProviderProps = PropsWithChildren & {
   themes: LumenThemes;
   colorScheme?: ColorSchemeName;
+  direction?: TextDirection;
   onColorSchemeChange?: (scheme: ColorSchemeName) => void;
 };

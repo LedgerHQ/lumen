@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 ## Ledger Design System Theme Provider
 
-The ThemeProvider from @ledgerhq/lumen-ui-react manages the app's visual theme (light, dark, or system) and locale.
+The ThemeProvider from @ledgerhq/lumen-ui-react manages the app's visual theme (light, dark, or system), text direction and locale.
 Define the `ThemeProvider` at the top-level of your app.
 
 ### Color Scheme
@@ -41,6 +41,26 @@ function AppProviders() {
     </ThemeProvider>
   );
 }
+```
+
+### Text direction
+
+The `direction` prop accepts `"ltr"` or `"rtl"`. When set, the provider writes it to `<html dir>`,
+so CSS logical properties, `rtl:` variants and Base UI keyboard navigation all follow it.
+Without it, the provider follows the `dir` attribute your app already sets on `<html>`.
+
+```tsx
+<ThemeProvider direction={locale === 'ar' ? 'rtl' : 'ltr'}>
+  <App />
+</ThemeProvider>
+```
+
+Read the current direction with `useTheme`, for the rare style CSS cannot mirror:
+
+```tsx
+import { useTheme } from '@ledgerhq/lumen-ui-react';
+
+const { direction } = useTheme();
 ```
 
 ### Internationalization

@@ -10,13 +10,18 @@ const [ThemeContextProvider] = createSafeContext('ThemeProvider');
 
 function ThemeProvider({
   colorScheme,
+  direction,
   themes,
   children,
   locale,
 }: ThemeProviderProps) {
   return (
     <ThemeContextProvider value={{}}>
-      <LumenStyleSheetProvider colorScheme={colorScheme} themes={themes}>
+      <LumenStyleSheetProvider
+        colorScheme={colorScheme}
+        direction={direction}
+        themes={themes}
+      >
         <TranslationsProvider locale={locale}>
           <GlobalTooltipProvider>{children}</GlobalTooltipProvider>
         </TranslationsProvider>
