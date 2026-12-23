@@ -21,6 +21,7 @@ export * from './DotIndicator';
 export * from './DotSymbol';
 export * from './IconButton';
 export * from './InteractiveIcon';
+export * from './Kbd';
 export * from './Link';
 export * from './ListItem';
 export * from './MediaBanner';
