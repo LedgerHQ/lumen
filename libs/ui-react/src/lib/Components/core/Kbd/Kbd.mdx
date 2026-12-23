@@ -30,6 +30,12 @@ Kbd shows a keyboard key or shortcut, written the way the user's platform does. 
 
 <Controls of={KbdStories.Base} />
 
+### Keys
+
+Pass one key, or an array for keys pressed together.
+
+<Canvas of={KbdStories.KeysShowcase} />
+
 ### Size
 
 <Canvas of={KbdStories.SizeShowcase} />
@@ -55,6 +61,7 @@ When an action uses different keys on each platform, such as redo, pass both sho
 - Renders a `<kbd>` element. Screen readers get the key names ("Command K") instead of the symbols.
 - Key names are in English.
 - Set `aria-keyshortcuts` on the control the shortcut triggers.
+- Do not use it in a `Tooltip`: its text does not have enough contrast on the inverted background.
 
 </Tab>
 <Tab label="Implementation">
@@ -74,6 +81,16 @@ Pass it as the `suffix`. The clear button takes its place once the input has con
 ### In a button
 
 <Canvas of={KbdStories.WithButton} />
+
+### In a menu item
+
+Add `ms-auto` to align the shortcuts at the end of the row.
+
+<Canvas of={KbdStories.WithMenu} />
+
+### In a sentence
+
+<Canvas of={KbdStories.WithText} />
 
 ### Sharing a shortcut
 

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Search } from '../../symbols';
 import { Button } from '../Button';
+import { Menu, MenuContent, MenuItem, MenuTrigger } from '../Menu';
 import { SearchInput } from '../SearchInput';
 import { Kbd } from './Kbd';
 
@@ -30,6 +31,17 @@ export const Base: Story = {
     keys: ['mod', 'k'],
     size: 'md',
   },
+};
+
+export const KeysShowcase: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  render: () => (
+    <div className='flex items-center gap-8'>
+      <Kbd keys='escape' />
+      <Kbd keys={['mod', 'k']} />
+      <Kbd keys={['mod', 'shift', 'p']} />
+    </div>
+  ),
 };
 
 export const SizeShowcase: Story = {
@@ -92,5 +104,31 @@ export const WithButton: Story = {
     >
       Search <Kbd keys={['mod', 'k']} size='sm' className='ms-4' />
     </Button>
+  ),
+};
+
+export const WithMenu: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  render: () => (
+    <Menu>
+      <MenuTrigger render={<Button appearance='gray'>Edit</Button>} />
+      <MenuContent className='w-208'>
+        <MenuItem aria-keyshortcuts='Meta+C Control+C'>
+          Copy <Kbd keys={['mod', 'c']} size='sm' className='ms-auto' />
+        </MenuItem>
+        <MenuItem aria-keyshortcuts='Meta+V Control+V'>
+          Paste <Kbd keys={['mod', 'v']} size='sm' className='ms-auto' />
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  ),
+};
+
+export const WithText: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  render: () => (
+    <p className='body-2 text-base'>
+      Press <Kbd keys='escape' size='sm' /> to close the dialog.
+    </p>
   ),
 };
