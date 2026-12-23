@@ -4,20 +4,27 @@ import { withoutLinkNavigation } from '../../../../../.storybook/withoutLinkNavi
 import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
 import { getBreadcrumbItems } from './getBreadcrumbItems';
 
-const levels = getBreadcrumbItems({
-  pattern:
+const levels = [
+  { href: '/', label: 'Home' },
+  ...getBreadcrumbItems(
     '/portfolio/accounts/:currency/:addressType/transactions/:transactionId',
-  pathname: '/portfolio/accounts/bitcoin/native-segwit/transactions/details',
-  rootLabel: 'Home',
-  labels: {
-    portfolio: 'Portfolio',
-    accounts: 'Accounts',
-    currency: 'Bitcoin',
-    addressType: 'Native SegWit',
-    transactions: 'Transactions',
-    transactionId: 'Details',
-  },
-});
+    {
+      params: {
+        currency: 'bitcoin',
+        addressType: 'native-segwit',
+        transactionId: 'details',
+      },
+      labels: {
+        portfolio: 'Portfolio',
+        accounts: 'Accounts',
+        currency: 'Bitcoin',
+        addressType: 'Native SegWit',
+        transactions: 'Transactions',
+        transactionId: 'Details',
+      },
+    },
+  ),
+];
 
 const meta = {
   component: Breadcrumb,
@@ -110,16 +117,17 @@ export const WithClickHandler: Story = {
 
 export const WithActiveItem: Story = {
   render: () => {
-    const items = getBreadcrumbItems({
-      pattern: '/accounts/:accountId/transactions',
-      pathname: '/accounts/bitcoin/transactions',
-      rootLabel: 'Home',
-      labels: {
-        accounts: 'Accounts',
-        accountId: 'Bitcoin',
-        transactions: 'Transactions',
-      },
-    });
+    const items = [
+      { href: '/', label: 'Home' },
+      ...getBreadcrumbItems('/accounts/:accountId/transactions', {
+        params: { accountId: 'bitcoin' },
+        labels: {
+          accounts: 'Accounts',
+          accountId: 'Bitcoin',
+          transactions: 'Transactions',
+        },
+      }),
+    ];
     const [activeHref, setActiveHref] = useState('/accounts/bitcoin');
 
     return (
@@ -174,15 +182,14 @@ export const ResponsivenessShowcase: Story = {
   ),
 };
 
-export const WithPathname: Story = {
+export const WithRouteParams: Story = {
   render: () => {
     const accountNames: Record<string, string> = { '7f3a': 'Main account' };
-    const items = getBreadcrumbItems({
-      pattern: '/accounts/:accountId/transactions',
-      pathname: '/app/accounts/7f3a/transactions?page=2',
-      basePath: '/app',
-      rootLabel: 'Home',
+    // In an app, `params` comes from the router, e.g. `useParams()`.
+    const items = getBreadcrumbItems('/app/accounts/:accountId/transactions', {
+      params: { accountId: '7f3a' },
       labels: {
+        app: 'Home',
         accounts: 'Accounts',
         accountId: ({ accountId }) => accountNames[accountId] ?? accountId,
         transactions: 'Transactions',

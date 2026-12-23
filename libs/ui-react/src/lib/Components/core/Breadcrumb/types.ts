@@ -41,8 +41,8 @@ export type BreadcrumbItemProps = {
   active?: boolean;
   /**
    * The entries of a menu opened from the item, to jump to a sibling page
-   * without leaving the trail. The menu opens on hover; a click still follows
-   * `href`.
+   * without leaving the trail. The menu opens on hover or `ArrowDown`. A click
+   * still follows `href`, except on the current page, where it opens the menu.
    */
   subItems?: BreadcrumbSubItem[];
   /**
@@ -71,13 +71,9 @@ export type BreadcrumbSubItem = {
 
 export type BreadcrumbItemData = {
   /**
-   * The cumulative path up to and including this segment.
+   * The path up to and including this segment, with params filled in.
    */
   href: string;
-  /**
-   * The URL-decoded path segment. Empty for the root item.
-   */
-  segment: string;
   /**
    * The label to display.
    */
@@ -85,18 +81,21 @@ export type BreadcrumbItemData = {
 };
 
 /**
- * The names of the `:param` segments of a route pattern.
+ * The names of the `:param` segments of a route pattern. A pattern typed as a
+ * plain `string` gives `string`, so any param name is accepted.
  */
 export type BreadcrumbPatternParams<TPattern extends string> =
-  TPattern extends `${string}:${infer Param}/${infer Rest}`
-    ? Param | BreadcrumbPatternParams<`/${Rest}`>
-    : TPattern extends `${string}:${infer Param}`
-      ? Param
-      : never;
+  string extends TPattern
+    ? string
+    : TPattern extends `${string}:${infer Param}/${infer Rest}`
+      ? Param | BreadcrumbPatternParams<`/${Rest}`>
+      : TPattern extends `${string}:${infer Param}`
+        ? Param
+        : never;
 
 /**
- * A segment's label, or a function of the decoded route params that returns
- * it. `null` leaves the segment out of the trail.
+ * A segment's label, or a function of the route params that returns it.
+ * `null` leaves the segment out of the trail.
  */
 export type BreadcrumbLabel<TParam extends string = string> =
   | string
@@ -105,28 +104,17 @@ export type BreadcrumbLabel<TParam extends string = string> =
 
 export type GetBreadcrumbItemsOptions<TPattern extends string = string> = {
   /**
-   * The route pattern the pathname matches, with `:name` for each dynamic
-   * segment, for example `/accounts/:accountId`. Relative to `basePath`.
+   * The value of each `:param` of the pattern, as your router gives them
+   * (`useParams()`). The trail stops before the first param with no value.
    */
-  pattern: TPattern;
-  /**
-   * The current pathname. It must match `pattern` segment by segment;
-   * otherwise no item is returned.
-   */
-  pathname: string;
-  /**
-   * The label of a leading item that links to the root (or to `basePath`).
-   * No root item is added when unset.
-   */
-  rootLabel?: string;
-  /**
-   * A path prefix the app is mounted under. When the pathname starts with it
-   * (matched on whole segments), it is kept in every `href` but produces no item.
-   */
-  basePath?: string;
+  params?: Readonly<
+    Partial<Record<BreadcrumbPatternParams<TPattern>, string | undefined>>
+  >;
   /**
    * The label of each segment, keyed by the static segment (`accounts`) or by
-   * the param name (`accountId`). Segments not listed show their decoded value.
+   * the param name (`accountId`). Segments not listed show their own text, or
+   * the param value. Map a segment to `null` to leave it out, for example the
+   * base path the app is mounted under.
    *
    * @example
    * { accounts: t('accounts'), accountId: ({ accountId }) => getAccountName(accountId) }

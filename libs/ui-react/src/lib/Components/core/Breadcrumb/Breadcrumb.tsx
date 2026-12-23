@@ -2,8 +2,8 @@ import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
-import type { ComponentProps, ReactElement } from 'react';
-import { Children, Fragment, isValidElement } from 'react';
+import type { ComponentProps, KeyboardEvent, ReactElement } from 'react';
+import { Children, Fragment, isValidElement, useState } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { useRender } from '../../../../utils/useRender';
 import { ChevronRight, MoreHorizontal } from '../../symbols';
@@ -31,13 +31,6 @@ const itemStyles = cva(
     },
   },
 );
-
-function keepPressForNavigation(
-  open: boolean,
-  eventDetails: Parameters<NonNullable<MenuProps['onOpenChange']>>[1],
-): void {
-  if (open && eventDetails.reason === 'trigger-press') eventDetails.cancel();
-}
 
 function BreadcrumbSeparator() {
   return <ChevronRight size={16} className='text-muted rtl:-scale-x-100' />;
@@ -190,7 +183,8 @@ export function Breadcrumb({
  *
  * Pass `render` to swap the link for a router link; the same value renders the
  * item's entry when it is collapsed into the overflow menu. Pass `subItems` to
- * open a menu of related pages on hover; a click still follows the link.
+ * open a menu of related pages on hover or `ArrowDown`; a click still
+ * follows the link, and on the current page it opens the menu.
  *
  * @example
  * <BreadcrumbItem href='/accounts'>Accounts</BreadcrumbItem>
@@ -223,6 +217,26 @@ export function BreadcrumbItem({
   });
   const active = activeProp ?? isLast;
   const hasMenu = subItems !== undefined && subItems.length > 0;
+  const [open, setOpen] = useState(false);
+
+  const handleOpenChange: MenuProps['onOpenChange'] = (nextOpen, details) => {
+    // A press on a link follows it. Only the current page, which has nowhere
+    // to go, opens its menu on press, so touch users can still reach it.
+    if (nextOpen && details.reason === 'trigger-press' && !active) {
+      details.cancel();
+      return;
+    }
+    setOpen(nextOpen);
+  };
+
+  // The keyboard equivalent of hover: Enter keeps following the link.
+  const handleKeyDown = (event: KeyboardEvent<HTMLAnchorElement>): void => {
+    props.onKeyDown?.(event);
+    if (hasMenu && !event.defaultPrevented && event.key === 'ArrowDown') {
+      event.preventDefault();
+      setOpen(true);
+    }
+  };
 
   const item = useRender<BreadcrumbItemState, HTMLElement>({
     render: active ? undefined : render,
@@ -231,6 +245,7 @@ export function BreadcrumbItem({
     state: { active },
     props: {
       ...props,
+      onKeyDown: handleKeyDown,
       ...(active ? { 'aria-current': 'page' } : { href }),
       ...(hasMenu && { role: props.role }),
       className: cn(itemStyles({ active }), className),
@@ -240,7 +255,7 @@ export function BreadcrumbItem({
   if (!hasMenu) return item;
 
   return (
-    <Menu onOpenChange={keepPressForNavigation}>
+    <Menu open={open} onOpenChange={handleOpenChange}>
       {/* Base UI's trigger, for `nativeButton`: the item is a link or text. */}
       <MenuPrimitive.Trigger
         openOnHover

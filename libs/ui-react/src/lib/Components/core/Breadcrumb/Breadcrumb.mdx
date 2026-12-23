@@ -27,7 +27,7 @@ A breadcrumb shows where the current page sits in the navigation hierarchy and l
 - **Current page**: the last item, in the base color and marked `aria-current="page"`, without a link
 - **Separator**: a chevron between items, mirrored in right-to-left locales
 - **Overflow menu (optional)**: an ellipsis icon button that opens a menu with the collapsed items, on hover or click
-- **Sub-items menu (optional)**: a menu of related pages that opens on hover over an item; a click still follows the item
+- **Sub-items menu (optional)**: a menu of related pages that opens on hover or <kbd>ArrowDown</kbd>; a click still follows the item, and on the current page it opens the menu
 
 ## Properties
 
@@ -43,7 +43,7 @@ Pass items as direct children or as an array (`items.map(…)`).
 
 ### Sub-items
 
-Pass `subItems` to an item to let users jump to a sibling page straight from the trail, for example to switch to another account. Hovering the item opens a menu listing them, and a click still follows its link. Pass an array of `{ label, href }`: each entry renders as a real link in the menu, and takes a `render` for router links. Any item can take sub-items; the typical place is the current page.
+Pass `subItems` to an item to let users jump to a sibling page straight from the trail, for example to switch to another account. Hovering the item or pressing <kbd>ArrowDown</kbd> on it opens a menu listing them, and a click still follows its link. On the current page, which has no link, a click or tap opens the menu too, so touch users can reach it. Pass an array of `{ label, href }`: each entry renders as a real link in the menu, and takes a `render` for router links. Any item can take sub-items; the typical place is the current page.
 
 When an item with sub-items collapses into the overflow menu, its entry links to the item only, without its sub-items.
 
@@ -67,7 +67,7 @@ Without `maxItems`, the trail wraps onto as many lines as it needs, and the sepa
 - Items are an ordered list (`<ol>`), so screen readers announce the depth.
 - The current page carries `aria-current="page"`.
 - Separators are decorative and hidden from assistive technology.
-- The overflow trigger is a button with a translated label ("Show path"). An item with sub-items stays a link (or the current page) with `aria-haspopup="menu"`, and its menu opens on hover only. The overflow menu opens on hover, click or <kbd>Enter</kbd>. Both menus support arrow-key navigation, typeahead, and close on <kbd>Escape</kbd>.
+- The overflow trigger is a button with a translated label ("Show path"). An item with sub-items stays a link (or the current page) with `aria-haspopup="menu"`, and its menu opens on hover or <kbd>ArrowDown</kbd> (and on click or <kbd>Enter</kbd> for the current page). On touch screens, sub-items of a link item can't be reached, so put them on the current page. The overflow menu opens on hover, click or <kbd>Enter</kbd>. Both menus support arrow-key navigation, typeahead, and close on <kbd>Escape</kbd>.
 
 </Tab>
 <Tab label="Implementation">
@@ -123,31 +123,33 @@ A function receives the props to spread and the item state (`active`):
 
 <Source of={BreadcrumbStories.WithClickHandler} />
 
-## Building the trail from the URL
+## Building the trail from the route
 
-`getBreadcrumbItems` turns the current pathname into cumulative `{ href, segment, label }` items, using the route pattern it matches: `/accounts/:accountId` on `/accounts/42` gives `/accounts` and `/accounts/42`. It ignores the query string, the hash, and trailing or doubled slashes, and decodes each segment.
+`getBreadcrumbItems(pattern, { params, labels })` turns the route pattern of the current page and its params into cumulative `{ href, label }` items: `/accounts/:accountId` with `{ accountId: '42' }` gives `/accounts` and `/accounts/42`. Pass the params your router gives (`useParams()`); each `href` is the pattern with the params filled in, so there is no URL to parse.
 
-- `pattern` is the route the page is mounted on, with `:name` for each dynamic segment, as in your router. A pathname that doesn't match it returns no item.
-- `pathname` is the current URL path, for example `location.pathname`.
-- `labels` is keyed by the pattern, not by the URL: a static segment by its text (`accounts`), a dynamic one by its param name (`accountId`). A label is a string, or a function that receives the decoded params, so the map doesn't depend on the current IDs and two params holding the same value never collide. Use `null` (or return it) to leave a segment out. Segments not listed keep their decoded text.
-- `rootLabel` adds a leading item that links to the root. There is no default, so nothing ships untranslated.
-- `basePath` is a prefix the app is mounted under. It is matched on whole segments, kept in every `href`, and produces no item.
+- `labels` is keyed by the pattern, not by the URL: a static segment by its text (`accounts`), a param by its name (`accountId`). A label is a string, or a function of the params, so the map doesn't depend on the current IDs and two params holding the same value never collide. Segments not listed show their text or param value.
+- Map a segment to `null` (or return it) to leave it out, for example the base path the app is mounted under.
+- The trail stops before the first param with no value.
+- There is no root item, so nothing ships untranslated. Add one yourself: `[{ href: '/', label: t('home') }, ...items]`.
 
 ```tsx
-const items = getBreadcrumbItems({
-  pattern: '/accounts/:accountId/transactions/:transactionId',
-  pathname: location.pathname,
-  rootLabel: t('nav.home'),
-  labels: {
-    accounts: t('nav.accounts'),
-    accountId: ({ accountId }) => getAccountName(accountId),
-    transactions: t('nav.transactions'),
-    transactionId: ({ transactionId }) => getTransactionId(transactionId),
+const { accountId, transactionId } = useParams();
+
+const items = getBreadcrumbItems(
+  '/accounts/:accountId/transactions/:transactionId',
+  {
+    params: { accountId, transactionId },
+    labels: {
+      accounts: t('nav.accounts'),
+      accountId: ({ accountId }) => getAccountName(accountId),
+      transactions: t('nav.transactions'),
+      transactionId: ({ transactionId }) => getTransactionId(transactionId),
+    },
   },
-});
+);
 ```
 
-<Source of={BreadcrumbStories.WithPathname} />
+<Source of={BreadcrumbStories.WithRouteParams} />
 
 </Tab>
 </CustomTabs>

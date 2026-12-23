@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { createRef } from 'react';
 import type { MouseEvent } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -211,6 +217,46 @@ describe('Breadcrumb', () => {
       expect(current).toHaveAttribute('aria-current', 'page');
       expect(current).not.toHaveAttribute('role');
       hover(current);
+
+      expect(
+        await screen.findByRole('menuitem', { name: 'Ethereum' }),
+      ).toBeInTheDocument();
+    });
+
+    it('should open the sub-items menu on ArrowDown and focus it', async () => {
+      render(
+        <Breadcrumb>
+          <BreadcrumbItem
+            href='/accounts'
+            subItems={[{ label: 'Ethereum', href: '/eth' }]}
+          >
+            Accounts
+          </BreadcrumbItem>
+          <BreadcrumbItem>Bitcoin</BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      const link = screen.getByRole('link', { name: 'Accounts' });
+      link.focus();
+      fireEvent.keyDown(link, { key: 'ArrowDown' });
+
+      const menu = await screen.findByRole('menu');
+      await waitFor(() => {
+        expect(menu.contains(document.activeElement)).toBe(true);
+      });
+    });
+
+    it('should open the sub-items menu on click on the current page', async () => {
+      render(
+        <Breadcrumb>
+          <BreadcrumbItem href='/accounts'>Accounts</BreadcrumbItem>
+          <BreadcrumbItem subItems={[{ label: 'Ethereum', href: '/eth' }]}>
+            Bitcoin
+          </BreadcrumbItem>
+        </Breadcrumb>,
+      );
+
+      openMenu(screen.getByText('Bitcoin'));
 
       expect(
         await screen.findByRole('menuitem', { name: 'Ethereum' }),
