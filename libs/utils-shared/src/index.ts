@@ -17,3 +17,4 @@ export * from './lib/shallowEqual';
 export * from './lib/resolveBaseInputPlaceholder';
 export * from './lib/translations';
 export * from './lib/slider';
+export * from './lib/shortcut';
