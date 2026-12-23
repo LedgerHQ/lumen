@@ -4,7 +4,6 @@ import type { TextDirection } from './ThemeProvider.types';
 const readRootDirection = (): TextDirection =>
   document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
 
-// The app or an i18n library may change `dir` outside React.
 const subscribeToRootDirection = (callback: () => void): (() => void) => {
   const observer = new MutationObserver(callback);
   observer.observe(document.documentElement, {

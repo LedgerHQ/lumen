@@ -36,7 +36,6 @@ export function LumenStyleSheetProvider({
   const nativeColorScheme = useReactNativeColorScheme();
   const currentColorScheme =
     colorScheme ?? nativeColorScheme ?? DEFAULT_COLOR_SCHEME;
-  // React Native mirrors `start`/`end` styles from I18nManager.
   const currentDirection: TextDirection =
     direction ?? (I18nManager.isRTL ? 'rtl' : 'ltr');
 

@@ -50,7 +50,6 @@ export function ThemeProvider({
 
   return (
     <ThemeProviderContext value={value as ThemeProviderState}>
-      {/* Base UI ignores `dir`: its keyboard navigation needs this. */}
       <DirectionProvider direction={resolvedDirection}>
         <TranslationsProvider locale={locale}>{children}</TranslationsProvider>
       </DirectionProvider>
