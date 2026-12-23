@@ -735,7 +735,7 @@ export const WithIconsInTree: Story = {
   ),
 };
 
-export const WithAccordion: Story = {
+export const WithControlledExpanded: Story = {
   parameters: {
     backgrounds: { default: 'light' },
   },
@@ -755,7 +755,6 @@ export const WithAccordion: Story = {
         <SideBar
           width={256}
           density='compact'
-          multiple={false}
           expanded={expanded}
           onExpandedChange={setExpanded}
           defaultActive='button'

@@ -68,7 +68,6 @@ export function SideBar<T extends SideBarValue = SideBarValue>({
   expanded,
   defaultExpanded,
   onExpandedChange,
-  multiple = true,
   children,
   className,
   style,
@@ -89,13 +88,12 @@ export function SideBar<T extends SideBarValue = SideBarValue>({
       : undefined,
   });
 
-  const { isExpanded, setGroupExpanded, registerGroup } = useSideBarExpanded({
+  const { isExpanded, setGroupExpanded } = useSideBarExpanded({
     expanded,
     defaultExpanded,
     onExpandedChange: onExpandedChange
       ? (values) => onExpandedChange(values as T[])
       : undefined,
-    multiple,
   });
 
   return (
@@ -110,7 +108,6 @@ export function SideBar<T extends SideBarValue = SideBarValue>({
         density,
         isExpanded,
         setGroupExpanded,
-        registerGroup,
       }}
     >
       <nav

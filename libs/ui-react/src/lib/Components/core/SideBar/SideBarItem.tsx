@@ -159,12 +159,11 @@ export function SideBarItem<T extends SideBarValue = SideBarValue>({
     density,
     isExpanded,
     setGroupExpanded,
-    registerGroup,
   } = useSideBarContext({
     consumerName: 'SideBarItem',
     contextRequired: true,
   });
-  const { depth, parent, inTree } = useSideBarLevelContext({
+  const { depth, inTree } = useSideBarLevelContext({
     consumerName: 'SideBarItem',
     contextRequired: true,
   });
@@ -173,7 +172,6 @@ export function SideBarItem<T extends SideBarValue = SideBarValue>({
   const labelledBy = label == null ? undefined : labelId;
 
   const isGroup = Children.toArray(children).length > 0;
-  if (isGroup) registerGroup(value, parent);
   const expanded = isGroup && isExpanded(value);
 
   const isActive = active === value;

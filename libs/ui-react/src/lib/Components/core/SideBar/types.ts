@@ -58,10 +58,6 @@ export type SideBarContextValue = {
    * Opens or closes a group.
    */
   setGroupExpanded: (value: string, open: boolean) => void;
-  /**
-   * Records the parent of a group, for one-open-at-a-time levels.
-   */
-  registerGroup: (value: string, parent: string | null) => void;
 };
 
 /**
@@ -127,11 +123,6 @@ export type SideBarProps<T extends SideBarValue = SideBarValue> = {
    * Callback fired when a group opens or closes.
    */
   onExpandedChange?: (expanded: T[]) => void;
-  /**
-   * Whether several groups of the same level can be open at once. When `false`, opening a group closes its siblings.
-   * @default true
-   */
-  multiple?: boolean;
   /**
    * The children of the sidebar (SideBarLeading, SideBarTrailing).
    */

@@ -1188,28 +1188,6 @@ describe('SideBar Component', () => {
       expect(getPanel('Components')).not.toHaveAttribute('inert');
     });
 
-    it('should close the siblings of an opened group when multiple is false', () => {
-      const handleExpandedChange = vi.fn();
-      renderTree({
-        multiple: false,
-        defaultExpanded: ['getting-started', 'setup'],
-        onExpandedChange: handleExpandedChange,
-      });
-
-      fireEvent.click(getChevron('Advanced'));
-
-      expect(handleExpandedChange).toHaveBeenLastCalledWith([
-        'getting-started',
-        'advanced',
-      ]);
-      expect(getPanel('Setup')).toHaveAttribute('inert');
-
-      fireEvent.click(getChevron('Components'));
-
-      expect(getPanel('Getting started')).toHaveAttribute('inert');
-      expect(getPanel('Components')).not.toHaveAttribute('inert');
-    });
-
     it('should mark the current nested item and keep closed groups in the server HTML', () => {
       const html = renderToString(
         <SideBar density='compact' active='vite'>
@@ -1414,15 +1392,6 @@ describe('SideBar Component', () => {
 
       expect(getContent('Recents')).not.toHaveAttribute('inert');
       expect(getContent('Guides')).toHaveAttribute('inert');
-    });
-
-    it('should keep one section open when multiple is false', () => {
-      renderSections({ multiple: false, defaultExpanded: ['recents'] });
-
-      fireEvent.click(screen.getByRole('button', { name: 'Guides' }));
-
-      expect(getContent('Recents')).toHaveAttribute('inert');
-      expect(getContent('Guides')).not.toHaveAttribute('inert');
     });
 
     it('should always show a section that is not collapsible', () => {

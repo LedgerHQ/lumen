@@ -29,7 +29,7 @@ export function SideBarSubMenu({
     consumerName: 'SideBarSubMenu',
     contextRequired: true,
   });
-  const { value, expanded, panelId, labelId, depth } = useSideBarItemContext({
+  const { expanded, panelId, labelId, depth } = useSideBarItemContext({
     consumerName: 'SideBarSubMenu',
     contextRequired: true,
   });
@@ -46,9 +46,7 @@ export function SideBarSubMenu({
         className={cn(sideBarVariants.subMenu({ density }), className)}
         {...props}
       >
-        <SideBarLevelProvider
-          value={{ depth: depth + 1, parent: value, inTree: true }}
-        >
+        <SideBarLevelProvider value={{ depth: depth + 1, inTree: true }}>
           {children}
         </SideBarLevelProvider>
       </div>

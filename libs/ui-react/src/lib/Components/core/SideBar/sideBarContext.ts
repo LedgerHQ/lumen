@@ -7,8 +7,6 @@ export const [SideBarProvider, useSideBarContext] =
 export type SideBarLevelContextValue = {
   /** Nesting depth of the items below: 0 at the top, +1 per sub-menu. */
   depth: number;
-  /** The group these items belong to, or `null` at the top. */
-  parent: string | null;
   /** Inside a tree (a section or a sub-menu): rows keep a chevron slot so labels align. */
   inTree: boolean;
 };
@@ -16,7 +14,6 @@ export type SideBarLevelContextValue = {
 export const [SideBarLevelProvider, useSideBarLevelContext] =
   createSafeContext<SideBarLevelContextValue>('SideBarLevel', {
     depth: 0,
-    parent: null,
     inTree: false,
   });
 

@@ -4,11 +4,7 @@ import type { Ref } from 'react';
 import { useCallback, useId } from 'react';
 import { ChevronDown } from '../../symbols';
 import { Disclosure } from './Disclosure';
-import {
-  SideBarLevelProvider,
-  useSideBarContext,
-  useSideBarLevelContext,
-} from './sideBarContext';
+import { SideBarLevelProvider, useSideBarContext } from './sideBarContext';
 import { sideBarVariants } from './sideBarVariants';
 import type {
   SideBarSectionContentProps,
@@ -58,19 +54,13 @@ export function SideBarSection<T extends SideBarValue = SideBarValue>({
   className,
   ...props
 }: SideBarSectionProps<T>) {
-  const { density, isExpanded, setGroupExpanded, registerGroup } =
-    useSideBarContext({
-      consumerName: 'SideBarSection',
-      contextRequired: true,
-    });
-  const { parent } = useSideBarLevelContext({
+  const { density, isExpanded, setGroupExpanded } = useSideBarContext({
     consumerName: 'SideBarSection',
     contextRequired: true,
   });
   const titleId = useId();
   const contentId = useId();
 
-  if (collapsible) registerGroup(value, parent);
   const open = !collapsible || isExpanded(value);
 
   const toggle = useCallback(() => {
@@ -192,7 +182,7 @@ export function SideBarSectionContent({
     consumerName: 'SideBarSectionContent',
     contextRequired: true,
   });
-  const { value, open, titleId, contentId } = useSideBarSectionContext({
+  const { open, titleId, contentId } = useSideBarSectionContext({
     consumerName: 'SideBarSectionContent',
     contextRequired: true,
   });
@@ -208,7 +198,7 @@ export function SideBarSectionContent({
         className={cn(sideBarVariants.subMenu({ density }), className)}
         {...props}
       >
-        <SideBarLevelProvider value={{ depth: 0, parent: value, inTree: true }}>
+        <SideBarLevelProvider value={{ depth: 0, inTree: true }}>
           {children}
         </SideBarLevelProvider>
       </div>

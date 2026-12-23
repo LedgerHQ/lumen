@@ -59,13 +59,13 @@ Use `render` to replace the item's `<button>` with your router's link. The item 
 
 Put a `SideBarSubMenu` inside a `SideBarItem` to nest items, as many levels as needed. The chevron opens and closes the group; clicking the label selects the item and opens it. Closed groups stay in the HTML, inert, so their links remain crawlable. The rows leading to the active item are shown in bold. A group with an icon shows it in place of the chevron, which appears on hover and keyboard focus.
 
-The open groups are one list on the root: `expanded`, `defaultExpanded` and `onExpandedChange`. Several groups can be open at once; set `multiple={false}` to keep one open group per level. `setExpanded([])` collapses everything.
+The open groups are one list on the root: `expanded`, `defaultExpanded` and `onExpandedChange`. Several groups can be open at once. `setExpanded([])` collapses everything.
 
 <Canvas of={SideBarStories.WithSubMenu} />
 
 <Canvas of={SideBarStories.WithIconsInTree} />
 
-<Canvas of={SideBarStories.WithAccordion} />
+<Canvas of={SideBarStories.WithControlledExpanded} />
 
 ### Sections
 
