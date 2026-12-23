@@ -47,7 +47,7 @@ export function Kbd({
 
   return (
     <kbd dir='ltr' className={cn(kbdStyles({ size }), className)} {...props}>
-      <span aria-hidden>
+      <span aria-hidden className='pointer-events-none'>
         {resolvedKeys
           .map(({ glyph }) => glyph)
           .join(platform === 'mac' ? ' ' : '+')}
