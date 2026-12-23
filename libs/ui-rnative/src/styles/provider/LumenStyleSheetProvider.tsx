@@ -11,6 +11,7 @@ import {
   COLOR_SCHEMES,
   type LumenStyleSheetProviderProps,
   type TextDirection,
+  type ThemeDirection,
 } from './types';
 
 const DEFAULT_COLOR_SCHEME = COLOR_SCHEMES.dark;
@@ -18,7 +19,7 @@ const DEFAULT_COLOR_SCHEME = COLOR_SCHEMES.dark;
 export type LumenStyleSheetContextValue = {
   theme: LumenStyleSheetTheme;
   colorScheme: ColorSchemeName;
-  direction: TextDirection;
+  direction: ThemeDirection;
 };
 
 const [LumenStyleSheetContextProvider, _useLumenStyleSheetContext] =
@@ -35,8 +36,7 @@ export function LumenStyleSheetProvider({
   const nativeColorScheme = useReactNativeColorScheme();
   const currentColorScheme =
     colorScheme ?? nativeColorScheme ?? DEFAULT_COLOR_SCHEME;
-  // I18nManager is the source of truth: React Native mirrors `start`/`end`
-  // styles from it, and it only changes on app restart.
+  // React Native mirrors `start`/`end` styles from I18nManager.
   const currentDirection: TextDirection =
     direction ?? (I18nManager.isRTL ? 'rtl' : 'ltr');
 
@@ -46,7 +46,10 @@ export function LumenStyleSheetProvider({
     return {
       theme: createStylesheetTheme(currentTheme),
       colorScheme: currentColorScheme,
-      direction: currentDirection,
+      direction: {
+        value: currentDirection,
+        isRTL: currentDirection === 'rtl',
+      },
     };
   }, [themes, currentColorScheme, currentDirection]);
 

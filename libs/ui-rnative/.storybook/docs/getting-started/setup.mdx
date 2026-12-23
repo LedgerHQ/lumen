@@ -144,7 +144,9 @@ The ThemeProvider follows it, and `useTheme` exposes it for the rare style that 
 ```tsx
 import { useTheme } from '@ledgerhq/lumen-ui-rnative/styles';
 
-const { direction } = useTheme(); // 'ltr' | 'rtl'
+const { direction } = useTheme();
+direction.value; // 'ltr' | 'rtl'
+direction.isRTL; // boolean
 ```
 
 Pass the `direction` prop only to test or preview a direction: it does not change how React Native lays out the screen.

@@ -58,18 +58,24 @@ describe('useTheme direction', () => {
   it('follows I18nManager when no direction is given', () => {
     jest.replaceProperty(I18nManager, 'isRTL', true);
 
-    expect(renderDirection().result.current).toBe('rtl');
+    expect(renderDirection().result.current).toEqual({
+      value: 'rtl',
+      isRTL: true,
+    });
   });
 
   it('defaults to ltr', () => {
     jest.replaceProperty(I18nManager, 'isRTL', false);
 
-    expect(renderDirection().result.current).toBe('ltr');
+    expect(renderDirection().result.current).toEqual({
+      value: 'ltr',
+      isRTL: false,
+    });
   });
 
   it('returns the given direction over I18nManager', () => {
     jest.replaceProperty(I18nManager, 'isRTL', false);
 
-    expect(renderDirection('rtl').result.current).toBe('rtl');
+    expect(renderDirection('rtl').result.current.isRTL).toBe(true);
   });
 });

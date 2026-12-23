@@ -61,6 +61,8 @@ Read the current direction with `useTheme`, for the rare style CSS cannot mirror
 import { useTheme } from '@ledgerhq/lumen-ui-react';
 
 const { direction } = useTheme();
+direction.value; // 'ltr' | 'rtl'
+direction.isRTL; // boolean
 ```
 
 ### Internationalization

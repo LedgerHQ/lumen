@@ -1,6 +1,10 @@
 import type { PropsWithChildren } from 'react';
 import type { ColorSchemeName } from 'react-native';
-import type { LumenThemes, TextDirection } from '../../../../styles';
+import type {
+  LumenThemes,
+  TextDirection,
+  ThemeDirection,
+} from '../../../../styles';
 import type { SupportedLocale } from '../../../../translations/languages';
 
 export type ThemeProviderProps = PropsWithChildren & {
@@ -9,9 +13,8 @@ export type ThemeProviderProps = PropsWithChildren & {
    */
   colorScheme?: ColorSchemeName;
   /**
-   * The text direction, read with `useTheme().direction`.
-   * Defaults to `I18nManager.isRTL`, which also decides how React Native lays
-   * out `start`/`end` styles: set it only to test or preview a direction.
+   * The text direction. Defaults to `I18nManager.isRTL`, which decides the
+   * actual layout: set it only to test or preview a direction.
    */
   direction?: TextDirection;
   /**
@@ -26,4 +29,4 @@ export type ThemeProviderProps = PropsWithChildren & {
   themes: LumenThemes;
 };
 
-export type { TextDirection };
+export type { TextDirection, ThemeDirection };

@@ -9,6 +9,11 @@ export const COLOR_SCHEMES = {
 
 export type TextDirection = 'ltr' | 'rtl';
 
+export type ThemeDirection = {
+  value: TextDirection;
+  isRTL: boolean;
+};
+
 export type LumenStyleSheetProviderProps = PropsWithChildren & {
   themes: LumenThemes;
   colorScheme?: ColorSchemeName;

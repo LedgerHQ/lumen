@@ -144,7 +144,7 @@ describe('useTheme', () => {
     it('returns the given direction and writes it to the root element', () => {
       const { result } = renderHook(() => useTheme(), { wrapper });
 
-      expect(result.current.direction).toBe('rtl');
+      expect(result.current.direction).toEqual({ value: 'rtl', isRTL: true });
       expect(root).toHaveAttribute('dir', 'rtl');
     });
 
@@ -159,7 +159,7 @@ describe('useTheme', () => {
         wrapper: ({ children }) => <ThemeProvider>{children}</ThemeProvider>,
       });
 
-      expect(result.current.direction).toBe('ltr');
+      expect(result.current.direction).toEqual({ value: 'ltr', isRTL: false });
       expect(root).not.toHaveAttribute('dir');
     });
 
@@ -169,14 +169,13 @@ describe('useTheme', () => {
         wrapper: ({ children }) => <ThemeProvider>{children}</ThemeProvider>,
       });
 
-      expect(result.current.direction).toBe('rtl');
+      expect(result.current.direction.value).toBe('rtl');
 
-      // MutationObserver callbacks run as microtasks.
       await act(async () => {
         root.dir = 'ltr';
       });
 
-      expect(result.current.direction).toBe('ltr');
+      expect(result.current.direction.value).toBe('ltr');
     });
   });
 });

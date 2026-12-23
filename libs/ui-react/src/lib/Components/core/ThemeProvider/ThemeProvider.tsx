@@ -6,7 +6,7 @@ import type {
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { useMemo } from 'react';
 import { TranslationsProvider } from '../../../../translations';
-import type { TextDirection, ThemeProviderProps } from './ThemeProvider.types';
+import type { ThemeDirection, ThemeProviderProps } from './ThemeProvider.types';
 import { COLOR_SCHEMES } from './ThemeProvider.types';
 import {
   useResolvedColorScheme,
@@ -20,7 +20,7 @@ import {
 type ThemeProviderState = {
   theme: LedgerLiveDarkTheme | LedgerLiveLightTheme;
   colorScheme: 'light' | 'dark';
-  direction: TextDirection;
+  direction: ThemeDirection;
 };
 
 const [ThemeProviderContext, useThemeContext] =
@@ -40,14 +40,17 @@ export function ThemeProvider({
   const value = useMemo(
     () => ({
       colorScheme: resolvedColorScheme,
-      direction: resolvedDirection,
+      direction: {
+        value: resolvedDirection,
+        isRTL: resolvedDirection === 'rtl',
+      },
     }),
     [resolvedColorScheme, resolvedDirection],
   );
 
   return (
     <ThemeProviderContext value={value as ThemeProviderState}>
-      {/* Base UI does not read `dir`: its keyboard navigation needs this. */}
+      {/* Base UI ignores `dir`: its keyboard navigation needs this. */}
       <DirectionProvider direction={resolvedDirection}>
         <TranslationsProvider locale={locale}>{children}</TranslationsProvider>
       </DirectionProvider>

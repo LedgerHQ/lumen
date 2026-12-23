@@ -11,6 +11,11 @@ export type ColorSchemeName = keyof typeof COLOR_SCHEMES;
 
 export type TextDirection = 'ltr' | 'rtl';
 
+export type ThemeDirection = {
+  value: TextDirection;
+  isRTL: boolean;
+};
+
 export type ThemeProviderProps = PropsWithChildren & {
   /**
    * The color scheme of the theme.
@@ -19,8 +24,7 @@ export type ThemeProviderProps = PropsWithChildren & {
    */
   colorScheme?: ColorSchemeName;
   /**
-   * The text direction, read with `useTheme().direction`.
-   * When set, it is written to the root element's `dir` attribute.
+   * The text direction, written to the root element's `dir` attribute.
    * Without it, the provider follows that attribute.
    */
   direction?: TextDirection;
