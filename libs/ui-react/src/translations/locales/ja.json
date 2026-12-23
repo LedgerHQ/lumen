@@ -25,6 +25,10 @@
     "banner": {
       "closeAriaLabel": "閉じる"
     },
+    "breadcrumb": {
+      "navigationAriaLabel": "パンくずリスト",
+      "showPathAriaLabel": "パスを表示"
+    },
     "link": {
       "opensInNewTabAriaLabel": "（新しいタブで開く）"
     },

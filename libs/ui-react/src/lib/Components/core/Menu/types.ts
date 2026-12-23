@@ -1,5 +1,5 @@
 import type { Menu as MenuNamespace } from '@base-ui/react/menu';
-import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { ComponentPropsWithRef, ReactNode, Ref } from 'react';
 
 type MenuRootChangeEventDetails = MenuNamespace.Root.ChangeEventDetails;
 
@@ -55,6 +55,29 @@ export type MenuTriggerProps = {
    * @example render={(props) => <IconButton {...props} icon={MoreVertical} aria-label="Open Menu" />}
    */
   render: MenuNamespace.Trigger.Props['render'];
+
+  /**
+   * Whether the menu also opens when the trigger is hovered.
+   *
+   * @default false
+   */
+  openOnHover?: boolean;
+
+  /**
+   * How long to wait before opening the menu on hover, in milliseconds.
+   * Requires `openOnHover`.
+   *
+   * @default 100
+   */
+  delay?: number;
+
+  /**
+   * How long to wait before closing a menu opened on hover, in milliseconds.
+   * Requires `openOnHover`.
+   *
+   * @default 0
+   */
+  closeDelay?: number;
 } & Omit<ComponentPropsWithRef<'button'>, 'children'>;
 
 /**
@@ -110,16 +133,42 @@ export type MenuContentProps = {
 } & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 /**
- * Props for a Menu item component.
- *
- * The component that contains the dropdown menu items.
+ * Props shared by `MenuItem` and `MenuLinkItem`.
  */
-export type MenuItemProps = {
+type BaseMenuItemProps<TRender> = {
   /**
    * Additional CSS class names to apply to the item.
    */
   className?: string;
 
+  /**
+   * The text matched by typeahead. Defaults to the item's text content.
+   */
+  label?: string;
+
+  /**
+   * Whether the menu closes when this item is clicked.
+   *
+   * @default true
+   */
+  closeOnClick?: boolean;
+
+  /**
+   * Replaces the rendered element, for example with a router link.
+   *
+   * @example render={<RouterLink to='/settings' />}
+   */
+  render?: TRender;
+};
+
+/**
+ * Props for a Menu item component.
+ *
+ * The component that contains the dropdown menu items.
+ */
+export type MenuItemProps = BaseMenuItemProps<
+  MenuNamespace.Item.Props['render']
+> & {
   /**
    * The visual appearance of the item, used to signal intent.
    *
@@ -133,27 +182,22 @@ export type MenuItemProps = {
    * @default false
    */
   disabled?: boolean;
+} & Omit<ComponentPropsWithRef<'div'>, 'className'>;
 
+/**
+ * Props for a Menu link item component.
+ *
+ * An item that navigates to another page. Renders a real `<a>` element, so it
+ * keeps link semantics (open in a new tab, copy link address).
+ */
+export type MenuLinkItemProps = BaseMenuItemProps<
+  MenuNamespace.LinkItem.Props['render']
+> & {
   /**
-   * Optional text used for typeahead purposes.
-   * By default, the typeahead behavior will use the `.textContent` of the item.
-   * Use this when the content is complex, or you have non-textual content inside.
+   * The rendered element: the `<a>`, or the one `render` swaps in.
    */
-  label?: string;
-
-  /**
-   * Whether the menu closes when this item is clicked.
-   *
-   * @default true
-   */
-  closeOnClick?: boolean;
-
-  /**
-   * Replaces the rendered element, e.g. to make the item a link.
-   * @example render={<RouterLink to='/settings' />}
-   */
-  render?: MenuNamespace.Item.Props['render'];
-} & ComponentPropsWithRef<'div'>;
+  ref?: Ref<HTMLElement>;
+} & Omit<ComponentPropsWithRef<'a'>, 'className' | 'ref'>;
 
 /**
  * Props for a Menu checkbox item component.

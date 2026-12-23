@@ -25,6 +25,10 @@
     "banner": {
       "closeAriaLabel": "Schließen"
     },
+    "breadcrumb": {
+      "navigationAriaLabel": "Brotkrümelnavigation",
+      "showPathAriaLabel": "Pfad anzeigen"
+    },
     "link": {
       "opensInNewTabAriaLabel": "(Öffnet in neuem Tab)"
     },

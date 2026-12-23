@@ -4,6 +4,7 @@ export * from './AmountDisplay';
 export * from './Avatar';
 export * from './AvatarButton';
 export * from './Banner';
+export * from './Breadcrumb';
 export * from './Button';
 export * from './Card';
 export * from './CardButton';

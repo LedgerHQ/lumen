@@ -6,6 +6,7 @@ import {
   MenuTrigger,
   MenuContent,
   MenuItem,
+  MenuLinkItem,
   MenuCheckboxItem,
   MenuSwitchItem,
   MenuRadioGroup,
@@ -301,5 +302,78 @@ describe('Menu prop forwarding', () => {
 
     fireEvent.click(content);
     expect(onOutsideClick).not.toHaveBeenCalled();
+  });
+
+  it('renders MenuItem through the render prop', () => {
+    render(
+      <Menu open>
+        <MenuTrigger render={<button type='button'>Open Menu</button>} />
+        <MenuContent>
+          <MenuItem render={<section data-custom='' />}>Item 1</MenuItem>
+        </MenuContent>
+      </Menu>,
+    );
+
+    const item = screen.getByRole('menuitem', { name: 'Item 1' });
+    expect(item.tagName).toBe('SECTION');
+    expect(item).toHaveAttribute('data-custom');
+  });
+});
+
+describe('MenuLinkItem', () => {
+  it('renders a menu item that is a real link', async () => {
+    render(
+      <Menu>
+        <MenuTrigger render={<button type='button'>Open Menu</button>} />
+        <MenuContent>
+          <MenuLinkItem href='/settings'>Settings</MenuLinkItem>
+        </MenuContent>
+      </Menu>,
+    );
+
+    openMenu(screen.getByRole('button', { name: 'Open Menu' }));
+
+    const item = await screen.findByRole('menuitem', { name: 'Settings' });
+    expect(item.tagName).toBe('A');
+    expect(item).toHaveAttribute('href', '/settings');
+  });
+
+  it('closes the menu on click by default', async () => {
+    render(
+      <Menu>
+        <MenuTrigger render={<button type='button'>Open Menu</button>} />
+        <MenuContent>
+          <MenuLinkItem href='#settings'>Settings</MenuLinkItem>
+        </MenuContent>
+      </Menu>,
+    );
+
+    openMenu(screen.getByRole('button', { name: 'Open Menu' }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: 'Settings' }));
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('menuitem', { name: 'Settings' }),
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  it('renders through the render prop', async () => {
+    render(
+      <Menu>
+        <MenuTrigger render={<button type='button'>Open Menu</button>} />
+        <MenuContent>
+          <MenuLinkItem render={<a href='/routed' data-router='' />}>
+            Routed
+          </MenuLinkItem>
+        </MenuContent>
+      </Menu>,
+    );
+
+    openMenu(screen.getByRole('button', { name: 'Open Menu' }));
+
+    const item = await screen.findByRole('menuitem', { name: 'Routed' });
+    expect(item).toHaveAttribute('href', '/routed');
+    expect(item).toHaveAttribute('data-router');
   });
 });

@@ -15,6 +15,7 @@ import type {
   MenuTriggerProps,
   MenuContentProps,
   MenuItemProps,
+  MenuLinkItemProps,
   MenuCheckboxItemProps,
   MenuSwitchItemProps,
   MenuRadioItemProps,
@@ -215,6 +216,21 @@ function MenuItem({
   );
 }
 
+function MenuLinkItem({
+  className,
+  closeOnClick = true,
+  ...props
+}: MenuLinkItemProps) {
+  return (
+    <MenuPrimitive.LinkItem
+      data-slot='menu-link-item'
+      closeOnClick={closeOnClick}
+      className={cn(itemStyles(), className)}
+      {...props}
+    />
+  );
+}
+
 function MenuCheckboxItem({
   className,
   children,
@@ -351,6 +367,7 @@ export {
   MenuTrigger,
   MenuContent,
   MenuItem,
+  MenuLinkItem,
   MenuCheckboxItem,
   MenuSwitchItem,
   MenuRadioItem,

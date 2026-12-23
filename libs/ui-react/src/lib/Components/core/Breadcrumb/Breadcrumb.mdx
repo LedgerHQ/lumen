@@ -1,0 +1,155 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as BreadcrumbStories from './Breadcrumb.stories';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
+
+<Meta title='Core/Breadcrumb' of={BreadcrumbStories} />
+
+# Breadcrumb
+
+<CustomTabs>
+  <Tab label="Overview">
+
+## Introduction
+
+A breadcrumb shows where the current page sits in the navigation hierarchy and links back to each of its ancestors. Use it on pages nested two or more levels deep, above the page title.
+
+> View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=23359-119881&m=dev).
+
+## Anatomy
+
+<Canvas of={BreadcrumbStories.Base} />
+
+- **Item**: a link to an ancestor page, in **body-2** and the muted style, with a background on hover and press
+- **Current page**: the last item, in the base color and marked `aria-current="page"`, without a link
+- **Separator**: a chevron between items, mirrored in right-to-left locales
+- **Overflow menu (optional)**: an ellipsis icon button that opens a menu with the collapsed items, on hover or click
+- **Sub-items menu (optional)**: a menu of related pages that opens on hover or <kbd>ArrowDown</kbd>; a click still follows the item, and on the current page it opens the menu
+
+## Properties
+
+<Controls of={BreadcrumbStories.Base} />
+
+### Max items
+
+By default every item is shown and a long trail wraps onto several lines. Set `maxItems` to cap the number of visible items: past it, the middle items collapse into an overflow menu. The first item and the last `maxItems - 1` items stay visible, so the root and the current page are always shown. Collapsed items stay real links in the menu.
+
+Pass items as direct children or as an array (`items.map(…)`).
+
+<Canvas of={BreadcrumbStories.MaxItemsShowcase} />
+
+### Sub-items
+
+Pass `subItems` to an item to let users jump to a sibling page straight from the trail, for example to switch to another account. Hovering the item or pressing <kbd>ArrowDown</kbd> on it opens a menu listing them, and a click still follows its link. On the current page, which has no link, a click or tap opens the menu too, so touch users can reach it. Pass an array of `{ label, href }`: each entry renders as a real link in the menu, and takes a `render` for router links. Any item can take sub-items; the typical place is the current page.
+
+When an item with sub-items collapses into the overflow menu, its entry links to the item only, without its sub-items.
+
+<Canvas of={BreadcrumbStories.WithSubItems} />
+
+### Current page
+
+The last item is the current page by default. It stands out in the base color, keeps the same hover and press backgrounds as the other items, and carries `aria-current="page"` without a link. Set `active` on an item to override this, for example when the last item is a link to a parent of the current view.
+
+<Canvas of={BreadcrumbStories.WithActiveItem} />
+
+## Responsiveness
+
+Without `maxItems`, the trail wraps onto as many lines as it needs, and the separator stays with the item it follows.
+
+<Canvas of={BreadcrumbStories.ResponsivenessShowcase} />
+
+## Accessibility
+
+- The root is a `<nav>` landmark with a translated label ("Breadcrumb"); pass `aria-label` to override it.
+- Items are an ordered list (`<ol>`), so screen readers announce the depth.
+- The current page carries `aria-current="page"`.
+- Separators are decorative and hidden from assistive technology.
+- The overflow trigger is a button with a translated label ("Show path"). An item with sub-items stays a link (or the current page) with `aria-haspopup="menu"`, and its menu opens on hover or <kbd>ArrowDown</kbd> (and on click or <kbd>Enter</kbd> for the current page). On touch screens, sub-items of a link item can't be reached, so put them on the current page. The overflow menu opens on hover, click or <kbd>Enter</kbd>. Both menus support arrow-key navigation, typeahead, and close on <kbd>Escape</kbd>.
+
+</Tab>
+<Tab label="Implementation">
+
+<SetupNote />
+
+## Basic usage
+
+<Source of={BreadcrumbStories.Base} />
+
+## Collapsing a long trail
+
+<Source of={BreadcrumbStories.MaxItemsShowcase} />
+
+## Sub-items
+
+<Source of={BreadcrumbStories.WithSubItems} />
+
+## Controlling the current page
+
+Drive `active` from your own state to choose which item is the current page. Here, clicking an item makes it the current page; the items after it stay links.
+
+<Source of={BreadcrumbStories.WithActiveItem} />
+
+## Router links
+
+Pass `render` to swap the `<a>` for your router's link. The item keeps its styles and children. The same value renders the item's entry when it is collapsed into the overflow menu. `render` is ignored on the current page, which is never a link.
+
+```tsx
+import { Breadcrumb, BreadcrumbItem } from '@ledgerhq/lumen-ui-react';
+import { Link as RouterLink } from 'react-router-dom';
+
+<Breadcrumb>
+  <BreadcrumbItem render={<RouterLink to='/' />}>Home</BreadcrumbItem>
+  <BreadcrumbItem render={<RouterLink to='/accounts' />}>
+    Accounts
+  </BreadcrumbItem>
+  <BreadcrumbItem>Bitcoin</BreadcrumbItem>
+</Breadcrumb>;
+```
+
+A function receives the props to spread and the item state (`active`):
+
+```tsx
+<BreadcrumbItem render={(props) => <RouterLink {...props} to='/accounts' />}>
+  Accounts
+</BreadcrumbItem>
+```
+
+## Click handlers
+
+`BreadcrumbItem` takes every `<a>` prop, including `onClick`. Keep `href` with it, so the item stays a link that can open in a new tab. For an action with no URL, pass `render={<button type='button' />}`: an `<a>` without `href` is neither focusable nor announced as a link.
+
+<Source of={BreadcrumbStories.WithClickHandler} />
+
+## Building the trail from the route
+
+`getBreadcrumbItems(pattern, { params, labels })` turns the route pattern of the current page and its params into cumulative `{ href, label }` items: `/accounts/:accountId` with `{ accountId: '42' }` gives `/accounts` and `/accounts/42`. Pass the params your router gives (`useParams()`); each `href` is the pattern with the params filled in, so there is no URL to parse.
+
+- `labels` is keyed by the pattern, not by the URL: a static segment by its text (`accounts`), a param by its name (`accountId`). A label is a string, or a function of the params, so the map doesn't depend on the current IDs and two params holding the same value never collide. Segments not listed show their text or param value.
+- Map a segment to `null` (or return it) to leave it out, for example the base path the app is mounted under.
+- The trail stops before the first param with no value.
+- There is no root item, so nothing ships untranslated. Add one yourself: `[{ href: '/', label: t('home') }, ...items]`.
+
+```tsx
+const { accountId, transactionId } = useParams();
+
+const items = getBreadcrumbItems(
+  '/accounts/:accountId/transactions/:transactionId',
+  {
+    params: { accountId, transactionId },
+    labels: {
+      accounts: t('nav.accounts'),
+      accountId: ({ accountId }) => getAccountName(accountId),
+      transactions: t('nav.transactions'),
+      transactionId: ({ transactionId }) => getTransactionId(transactionId),
+    },
+  },
+);
+```
+
+<Source of={BreadcrumbStories.WithRouteParams} />
+
+</Tab>
+</CustomTabs>
