@@ -10,10 +10,7 @@ import {
   ListItemDescription,
   ListItemTrailing,
 } from './ListItem';
-import {
-  CustomTabs,
-  Tab,
-} from '../../../../../.storybook/components';
+import { CustomTabs, Tab } from '../../../../../.storybook/components';
 
 <Meta title='Core/ListItem' of={ListItemStories} />
 
@@ -226,13 +223,18 @@ import {
   Tag,
   Box,
 } from '@ledgerhq/lumen-ui-rnative';
-import { Settings, Check, ChevronRight, User } from '@ledgerhq/lumen-ui-rnative/symbols';
+import {
+  Settings,
+  Check,
+  ChevronRight,
+  User,
+} from '@ledgerhq/lumen-ui-rnative/symbols';
 
 function ListVariants() {
   const [selected, setSelected] = useState(false);
 
   return (
-    <Box lx={{ flexDirection: 'column', maxWidth: 's320' }}>
+    <Box lx={{ flexDirection: 'column', maxWidth: 'sXs' }}>
       {/* Chevron - For navigation items */}
       <ListItem>
         <ListItemLeading>
@@ -253,7 +255,9 @@ function ListVariants() {
           <Spot icon={User} />
           <ListItemContent>
             <ListItemTitle>Enable Feature</ListItemTitle>
-            <ListItemDescription>Toggle this setting on/off</ListItemDescription>
+            <ListItemDescription>
+              Toggle this setting on/off
+            </ListItemDescription>
           </ListItemContent>
         </ListItemLeading>
         <ListItemTrailing>
@@ -284,7 +288,9 @@ function ListVariants() {
           <Spot icon={User} />
           <ListItemContent>
             <ListItemTitle>New Feature</ListItemTitle>
-            <ListItemDescription>Recently added functionality</ListItemDescription>
+            <ListItemDescription>
+              Recently added functionality
+            </ListItemDescription>
           </ListItemContent>
         </ListItemLeading>
         <ListItemTrailing>
@@ -391,7 +397,7 @@ import { Settings } from '@ledgerhq/lumen-ui-rnative/symbols';
   <ListItemTrailing>
     <Switch checked={false} disabled />
   </ListItemTrailing>
-</ListItem>
+</ListItem>;
 ```
 
 ### Responsive Layout
@@ -410,7 +416,7 @@ import {
 } from '@ledgerhq/lumen-ui-rnative';
 import { User, ChevronRight } from '@ledgerhq/lumen-ui-rnative/symbols';
 
-<ListItem lx={{ maxWidth: 's256' }}>
+<ListItem lx={{ maxWidth: 's3Xs' }}>
   <ListItemLeading>
     <Spot icon={User} />
     <ListItemContent>
@@ -423,7 +429,7 @@ import { User, ChevronRight } from '@ledgerhq/lumen-ui-rnative/symbols';
   <ListItemTrailing>
     <ChevronRight size={24} />
   </ListItemTrailing>
-</ListItem>
+</ListItem>;
 ```
 
 ### Custom Styling
@@ -441,7 +447,7 @@ import {
 } from '@ledgerhq/lumen-ui-rnative';
 import { ChevronRight } from '@ledgerhq/lumen-ui-rnative/symbols';
 
-<ListItem lx={{ maxWidth: 's320' }}>
+<ListItem lx={{ maxWidth: 'sXs' }}>
   <ListItemLeading>
     <ListItemContent>
       <ListItemTitle>Constrained Width</ListItemTitle>
@@ -453,9 +459,8 @@ import { ChevronRight } from '@ledgerhq/lumen-ui-rnative/symbols';
   <ListItemTrailing>
     <ChevronRight size={24} />
   </ListItemTrailing>
-</ListItem>
+</ListItem>;
 ```
-
 
 </Tab>
 </CustomTabs>

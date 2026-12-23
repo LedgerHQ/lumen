@@ -145,6 +145,14 @@ export const tailwindTarget = (
     // Tailwind resolves `max-w-*` and `basis-*` from spacing first, then
     // these: only the size steps spacing lacks get their own entry.
     const sizeOnly = sizes.filter((key) => !spacingKeys.has(key));
+    // `@md:` container queries can't read `var()`, so the t-shirt sizes go in
+    // as pixels, like the breakpoints. Numeric keys stay out: Tailwind also
+    // reads this namespace for `columns-*`, where `columns-2` means 2 columns.
+    const containers = Object.fromEntries(
+      sizes
+        .filter((key) => !/^\d+$/.test(key))
+        .map((key) => [`--container-${key}`, primitives[`--size-${key}`]]),
+    );
 
     const animations: Declarations = {
       'content-show': `content-show ${duration('300')} ease-in`,
@@ -253,6 +261,8 @@ export const tailwindTarget = (
               value,
             ]),
           ),
+          '--container-*': 'initial',
+          ...containers,
         }),
         ...utilities,
         '',

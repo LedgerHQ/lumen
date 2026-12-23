@@ -233,26 +233,32 @@ To control banner width, use container elements with the `lx` prop:
 ```tsx
 import { Banner, Box } from '@ledgerhq/lumen-ui-rnative';
 
-{/* Full viewport width */}
+{
+  /* Full viewport width */
+}
 <Banner
   title='Full Width'
   description='This banner fills the viewport width'
-/>
+/>;
 
-{/* Constrained width */}
-<Box lx={{ maxWidth: 's400' }}>
+{
+  /* Constrained width */
+}
+<Box lx={{ maxWidth: 'sMd' }}>
   <Banner
     title='Constrained'
     description='This banner is limited by its container'
   />
-</Box>
+</Box>;
 
-{/* With margin */}
+{
+  /* With margin */
+}
 <Banner
   title='With Layout Adjustment'
   description='Use lx prop for layout adjustments'
   lx={{ marginTop: 's16' }}
-/>
+/>;
 ```
 
 ### Complete Example
@@ -346,7 +352,6 @@ Use the `lx` prop for layout adjustments like margins or positioning:
   appearance='info'
 />
 ```
-
 
 </Tab>
 </CustomTabs>

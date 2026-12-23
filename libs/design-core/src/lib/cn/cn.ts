@@ -26,6 +26,12 @@ const twMerge = extendTailwindMerge<'typography'>({
     },
     classGroups: {
       typography: [typographyClassSteps],
+      // tailwind-merge only knows t-shirt widths (Tailwind's containers);
+      // Lumen sizes give the heights the same names.
+      size: [{ size: [validators.isTshirtSize] }],
+      h: [{ h: [validators.isTshirtSize] }],
+      'min-h': [{ 'min-h': [validators.isTshirtSize] }],
+      'max-h': [{ 'max-h': [validators.isTshirtSize] }],
       'bg-image': [
         {
           bg: [{ gradient: [(value: string) => !isGradientColorToken(value)] }],

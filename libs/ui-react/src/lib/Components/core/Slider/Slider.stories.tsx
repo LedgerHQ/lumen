@@ -42,7 +42,7 @@ export const Base: Story = {
     disabled: false,
   },
   render: (args) => (
-    <div className='w-320'>
+    <div className='w-xs'>
       <Slider aria-label='Volume' {...args} />
     </div>
   ),
@@ -51,7 +51,7 @@ export const Base: Story = {
 export const StatesShowcase: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
-    <div className='flex w-320 flex-col gap-32'>
+    <div className='flex w-xs flex-col gap-32'>
       <Slider aria-label='Enabled' defaultValue={50} />
       <Slider aria-label='Disabled' defaultValue={50} disabled />
     </div>
@@ -61,7 +61,7 @@ export const StatesShowcase: Story = {
 export const WithSteps: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
-    <div className='w-320'>
+    <div className='w-xs'>
       <Slider
         aria-label='Level'
         min={0}
@@ -79,7 +79,7 @@ export const WithCustomMarks: Story = {
     const [value, setValue] = useState(0.5);
 
     return (
-      <div className='flex w-320 flex-col gap-8'>
+      <div className='flex w-xs flex-col gap-8'>
         <div className='flex justify-between body-2 text-base'>
           <span id='slippage-title'>Slippage</span>
           <span>{value}%</span>
@@ -108,7 +108,7 @@ export const WithCustomMarks: Story = {
 export const WithMinMaxLabels: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
-    <div className='w-320'>
+    <div className='w-xs'>
       <Slider
         aria-label='Leverage'
         min={1}
@@ -129,7 +129,7 @@ export const WithCommittedValue: Story = {
     const [saved, setSaved] = useState(30);
 
     return (
-      <div className='flex w-320 flex-col gap-8 body-3 text-muted'>
+      <div className='flex w-xs flex-col gap-8 body-3 text-muted'>
         <Slider
           aria-label='Volume'
           value={value}

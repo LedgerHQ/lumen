@@ -29,7 +29,7 @@ const meta = {
   subcomponents: { ClipboardInput },
   decorators: [
     (Story) => (
-      <Box lx={{ width: 's320' }}>
+      <Box lx={{ width: 'sXs' }}>
         <Story />
       </Box>
     ),
@@ -89,7 +89,7 @@ export const CustomResetDelay: Story = {
 export const WithToast: Story = {
   render: () => (
     <SafeAreaProvider>
-      <Box lx={{ height: 's256', justifyContent: 'center' }}>
+      <Box lx={{ height: 's3Xs', justifyContent: 'center' }}>
         <Clipboard
           value='0x71C7656EC7ab88b098defB751B7401B5f6d8976F'
           onCopy={() => toast.info({ title: 'Copied to clipboard' })}

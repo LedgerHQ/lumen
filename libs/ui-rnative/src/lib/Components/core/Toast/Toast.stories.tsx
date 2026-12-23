@@ -234,7 +234,7 @@ export const WithPromise: Story = {
 export const AppearanceShowcase: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
-    <Box lx={{ flexDirection: 'column', gap: 's8', width: 's400' }}>
+    <Box lx={{ flexDirection: 'column', gap: 's8', width: 'sMd' }}>
       <Toast appearance='info' title='Your transaction was sent' />
       <Toast appearance='success' title='Payment done' />
       <Toast appearance='warning' title='Low balance' />
@@ -268,7 +268,7 @@ export const WithVisibleToasts: Story = {
 
     return (
       <SafeAreaProvider>
-        <Box lx={{ width: 's320', height: 's480' }}>
+        <Box lx={{ width: 'sXs', height: 'sLg' }}>
           <Toaster maxItems={RANDOM_APPEARANCES.length} position='top' />
         </Box>
       </SafeAreaProvider>

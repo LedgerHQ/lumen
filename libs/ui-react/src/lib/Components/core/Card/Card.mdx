@@ -59,7 +59,7 @@ Set `type="expandable"` with the `expanded` and `onClick` props. Only the header
 
 ## Layout
 
-Cards default to full width (`w-full`). Use `className` to control sizing: `w-fit` for content-fit, `w-320` for a fixed width, or let it fill its parent.
+Cards default to full width (`w-full`). Use `className` to control sizing: `w-fit` for content-fit, `w-xs` for a fixed width, or let it fill its parent.
 
 <Canvas of={CardStories.LayoutShowcase} />
 
@@ -114,10 +114,10 @@ import { CryptoIcon } from '@ledgerhq/crypto-icons';
 ## Example: Info Card with Footer Action
 
 ```tsx
-<Card type="info">
+<Card type='info'>
   <CardHeader>
     <CardLeading>
-      <CryptoIcon ledgerId="bitcoin" ticker="BTC" size="40px" />
+      <CryptoIcon ledgerId='bitcoin' ticker='BTC' size='40px' />
       <CardContent>
         <CardContentTitle>Staking</CardContentTitle>
         <CardContentDescription>Earn rewards</CardContentDescription>
@@ -132,7 +132,9 @@ import { CryptoIcon } from '@ledgerhq/crypto-icons';
   </CardHeader>
   <CardFooter>
     <CardFooterActions>
-      <Button appearance="base" isFull>Stake Now</Button>
+      <Button appearance='base' isFull>
+        Stake Now
+      </Button>
     </CardFooterActions>
   </CardFooter>
 </Card>

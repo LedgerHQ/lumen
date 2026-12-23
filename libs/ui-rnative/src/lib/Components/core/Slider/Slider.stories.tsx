@@ -43,7 +43,7 @@ export const Base: Story = {
     disabled: false,
   },
   render: (args) => (
-    <Box lx={{ width: 's320' }}>
+    <Box lx={{ width: 'sXs' }}>
       <Slider accessibilityLabel='Volume' {...args} />
     </Box>
   ),
@@ -52,7 +52,7 @@ export const Base: Story = {
 export const StatesShowcase: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
-    <Box lx={{ width: 's320', gap: 's32' }}>
+    <Box lx={{ width: 'sXs', gap: 's32' }}>
       <Slider accessibilityLabel='Enabled' defaultValue={50} />
       <Slider accessibilityLabel='Disabled' defaultValue={50} disabled />
     </Box>
@@ -62,7 +62,7 @@ export const StatesShowcase: Story = {
 export const WithSteps: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
-    <Box lx={{ width: 's320' }}>
+    <Box lx={{ width: 'sXs' }}>
       <Slider
         accessibilityLabel='Level'
         min={0}
@@ -80,7 +80,7 @@ export const WithCustomMarks: Story = {
     const [value, setValue] = useState(0.5);
 
     return (
-      <Box lx={{ width: 's320', gap: 's8' }}>
+      <Box lx={{ width: 'sXs', gap: 's8' }}>
         <Box lx={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text typography='body2' lx={{ color: 'base' }}>
             Slippage
@@ -113,7 +113,7 @@ export const WithCustomMarks: Story = {
 export const WithMinMaxLabels: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
-    <Box lx={{ width: 's320' }}>
+    <Box lx={{ width: 'sXs' }}>
       <Slider
         accessibilityLabel='Leverage'
         min={1}
@@ -134,7 +134,7 @@ export const WithCommittedValue: Story = {
     const [saved, setSaved] = useState(30);
 
     return (
-      <Box lx={{ width: 's320', gap: 's8' }}>
+      <Box lx={{ width: 'sXs', gap: 's8' }}>
         <Slider
           accessibilityLabel='Volume'
           value={value}

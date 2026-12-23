@@ -37,7 +37,7 @@ Built on top of [Base UI Popover](https://base-ui.com/react/components/popover) 
 The popover content width can be configured:
 
 - `fit` (default): Content-fit width
-- `fixed`: Fixed 400px width
+- `fixed`: Fixed 448px width
 
 You can also apply a custom width via `className` on `PopoverContent` when using `fit`.
 
@@ -74,7 +74,7 @@ Use `createPopoverHandle` to connect triggers that live outside the `Popover` tr
 ## Responsive Behavior
 
 - The popover automatically repositions itself to stay within the viewport
-- Content width adapts to its children in `fit` mode, or stays fixed at 400px in `fixed` mode
+- Content width adapts to its children in `fit` mode, or stays fixed at 448px in `fixed` mode
 - Use `className` on `PopoverContent` for custom responsive widths
 
 ## Accessibility
@@ -105,7 +105,9 @@ Use `createPopoverHandle` to connect triggers that live outside the `Popover` tr
       </tr>
       <tr>
         <td className='text-accent p-12'>Tab</td>
-        <td className='p-12 text-muted'>Moves focus within the popover content</td>
+        <td className='p-12 text-muted'>
+          Moves focus within the popover content
+        </td>
       </tr>
     </tbody>
   </table>
@@ -136,7 +138,9 @@ import { Button } from '@ledgerhq/lumen-ui-react';
 function MyComponent() {
   return (
     <Popover>
-      <PopoverTrigger render={<Button appearance='gray'>Open Popover</Button>} />
+      <PopoverTrigger
+        render={<Button appearance='gray'>Open Popover</Button>}
+      />
       <PopoverContent>
         <p>Popover content goes here.</p>
       </PopoverContent>
@@ -144,7 +148,6 @@ function MyComponent() {
   );
 }
 ```
-
 
 </Tab>
 </CustomTabs>
