@@ -7,7 +7,6 @@ export * from './Banner';
 export * from './BottomSheet';
 export * from './Button';
 export * from './Card';
-export * from './CardButton';
 export * from './Checkbox';
 export * from './Clipboard';
 export * from './ContentBanner';
