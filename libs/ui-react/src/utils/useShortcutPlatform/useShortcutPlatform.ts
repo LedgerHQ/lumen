@@ -1,20 +1,10 @@
 import type { ShortcutPlatform } from '@ledgerhq/lumen-utils-shared';
 import { useSyncExternalStore } from 'react';
-
-type NavigatorWithUserAgentData = Navigator & {
-  userAgentData?: { platform?: string };
-};
+import { getPlatform } from '../getPlatform/getPlatform';
 
 // The platform never changes, so there is nothing to subscribe to.
 // eslint-disable-next-line @typescript-eslint/no-empty-function
 const subscribe = (): (() => void) => () => {};
-
-const getPlatform = (): ShortcutPlatform => {
-  const { userAgentData, platform }: NavigatorWithUserAgentData = navigator;
-  return /mac|iphone|ipad|ipod/i.test(userAgentData?.platform || platform)
-    ? 'mac'
-    : 'other';
-};
 
 const getServerPlatform = (): ShortcutPlatform => 'other';
 

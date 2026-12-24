@@ -38,21 +38,21 @@ const kbdStyles = cva(
 export function Kbd({
   keys,
   size = 'md',
-  platform: platformProp,
+  platform,
   className,
   ...props
 }: KbdProps) {
   const { t } = useCommonTranslation();
   const detectedPlatform = useShortcutPlatform();
-  const platform = platformProp ?? detectedPlatform;
-  const resolvedKeys = resolveShortcut(keys, platform);
+  const resolvedPlatform = platform ?? detectedPlatform;
+  const resolvedKeys = resolveShortcut(keys, resolvedPlatform);
 
   return (
     <kbd dir='ltr' className={cn(kbdStyles({ size }), className)} {...props}>
       <span aria-hidden className='pointer-events-none'>
         {resolvedKeys
           .map(({ glyph }) => glyph)
-          .join(platform === 'mac' ? ' ' : '+')}
+          .join(resolvedPlatform === 'mac' ? ' ' : '+')}
       </span>
       <span className='sr-only'>
         {resolvedKeys
