@@ -74,61 +74,44 @@ export const PlatformShowcase: Story = {
   ),
 };
 
-export const WithPlatformKeys: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
+export const WithComponents: Story = {
   render: () => (
-    <Kbd keys={{ mac: ['mod', 'shift', 'z'], other: ['mod', 'y'] }} />
-  ),
-};
-
-export const WithSearchInput: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  render: () => (
-    <SearchInput
-      className='w-320'
-      placeholder='Search'
-      aria-label='Search'
-      aria-keyshortcuts='Meta+K Control+K'
-      suffix={<Kbd keys={['mod', 'k']} />}
-    />
-  ),
-};
-
-export const WithButton: Story = {
-  render: () => (
-    <Button
-      appearance='transparent'
-      size='sm'
-      icon={Search}
-      aria-keyshortcuts='Meta+K Control+K'
-    >
-      Search <Kbd keys={['mod', 'k']} size='sm' className='ms-4' />
-    </Button>
-  ),
-};
-
-export const WithMenu: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  render: () => (
-    <Menu>
-      <MenuTrigger render={<Button appearance='gray'>Edit</Button>} />
-      <MenuContent className='w-208'>
-        <MenuItem aria-keyshortcuts='Meta+C Control+C'>
-          Copy <Kbd keys={['mod', 'c']} size='sm' className='ms-auto' />
-        </MenuItem>
-        <MenuItem aria-keyshortcuts='Meta+V Control+V'>
-          Paste <Kbd keys={['mod', 'v']} size='sm' className='ms-auto' />
-        </MenuItem>
-      </MenuContent>
-    </Menu>
-  ),
-};
-
-export const WithText: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  render: () => (
-    <p className='body-2 text-base'>
-      Press <Kbd keys='escape' size='sm' /> to close the dialog.
-    </p>
+    <div className='flex w-320 flex-col items-start gap-24'>
+      <SearchInput
+        className='w-full'
+        placeholder='Search'
+        aria-label='Search'
+        aria-keyshortcuts='Meta+K Control+K'
+        suffix={<Kbd keys={['mod', 'k']} />}
+      />
+      <Button
+        appearance='transparent'
+        size='sm'
+        icon={Search}
+        aria-keyshortcuts='Meta+K Control+K'
+      >
+        Search <Kbd keys={['mod', 'k']} size='sm' className='ms-12' />
+      </Button>
+      <Menu>
+        <MenuTrigger
+          render={
+            <Button appearance='gray' size='sm'>
+              Open menu
+            </Button>
+          }
+        />
+        <MenuContent className='w-208'>
+          <MenuItem aria-keyshortcuts='Meta+C Control+C'>
+            Copy <Kbd keys={['mod', 'c']} size='sm' className='ms-auto' />
+          </MenuItem>
+          <MenuItem aria-keyshortcuts='Meta+V Control+V'>
+            Paste <Kbd keys={['mod', 'v']} size='sm' className='ms-auto' />
+          </MenuItem>
+        </MenuContent>
+      </Menu>
+      <p className='body-2 text-base'>
+        Press <Kbd keys='escape' size='sm' /> to close the dialog.
+      </p>
+    </div>
   ),
 };

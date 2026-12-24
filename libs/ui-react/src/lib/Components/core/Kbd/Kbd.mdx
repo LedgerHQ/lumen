@@ -50,12 +50,6 @@ Set `platform` only to force one, in tests or docs.
 
 <Canvas of={KbdStories.PlatformShowcase} />
 
-### Different keys per platform
-
-When an action uses different keys on each platform, such as redo, pass both shortcuts.
-
-<Canvas of={KbdStories.WithPlatformKeys} />
-
 ## Accessibility
 
 - Renders a `<kbd>` element. Screen readers get the key names ("Command K") instead of the symbols.
@@ -72,25 +66,22 @@ When an action uses different keys on each platform, such as redo, pass both sho
 
 <Source of={KbdStories.Base} />
 
-### In a search input
+### With other components
 
-Pass it as the `suffix`. The clear button takes its place once the input has content.
+- **SearchInput**: pass it as the `suffix`. The clear button takes its place once the input has content.
+- **Button**: add a start margin, such as `ms-12`, to separate it from the text.
+- **MenuItem**: add `ms-auto` to align the shortcuts at the end of the row.
 
-<Canvas of={KbdStories.WithSearchInput} />
+<Canvas of={KbdStories.WithComponents} />
 
-### In a button
+### Different keys per platform
 
-<Canvas of={KbdStories.WithButton} />
+When an action uses different keys on each platform, such as redo, pass both shortcuts.
 
-### In a menu item
-
-Add `ms-auto` to align the shortcuts at the end of the row.
-
-<Canvas of={KbdStories.WithMenu} />
-
-### In a sentence
-
-<Canvas of={KbdStories.WithText} />
+```tsx
+// ⇧ ⌘ Z on Mac, Ctrl+Y elsewhere
+<Kbd keys={{ mac: ['mod', 'shift', 'z'], other: ['mod', 'y'] }} />
+```
 
 ### Sharing a shortcut
 
