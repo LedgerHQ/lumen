@@ -69,7 +69,6 @@ export const sideBarVariants = {
   itemRow: cva(
     [
       'flex w-full items-center overflow-hidden',
-      'transition-all duration-300',
       'outline-2 -outline-offset-2 outline-focus outline-none has-[[data-sidebar-action]:focus-visible]:outline-solid',
       '[[data-sidebar-item]:has(>[data-sidebar-submenu]_[aria-current=page])>&]:body-2-semi-bold',
       '[[data-sidebar-item]:has(>[data-sidebar-submenu]_[aria-current=page])>&]:text-base',
