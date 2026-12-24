@@ -29,6 +29,36 @@
       "navigationAriaLabel": "탐색 경로",
       "showPathAriaLabel": "경로 표시"
     },
+    "kbd": {
+      "keys": {
+        "command": "커맨드",
+        "control": "컨트롤",
+        "option": "옵션",
+        "alt": "알트",
+        "shift": "시프트",
+        "enter": "엔터",
+        "tab": "탭",
+        "delete": "삭제",
+        "backspace": "백스페이스",
+        "forwardDelete": "앞으로 삭제",
+        "escape": "이스케이프",
+        "space": "스페이스",
+        "arrowUp": "위쪽 화살표",
+        "arrowDown": "아래쪽 화살표",
+        "arrowLeft": "왼쪽 화살표",
+        "arrowRight": "오른쪽 화살표",
+        "home": "홈",
+        "end": "엔드",
+        "pageUp": "페이지 업",
+        "pageDown": "페이지 다운",
+        "plus": "더하기",
+        "minus": "빼기",
+        "comma": "쉼표",
+        "period": "마침표",
+        "slash": "슬래시",
+        "questionMark": "물음표"
+      }
+    },
     "link": {
       "opensInNewTabAriaLabel": "(새 탭에서 열기)"
     },

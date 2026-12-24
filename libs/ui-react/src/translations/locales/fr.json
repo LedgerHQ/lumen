@@ -29,6 +29,36 @@
       "navigationAriaLabel": "Fil d'Ariane",
       "showPathAriaLabel": "Afficher le chemin"
     },
+    "kbd": {
+      "keys": {
+        "command": "Commande",
+        "control": "Contrôle",
+        "option": "Option",
+        "alt": "Alt",
+        "shift": "Majuscule",
+        "enter": "Entrée",
+        "tab": "Tabulation",
+        "delete": "Supprimer",
+        "backspace": "Retour arrière",
+        "forwardDelete": "Suppression avant",
+        "escape": "Échap",
+        "space": "Espace",
+        "arrowUp": "Flèche haut",
+        "arrowDown": "Flèche bas",
+        "arrowLeft": "Flèche gauche",
+        "arrowRight": "Flèche droite",
+        "home": "Début",
+        "end": "Fin",
+        "pageUp": "Page précédente",
+        "pageDown": "Page suivante",
+        "plus": "Plus",
+        "minus": "Moins",
+        "comma": "Virgule",
+        "period": "Point",
+        "slash": "Barre oblique",
+        "questionMark": "Point d'interrogation"
+      }
+    },
     "link": {
       "opensInNewTabAriaLabel": "(s'ouvre dans un nouvel onglet)"
     },

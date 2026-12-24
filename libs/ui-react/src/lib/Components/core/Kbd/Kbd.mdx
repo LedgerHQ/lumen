@@ -1,0 +1,103 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as KbdStories from './Kbd.stories';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
+
+<Meta title='Core/Kbd' of={KbdStories} />
+
+# Kbd
+
+<CustomTabs>
+  <Tab label="Overview">
+
+## Introduction
+
+Kbd shows a keyboard key or shortcut, written the way the user's platform does. It only displays the shortcut: your app still has to listen for the keys.
+
+> View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=24826-124389&m=dev).
+
+## Anatomy
+
+<Canvas of={KbdStories.Base} />
+
+- **Container**: one box for the whole combination
+- **Keys**: symbols separated by a space on Mac, names joined by `+` on other platforms
+
+## Properties
+
+<Controls of={KbdStories.Base} />
+
+### Keys
+
+Pass one key, or an array for keys pressed together.
+
+<Canvas of={KbdStories.KeysShowcase} />
+
+### Size
+
+<Canvas of={KbdStories.SizeShowcase} />
+
+### Platform
+
+The platform is detected from the browser. `mod` is Command on Mac and Control elsewhere; use `ctrl` for Control on every platform. Modifiers are sorted in the platform's usual order, whatever order you pass them in.
+
+`backspace` is the key that deletes backward, named Delete on Mac keyboards. `delete` deletes forward.
+
+Set `platform` only to force one, in tests or docs.
+
+<Canvas of={KbdStories.PlatformShowcase} />
+
+## Accessibility
+
+- Renders a `<kbd>` element. Screen readers get the key names ("Command K") instead of the symbols.
+- The spoken key names follow the `locale` of the `ThemeProvider`. The visible keys stay the same in every language.
+- Set `aria-keyshortcuts` on the control the shortcut triggers.
+- Do not use it in a `Tooltip`: its text does not have enough contrast on the inverted background.
+
+</Tab>
+<Tab label="Implementation">
+
+<SetupNote />
+
+### Basic usage
+
+<Source of={KbdStories.Base} />
+
+### With other components
+
+- **SearchInput**: pass it as the `suffix`. The clear button takes its place once the input has content.
+- **Button**: add a start margin, such as `ms-12`, to separate it from the text.
+- **MenuItem**: add `ms-auto` to align the shortcuts at the end of the row.
+
+<Canvas of={KbdStories.WithComponents} />
+
+### Different keys per platform
+
+When an action uses different keys on each platform, such as redo, pass both shortcuts.
+
+```tsx
+// ⇧ ⌘ Z on Mac, Ctrl+Y elsewhere
+<Kbd keys={{ mac: ['mod', 'shift', 'z'], other: ['mod', 'y'] }} />
+```
+
+### Sharing a shortcut
+
+Type a shared shortcut with `satisfies Shortcut`, so an unknown key is a type error.
+
+```tsx
+import { Kbd, type Shortcut } from '@ledgerhq/lumen-ui-react';
+
+const SEARCH = ['mod', 'k'] as const satisfies Shortcut;
+
+<Kbd keys={SEARCH} />;
+```
+
+### Server rendering
+
+The server cannot know the platform, so it renders the non-Mac keys. On Mac, they switch right after hydration.
+
+</Tab>
+</CustomTabs>

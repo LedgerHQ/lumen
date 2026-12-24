@@ -29,6 +29,36 @@
       "navigationAriaLabel": "Brotkrümelnavigation",
       "showPathAriaLabel": "Pfad anzeigen"
     },
+    "kbd": {
+      "keys": {
+        "command": "Befehl",
+        "control": "Steuerung",
+        "option": "Option",
+        "alt": "Alt",
+        "shift": "Umschalt",
+        "enter": "Eingabe",
+        "tab": "Tabulator",
+        "delete": "Löschen",
+        "backspace": "Rücktaste",
+        "forwardDelete": "Vorwärts löschen",
+        "escape": "Escape",
+        "space": "Leertaste",
+        "arrowUp": "Pfeil nach oben",
+        "arrowDown": "Pfeil nach unten",
+        "arrowLeft": "Pfeil nach links",
+        "arrowRight": "Pfeil nach rechts",
+        "home": "Pos 1",
+        "end": "Ende",
+        "pageUp": "Bild auf",
+        "pageDown": "Bild ab",
+        "plus": "Plus",
+        "minus": "Minus",
+        "comma": "Komma",
+        "period": "Punkt",
+        "slash": "Schrägstrich",
+        "questionMark": "Fragezeichen"
+      }
+    },
     "link": {
       "opensInNewTabAriaLabel": "(Öffnet in neuem Tab)"
     },

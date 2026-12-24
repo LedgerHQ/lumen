@@ -29,6 +29,36 @@
       "navigationAriaLabel": "Gezinti yolu",
       "showPathAriaLabel": "Yolu göster"
     },
+    "kbd": {
+      "keys": {
+        "command": "Command",
+        "control": "Control",
+        "option": "Option",
+        "alt": "Alt",
+        "shift": "Shift",
+        "enter": "Enter",
+        "tab": "Sekme",
+        "delete": "Sil",
+        "backspace": "Geri silme",
+        "forwardDelete": "İleri silme",
+        "escape": "Escape",
+        "space": "Boşluk",
+        "arrowUp": "Yukarı ok",
+        "arrowDown": "Aşağı ok",
+        "arrowLeft": "Sol ok",
+        "arrowRight": "Sağ ok",
+        "home": "Home",
+        "end": "End",
+        "pageUp": "Sayfa yukarı",
+        "pageDown": "Sayfa aşağı",
+        "plus": "Artı",
+        "minus": "Eksi",
+        "comma": "Virgül",
+        "period": "Nokta",
+        "slash": "Eğik çizgi",
+        "questionMark": "Soru işareti"
+      }
+    },
     "link": {
       "opensInNewTabAriaLabel": "(yeni sekmede açılır)"
     },

@@ -29,6 +29,36 @@
       "navigationAriaLabel": "Trilha de navegação",
       "showPathAriaLabel": "Mostrar caminho"
     },
+    "kbd": {
+      "keys": {
+        "command": "Command",
+        "control": "Control",
+        "option": "Option",
+        "alt": "Alt",
+        "shift": "Shift",
+        "enter": "Enter",
+        "tab": "Tab",
+        "delete": "Excluir",
+        "backspace": "Backspace",
+        "forwardDelete": "Excluir para a frente",
+        "escape": "Escape",
+        "space": "Espaço",
+        "arrowUp": "Seta para cima",
+        "arrowDown": "Seta para baixo",
+        "arrowLeft": "Seta para a esquerda",
+        "arrowRight": "Seta para a direita",
+        "home": "Início",
+        "end": "Fim",
+        "pageUp": "Página acima",
+        "pageDown": "Página abaixo",
+        "plus": "Mais",
+        "minus": "Menos",
+        "comma": "Vírgula",
+        "period": "Ponto",
+        "slash": "Barra",
+        "questionMark": "Ponto de interrogação"
+      }
+    },
     "link": {
       "opensInNewTabAriaLabel": "(abre em uma nova aba)"
     },

@@ -29,6 +29,36 @@
       "navigationAriaLabel": "Breadcrumb",
       "showPathAriaLabel": "Show path"
     },
+    "kbd": {
+      "keys": {
+        "command": "Command",
+        "control": "Control",
+        "option": "Option",
+        "alt": "Alt",
+        "shift": "Shift",
+        "enter": "Enter",
+        "tab": "Tab",
+        "delete": "Delete",
+        "backspace": "Backspace",
+        "forwardDelete": "Forward delete",
+        "escape": "Escape",
+        "space": "Space",
+        "arrowUp": "Up arrow",
+        "arrowDown": "Down arrow",
+        "arrowLeft": "Left arrow",
+        "arrowRight": "Right arrow",
+        "home": "Home",
+        "end": "End",
+        "pageUp": "Page up",
+        "pageDown": "Page down",
+        "plus": "Plus",
+        "minus": "Minus",
+        "comma": "Comma",
+        "period": "Period",
+        "slash": "Slash",
+        "questionMark": "Question mark"
+      }
+    },
     "link": {
       "opensInNewTabAriaLabel": "(opens in a new tab)"
     },

@@ -29,6 +29,36 @@
       "navigationAriaLabel": "Навигационная цепочка",
       "showPathAriaLabel": "Показать путь"
     },
+    "kbd": {
+      "keys": {
+        "command": "Command",
+        "control": "Control",
+        "option": "Option",
+        "alt": "Alt",
+        "shift": "Shift",
+        "enter": "Enter",
+        "tab": "Tab",
+        "delete": "Удалить",
+        "backspace": "Backspace",
+        "forwardDelete": "Удалить вперёд",
+        "escape": "Escape",
+        "space": "Пробел",
+        "arrowUp": "Стрелка вверх",
+        "arrowDown": "Стрелка вниз",
+        "arrowLeft": "Стрелка влево",
+        "arrowRight": "Стрелка вправо",
+        "home": "Home",
+        "end": "End",
+        "pageUp": "Page Up",
+        "pageDown": "Page Down",
+        "plus": "Плюс",
+        "minus": "Минус",
+        "comma": "Запятая",
+        "period": "Точка",
+        "slash": "Косая черта",
+        "questionMark": "Вопросительный знак"
+      }
+    },
     "link": {
       "opensInNewTabAriaLabel": "(открывается в новой вкладке)"
     },
