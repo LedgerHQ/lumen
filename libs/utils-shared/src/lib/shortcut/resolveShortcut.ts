@@ -22,6 +22,13 @@ const toKeyDefinition = (
 ): ShortcutKeyDefinition =>
   isNamedKey(key) ? SHORTCUT_KEYS[key][platform] : { glyph: key.toUpperCase() };
 
+/** Drops keys that print the same, like `mod` and `ctrl` outside Mac. */
+const uniqueByGlyph = (
+  definitions: ShortcutKeyDefinition[],
+): ShortcutKeyDefinition[] => [
+  ...new Map(definitions.map((key) => [key.glyph, key])).values(),
+];
+
 /**
  * Resolves a shortcut to the keys to display on a platform, modifiers first
  * and in the order that platform writes them.
@@ -35,8 +42,12 @@ export const resolveShortcut = (
     typeof keys === 'string' ? [keys] : keys;
   const modifiers = MODIFIER_ORDER[platform];
 
-  return [
+  const orderedKeys = [
     ...modifiers.filter((key) => keyList.includes(key)),
     ...keyList.filter((key) => !modifiers.includes(key)),
-  ].map((key) => toKeyDefinition(key, platform));
+  ];
+
+  return uniqueByGlyph(
+    orderedKeys.map((key) => toKeyDefinition(key, platform)),
+  );
 };

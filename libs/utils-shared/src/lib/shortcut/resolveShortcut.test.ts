@@ -49,6 +49,12 @@ describe('resolveShortcut', () => {
     expect(glyphs(['k', 'mod'], 'mac')).toEqual(['⌘', 'K']);
   });
 
+  it('should show Control once when mod and ctrl are both Control', () => {
+    const shortcut = ['mod', 'ctrl', 'q'] as const;
+    expect(glyphs(shortcut, 'other')).toEqual(['Ctrl', 'Q']);
+    expect(glyphs(shortcut, 'mac')).toEqual(['⌃', '⌘', 'Q']);
+  });
+
   it('should pick the keys of the platform when they differ', () => {
     const redo = { mac: ['shift', 'mod', 'z'], other: ['mod', 'y'] } as const;
     expect(glyphs(redo, 'mac')).toEqual(['⇧', '⌘', 'Z']);
