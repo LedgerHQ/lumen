@@ -24,7 +24,7 @@ describe('resolveShortcut', () => {
     ]);
   });
 
-  it('should uppercase letters and function keys', () => {
+  it('should print letters and function keys in uppercase', () => {
     expect(glyphs(['mod', 'k'], 'other')).toEqual(['Ctrl', 'K']);
     expect(glyphs(['alt', 'f4'], 'other')).toEqual(['Alt', 'F4']);
   });

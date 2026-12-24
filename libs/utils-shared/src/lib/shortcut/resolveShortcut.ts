@@ -8,9 +8,6 @@ const MODIFIER_ORDER: Record<ShortcutPlatform, readonly ShortcutKey[]> = {
   other: ['mod', 'ctrl', 'alt', 'shift'],
 };
 
-const isNamedKey = (key: ShortcutKey): key is keyof typeof SHORTCUT_KEYS =>
-  key in SHORTCUT_KEYS;
-
 const isPlatformShortcut = (
   shortcut: Shortcut | PlatformShortcut,
 ): shortcut is PlatformShortcut =>
@@ -19,8 +16,7 @@ const isPlatformShortcut = (
 const toKeyDefinition = (
   key: ShortcutKey,
   platform: ShortcutPlatform,
-): ShortcutKeyDefinition =>
-  isNamedKey(key) ? SHORTCUT_KEYS[key][platform] : { glyph: key.toUpperCase() };
+): ShortcutKeyDefinition => SHORTCUT_KEYS[key][platform];
 
 /** Drops keys that print the same, like `mod` and `ctrl` outside Mac. */
 const uniqueByGlyph = (

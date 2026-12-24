@@ -39,15 +39,14 @@ type PlatformDefinitions = Record<ShortcutPlatform, ShortcutKeyDefinition>;
 
 const everywhere = (
   glyph: string,
-  name: ShortcutKeyName,
+  name?: ShortcutKeyName,
 ): PlatformDefinitions => ({
   mac: { glyph, name },
   other: { glyph, name },
 });
 
 /**
- * Keys that need their own glyph or spoken name. Letters, digits and function
- * keys are derived from the key itself.
+ * Every supported key. Keys without a `name` are read out as their glyph.
  */
 export const SHORTCUT_KEYS = {
   mod: {
@@ -98,4 +97,52 @@ export const SHORTCUT_KEYS = {
   '.': everywhere('.', 'period'),
   '/': everywhere('/', 'slash'),
   '?': everywhere('?', 'questionMark'),
+  a: everywhere('A'),
+  b: everywhere('B'),
+  c: everywhere('C'),
+  d: everywhere('D'),
+  e: everywhere('E'),
+  f: everywhere('F'),
+  g: everywhere('G'),
+  h: everywhere('H'),
+  i: everywhere('I'),
+  j: everywhere('J'),
+  k: everywhere('K'),
+  l: everywhere('L'),
+  m: everywhere('M'),
+  n: everywhere('N'),
+  o: everywhere('O'),
+  p: everywhere('P'),
+  q: everywhere('Q'),
+  r: everywhere('R'),
+  s: everywhere('S'),
+  t: everywhere('T'),
+  u: everywhere('U'),
+  v: everywhere('V'),
+  w: everywhere('W'),
+  x: everywhere('X'),
+  y: everywhere('Y'),
+  z: everywhere('Z'),
+  '0': everywhere('0'),
+  '1': everywhere('1'),
+  '2': everywhere('2'),
+  '3': everywhere('3'),
+  '4': everywhere('4'),
+  '5': everywhere('5'),
+  '6': everywhere('6'),
+  '7': everywhere('7'),
+  '8': everywhere('8'),
+  '9': everywhere('9'),
+  f1: everywhere('F1'),
+  f2: everywhere('F2'),
+  f3: everywhere('F3'),
+  f4: everywhere('F4'),
+  f5: everywhere('F5'),
+  f6: everywhere('F6'),
+  f7: everywhere('F7'),
+  f8: everywhere('F8'),
+  f9: everywhere('F9'),
+  f10: everywhere('F10'),
+  f11: everywhere('F11'),
+  f12: everywhere('F12'),
 } as const satisfies Record<string, PlatformDefinitions>;
