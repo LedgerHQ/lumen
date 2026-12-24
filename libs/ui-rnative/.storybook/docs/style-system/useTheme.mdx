@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # useTheme
 
-The `useTheme` hook provides access to the current theme and color scheme controls.
+The `useTheme` hook provides access to the current theme, color scheme and text direction (`direction.value` and `direction.isRTL`).
 
 ### Basic Usage
 
@@ -12,7 +12,7 @@ The `useTheme` hook provides access to the current theme and color scheme contro
 import { useTheme } from '@ledgerhq/lumen-ui-rnative/styles';
 
 const MyComponent = () => {
-  const { theme, colorScheme } = useTheme();
+  const { theme, colorScheme, direction } = useTheme();
 
   return (
     <View style={{ backgroundColor: theme.colors.bg.base }}>
