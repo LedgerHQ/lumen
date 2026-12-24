@@ -47,17 +47,17 @@ export const SizeShowcase: Story = {
   render: () => (
     <Box lx={{ gap: 's8' }}>
       <Box lx={{ alignItems: 'flex-end', flexDirection: 'row', gap: 's16' }}>
-        {(['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
+        {(['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
           <Avatar key={size} src={exampleSrc} alt={size} size={size} />
         ))}
       </Box>
       <Box lx={{ alignItems: 'flex-end', flexDirection: 'row', gap: 's16' }}>
-        {(['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
+        {(['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
           <Avatar key={size} alt={size} size={size} fallbackText='AB' />
         ))}
       </Box>
       <Box lx={{ alignItems: 'flex-end', flexDirection: 'row', gap: 's16' }}>
-        {(['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
+        {(['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const).map((size) => (
           <Avatar key={size} alt={size} size={size} />
         ))}
       </Box>
