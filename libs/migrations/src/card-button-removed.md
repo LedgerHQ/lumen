@@ -5,7 +5,7 @@ changes:
     ref: '@ledgerhq/lumen-ui-react#CardButton'
     signal: loud
     detect:
-      - { pattern: '\bCardButton\b' }
+      - { pattern: '(import|export)\s[^;''"]*\bCardButton(Props)?\b[^;''"]*from\s*[''"]@ledgerhq/lumen-ui-react[''"]' }
   - change: removed
     surface: export
     ref: '@ledgerhq/lumen-ui-react#CardButtonProps'
@@ -14,6 +14,8 @@ changes:
     surface: export
     ref: '@ledgerhq/lumen-ui-rnative#CardButton'
     signal: loud
+    detect:
+      - { pattern: '(import|export)\s[^;''"]*\bCardButton(Props)?\b[^;''"]*from\s*[''"]@ledgerhq/lumen-ui-rnative[''"]' }
   - change: removed
     surface: export
     ref: '@ledgerhq/lumen-ui-rnative#CardButtonProps'
