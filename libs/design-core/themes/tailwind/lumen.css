@@ -8,7 +8,13 @@
  * each part to catch an unintended change.
  */
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * On or inside .dark, except on or under a nested .light (a light card on a dark page).
+ * `:where` keeps the exclusion at zero specificity. A .dark nested again
+ * inside that .light is not matched: CSS has no nearest-ancestor selector
+ * short of `@scope`.
+ */
+@custom-variant dark (&:is(.dark, .dark *):not(:where(.dark .light, .dark .light *)));
 
 /* Inlined: `z-toast` is `z-index: 150`, no variable. */
 @theme inline reference {

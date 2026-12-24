@@ -1,6 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 
-<Meta title='Getting Started/Theme Provider' />
+<Meta title='Getting Started/Theme Provider/Overview' />
 
 ## Ledger Design System Theme Provider
 
@@ -17,7 +17,7 @@ import { ThemeProvider } from '@ledgerhq/lumen-ui-react';
 
 function AppProviders() {
   return (
-    <ThemeProvider colorScheme="dark">
+    <ThemeProvider colorScheme='dark'>
       <App />
     </ThemeProvider>
   );
@@ -35,13 +35,19 @@ function AppProviders() {
 
   return (
     <ThemeProvider colorScheme={colorScheme}>
-      <Button onClick={() => setColorScheme(prev => prev === 'dark' ? 'light' : 'dark')}>
+      <Button
+        onClick={() =>
+          setColorScheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+        }
+      >
         Toggle theme
       </Button>
     </ThemeProvider>
   );
 }
 ```
+
+To force light or dark on only part of the page, see [Scoped Color Scheme](/?path=/docs/react-scopedcolorscheme--docs).
 
 ### Internationalization
 
@@ -50,7 +56,11 @@ Pass the `locale` prop and translations will be lazy-loaded automatically.
 
 ```tsx
 import { useState } from 'react';
-import { ThemeProvider, type SupportedLocale, Languages } from '@ledgerhq/lumen-ui-react';
+import {
+  ThemeProvider,
+  type SupportedLocale,
+  Languages,
+} from '@ledgerhq/lumen-ui-react';
 
 function AppProviders() {
   const [locale, setLocale] = useState<SupportedLocale>(Languages.en.id);
