@@ -6,6 +6,7 @@ import {
 import { cva } from 'class-variance-authority';
 import { useCallback } from 'react';
 import { getNumberOfLinesClass } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import { InteractiveIcon } from '../InteractiveIcon';
 import type {
   TileContentProps,
@@ -29,8 +30,8 @@ const tileVariants = {
       variants: {
         appearance: {
           'no-background':
-            'bg-base-transparent hover:not-disabled:bg-base-transparent-hover active:not-disabled:bg-base-transparent-pressed',
-          card: 'bg-surface hover:not-disabled:bg-surface-hover active:not-disabled:bg-surface-pressed',
+            'bg-base-transparent hover:not-data-disabled:bg-base-transparent-hover active:not-data-disabled:bg-base-transparent-pressed',
+          card: 'bg-surface hover:not-data-disabled:bg-surface-hover active:not-data-disabled:bg-surface-pressed',
         },
         disabled: {
           true: 'cursor-default',
@@ -54,7 +55,7 @@ const tileVariants = {
  * A flexible tile component that uses a composite pattern for maximum customization.
  * Displays content in a vertical layout with support for spots, text, and custom content.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-tile--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-tile--docs Guidelines}
  *
  * @example
  * import {
@@ -86,11 +87,29 @@ export function Tile({
   centered = false,
   children,
   style,
+  render,
   ...props
 }: TileProps) {
   const disabled = useDisabledContext({
     consumerName: 'Tile',
     mergeWith: { disabled: disabledProp },
+  });
+
+  const action = useButtonRender({
+    render,
+    disabled,
+    props: {
+      ...props,
+      onClick,
+      className: tileVariants.inner({
+        appearance,
+        disabled,
+        centered,
+      }),
+      children: (
+        <DisabledProvider value={{ disabled }}>{children}</DisabledProvider>
+      ),
+    },
   });
 
   return (
@@ -102,18 +121,7 @@ export function Tile({
           className,
         })}
       >
-        <button
-          {...props}
-          onClick={onClick}
-          disabled={disabled}
-          className={tileVariants.inner({
-            appearance,
-            disabled,
-            centered,
-          })}
-        >
-          <DisabledProvider value={{ disabled }}>{children}</DisabledProvider>
-        </button>
+        {action}
         {secondaryAction}
       </div>
     </DisabledProvider>

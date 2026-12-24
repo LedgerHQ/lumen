@@ -36,7 +36,7 @@ const buttonVariants = cva(
  * The InteractiveIcon provides two visual styles - 'filled' and 'stroked' - optimized for different icon types and use cases.
  * It ensures proper focus states, hover effects, and accessibility features while maintaining a minimal footprint.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-interactiveicon--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-interactiveicon--docs Guidelines}
  *
  * @component
  *

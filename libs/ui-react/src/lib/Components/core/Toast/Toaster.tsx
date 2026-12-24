@@ -80,7 +80,7 @@ function ToastQueueItem({
  * the full queue, so a second one duplicates every toast on screen — mounting
  * more than one logs a console warning.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-toast--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-toast--docs Guidelines}
  *
  * @example
  * import { Toaster } from '@ledgerhq/lumen-ui-react';

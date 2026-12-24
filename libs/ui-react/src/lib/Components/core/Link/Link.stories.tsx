@@ -209,7 +209,7 @@ export const ResponsiveLayout: Story = {
   ),
 };
 
-export const AsChild: Story = {
+export const RenderProp: Story = {
   render: () => {
     // Mock RouterLink for demonstration
     const RouterLink = ({
@@ -218,7 +218,7 @@ export const AsChild: Story = {
       ...props
     }: {
       to: string;
-      children: React.ReactNode;
+      children?: React.ReactNode;
     } & React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
       <a href={to} {...props}>
         {children}
@@ -227,17 +227,21 @@ export const AsChild: Story = {
 
     return (
       <div className='flex flex-col gap-16 p-8'>
-        <Link asChild appearance='base' size='md'>
-          <RouterLink to='#'>Dashboard</RouterLink>
+        <Link appearance='base' size='md' render={<RouterLink to='#' />}>
+          Dashboard
         </Link>
-        <Link asChild appearance='accent' size='md'>
-          <a
-            href='https://shop.ledger.com'
-            target='_blank'
-            rel='noopener noreferrer'
-          >
-            External Link to Ledger Shop
-          </a>
+        <Link
+          appearance='accent'
+          size='md'
+          render={
+            <a
+              href='https://shop.ledger.com'
+              target='_blank'
+              rel='noopener noreferrer'
+            />
+          }
+        >
+          External Link to Ledger Shop
         </Link>
       </div>
     );

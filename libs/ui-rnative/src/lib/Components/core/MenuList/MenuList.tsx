@@ -65,7 +65,7 @@ const useItemStyles = ({
  * `MenuList` is a content primitive: it owns no open/close state, so compose it
  * inside a `BottomSheet` (or any other surface) to build a menu experience.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-menulist--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-menulist--docs Storybook}
  *
  * @example
  * <MenuList>
@@ -83,7 +83,7 @@ export function MenuList({ children, ...props }: MenuListProps) {
  *
  * Place destructive (`appearance="red"`) items last, per platform convention.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-menulist--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-menulist--docs Storybook}
  *
  * @example
  * <MenuListItem icon={Trash} label="Remove" appearance="red" onPress={handleRemove} />
@@ -161,7 +161,7 @@ function MenuListItemInner({
  * A toggleable action inside a `MenuList`: a label, an optional leading icon
  * and a trailing `Switch`. Pressing anywhere on the item toggles the switch.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-menulist--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-menulist--docs Storybook}
  *
  * @example
  * <MenuListSwitchItem label="Notifications" icon={Bell} defaultChecked />

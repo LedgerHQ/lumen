@@ -98,7 +98,7 @@ function ToastQueueItem({
  * Requires `react-native-gesture-handler`'s `GestureHandlerRootView` at the
  * app root.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-toast--docs Guidelines}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-toast--docs Guidelines}
  *
  * @example
  * import { Toaster } from '@ledgerhq/lumen-ui-rnative';

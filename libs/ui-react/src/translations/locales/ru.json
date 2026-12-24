@@ -25,6 +25,10 @@
     "banner": {
       "closeAriaLabel": "Закрыть"
     },
+    "breadcrumb": {
+      "navigationAriaLabel": "Навигационная цепочка",
+      "showPathAriaLabel": "Показать путь"
+    },
     "link": {
       "opensInNewTabAriaLabel": "(открывается в новой вкладке)"
     },

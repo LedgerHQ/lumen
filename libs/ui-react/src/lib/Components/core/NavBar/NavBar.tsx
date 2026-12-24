@@ -46,12 +46,16 @@ export function NavBarCoinCapsule({
  *
  * @example
  * <NavBarBackButton onClick={() => navigate(-1)} />
+ *
+ * // As a link to the parent page
+ * <NavBarBackButton render={<RouterLink to="/accounts" />} />
  */
 export function NavBarBackButton({
   ref,
   onClick,
   'aria-label': ariaLabel,
   className,
+  render,
 }: NavBarBackButtonProps) {
   const { t } = useCommonTranslation();
 
@@ -62,6 +66,7 @@ export function NavBarBackButton({
       size='sm'
       icon={ArrowLeft}
       onClick={onClick}
+      render={render}
       className={cn('shrink-0', className)}
       aria-label={ariaLabel ?? t('components.navBar.goBackAriaLabel')}
       data-slot='navbar-back-button'
@@ -174,7 +179,7 @@ export function NavBarTrailing({
  * A navigation bar component for displaying page headers with optional back button, title, and trailing elements.
  * Uses a composable compound component API where you explicitly nest sub-components to define the layout.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-navbar--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-navbar--docs Guidelines}
  *
  * @warning The `className` prop should only be used for layout adjustments like margins or positioning.
  * Do not use it to modify the navbar's core appearance (colors, padding, etc).

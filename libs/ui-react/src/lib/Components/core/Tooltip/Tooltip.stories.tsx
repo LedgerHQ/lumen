@@ -34,9 +34,6 @@ const meta = {
     className: {
       control: false,
     },
-    asChild: {
-      control: false,
-    },
   },
 } satisfies Meta<typeof TooltipContent>;
 
@@ -53,9 +50,7 @@ export const Basic: Story = {
   render: (args) => (
     <div className='flex h-256 items-center justify-center'>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button>Hover me</Button>
-        </TooltipTrigger>
+        <TooltipTrigger render={<Button>Hover me</Button>} />
         <TooltipContent {...args} />
       </Tooltip>
     </div>
@@ -71,9 +66,7 @@ export const AnimatedPlacements: Story = {
           <div key={placement} className='flex flex-col items-center gap-8'>
             <p className='capitalize'>{placement}</p>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button>Hover</Button>
-              </TooltipTrigger>
+              <TooltipTrigger render={<Button>Hover</Button>} />
               <TooltipContent side={placement}>
                 Slides out of the trigger
               </TooltipContent>
@@ -97,9 +90,7 @@ export const WithIconTrigger: Story = {
   render: () => (
     <div className='flex h-256 items-center justify-center'>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Information size={20} />
-        </TooltipTrigger>
+        <TooltipTrigger render={<Information size={20} />} />
         <TooltipContent>Animated tooltip with icon trigger</TooltipContent>
       </Tooltip>
     </div>
@@ -110,9 +101,7 @@ export const LongContent: Story = {
   render: () => (
     <div className='flex h-256 items-center justify-center'>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button>Hover for details</Button>
-        </TooltipTrigger>
+        <TooltipTrigger render={<Button>Hover for details</Button>} />
         <TooltipContent>
           This is a longer tooltip content that wraps onto multiple lines once
           it reaches the maximum width. It still slides out of its trigger.
@@ -127,21 +116,15 @@ export const CustomDelay: Story = {
     <div className='flex h-256 flex-col items-center justify-center gap-8'>
       <p className='body-2 text-muted'>Compare different delay durations</p>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button>Default delay (200ms)</Button>
-        </TooltipTrigger>
+        <TooltipTrigger render={<Button>Default delay (200ms)</Button>} />
         <TooltipContent>Default 200ms delay with animations</TooltipContent>
       </Tooltip>
       <Tooltip delayDuration={500}>
-        <TooltipTrigger asChild>
-          <Button>Longer delay (500ms)</Button>
-        </TooltipTrigger>
+        <TooltipTrigger render={<Button>Longer delay (500ms)</Button>} />
         <TooltipContent>Longer 500ms delay with animations</TooltipContent>
       </Tooltip>
       <Tooltip delayDuration={0}>
-        <TooltipTrigger asChild>
-          <Button>No delay</Button>
-        </TooltipTrigger>
+        <TooltipTrigger render={<Button>No delay</Button>} />
         <TooltipContent>Instant tooltip with animations</TooltipContent>
       </Tooltip>
     </div>
@@ -165,9 +148,7 @@ export const WithDefaultOpen: Story = {
   render: (args) => (
     <div className='flex h-256 items-center justify-center'>
       <Tooltip defaultOpen>
-        <TooltipTrigger asChild>
-          <Button>Hover me</Button>
-        </TooltipTrigger>
+        <TooltipTrigger render={<Button>Hover me</Button>} />
         <TooltipContent {...args} />
       </Tooltip>
     </div>

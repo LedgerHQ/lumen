@@ -49,7 +49,6 @@ This project can lint these rules with `@ledgerhq/lumen-lint-plugin` (ESLint or 
 
 ### Peer Dependencies
 
-- Button requires `@radix-ui/react-slot`
 - Dialog requires `@radix-ui/react-dialog`
 - Tooltip requires `@radix-ui/react-tooltip`
 - Select requires `@base-ui/react/combobox`
@@ -274,51 +273,50 @@ const InteractiveList = () => (
 
 Below is a complete list of all available Lumen components. Click any component name to view its documentation and interactive examples in Storybook.
 
-- [AddressInput](https://ldls.vercel.app/?path=/docs/react-addressinput--docs) - Input field for cryptocurrency addresses
-- [AmountDisplay](https://ldls.vercel.app/?path=/docs/react-amountdisplay--docs) - Display formatted amounts with currency
-- [AmountInput](https://ldls.vercel.app/?path=/docs/react-amountinput--docs) - Input field for amount values
-- [Avatar](https://ldls.vercel.app/?path=/docs/react-avatar--docs) - User avatar with image, initials, or placeholder
-- [Banner](https://ldls.vercel.app/?path=/docs/react-banner--docs) - Alert and notification banners
-- [Button](https://ldls.vercel.app/?path=/docs/react-button--docs) - Primary action button component
-- [Card](https://ldls.vercel.app/?path=/docs/react-card--docs) - Content container card
-- [CardButton](https://ldls.vercel.app/?path=/docs/react-cardbutton--docs) - Card-style interactive button
-- [Checkbox](https://ldls.vercel.app/?path=/docs/react-checkbox--docs) - Checkbox input for selections
-- [ContentBanner](https://ldls.vercel.app/?path=/docs/react-contentbanner--docs) - Rich content banner with image support
-- [DataTable](https://ldls.vercel.app/?path=/docs/react-datatable--docs) - Advanced data table with sorting and filtering
-- [Dialog](https://ldls.vercel.app/?path=/docs/react-dialog--docs) - Modal dialog and sheet component
-- [Divider](https://ldls.vercel.app/?path=/docs/react-divider--docs) - Visual separator line
-- [Icon](https://ldls.vercel.app/?path=/docs/react-icon--docs) - Interface icon components
-- [IconButton](https://ldls.vercel.app/?path=/docs/react-iconbutton--docs) - Button with icon only
-- [InteractiveIcon](https://ldls.vercel.app/?path=/docs/react-interactiveicon--docs) - Interactive icon with states
-- [Link](https://ldls.vercel.app/?path=/docs/react-link--docs) - Hyperlink component
-- [ListItem](https://ldls.vercel.app/?path=/docs/react-listitem--docs) - List item with flexible composition
-- [MediaBanner](https://ldls.vercel.app/?path=/docs/react-mediabanner--docs) - Rich media banner with image and content
-- [MediaCard](https://ldls.vercel.app/?path=/docs/react-mediacard--docs) - Card with media content
-- [MediaImage](https://ldls.vercel.app/?path=/docs/react-mediaimage--docs) - Image display component with loading states
-- [Menu](https://ldls.vercel.app/?path=/docs/react-menu--docs) - Dropdown menu component
-- [NavBar](https://ldls.vercel.app/?path=/docs/react-navbar--docs) - Top navigation bar
-- [PageIndicator](https://ldls.vercel.app/?path=/docs/react-pageindicator--docs) - Step and page progress indicator
-- [Popover](https://ldls.vercel.app/?path=/docs/react-popover--docs) - Popover overlay component
-- [SearchInput](https://ldls.vercel.app/?path=/docs/react-searchinput--docs) - Search input field
-- [SegmentedControl](https://ldls.vercel.app/?path=/docs/react-segmentedcontrol--docs) - Segmented control for toggling between views
-- [Select](https://ldls.vercel.app/?path=/docs/react-select--docs) - Dropdown select component
-- [SideBar](https://ldls.vercel.app/?path=/docs/react-sidebar--docs) - Side navigation panel
-- [Skeleton](https://ldls.vercel.app/?path=/docs/react-skeleton--docs) - Loading placeholder skeleton
-- [Spinner](https://ldls.vercel.app/?path=/docs/react-spinner--docs) - Loading spinner indicator
-- [Spot](https://ldls.vercel.app/?path=/docs/react-spot--docs) - Icon container with background
-- [Stepper](https://ldls.vercel.app/?path=/docs/react-stepper--docs) - Multi-step progress indicator
-- [Subheader](https://ldls.vercel.app/?path=/docs/react-subheader--docs) - Section subheader component
-- [Switch](https://ldls.vercel.app/?path=/docs/react-switch--docs) - Toggle switch component
-- [Table](https://ldls.vercel.app/?path=/docs/react-table--docs) - Static data table component
-- [Tag](https://ldls.vercel.app/?path=/docs/react-tag--docs) - Label and tag component
-- [TextInput](https://ldls.vercel.app/?path=/docs/react-textinput--docs) - Text input field
-- [Tile](https://ldls.vercel.app/?path=/docs/react-tile--docs) - Content container tile
-- [TileButton](https://ldls.vercel.app/?path=/docs/react-tilebutton--docs) - Interactive tile button
-- [Tooltip](https://ldls.vercel.app/?path=/docs/react-tooltip--docs) - Tooltip overlay component
+- [AddressInput](https://lumen-storybook-react.ledger.com/?path=/docs/react-addressinput--docs) - Input field for cryptocurrency addresses
+- [AmountDisplay](https://lumen-storybook-react.ledger.com/?path=/docs/react-amountdisplay--docs) - Display formatted amounts with currency
+- [AmountInput](https://lumen-storybook-react.ledger.com/?path=/docs/react-amountinput--docs) - Input field for amount values
+- [Avatar](https://lumen-storybook-react.ledger.com/?path=/docs/react-avatar--docs) - User avatar with image, initials, or placeholder
+- [Banner](https://lumen-storybook-react.ledger.com/?path=/docs/react-banner--docs) - Alert and notification banners
+- [Button](https://lumen-storybook-react.ledger.com/?path=/docs/react-button--docs) - Primary action button component
+- [Card](https://lumen-storybook-react.ledger.com/?path=/docs/react-card--docs) - Content container card
+- [Checkbox](https://lumen-storybook-react.ledger.com/?path=/docs/react-checkbox--docs) - Checkbox input for selections
+- [ContentBanner](https://lumen-storybook-react.ledger.com/?path=/docs/react-contentbanner--docs) - Rich content banner with image support
+- [DataTable](https://lumen-storybook-react.ledger.com/?path=/docs/react-datatable--docs) - Advanced data table with sorting and filtering
+- [Dialog](https://lumen-storybook-react.ledger.com/?path=/docs/react-dialog--docs) - Modal dialog and sheet component
+- [Divider](https://lumen-storybook-react.ledger.com/?path=/docs/react-divider--docs) - Visual separator line
+- [Icon](https://lumen-storybook-react.ledger.com/?path=/docs/react-icon--docs) - Interface icon components
+- [IconButton](https://lumen-storybook-react.ledger.com/?path=/docs/react-iconbutton--docs) - Button with icon only
+- [InteractiveIcon](https://lumen-storybook-react.ledger.com/?path=/docs/react-interactiveicon--docs) - Interactive icon with states
+- [Link](https://lumen-storybook-react.ledger.com/?path=/docs/react-link--docs) - Hyperlink component
+- [ListItem](https://lumen-storybook-react.ledger.com/?path=/docs/react-listitem--docs) - List item with flexible composition
+- [MediaBanner](https://lumen-storybook-react.ledger.com/?path=/docs/react-mediabanner--docs) - Rich media banner with image and content
+- [MediaCard](https://lumen-storybook-react.ledger.com/?path=/docs/react-mediacard--docs) - Card with media content
+- [MediaImage](https://lumen-storybook-react.ledger.com/?path=/docs/react-mediaimage--docs) - Image display component with loading states
+- [Menu](https://lumen-storybook-react.ledger.com/?path=/docs/react-menu--docs) - Dropdown menu component
+- [NavBar](https://lumen-storybook-react.ledger.com/?path=/docs/react-navbar--docs) - Top navigation bar
+- [PageIndicator](https://lumen-storybook-react.ledger.com/?path=/docs/react-pageindicator--docs) - Step and page progress indicator
+- [Popover](https://lumen-storybook-react.ledger.com/?path=/docs/react-popover--docs) - Popover overlay component
+- [SearchInput](https://lumen-storybook-react.ledger.com/?path=/docs/react-searchinput--docs) - Search input field
+- [SegmentedControl](https://lumen-storybook-react.ledger.com/?path=/docs/react-segmentedcontrol--docs) - Segmented control for toggling between views
+- [Select](https://lumen-storybook-react.ledger.com/?path=/docs/react-select--docs) - Dropdown select component
+- [SideBar](https://lumen-storybook-react.ledger.com/?path=/docs/react-sidebar--docs) - Side navigation panel
+- [Skeleton](https://lumen-storybook-react.ledger.com/?path=/docs/react-skeleton--docs) - Loading placeholder skeleton
+- [Spinner](https://lumen-storybook-react.ledger.com/?path=/docs/react-spinner--docs) - Loading spinner indicator
+- [Spot](https://lumen-storybook-react.ledger.com/?path=/docs/react-spot--docs) - Icon container with background
+- [Stepper](https://lumen-storybook-react.ledger.com/?path=/docs/react-stepper--docs) - Multi-step progress indicator
+- [Subheader](https://lumen-storybook-react.ledger.com/?path=/docs/react-subheader--docs) - Section subheader component
+- [Switch](https://lumen-storybook-react.ledger.com/?path=/docs/react-switch--docs) - Toggle switch component
+- [Table](https://lumen-storybook-react.ledger.com/?path=/docs/react-table--docs) - Static data table component
+- [Tag](https://lumen-storybook-react.ledger.com/?path=/docs/react-tag--docs) - Label and tag component
+- [TextInput](https://lumen-storybook-react.ledger.com/?path=/docs/react-textinput--docs) - Text input field
+- [Tile](https://lumen-storybook-react.ledger.com/?path=/docs/react-tile--docs) - Content container tile
+- [TileButton](https://lumen-storybook-react.ledger.com/?path=/docs/react-tilebutton--docs) - Interactive tile button
+- [Tooltip](https://lumen-storybook-react.ledger.com/?path=/docs/react-tooltip--docs) - Tooltip overlay component
 
 ### Icons
 
-[View all available icons in Storybook →](https://ldls.vercel.app/?path=/docs/react-icon--docs)
+[View all available icons in Storybook →](https://lumen-storybook-react.ledger.com/?path=/docs/react-icon--docs)
 
 - Always import icons from `/symbols` entry point
 - Import: `import { ArrowRight, CheckCircle } from '@ledgerhq/lumen-ui-react/symbols'`

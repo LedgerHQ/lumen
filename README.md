@@ -3,7 +3,7 @@
 <h3 align="center">A cross-platform design system for React and React Native applications</h3>
 
 <p align="center">
-  <a href="https://ldls.vercel.app" target="_blank">📚 View Storybook</a> |
+  <a href="https://lumen-storybook-react.ledger.com" target="_blank">📚 View Storybook</a> |
   <a href="https://github.com/LedgerHQ/lumen/releases">📋 Changelog</a>
 </p>
 
@@ -43,13 +43,6 @@ The brand themes are `ledger-live.css`, `enterprise.css` and `websites.css`
 (`all-brands.css` switches brand with a class on a parent).
 
 3. Use components:
-
-```bash
-# Install peer dependency related to the button component
-npm install @radix-ui/react-slot
-```
-
-`@radix-ui/react-slot`: This dependency is used internally by the Button component to enable flexible composition patterns. It allows the Button to merge its props with child elements when needed.
 
 ```tsx
 import { Button } from '@ledgerhq/lumen-ui-react';

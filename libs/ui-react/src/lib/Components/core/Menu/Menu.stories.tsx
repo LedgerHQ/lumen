@@ -1,6 +1,7 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { withoutLinkNavigation } from '../../../../../.storybook/withoutLinkNavigation';
 import { Duplicate, PenEdit, Trash } from '../../symbols';
 import { MoreVertical } from '../../symbols/icons/MoreVertical';
 import { Button } from '../Button/Button';
@@ -11,6 +12,7 @@ import {
   MenuTrigger,
   MenuContent,
   MenuItem,
+  MenuLinkItem,
   MenuCheckboxItem,
   MenuSwitchItem,
   MenuRadioItem,
@@ -27,10 +29,12 @@ const meta = {
   id: 'react-menu',
   title: 'Core/Menu',
   component: Menu,
+  decorators: [withoutLinkNavigation],
   subcomponents: {
     MenuTrigger,
     MenuContent,
     MenuItem,
+    MenuLinkItem,
     MenuCheckboxItem,
     MenuSwitchItem,
     MenuRadioItem,
@@ -245,6 +249,26 @@ export const WithSubmenu: Story = {
         </MenuSub>
         <MenuSeparator />
         <MenuItem>Print</MenuItem>
+      </MenuContent>
+    </Menu>
+  ),
+};
+
+export const WithLinkItems: Story = {
+  parameters: { docs: { source: { type: 'dynamic' } } },
+  render: () => (
+    <Menu>
+      <MenuTrigger
+        render={
+          <Button appearance='gray' size='md'>
+            Open Menu
+          </Button>
+        }
+      />
+      <MenuContent className='w-208'>
+        <MenuLinkItem href='#accounts'>Accounts</MenuLinkItem>
+        <MenuLinkItem href='#settings'>Settings</MenuLinkItem>
+        <MenuLinkItem href='#help'>Help center</MenuLinkItem>
       </MenuContent>
     </Menu>
   ),

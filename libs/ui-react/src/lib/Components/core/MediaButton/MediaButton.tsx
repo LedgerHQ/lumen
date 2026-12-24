@@ -1,7 +1,7 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { useDisabledContext } from '@ledgerhq/lumen-utils-shared';
-import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import { baseButtonVariants } from '../../internal/BaseButton';
 import { ChevronDown } from '../../symbols';
 import type { MediaButtonProps } from './types';
@@ -113,11 +113,12 @@ const triggerVariants = cva('gap-8', {
  * <MediaButton>All accounts</MediaButton>
  */
 export function MediaButton({
+  ref,
   className,
   appearance = 'gray',
   size = 'md',
   disabled: disabledProp = false,
-  asChild = false,
+  render,
   leadingContent,
   leadingContentShape = 'flat',
   hideChevron = false,
@@ -132,11 +133,12 @@ export function MediaButton({
     ? leadingContentShape
     : 'none';
 
-  const Comp = asChild ? Slot : 'button';
-
-  return (
-    <Comp
-      className={cn(
+  return useButtonRender({
+    render,
+    ref,
+    disabled,
+    props: {
+      className: cn(
         baseButtonVariants({
           appearance,
           disabled,
@@ -148,24 +150,21 @@ export function MediaButton({
           hasChevron: !hideChevron,
         }),
         className,
-      )}
-      disabled={disabled}
-      {...(asChild ? {} : { type: 'button' as const })}
-      {...props}
-    >
-      {leadingContent && (
-        <span className='inline-flex shrink-0 items-center'>
-          {leadingContent}
-        </span>
-      )}
-      <span className='flex items-center gap-2'>
-        {asChild ? (
-          <Slottable>{children}</Slottable>
-        ) : (
-          <span className='line-clamp-1 text-start'>{children}</span>
-        )}
-        {!hideChevron && <ChevronDown size={size === 'md' ? 24 : 20} />}
-      </span>
-    </Comp>
-  );
+      ),
+      ...props,
+      children: (
+        <>
+          {leadingContent && (
+            <span className='inline-flex shrink-0 items-center'>
+              {leadingContent}
+            </span>
+          )}
+          <span className='flex items-center gap-2'>
+            <span className='line-clamp-1 text-start'>{children}</span>
+            {!hideChevron && <ChevronDown size={size === 'md' ? 24 : 20} />}
+          </span>
+        </>
+      ),
+    },
+  });
 }

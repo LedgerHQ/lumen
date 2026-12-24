@@ -35,16 +35,18 @@ function CloseButton({ onClose }: { onClose?: () => void }) {
   const { t } = useCommonTranslation();
 
   return (
-    <DialogClose asChild>
-      <IconButton
-        appearance='gray'
-        size='xs'
-        icon={Close}
-        onClick={onClose}
-        className='-me-8 shrink-0'
-        aria-label={t('components.dialogHeader.closeAriaLabel')}
-      />
-    </DialogClose>
+    <DialogClose
+      render={
+        <IconButton
+          appearance='gray'
+          size='xs'
+          icon={Close}
+          onClick={onClose}
+          className='-me-8 shrink-0'
+          aria-label={t('components.dialogHeader.closeAriaLabel')}
+        />
+      }
+    />
   );
 }
 

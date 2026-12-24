@@ -21,7 +21,7 @@ const buttonVariants = cva('', {
  *
  * When in loading state, it displays a spinner. If an icon is provided without children, it renders as an icon-only button.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-button--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-button--docs Guidelines}
  *
  * @warning The `className` prop should only be used for layout adjustments like margins or positioning.
  * Do not use it to modify the button's core appearance (colors, padding, etc). Use the `appearance` prop instead.
@@ -40,11 +40,11 @@ const buttonVariants = cva('', {
  *   Submit
  * </Button>
  *
- * // Button as a link (asChild pattern)
+ * // Button rendered as a router link
  * import { Link } from 'react-router-dom';
  *
- * <Button asChild appearance="base" size="md">
- *   <Link to="/dashboard">Go to Dashboard</Link>
+ * <Button render={<Link to="/dashboard" />} appearance="base" size="md">
+ *   Go to Dashboard
  * </Button>
  *
  * // Submit button inside a form (opt into type="submit")

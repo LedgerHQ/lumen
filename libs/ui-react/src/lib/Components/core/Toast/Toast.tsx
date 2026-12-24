@@ -28,7 +28,7 @@ const statusIconMap: Record<Exclude<ToastAppearance, 'info'>, ReactNode> = {
  * This is the presentational piece. For the queue, timing and imperative API,
  * use `Toaster` + `toast`.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-toast--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-toast--docs Guidelines}
  *
  * @example
  * import { Toast } from '@ledgerhq/lumen-ui-react';

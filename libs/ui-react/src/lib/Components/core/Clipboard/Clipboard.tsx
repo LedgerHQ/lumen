@@ -14,7 +14,7 @@ import type { ClipboardProps } from './types';
  * to confirm the copy. Use `render` to trigger the copy from a
  * `ClipboardInput` or any other component.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-clipboard--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-clipboard--docs Storybook}
  *
  * @example
  * import { Clipboard, ClipboardInput, IconButton, toast } from '@ledgerhq/lumen-ui-react';

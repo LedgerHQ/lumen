@@ -3,6 +3,7 @@ import { createSafeContext, useMergedRef } from '@ledgerhq/lumen-utils-shared';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
+import { useRender } from '../../../../utils/useRender';
 import { useScopedColorScheme } from '../ThemeProvider';
 import { DialogHeader } from './DialogHeader/DialogHeader';
 import type {
@@ -46,7 +47,7 @@ const dialogContentVariants = cva(
  * This component wraps the Radix UI Dialog Root. It manages the dialog's visibility
  * state and coordinates between the trigger and content components.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-dialog--docs Storybook}
  *
  * @example
  * import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogBody, Button } from '@ledgerhq/lumen-ui-react';
@@ -54,9 +55,7 @@ const dialogContentVariants = cva(
  * function MyComponent() {
  *   return (
  *     <Dialog>
- *       <DialogTrigger asChild>
- *         <Button>Open Dialog</Button>
- *       </DialogTrigger>
+ *       <DialogTrigger render={<Button>Open Dialog</Button>} />
  *       <DialogContent>
  *         <DialogHeader
  *           density='compact'
@@ -86,23 +85,31 @@ export function Dialog({
 }
 
 /**
- * The element that triggers the dialog to appear when interacted with.
+ * The element that opens the dialog when clicked.
  *
- * This component wraps any interactive element (button, link, icon, etc.) and makes it
- * the trigger for the dialog. When users click on this element, the
- * associated dialog content will be displayed.
+ * Renders a `button` by default. Use `render` to make another element the
+ * trigger, such as a Lumen `Button`; its props and behavior are merged.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-dialog--docs Storybook}
  *
  * @example
  * import { DialogTrigger, Button } from '@ledgerhq/lumen-ui-react';
  *
- * <DialogTrigger asChild>
- *   <Button>Click me for a dialog</Button>
- * </DialogTrigger>
+ * <DialogTrigger render={<Button>Click me for a dialog</Button>} />
  */
-export function DialogTrigger({ ...props }: DialogTriggerProps) {
-  return <DialogPrimitive.Trigger data-slot='dialog-trigger' {...props} />;
+export function DialogTrigger({ ref, render, ...props }: DialogTriggerProps) {
+  const trigger = useRender({
+    render,
+    defaultTagName: 'button',
+    ref,
+    props: { ...(render ? {} : { type: 'button' as const }), ...props },
+  });
+
+  return (
+    <DialogPrimitive.Trigger data-slot='dialog-trigger' asChild>
+      {trigger}
+    </DialogPrimitive.Trigger>
+  );
 }
 
 export { DialogClose } from './DialogClose/DialogClose';
@@ -114,7 +121,7 @@ export { DialogClose } from './DialogClose/DialogClose';
  * outside of the normal DOM hierarchy, typically at the body level to avoid
  * styling conflicts and ensure proper stacking context.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-dialog--docs Storybook}
  *
  * @example
  * // Used internally
@@ -135,7 +142,7 @@ function DialogPortal({
  * to dim the background and focus attention on the dialog. It also prevents
  * interaction with underlying elements.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-dialog--docs Storybook}
  *
  * @warning The `className` prop should only be used for layout adjustments.
  * Do not use it to modify the overlay's core appearance (colors, opacity, etc).
@@ -162,7 +169,7 @@ function DialogOverlay({ className, ...props }: DialogOverlayProps) {
  * This component renders the actual dialog content with custom styling.
  * The content is automatically positioned in the center of the viewport.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-dialog--docs Storybook}
  *
  * @warning The `className` prop should only be used for layout adjustments like margins or positioning.
  * Do not use it to modify the dialog's core appearance (colors, padding, etc).
@@ -222,7 +229,7 @@ export function DialogContent({
  * remaining space between the header and footer. Use it when you have
  * content that may overflow the dialog height.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-dialog--docs Storybook}
  *
  * @example
  * <DialogContent>
@@ -270,7 +277,7 @@ export function DialogBody({
  * dialog body scrolls, such as search inputs, filters, or section controls.
  * It should be used inside `DialogBody`.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-dialog--docs Storybook}
  *
  * @example
  * <DialogBody>
@@ -302,7 +309,7 @@ export function DialogBodyStickyContent({
  * This component provides a fixed container at the bottom of the dialog
  * for actions like buttons. It stays in place while the body content scrolls.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-dialog--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-dialog--docs Storybook}
  *
  * @example
  * <DialogContent>

@@ -121,6 +121,6 @@ All design tokens are automatically kept in sync with Figma design files through
 
 ## 🔗 Links
 
-- [📚 Full Documentation](https://ldls.vercel.app)
-- [🎨 Setup Tailwind](https://ldls.vercel.app/?path=/docs/getting-started-setup-tailwind--docs)
+- [📚 Full Documentation](https://lumen-storybook-react.ledger.com)
+- [🎨 Setup Tailwind](https://lumen-storybook-react.ledger.com/?path=/docs/getting-started-setup-tailwind--docs)
 - [🏠 Repository](https://github.com/LedgerHQ/lumen)

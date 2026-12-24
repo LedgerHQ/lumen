@@ -7,6 +7,7 @@ import type {
   Ref,
 } from 'react';
 import type { NumberOfLines } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
+import type { WithRenderProp } from '../../../../utils/useRender';
 import type { IconProps } from '../../symbols/Icon';
 
 export type TileContextValue = {
@@ -60,7 +61,8 @@ export type TileProps = {
    * Ref to the tile root element (the outer div).
    */
   ref?: Ref<HTMLDivElement>;
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>;
+} & WithRenderProp &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>;
 
 export type TileContentProps = {
   /**

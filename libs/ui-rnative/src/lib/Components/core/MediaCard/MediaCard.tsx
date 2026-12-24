@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
 import { useCommonTranslation } from '../../../../translations';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { LinearGradient, Pressable, Text } from '../../primitives';
 import { Close } from '../../symbols';
 import { InteractiveIcon } from '../InteractiveIcon';
@@ -124,6 +125,7 @@ function GradientOverlays() {
  * </MediaCard>
  */
 export function MediaCard({
+  ref,
   children,
   imageUrl,
   onPress,
@@ -131,6 +133,7 @@ export function MediaCard({
   closeAccessibilityLabel,
   lx = {},
   style,
+  render,
   ...pressableProps
 }: MediaCardProps) {
   const { t } = useCommonTranslation();
@@ -139,15 +142,17 @@ export function MediaCard({
 
   const styles = useStyles();
 
-  return (
-    <Pressable
-      lx={lx}
-      style={StyleSheet.flatten([styles.root, style])}
-      accessibilityRole={onPress ? 'button' : undefined}
-      onPress={onPress}
-      {...pressableProps}
-    >
-      {({ pressed }) => (
+  return useButtonRender({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    interactive: !!onPress,
+    props: {
+      lx,
+      style: StyleSheet.flatten([styles.root, style]),
+      onPress,
+      ...pressableProps,
+      children: ({ pressed }) => (
         <>
           {showImage && (
             <Image
@@ -190,7 +195,7 @@ export function MediaCard({
             />
           )}
         </>
-      )}
-    </Pressable>
-  );
+      ),
+    },
+  });
 }

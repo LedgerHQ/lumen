@@ -29,7 +29,7 @@ const checkboxStyles = cn(
  * The checkbox follows the design system tokens and supports checked, unchecked,
  * disabled, and focus states with proper hover and active interactions.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-checkbox--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-checkbox--docs Guidelines}
  *
  * @warning The `className` prop is applied to the wrapper element. Use it for layout adjustments only.
  *

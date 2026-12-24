@@ -23,6 +23,8 @@ const dotIndicatorVariants = cva('pointer-events-none rounded-full', {
     appearance: {
       base: 'bg-interactive',
       red: 'bg-error-strong',
+      green: 'bg-success-strong',
+      yellow: 'bg-warning-strong',
     },
     disabled: {
       true: 'bg-disabled',

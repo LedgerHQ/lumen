@@ -281,7 +281,7 @@ function TimelineRail({ status }: { status?: TimelineItemStatus }) {
 /**
  * Vertical timeline. Lays out its items and holds no state of its own.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-timeline--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-timeline--docs Storybook}
  *
  * @example
  * <Timeline>

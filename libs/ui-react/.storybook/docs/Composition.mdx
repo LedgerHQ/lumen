@@ -21,7 +21,9 @@ import { Link as RouterLink } from 'react-router-dom';
 <Link render={<RouterLink to='/dashboard' />}>Dashboard</Link>
 ```
 
-The Button keeps its icon, spinner and label wrapper, and the result is one `a` element. If the element you pass has children of its own, the component's children take precedence over them.
+The Button keeps its icon, spinner and label wrapper, and the result is one `a` element.
+
+The label is always the component's children. Children written inside the element are ignored, so `<Button render={<a href='/swap'>Swap</a>} />` renders a button with no label.
 
 Each component already picks the most suitable element, so change it only when you have a reason, such as navigation or an `h2` instead of an `h3` to fit your heading order.
 
@@ -99,7 +101,8 @@ The component's props and the element's props end up on one DOM element:
           <code>children</code>
         </td>
         <td className='p-12 text-muted'>
-          The component's children win, unless the component has none
+          A component that renders its own content (buttons, <code>Link</code>)
+          ignores the element's children. A trigger keeps them
         </td>
       </tr>
       <tr>

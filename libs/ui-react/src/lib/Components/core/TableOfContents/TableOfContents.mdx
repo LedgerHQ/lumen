@@ -1,0 +1,112 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as TableOfContentsStories from './TableOfContents.stories';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
+
+<Meta title='Core/TableOfContents' of={TableOfContentsStories} />
+
+# TableOfContents
+
+<CustomTabs>
+  <Tab label="Overview">
+
+## Introduction
+
+TableOfContents lists the sections of a long page. Its scroll spy marks the section currently in view, and a click on a link scrolls to its section.
+
+> View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=25122-203).
+
+## Anatomy
+
+<Canvas of={TableOfContentsStories.Base} />
+
+- **TableOfContents**: root navigation. It tracks the scroll position and holds the active section.
+- **TableOfContentsTitle**: the heading, e.g. "On this page". It also names the navigation for screen readers.
+- **TableOfContentsList**: the flat list of items, in document order.
+- **TableOfContentsItem**: a link to one section. Its `level`, from 1 to 3, sets the indent.
+
+Each link targets the element whose `id` equals its `value`. A section becomes active when its top passes the top of the scroll container.
+
+## Properties
+
+<Controls of={TableOfContentsStories.Base} />
+
+### Offset
+
+When a sticky header covers the top of the scroll container, give the sections a `scroll-margin-top` equal to its height. Clicks, the scroll spy and links opened from a shared URL then all land below the header. When you can't style the sections, set `offset` to the header's height instead: it covers clicks and the scroll spy, but not shared links. The two add up, so set one or the other.
+
+<Canvas of={TableOfContentsStories.WithOffset} />
+
+### URL hash
+
+A click sets the URL hash to the section's id, so the link can be shared and the back button returns to the previous section. Pass `replaceHash` to replace the history entry instead of adding one.
+
+When the page opens on a shared link, the table of contents jumps to that section and marks it active, even if the page renders after the browser looked for it. It does nothing when the hash is not one of its sections, or when the page has already moved: the browser restored the previous position or jumped there itself. A section that only appears after loading data is not reached; scroll to it from your app once it renders.
+
+<Canvas of={TableOfContentsStories.WithInitialSection} />
+
+### Controlled value
+
+Pass `value` and `onValueChange` to own the active section. The scroll spy still runs, and reports the section in view through `onValueChange` whenever it differs from `value`. Setting `value` to another section scrolls to it, as the buttons in this example do. Unlike a click, it does not change the URL hash or move focus.
+
+<Canvas of={TableOfContentsStories.WithControlledValue} />
+
+## The `useScrollSpy` hook
+
+`TableOfContents` is built on `useScrollSpy`, which is exported. Use the hook alone to drive your own navigation from the scroll position, such as section tabs. It tracks which section is in view and scrolls to a section on demand; you render the UI.
+
+`useScrollSpy` takes:
+
+- `ids` (required): the ids of the tracked sections, in any order. They are measured in document order, and ids with no element are skipped.
+- `scrollContainerRef`: the element that scrolls the sections. Defaults to the viewport.
+- `offset`: height in px of a sticky header. Adds to each section's `scroll-margin-top`. Defaults to 0.
+- `activeId`: the active section, when you own that state. Setting an id the hook did not report scrolls to that section.
+- `onActiveIdChange`: called with the id of the new active section, from scrolling or `scrollTo`.
+
+It returns:
+
+- `activeId`: the `activeId` you passed, otherwise the section in view. Before the first measurement, the first id.
+- `scrollTo(id)`: scrolls the section to the top of the container, then marks it active. Tracking pauses until the scroll ends, so the active id does not pass through the sections in between. Returns false when no element has this id.
+
+`scrollTo` only scrolls. Unlike a `TableOfContentsItem` click, it does not change the URL hash or move focus. Like the table of contents, the hook opens on the section in the URL hash.
+
+<Canvas of={TableOfContentsStories.WithScrollSpyHook} />
+
+## Accessibility
+
+- The root is a `nav` landmark labeled by `TableOfContentsTitle`. Without a title, pass an `aria-label`.
+- The active link has `aria-current="location"`.
+- Links are real anchors: they work without JavaScript and open in a new tab with a modifier key.
+- A click moves focus to the section, so the next Tab continues from there.
+
+</Tab>
+
+  <Tab label="Implementation">
+
+<SetupNote />
+
+### Basic usage
+
+<Source of={TableOfContentsStories.Base} />
+
+### With a fixed header
+
+<Source of={TableOfContentsStories.WithOffset} />
+
+### Opening on a shared link
+
+<Source of={TableOfContentsStories.WithInitialSection} />
+
+### Controlled
+
+<Source of={TableOfContentsStories.WithControlledValue} />
+
+### Custom navigation with `useScrollSpy`
+
+<Source of={TableOfContentsStories.WithScrollSpyHook} />
+
+  </Tab>
+</CustomTabs>

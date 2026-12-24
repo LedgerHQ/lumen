@@ -7,7 +7,7 @@ import type { ClipboardInputProps } from './types';
  * value with a trailing icon. It holds no copy behavior; render it from
  * `Clipboard`'s `render` prop to wire the copy.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-clipboard--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-clipboard--docs Storybook}
  *
  * @example
  * import { Clipboard, ClipboardInput } from '@ledgerhq/lumen-ui-react';

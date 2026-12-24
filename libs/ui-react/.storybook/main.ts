@@ -35,7 +35,7 @@ const config: StorybookConfig = {
       // prod site embeds its own React Native Storybook, not the Vercel one.
       url:
         process.env['STORYBOOK_RN_URL'] ||
-        'https://ldls-react-native.vercel.app/',
+        'https://lumen-storybook-rn.ledger.com/',
     },
   },
 

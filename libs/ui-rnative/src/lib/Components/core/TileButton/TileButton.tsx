@@ -5,6 +5,7 @@ import {
 import type { PropsWithChildren } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { Pressable, Text } from '../../primitives';
 import type { IconSize } from '../../symbols/Icon';
 import type { TileButtonProps } from './types';
@@ -82,7 +83,7 @@ const useStyles = ({
  * A compact button component displaying an icon above a label in a vertical layout.
  * Ideal for grids, toolbars, or quick action menus.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-tilebutton--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-tilebutton--docs Storybook}
  *
  * @example
  * import { TileButton } from '@ledgerhq/lumen-ui-rnative';
@@ -101,6 +102,8 @@ export function TileButton({
   isFull = false,
   appearance = 'gray',
   numberOfLines = 2,
+  ref,
+  render,
   ...props
 }: TileButtonProps) {
   const disabled = useDisabledContext({
@@ -109,16 +112,16 @@ export function TileButton({
   });
   const rootStyles = useRootStyles({ isFull });
 
-  return (
-    <Pressable
-      lx={lx}
-      style={StyleSheet.flatten([style, rootStyles.root])}
-      disabled={disabled}
-      accessibilityRole='button'
-      accessibilityState={{ disabled }}
-      {...props}
-    >
-      {({ pressed }) => (
+  return useButtonRender({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    disabled,
+    props: {
+      lx,
+      style: StyleSheet.flatten([style, rootStyles.root]),
+      ...props,
+      children: ({ pressed }) => (
         <TileButtonContent
           disabled={disabled}
           pressed={pressed}
@@ -129,9 +132,9 @@ export function TileButton({
         >
           {children}
         </TileButtonContent>
-      )}
-    </Pressable>
-  );
+      ),
+    },
+  });
 }
 
 type TileButtonContentProps = PropsWithChildren<{

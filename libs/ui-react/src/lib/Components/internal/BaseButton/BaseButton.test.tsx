@@ -110,12 +110,8 @@ describe('BaseButton', () => {
       expect(screen.getByRole('button')).toHaveAttribute('type', 'submit');
     });
 
-    it('should not inject a type onto asChild (Slot) renders', () => {
-      render(
-        <BaseButton asChild>
-          <a href='/home'>Link</a>
-        </BaseButton>,
-      );
+    it('should not inject a type onto a render element', () => {
+      render(<BaseButton render={<a href='/home' />}>Link</BaseButton>);
       expect(screen.getByRole('link')).not.toHaveAttribute('type');
     });
   });

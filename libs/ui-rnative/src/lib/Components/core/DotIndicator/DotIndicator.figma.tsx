@@ -16,6 +16,8 @@ figma.connect(
       appearance: figma.enum('appearance', {
         base: 'base',
         red: 'red',
+        green: 'green',
+        yellow: 'yellow',
       }),
       disabled: figma.enum('state', {
         disabled: true,

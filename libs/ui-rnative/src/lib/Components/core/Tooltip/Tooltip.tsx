@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useId } from 'react';
 import type { GestureResponderEvent } from 'react-native';
 import { useControllableState } from '../../../utils';
-import { SlotPressable } from '../../internal/Slot';
+import { useRender } from '../../../utils/useRender';
 import { Pressable } from '../../primitives';
 import { useTooltipActions } from './GlobalTooltipContext';
 import type { TooltipContentData } from './TooltipContext';
@@ -21,7 +21,7 @@ import type {
  * This component coordinates between the trigger and content components.
  * It works with GlobalTooltipProvider to ensure only one tooltip can be shown at a time.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-tooltip--docs Storybook}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-tooltip--docs Storybook}
  *
  * @example
  * import { GlobalTooltipProvider, Tooltip, TooltipTrigger, TooltipContent, GlobalTooltipBottomSheet } from '@ledgerhq/lumen-ui-rnative';
@@ -74,17 +74,16 @@ export function Tooltip({ children, onOpenChange }: TooltipProps) {
  * The trigger element that opens the tooltip when pressed.
  *
  * @example
- * <TooltipTrigger asChild>
- *   <Button>Help</Button>
- * </TooltipTrigger>
+ * <TooltipTrigger render={<Button>Help</Button>} />
  */
 export function TooltipTrigger({
   children,
-  asChild = false,
+  render,
+  ref,
   onPress,
   ...props
 }: TooltipTriggerProps) {
-  const { tooltipId, setOpen, contentData } = useTooltipSafeContext({
+  const { tooltipId, open, setOpen, contentData } = useTooltipSafeContext({
     consumerName: 'TooltipTrigger',
     contextRequired: true,
   });
@@ -107,13 +106,13 @@ export function TooltipTrigger({
     onPress?.(e);
   };
 
-  const Comp = asChild ? SlotPressable : Pressable;
-
-  return (
-    <Comp {...props} onPress={handlePress}>
-      {children}
-    </Comp>
-  );
+  return useRender({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    state: { open },
+    props: { ...props, onPress: handlePress, children },
+  });
 }
 
 export function TooltipContent({ title, content }: TooltipContentProps) {

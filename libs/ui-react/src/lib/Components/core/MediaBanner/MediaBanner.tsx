@@ -1,8 +1,8 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { getButtonA11yProps } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useEffect, useState } from 'react';
 import { useCommonTranslation } from '../../../../translations';
+import { useButtonRender } from '../../../../utils/useButtonRender';
 import { Close } from '../../symbols';
 import { InteractiveIcon } from '../InteractiveIcon';
 import type {
@@ -27,9 +27,10 @@ const mediaBannerVariants = cva(
 /**
  * A promotional banner with a background image, title, description, and an optional close button.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-mediabanner--docs Storybook}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-mediabanner--docs Storybook}
  */
 export function MediaBanner({
+  ref,
   imageUrl,
   onClose,
   closeAriaLabel,
@@ -47,35 +48,45 @@ export function MediaBanner({
 
   const showImage = imageUrl && !imageLoadError;
 
-  return (
-    <div className={cn('relative w-full', className)}>
-      <div
-        {...getButtonA11yProps({ onClick })}
-        className={mediaBannerVariants({ interactive: !!onClick })}
-        {...props}
-      >
-        <div className='flex flex-1 items-center px-12 py-2'>
-          <div className='flex flex-col gap-4 py-12'>{children}</div>
-        </div>
-        <div className='relative w-128'>
-          {showImage && (
-            <img
-              src={imageUrl}
-              alt=''
+  const banner = useButtonRender({
+    ref,
+    defaultTagName: 'div',
+    interactive: !!onClick,
+    props: {
+      onClick,
+      className: mediaBannerVariants({ interactive: !!onClick }),
+      ...props,
+      children: (
+        <>
+          <div className='flex flex-1 items-center px-12 py-2'>
+            <div className='flex flex-col gap-4 py-12'>{children}</div>
+          </div>
+          <div className='relative w-128'>
+            {showImage && (
+              <img
+                src={imageUrl}
+                alt=''
+                aria-hidden
+                className='absolute inset-0 size-full object-cover'
+                onError={() => setImageLoadError(true)}
+              />
+            )}
+            <div className='absolute inset-0 bg-linear-[45deg] from-black/0 from-67% to-black/80' />
+          </div>
+          {!!onClick && (
+            <div
               aria-hidden
-              className='absolute inset-0 size-full object-cover'
-              onError={() => setImageLoadError(true)}
+              className='pointer-events-none absolute inset-0 group-hover:bg-base-transparent-hover group-active:bg-base-transparent-pressed'
             />
           )}
-          <div className='absolute inset-0 bg-linear-[45deg] from-black/0 from-67% to-black/80' />
-        </div>
-        {!!onClick && (
-          <div
-            aria-hidden
-            className='pointer-events-none absolute inset-0 group-hover:bg-base-transparent-hover group-active:bg-base-transparent-pressed'
-          />
-        )}
-      </div>
+        </>
+      ),
+    },
+  });
+
+  return (
+    <div className={cn('relative w-full', className)}>
+      {banner}
       {onClose && (
         <InteractiveIcon
           data-testid='media-banner-close-button'

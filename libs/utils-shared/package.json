@@ -1,13 +1,13 @@
 {
   "name": "@ledgerhq/lumen-utils-shared",
-  "version": "0.1.23",
+  "version": "0.1.24",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/LedgerHQ/lumen.git",
     "directory": "libs/utils-shared"
   },
-  "homepage": "https://lumen-ldls.vercel.app/",
+  "homepage": "https://lumen-storybook-react.ledger.com/",
   "bugs": {
     "url": "https://github.com/LedgerHQ/lumen/issues"
   },

@@ -1,6 +1,6 @@
 {
   "name": "@ledgerhq/lumen-symbols",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "Symbols for the Lumen design system, one import path per symbol.",
   "license": "Apache-2.0",
   "repository": {
@@ -8,7 +8,7 @@
     "url": "git+https://github.com/LedgerHQ/lumen.git",
     "directory": "libs/symbols"
   },
-  "homepage": "https://lumen-ldls.vercel.app/",
+  "homepage": "https://lumen-storybook-react.ledger.com/",
   "bugs": {
     "url": "https://github.com/LedgerHQ/lumen/issues"
   },

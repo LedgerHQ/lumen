@@ -44,7 +44,7 @@ type ThumbState = NonNullable<VariantProps<typeof thumbVariants>['state']>;
  *
  * The title and the current value are not part of the component: compose them around it.
  *
- * @see {@link https://ldls.vercel.app/?path=/docs/react-slider--docs Guidelines}
+ * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-slider--docs Guidelines}
  *
  * @warning The `className` prop is applied to the root element. Use it for layout adjustments only.
  *
@@ -309,7 +309,7 @@ export function Slider({
           {valueLabelDisplay === 'auto' ? (
             // Controlled, to skip the Tooltip's own hover delay.
             <Tooltip open={!disabled && (hovered || dragging || focusVisible)}>
-              <TooltipTrigger asChild>{thumb}</TooltipTrigger>
+              <TooltipTrigger render={thumb} />
               {/* Rendered inside the control, so hovering the label keeps it open. The `before` bridges the gap above the thumb. */}
               <TooltipContent
                 aria-hidden

@@ -9,6 +9,8 @@ import type { ComponentRef, ReactNode, Ref } from 'react';
 import type { ViewStyle } from 'react-native';
 import { StyleSheet, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
+import type { StyledPressableProps } from '../../../../styles';
+import { useButtonRender } from '../../../utils/useButtonRender';
 import { Box, Pressable, Text } from '../../primitives';
 import type {
   ListItemContentProps,
@@ -69,7 +71,7 @@ const useRootStyles = ({
  * A flexible list item component that provides a composable structure for displaying
  * interactive list items with leading content, title, description, and trailing content.
  *
- * @see {@link https://ldls-react-native.vercel.app/?path=/docs/rnative-listitem--docs Guidelines}
+ * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-listitem--docs Guidelines}
  *
  * @warning The `lx` prop should only be used for layout adjustments like margins or positioning.
  * Do not use it to modify the list item's core appearance (colors, padding, etc).
@@ -109,6 +111,8 @@ export function ListItem({
   active = false,
   onPress,
   onLongPress,
+  ref,
+  render,
   ...props
 }: ListItemProps) {
   const disabled = useDisabledContext({
@@ -116,40 +120,41 @@ export function ListItem({
     mergeWith: { disabled: disabledProp },
   });
 
-  const isInteractive = !!onPress || !!onLongPress;
+  const isInteractive = !!onPress || !!onLongPress || !!render;
+
+  const pressableRoot = useButtonRender({
+    render,
+    defaultComponent: Pressable,
+    ref,
+    disabled,
+    state: { active },
+    props: {
+      lx,
+      style: style as ViewStyle,
+      onPress,
+      onLongPress,
+      accessibilityState: { selected: active },
+      ...(props as Omit<StyledPressableProps, 'style'>),
+      children: ({ pressed }) => (
+        <ListItemPriorityProvider value={{ priority }}>
+          <ListItemInner pressed={pressed} density={density} active={active}>
+            {children}
+          </ListItemInner>
+        </ListItemPriorityProvider>
+      ),
+    },
+  });
 
   if (isInteractive) {
     return (
-      <DisabledProvider value={{ disabled }}>
-        <Pressable
-          lx={lx}
-          style={style as ViewStyle}
-          disabled={disabled}
-          onPress={onPress}
-          onLongPress={onLongPress}
-          accessibilityRole='button'
-          accessibilityState={{ disabled, selected: active }}
-          {...props}
-        >
-          {({ pressed }) => (
-            <ListItemPriorityProvider value={{ priority }}>
-              <ListItemInner
-                pressed={pressed}
-                density={density}
-                active={active}
-              >
-                {children}
-              </ListItemInner>
-            </ListItemPriorityProvider>
-          )}
-        </Pressable>
-      </DisabledProvider>
+      <DisabledProvider value={{ disabled }}>{pressableRoot}</DisabledProvider>
     );
   }
 
   return (
     <DisabledProvider value={{ disabled }}>
       <Box
+        ref={ref}
         lx={lx}
         style={style}
         accessibilityState={{ disabled, selected: active }}

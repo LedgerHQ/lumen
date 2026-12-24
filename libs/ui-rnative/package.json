@@ -1,13 +1,13 @@
 {
   "name": "@ledgerhq/lumen-ui-rnative",
-  "version": "0.1.82",
+  "version": "0.1.83",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/LedgerHQ/lumen.git",
     "directory": "libs/ui-rnative"
   },
-  "homepage": "https://lumen-ldls.vercel.app/",
+  "homepage": "https://lumen-storybook-react.ledger.com/",
   "bugs": {
     "url": "https://github.com/LedgerHQ/lumen/issues"
   },
@@ -71,20 +71,20 @@
     "!**/__fixtures__"
   ],
   "dependencies": {
-    "@ledgerhq/lumen-utils-shared": "0.1.23",
+    "@ledgerhq/lumen-utils-shared": "0.1.24",
     "@types/d3-scale": "^4.0.9",
     "@types/d3-shape": "^3.1.8",
     "d3-scale": "^4.0.2",
     "d3-shape": "^3.2.0"
   },
   "devDependencies": {
-    "@ledgerhq/lumen-symbols": "0.0.6",
+    "@ledgerhq/lumen-symbols": "0.0.7",
     "@types/react": "^19.0.0"
   },
   "peerDependencies": {
     "@types/react": "^19.0.0",
     "@gorhom/bottom-sheet": "^5.0.0",
-    "@ledgerhq/lumen-design-core": "0.1.40",
+    "@ledgerhq/lumen-design-core": "0.1.41",
     "react": "^19.0.0",
     "react-native": ">=0.86.0 <0.87",
     "react-native-gesture-handler": ">=2.0.0",
