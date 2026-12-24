@@ -25,7 +25,7 @@ Components sit in one of a few layers; put new code in the right one.
   (`Button`, `Card`, `Switch`, …).
 - **`internal/`** — shared building blocks that are **not** public API. Reach for
   a `Base*` wrapper when several public components share the same chrome, variants
-  or behaviour: `BaseButton` backs `Button`, `IconButton`, `CardButton`,
+  or behaviour: `BaseButton` backs `Button`, `IconButton`,
   `MediaButton`, `TileButton`; `BaseInput` backs `TextInput`, `SearchInput`,
   `AddressInput`; `BaseTag` backs the tag family. Add one only when a second
   consumer appears — don't pre-abstract.

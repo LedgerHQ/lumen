@@ -31,7 +31,6 @@ Below is a complete list of all available Lumen React Native components. Click a
 **Components:**
 
 - [Button](https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-button--docs) - Primary action button component
-- [CardButton](https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-cardbutton--docs) - Card-style interactive button
 - [IconButton](https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-iconbutton--docs) - Button with icon only
 - [InteractiveIcon](https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-interactiveicon--docs) - Interactive icon with states
 - [Link](https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-link--docs) - Hyperlink component

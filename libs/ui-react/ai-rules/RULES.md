@@ -280,7 +280,6 @@ Below is a complete list of all available Lumen components. Click any component 
 - [Banner](https://lumen-storybook-react.ledger.com/?path=/docs/react-banner--docs) - Alert and notification banners
 - [Button](https://lumen-storybook-react.ledger.com/?path=/docs/react-button--docs) - Primary action button component
 - [Card](https://lumen-storybook-react.ledger.com/?path=/docs/react-card--docs) - Content container card
-- [CardButton](https://lumen-storybook-react.ledger.com/?path=/docs/react-cardbutton--docs) - Card-style interactive button
 - [Checkbox](https://lumen-storybook-react.ledger.com/?path=/docs/react-checkbox--docs) - Checkbox input for selections
 - [ContentBanner](https://lumen-storybook-react.ledger.com/?path=/docs/react-contentbanner--docs) - Rich content banner with image support
 - [DataTable](https://lumen-storybook-react.ledger.com/?path=/docs/react-datatable--docs) - Advanced data table with sorting and filtering
