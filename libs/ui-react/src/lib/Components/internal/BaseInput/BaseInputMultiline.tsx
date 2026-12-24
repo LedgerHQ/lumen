@@ -19,7 +19,7 @@ const textareaVariants = cva(
         false: '',
       },
       scrollbarWidth: {
-        auto: 'scrollbar-custom pe-8',
+        auto: 'pe-8',
         none: 'scrollbar-none',
       },
     },

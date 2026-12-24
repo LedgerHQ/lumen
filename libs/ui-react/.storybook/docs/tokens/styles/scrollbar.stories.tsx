@@ -46,15 +46,14 @@ export const Scrollbar: Story = {
     <div className='p-24'>
       <SectionHeader
         title='Scrollbar'
-        description='Tailwind utilities for controlling the scrollbar appearance of scrollable elements.'
+        description='Every scrollable element gets the Lumen thin scrollbar by default, no class needed. Use scrollbar-none to hide it while keeping the element scrollable. scrollbar-custom is kept for compatibility but is no longer needed.'
       />
-      <div className='grid grid-cols-1 gap-40 lg:grid-cols-3'>
+      <div className='grid grid-cols-1 gap-40 lg:grid-cols-2'>
         <ScrollableBox
           title='Default'
           utilityClass=''
-          description='Browser default scrollbar'
+          description='Lumen thin scrollbar, applied to every element'
         />
-        <ScrollableBox title='Custom' utilityClass='scrollbar-custom' />
         <ScrollableBox title='None' utilityClass='scrollbar-none' />
       </div>
     </div>

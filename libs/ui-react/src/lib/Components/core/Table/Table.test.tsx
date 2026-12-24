@@ -307,7 +307,7 @@ describe('TableRoot', () => {
 
       expect(root).toHaveAttribute('tabindex', '0');
       expect(screen.getByRole('region', { name: 'Assets' })).toBe(root);
-      expect(root).toHaveClass('scrollbar-custom', 'overscroll-x-contain');
+      expect(root).toHaveClass('overscroll-x-contain');
       expect(root).not.toHaveClass('scrollbar-none');
     });
 
