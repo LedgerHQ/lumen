@@ -1,70 +1,101 @@
 export type ShortcutPlatform = 'mac' | 'other';
 
+export type ShortcutKeyName =
+  | 'command'
+  | 'control'
+  | 'option'
+  | 'alt'
+  | 'shift'
+  | 'enter'
+  | 'tab'
+  | 'delete'
+  | 'backspace'
+  | 'forwardDelete'
+  | 'escape'
+  | 'space'
+  | 'arrowUp'
+  | 'arrowDown'
+  | 'arrowLeft'
+  | 'arrowRight'
+  | 'home'
+  | 'end'
+  | 'pageUp'
+  | 'pageDown'
+  | 'plus'
+  | 'minus'
+  | 'comma'
+  | 'period'
+  | 'slash'
+  | 'questionMark';
+
 export type ShortcutKeyDefinition = {
   /** What is printed on the key. */
   glyph: string;
-  /** The spoken name of the key, for assistive technologies. */
-  label: string;
+  /** Id of the spoken name, for translations. Unset when the glyph is the name. */
+  name?: ShortcutKeyName;
 };
 
 type PlatformDefinitions = Record<ShortcutPlatform, ShortcutKeyDefinition>;
 
-const everywhere = (glyph: string, label: string): PlatformDefinitions => ({
-  mac: { glyph, label },
-  other: { glyph, label },
+const everywhere = (
+  glyph: string,
+  name: ShortcutKeyName,
+): PlatformDefinitions => ({
+  mac: { glyph, name },
+  other: { glyph, name },
 });
 
 /**
- * Keys whose glyph or spoken name is not the key itself. Letters, digits and
- * function keys are derived from their name.
+ * Keys that need their own glyph or spoken name. Letters, digits and function
+ * keys are derived from the key itself.
  */
 export const SHORTCUT_KEYS = {
   mod: {
-    mac: { glyph: '⌘', label: 'Command' },
-    other: { glyph: 'Ctrl', label: 'Control' },
+    mac: { glyph: '⌘', name: 'command' },
+    other: { glyph: 'Ctrl', name: 'control' },
   },
   ctrl: {
-    mac: { glyph: '⌃', label: 'Control' },
-    other: { glyph: 'Ctrl', label: 'Control' },
+    mac: { glyph: '⌃', name: 'control' },
+    other: { glyph: 'Ctrl', name: 'control' },
   },
   alt: {
-    mac: { glyph: '⌥', label: 'Option' },
-    other: { glyph: 'Alt', label: 'Alt' },
+    mac: { glyph: '⌥', name: 'option' },
+    other: { glyph: 'Alt', name: 'alt' },
   },
   shift: {
-    mac: { glyph: '⇧', label: 'Shift' },
-    other: { glyph: 'Shift', label: 'Shift' },
+    mac: { glyph: '⇧', name: 'shift' },
+    other: { glyph: 'Shift', name: 'shift' },
   },
   enter: {
-    mac: { glyph: '↵', label: 'Enter' },
-    other: { glyph: 'Enter', label: 'Enter' },
+    mac: { glyph: '↵', name: 'enter' },
+    other: { glyph: 'Enter', name: 'enter' },
   },
   tab: {
-    mac: { glyph: '⇥', label: 'Tab' },
-    other: { glyph: 'Tab', label: 'Tab' },
+    mac: { glyph: '⇥', name: 'tab' },
+    other: { glyph: 'Tab', name: 'tab' },
   },
   backspace: {
-    mac: { glyph: '⌫', label: 'Delete' },
-    other: { glyph: 'Backspace', label: 'Backspace' },
+    mac: { glyph: '⌫', name: 'delete' },
+    other: { glyph: 'Backspace', name: 'backspace' },
   },
   delete: {
-    mac: { glyph: '⌦', label: 'Forward delete' },
-    other: { glyph: 'Del', label: 'Delete' },
+    mac: { glyph: '⌦', name: 'forwardDelete' },
+    other: { glyph: 'Del', name: 'delete' },
   },
-  escape: everywhere('Esc', 'Escape'),
-  space: everywhere('Space', 'Space'),
-  up: everywhere('↑', 'Up arrow'),
-  down: everywhere('↓', 'Down arrow'),
-  left: everywhere('←', 'Left arrow'),
-  right: everywhere('→', 'Right arrow'),
-  home: everywhere('Home', 'Home'),
-  end: everywhere('End', 'End'),
-  pageup: everywhere('PgUp', 'Page up'),
-  pagedown: everywhere('PgDn', 'Page down'),
-  '+': everywhere('+', 'Plus'),
-  '-': everywhere('-', 'Minus'),
-  ',': everywhere(',', 'Comma'),
-  '.': everywhere('.', 'Period'),
-  '/': everywhere('/', 'Slash'),
-  '?': everywhere('?', 'Question mark'),
+  escape: everywhere('Esc', 'escape'),
+  space: everywhere('Space', 'space'),
+  up: everywhere('↑', 'arrowUp'),
+  down: everywhere('↓', 'arrowDown'),
+  left: everywhere('←', 'arrowLeft'),
+  right: everywhere('→', 'arrowRight'),
+  home: everywhere('Home', 'home'),
+  end: everywhere('End', 'end'),
+  pageup: everywhere('PgUp', 'pageUp'),
+  pagedown: everywhere('PgDn', 'pageDown'),
+  '+': everywhere('+', 'plus'),
+  '-': everywhere('-', 'minus'),
+  ',': everywhere(',', 'comma'),
+  '.': everywhere('.', 'period'),
+  '/': everywhere('/', 'slash'),
+  '?': everywhere('?', 'questionMark'),
 } as const satisfies Record<string, PlatformDefinitions>;

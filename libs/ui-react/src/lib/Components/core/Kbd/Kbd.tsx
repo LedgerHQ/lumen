@@ -1,6 +1,7 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { resolveShortcut } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
+import { useCommonTranslation } from '../../../../translations';
 import { useShortcutPlatform } from '../../../../utils/useShortcutPlatform/useShortcutPlatform';
 import type { KbdProps } from './types';
 
@@ -41,6 +42,7 @@ export function Kbd({
   className,
   ...props
 }: KbdProps) {
+  const { t } = useCommonTranslation();
   const detectedPlatform = useShortcutPlatform();
   const platform = platformProp ?? detectedPlatform;
   const resolvedKeys = resolveShortcut(keys, platform);
@@ -53,7 +55,11 @@ export function Kbd({
           .join(platform === 'mac' ? ' ' : '+')}
       </span>
       <span className='sr-only'>
-        {resolvedKeys.map(({ label }) => label).join(' ')}
+        {resolvedKeys
+          .map(({ glyph, name }) =>
+            name ? t(`components.kbd.keys.${name}`) : glyph,
+          )
+          .join(' ')}
       </span>
     </kbd>
   );

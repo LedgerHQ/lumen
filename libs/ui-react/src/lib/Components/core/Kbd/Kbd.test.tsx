@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import '@testing-library/jest-dom';
+import { TranslationsProvider } from '../../../../translations';
 import { Kbd } from './Kbd';
 
 describe('Kbd', () => {
@@ -38,16 +39,22 @@ describe('Kbd', () => {
     expect(screen.getByText('Ctrl+Y')).toBeInTheDocument();
   });
 
-  it('should expose the key names instead of the glyphs', () => {
-    render(
-      <button>
-        Search <Kbd keys={['mod', 'k']} platform='mac' />
-      </button>,
-    );
-    expect(
-      screen.getByRole('button', { name: 'Search Command K' }),
-    ).toBeInTheDocument();
-  });
+  it.each([
+    ['en', 'Search Command K'],
+    ['fr', 'Search Commande K'],
+  ] as const)(
+    'should expose the key names in %s instead of the glyphs',
+    (locale, name) => {
+      render(
+        <TranslationsProvider locale={locale}>
+          <button>
+            Search <Kbd keys={['mod', 'k']} platform='mac' />
+          </button>
+        </TranslationsProvider>,
+      );
+      expect(screen.getByRole('button', { name })).toBeInTheDocument();
+    },
+  );
 
   it.each([
     ['md', 'body-3'],

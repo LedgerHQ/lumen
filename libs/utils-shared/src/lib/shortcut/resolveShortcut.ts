@@ -20,9 +20,7 @@ const toKeyDefinition = (
   key: ShortcutKey,
   platform: ShortcutPlatform,
 ): ShortcutKeyDefinition =>
-  isNamedKey(key)
-    ? SHORTCUT_KEYS[key][platform]
-    : { glyph: key.toUpperCase(), label: key.toUpperCase() };
+  isNamedKey(key) ? SHORTCUT_KEYS[key][platform] : { glyph: key.toUpperCase() };
 
 /**
  * Resolves a shortcut to the keys to display on a platform, modifiers first

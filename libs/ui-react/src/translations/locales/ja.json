@@ -29,6 +29,36 @@
       "navigationAriaLabel": "パンくずリスト",
       "showPathAriaLabel": "パスを表示"
     },
+    "kbd": {
+      "keys": {
+        "command": "コマンド",
+        "control": "コントロール",
+        "option": "オプション",
+        "alt": "オルト",
+        "shift": "シフト",
+        "enter": "エンター",
+        "tab": "タブ",
+        "delete": "削除",
+        "backspace": "バックスペース",
+        "forwardDelete": "前方削除",
+        "escape": "エスケープ",
+        "space": "スペース",
+        "arrowUp": "上矢印",
+        "arrowDown": "下矢印",
+        "arrowLeft": "左矢印",
+        "arrowRight": "右矢印",
+        "home": "ホーム",
+        "end": "エンド",
+        "pageUp": "ページアップ",
+        "pageDown": "ページダウン",
+        "plus": "プラス",
+        "minus": "マイナス",
+        "comma": "カンマ",
+        "period": "ピリオド",
+        "slash": "スラッシュ",
+        "questionMark": "疑問符"
+      }
+    },
     "link": {
       "opensInNewTabAriaLabel": "（新しいタブで開く）"
     },

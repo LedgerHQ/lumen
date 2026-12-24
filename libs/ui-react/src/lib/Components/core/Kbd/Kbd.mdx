@@ -59,7 +59,7 @@ When an action uses different keys on each platform, such as redo, pass both sho
 ## Accessibility
 
 - Renders a `<kbd>` element. Screen readers get the key names ("Command K") instead of the symbols.
-- Key names are in English.
+- The spoken key names follow the `locale` of the `ThemeProvider`. The visible keys stay the same in every language.
 - Set `aria-keyshortcuts` on the control the shortcut triggers.
 - Do not use it in a `Tooltip`: its text does not have enough contrast on the inverted background.
 

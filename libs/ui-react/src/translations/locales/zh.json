@@ -29,6 +29,36 @@
       "navigationAriaLabel": "面包屑导航",
       "showPathAriaLabel": "显示路径"
     },
+    "kbd": {
+      "keys": {
+        "command": "Command",
+        "control": "Control",
+        "option": "Option",
+        "alt": "Alt",
+        "shift": "Shift",
+        "enter": "回车",
+        "tab": "Tab",
+        "delete": "删除",
+        "backspace": "退格",
+        "forwardDelete": "向前删除",
+        "escape": "Escape",
+        "space": "空格",
+        "arrowUp": "上箭头",
+        "arrowDown": "下箭头",
+        "arrowLeft": "左箭头",
+        "arrowRight": "右箭头",
+        "home": "Home",
+        "end": "End",
+        "pageUp": "向上翻页",
+        "pageDown": "向下翻页",
+        "plus": "加号",
+        "minus": "减号",
+        "comma": "逗号",
+        "period": "句号",
+        "slash": "斜杠",
+        "questionMark": "问号"
+      }
+    },
     "link": {
       "opensInNewTabAriaLabel": "（在新选项卡中打开）"
     },

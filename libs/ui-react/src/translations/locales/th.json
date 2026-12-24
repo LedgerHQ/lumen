@@ -29,6 +29,36 @@
       "navigationAriaLabel": "เส้นทางการนำทาง",
       "showPathAriaLabel": "แสดงเส้นทาง"
     },
+    "kbd": {
+      "keys": {
+        "command": "Command",
+        "control": "Control",
+        "option": "Option",
+        "alt": "Alt",
+        "shift": "Shift",
+        "enter": "Enter",
+        "tab": "Tab",
+        "delete": "ลบ",
+        "backspace": "Backspace",
+        "forwardDelete": "ลบไปข้างหน้า",
+        "escape": "Escape",
+        "space": "เว้นวรรค",
+        "arrowUp": "ลูกศรขึ้น",
+        "arrowDown": "ลูกศรลง",
+        "arrowLeft": "ลูกศรซ้าย",
+        "arrowRight": "ลูกศรขวา",
+        "home": "Home",
+        "end": "End",
+        "pageUp": "เลื่อนหน้าขึ้น",
+        "pageDown": "เลื่อนหน้าลง",
+        "plus": "เครื่องหมายบวก",
+        "minus": "เครื่องหมายลบ",
+        "comma": "จุลภาค",
+        "period": "จุด",
+        "slash": "เครื่องหมายทับ",
+        "questionMark": "เครื่องหมายคำถาม"
+      }
+    },
     "link": {
       "opensInNewTabAriaLabel": "(เปิดในแท็บใหม่)"
     },
