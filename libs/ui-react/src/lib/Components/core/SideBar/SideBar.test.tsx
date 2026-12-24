@@ -1154,6 +1154,19 @@ describe('SideBar Component', () => {
       );
     });
 
+    it('should close an open group when its label is clicked again', () => {
+      renderTree();
+
+      fireEvent.click(screen.getByText('Getting started'));
+      fireEvent.click(screen.getByText('Getting started'));
+
+      expect(getChevron('Getting started')).toHaveAttribute(
+        'aria-expanded',
+        'false',
+      );
+      expect(getPanel('Getting started')).toHaveAttribute('inert');
+    });
+
     it('should open the groups listed in defaultExpanded', () => {
       renderTree({ defaultExpanded: ['getting-started', 'setup'] });
 

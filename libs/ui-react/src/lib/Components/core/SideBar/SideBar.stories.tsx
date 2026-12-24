@@ -108,6 +108,21 @@ const meta = {
     onActiveChange: {
       action: 'active changed',
     },
+    expanded: {
+      control: 'object',
+    },
+    defaultExpanded: {
+      control: 'object',
+    },
+    onExpandedChange: {
+      action: 'expanded changed',
+    },
+    className: {
+      control: 'text',
+    },
+    children: {
+      control: false,
+    },
   },
 } satisfies Meta<typeof SideBar>;
 

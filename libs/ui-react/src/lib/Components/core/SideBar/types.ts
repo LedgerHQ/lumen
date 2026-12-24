@@ -221,7 +221,7 @@ export type SideBarItemProps<T extends SideBarValue = SideBarValue> = {
   render?: RenderProp;
   /**
    * A `SideBarSubMenu` with nested items. Makes the item a group with an open/close chevron.
-   * Clicking the label also opens the group.
+   * Clicking the label also opens or closes the group.
    */
   children?: ReactNode;
   /**

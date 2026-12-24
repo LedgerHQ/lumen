@@ -190,9 +190,9 @@ export function SideBarItem<T extends SideBarValue = SideBarValue>({
     (event: MouseEvent<HTMLElement>) => {
       onClick?.(event);
       onActiveChange?.(value);
-      if (isGroup) setGroupExpanded(value, true);
+      if (isGroup) setGroupExpanded(value, !expanded);
     },
-    [onClick, onActiveChange, value, isGroup, setGroupExpanded],
+    [onClick, onActiveChange, value, isGroup, expanded, setGroupExpanded],
   );
 
   const handleToggle = useCallback(() => {
