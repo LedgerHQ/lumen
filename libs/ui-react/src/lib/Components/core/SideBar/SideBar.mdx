@@ -25,20 +25,63 @@ SideBar is a responsive navigation component with collapsible functionality. It 
 <Canvas of={SideBarStories.Base} />
 
 - **SideBar**: Root container that manages collapsed state and provides context
-- **SideBarLeading**: Top section for primary navigation items
+- **SideBarHeader**: Tools above the items, such as a search input and a divider. Stays in view while the items scroll; hidden in the rail
+- **SideBarLeading**: Top section for primary navigation items. Scrolls when the items don't fit
 - **SideBarTrailing**: Bottom section for secondary navigation items (pushed to bottom)
-- **SideBarItem**: Individual navigation item with icon and optional label (icon-only when label is omitted)
+- **SideBarItem**: Individual navigation item with an optional icon, label and trailing content (icon-only when label is omitted)
+- **SideBarSubMenu**: Nested items of a `SideBarItem`, which turns the item into an expandable group
+- **SideBarSection**: A titled group of items, built from `SideBarSectionHeader`, `SideBarSectionTitle`, `SideBarSectionTrailing` and `SideBarSectionContent`
 - **SideBarCollapseToggle**: Toggle button to collapse/expand the sidebar
 
-> **Note:** The sidebar has fixed widths - `72px` when collapsed (icon-only) and `208px` when expanded (with labels).
+> **Note:** The sidebar has fixed widths - `76px` when collapsed (icon-only), and the `width` prop when expanded (`208px` by default; documentation sidebars use `256px`).
 
 <Controls of={SideBarStories.Base} />
+
+### Width, density and appearance
+
+`width` sets the expanded width in pixels. `density` sets row height, padding and the space between rows: `expanded` (44px rows) for app navigation, `compact` (36px rows) for dense navigation such as documentation. `appearance="transparent"` removes the surface background.
+
+<Canvas of={SideBarStories.DensityShowcase} />
+
+### Trailing content
+
+`icon` is optional. `trailingContent` adds a tag, a count or a keyboard shortcut at the end of the row. Trailing content is hidden when the sidebar is collapsed.
+
+<Canvas of={SideBarStories.WithTrailingContent} />
+
+### Router links
+
+Use `render` to replace the item's `<button>` with your router's link. The item keeps rendering its icon, label and trailing content inside it, and merges its classes and click handler with the element's. Its `ref` stays on the item root, so put a ref for the link on the element itself.
+
+<Canvas of={SideBarStories.WithRenderLink} />
+
+### Sub-menus
+
+Put a `SideBarSubMenu` inside a `SideBarItem` to nest items, as many levels as needed. Clicking the row or the chevron opens and closes the group; clicking the row also selects the item. Closed groups stay in the HTML, inert, so their links remain crawlable. A group with an icon shows it in place of the chevron, which appears on hover and keyboard focus.
+
+The open groups are one list on the root: `expanded`, `defaultExpanded` and `onExpandedChange`. Several groups can be open at once. `setExpanded([])` collapses everything.
+
+<Canvas of={SideBarStories.WithSubMenu} />
+
+<Canvas of={SideBarStories.WithIconsInTree} />
+
+<Canvas of={SideBarStories.WithControlledExpanded} />
+
+### Sections
+
+A `SideBarSection` groups items under a title such as "Recents". The header is not a page: its title only opens and closes the section, and `SideBarSectionTrailing` holds an action beside it. Put search and its divider in `SideBarHeader` so they stay in view while the sections scroll. Sections are part of the root `expanded` list, so list them in `defaultExpanded` to open them. Set `collapsible={false}` for a section that is always open. To mix groups and plain items, put them in a section so their labels line up.
+
+<Canvas of={SideBarStories.WithSections} />
 
 ### Collapsed State
 
 The sidebar can be expanded (showing icons and labels) or collapsed (showing only icons with tooltips on hover).
 
 <Canvas of={SideBarStories.CollapsedShowcase} />
+
+With `collapseMode="hidden"`, collapsing hides the whole sidebar instead. `SideBarCollapseToggle` then renders as an icon button, so place it in `SideBarHeader`. The collapsed sidebar can't be reached, so reopen it from a button outside it, such as an `IconButton` in the page header, controlled with `collapsed` and `onCollapsedChange`.
+
+<Canvas of={SideBarStories.WithHiddenCollapse} />
 
 
 ### Custom Labels
@@ -143,6 +186,20 @@ function Example() {
 }
 ```
 
+### Router links
+
+```tsx
+import NextLink from 'next/link';
+
+<SideBar active={pathname}>
+  <SideBarLeading>
+    <SideBarItem value="/docs/install" label="Install" render={<NextLink href="/docs/install" />} />
+  </SideBarLeading>
+</SideBar>
+```
+
+`className`, `ref` and element props go on the item root (`<div>`). To style or reference the interactive element, pass them on the `render` element.
+
 ### Uncontrolled Mode
 
 For simpler use cases, you can use `defaultActive` and `defaultCollapsed` instead of controlling the state.
@@ -162,7 +219,7 @@ For simpler use cases, you can use `defaultActive` and `defaultCollapsed` instea
 
 ### Active/Inactive Icons
 
-Use different icon variants (e.g., filled vs outlined) for visual feedback. The `activeIcon` prop is **required**—you must provide both `icon` and `activeIcon`
+Use different icon variants (e.g., filled vs outlined) for visual feedback. `activeIcon` falls back to `icon` when omitted.
 
 ```tsx
 import { Star, StarFill, Bell, BellFill } from '@ledgerhq/lumen-ui-react/symbols';
