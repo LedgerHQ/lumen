@@ -242,7 +242,7 @@ export const sideBarVariants = {
   sectionChevron: cva(
     [
       'shrink-0 opacity-0 transition duration-300',
-      'group-focus-within/section-header:opacity-100 group-hover/section-header:opacity-100',
+      'group-hover/section-header:opacity-100 group-has-focus-visible/section-header:opacity-100',
     ],
     {
       variants: {
