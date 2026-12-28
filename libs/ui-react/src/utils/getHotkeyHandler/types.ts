@@ -1,4 +1,4 @@
-import type { PlatformShortcut, Shortcut } from '@ledgerhq/lumen-utils-shared';
+import type { PlatformShortcut, Shortcut } from '../shortcut';
 
 export type HotkeyOptions = {
   /**

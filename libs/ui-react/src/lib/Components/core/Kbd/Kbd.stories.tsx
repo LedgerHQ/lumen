@@ -1,10 +1,14 @@
-import { toAriaKeyShortcuts } from '@ledgerhq/lumen-utils-shared';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { getHotkeyHandler } from '../../../../utils/getHotkeyHandler';
+import { toAriaKeyShortcuts } from '../../../../utils/shortcut';
+import { useHotkeys } from '../../../../utils/useHotkeys';
 import { useShortcutPlatform } from '../../../../utils/useShortcutPlatform';
 import { Search } from '../../symbols';
 import { Button } from '../Button';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '../Menu';
 import { SearchInput } from '../SearchInput';
+import { TextInput } from '../TextInput';
 import { Kbd } from './Kbd';
 
 const meta = {
@@ -120,6 +124,40 @@ export const WithComponents: Story = {
         <p className='body-2 text-base'>
           Press <Kbd keys='escape' size='sm' /> to close the dialog.
         </p>
+      </div>
+    );
+  },
+};
+
+export const ListeningForShortcuts: Story = {
+  render: function ListeningForShortcutsStory() {
+    const [last, setLast] = useState('none');
+    useHotkeys([
+      [
+        ['mod', 'k'],
+        (event) => {
+          // Keeps Storybook from opening its own search.
+          event.stopPropagation();
+          setLast('useHotkeys');
+        },
+      ],
+    ]);
+
+    return (
+      <div className='flex w-320 flex-col items-start gap-16'>
+        <span className='flex items-center gap-8 body-2 text-base'>
+          Press anywhere <Kbd keys={['mod', 'k']} />
+        </span>
+        <TextInput
+          className='w-full'
+          label='Press mod and Enter here'
+          onKeyDown={getHotkeyHandler([
+            [['mod', 'enter'], () => setLast('getHotkeyHandler')],
+          ])}
+        />
+        <span role='status' className='body-2 text-muted'>
+          Last shortcut: {last}
+        </span>
       </div>
     );
   },

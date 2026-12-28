@@ -1,15 +1,35 @@
-import { matchesShortcut } from '@ledgerhq/lumen-utils-shared';
 import { getPlatform } from '../getPlatform/getPlatform';
+import { matchesShortcut } from '../shortcut';
 import type { GlobalHotkey } from './types';
 
 const EDITABLE =
   'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
 
+/** What `enter` or `space` activate. */
+const ACTIVATABLE = [
+  'button',
+  'a[href]',
+  'summary',
+  '[role="button"]',
+  '[role="link"]',
+  '[role="checkbox"]',
+  '[role="radio"]',
+  '[role="switch"]',
+  '[role="tab"]',
+  '[role="option"]',
+  '[role^="menuitem"]',
+].join();
+
 /** Reads the path, as `target` is only the host of a shadow root. */
-const isTyping = (event: KeyboardEvent): boolean => {
+const isWithin = (event: KeyboardEvent, selector: string): boolean => {
   const [target] = event.composedPath();
-  return target instanceof Element && target.closest(EDITABLE) !== null;
+  return target instanceof Element && target.closest(selector) !== null;
 };
+
+const isActivation = (event: KeyboardEvent): boolean =>
+  (event.key === 'Enter' || event.key === ' ') &&
+  !(event.metaKey || event.ctrlKey || event.altKey) &&
+  isWithin(event, ACTIVATABLE);
 
 /** IME input and events another listener already took. */
 const isIgnored = (event: KeyboardEvent): boolean =>
@@ -23,12 +43,12 @@ const isIgnored = (event: KeyboardEvent): boolean =>
 export const runHotkey = (
   event: KeyboardEvent,
   hotkeys: readonly GlobalHotkey[],
-  { ignoreInputs }: { ignoreInputs: boolean },
+  { pageWide }: { pageWide: boolean },
 ): void => {
-  if (isIgnored(event)) return;
+  if (isIgnored(event) || (pageWide && isActivation(event))) return;
 
   const platform = getPlatform();
-  const typing = ignoreInputs && isTyping(event);
+  const typing = pageWide && isWithin(event, EDITABLE);
   const match = hotkeys.find(
     ([shortcut, , options]) =>
       options?.enabled !== false &&

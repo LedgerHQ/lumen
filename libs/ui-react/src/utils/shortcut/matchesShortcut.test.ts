@@ -93,6 +93,19 @@ describe('matchesShortcut', () => {
     expect(matchesShortcut(azertyMinus, ['mod', '6'], 'other')).toBe(false);
   });
 
+  it.each([
+    ['>', 'Period', '.'],
+    ['<', 'Comma', ','],
+    ['_', 'Minus', '-'],
+  ] as const)(
+    'should match shift with a punctuation key typing %s',
+    (typed, code, key) => {
+      const event = press(typed, code, { ctrlKey: true, shiftKey: true });
+      expect(matchesShortcut(event, ['mod', 'shift', key], 'other')).toBe(true);
+      expect(matchesShortcut(event, ['mod', key], 'other')).toBe(false);
+    },
+  );
+
   it('should ignore Shift for a symbol that may need it', () => {
     const event = press('?', 'Slash', { shiftKey: true });
     expect(matchesShortcut(event, '?', 'other')).toBe(true);

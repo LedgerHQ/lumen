@@ -2,4 +2,4 @@
 '@ledgerhq/lumen-utils-shared': patch
 ---
 
-feat(shortcut): add matchesShortcut and toAriaKeyShortcuts
+refactor(shortcut): move the unreleased shortcut helpers to ui-react

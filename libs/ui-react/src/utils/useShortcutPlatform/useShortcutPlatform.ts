@@ -1,6 +1,6 @@
-import type { ShortcutPlatform } from '@ledgerhq/lumen-utils-shared';
 import { useSyncExternalStore } from 'react';
 import { getPlatform } from '../getPlatform/getPlatform';
+import type { ShortcutPlatform } from '../shortcut';
 
 // The platform never changes, so there is nothing to subscribe to.
 // eslint-disable-next-line @typescript-eslint/no-empty-function

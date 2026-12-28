@@ -62,6 +62,27 @@ describe('useHotkeys', () => {
     expect(handler).not.toHaveBeenCalled();
   });
 
+  it.each(['Enter', ' '])('should leave %j to a focused button', (key) => {
+    const handler = vi.fn();
+    const { getByRole } = render(<button type='button'>Save</button>);
+    renderHook(() =>
+      useHotkeys([
+        ['enter', handler],
+        ['space', handler],
+      ]),
+    );
+    expect(fireEvent.keyDown(getByRole('button'), { key })).toBe(true);
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('should keep a modified enter on a focused button', () => {
+    const handler = vi.fn();
+    const { getByRole } = render(<button type='button'>Save</button>);
+    renderHook(() => useHotkeys([[['mod', 'enter'], handler]]));
+    fireEvent.keyDown(getByRole('button'), { key: 'Enter', ctrlKey: true });
+    expect(handler).toHaveBeenCalledOnce();
+  });
+
   it('should skip an event already handled', () => {
     const handler = vi.fn();
     const { getByRole } = render(

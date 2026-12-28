@@ -1,9 +1,6 @@
 export { Kbd } from './Kbd';
 export type * from './types';
-export {
-  SHORTCUT_KEYS,
-  toAriaKeyShortcuts,
-} from '@ledgerhq/lumen-utils-shared';
+export { SHORTCUT_KEYS, toAriaKeyShortcuts } from '../../../../utils/shortcut';
 export type {
   PlatformShortcut,
   Shortcut,
@@ -11,4 +8,4 @@ export type {
   ShortcutKeyDefinition,
   ShortcutKeyName,
   ShortcutPlatform,
-} from '@ledgerhq/lumen-utils-shared';
+} from '../../../../utils/shortcut';

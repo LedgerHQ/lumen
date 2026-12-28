@@ -4,7 +4,8 @@ import type { GlobalHotkey } from '../getHotkeyHandler';
 
 /**
  * Listens for shortcuts on the whole page while the component is mounted.
- * Typing in a field does not trigger them unless `enableInInputs` is set.
+ * Typing in a field does not trigger them unless `enableInInputs` is set, and
+ * `enter` or `space` are left to a focused button or link.
  *
  * @example
  * useHotkeys([[['mod', 'k'], openSearch]]);
@@ -18,7 +19,7 @@ export const useHotkeys = (hotkeys: readonly GlobalHotkey[]): void => {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void =>
-      runHotkey(event, hotkeysRef.current, { ignoreInputs: true });
+      runHotkey(event, hotkeysRef.current, { pageWide: true });
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, []);

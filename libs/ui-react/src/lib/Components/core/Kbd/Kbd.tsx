@@ -1,7 +1,7 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { resolveShortcut } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useCommonTranslation } from '../../../../translations';
+import { resolveShortcut } from '../../../../utils/shortcut';
 import { useShortcutPlatform } from '../../../../utils/useShortcutPlatform';
 import type { KbdProps } from './types';
 
