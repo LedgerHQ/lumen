@@ -110,37 +110,6 @@ describe('Banner', () => {
       );
       error.mockRestore();
     });
-
-    it('should throw when a text part is rendered outside BannerContent', () => {
-      const error = vi
-        .spyOn(console, 'error')
-        .mockImplementation(() => undefined);
-
-      expect(() =>
-        render(
-          <Banner>
-            <BannerTitle>Title</BannerTitle>
-          </Banner>,
-        ),
-      ).toThrow('BannerTitle must be used within BannerContent');
-      expect(() =>
-        render(
-          <Banner>
-            <BannerDescription>Message</BannerDescription>
-          </Banner>,
-        ),
-      ).toThrow('BannerDescription must be used within BannerContent');
-      expect(() =>
-        render(
-          <Banner>
-            <BannerActions>
-              <button>Action</button>
-            </BannerActions>
-          </Banner>,
-        ),
-      ).toThrow('BannerActions must be used within BannerContent');
-      error.mockRestore();
-    });
   });
 
   describe('Appearances', () => {

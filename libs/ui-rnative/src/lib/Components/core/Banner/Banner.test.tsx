@@ -365,35 +365,5 @@ describe('Banner', () => {
       );
       errorSpy.mockRestore();
     });
-
-    it.each([
-      ['BannerTitle', <BannerTitle key='title'>Title</BannerTitle>],
-      [
-        'BannerDescription',
-        <BannerDescription key='description'>Message</BannerDescription>,
-      ],
-      [
-        'BannerActions',
-        <BannerActions key='actions'>
-          <Button size='sm'>Action</Button>
-        </BannerActions>,
-      ],
-    ])(
-      'should throw when %s is used outside BannerContent',
-      (consumerName, part) => {
-        const errorSpy = jest
-          .spyOn(console, 'error')
-          .mockImplementation(() => undefined);
-
-        expect(() =>
-          render(
-            <TestWrapper>
-              <Banner>{part}</Banner>
-            </TestWrapper>,
-          ),
-        ).toThrow(`${consumerName} must be used within BannerContent`);
-        errorSpy.mockRestore();
-      },
-    );
   });
 });

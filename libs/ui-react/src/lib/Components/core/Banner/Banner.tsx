@@ -18,10 +18,6 @@ import type {
 const [BannerProvider, useBannerContext] =
   createSafeContext<BannerContextValue>('Banner');
 
-// Lets the text parts require BannerContent, so they never land in the trailing area by mistake.
-const [BannerContentProvider, useBannerContentContext] =
-  createSafeContext<Record<string, never>>('BannerContent');
-
 const bannerVariants = {
   root: cva('w-full text-base', {
     variants: {
@@ -46,6 +42,7 @@ const bannerVariants = {
     compoundVariants: [
       { layout: 'card', appearance: 'base', className: 'border' },
       { layout: 'bar', appearance: 'base', className: 'border-b' },
+      // The close button floats over the end edge: 56 = 16 inset + 32 button + 8 gap. Padding both sides keeps the content clear of it and still centered.
       { layout: 'bar', closable: true, className: 'px-56' },
     ],
   }),
@@ -57,11 +54,13 @@ const bannerVariants = {
       },
     },
   }),
-  content: cva('flex min-w-0 gap-8', {
+  // On the bar, a grid stacks the title over the description, with the icon and
+  // the actions centered beside them; each part picks its cell.
+  content: cva('min-w-0', {
     variants: {
       layout: {
-        card: 'flex-1 items-start',
-        bar: 'col-start-2 items-center',
+        card: 'flex flex-1 items-start gap-8',
+        bar: 'col-start-2 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center',
       },
     },
   }),
@@ -81,7 +80,7 @@ const bannerVariants = {
     variants: {
       layout: {
         card: 'line-clamp-2 body-1-semi-bold',
-        bar: 'min-w-0 body-2-semi-bold',
+        bar: 'col-start-2 row-start-1 body-2-semi-bold',
       },
     },
   }),
@@ -90,7 +89,7 @@ const bannerVariants = {
       layout: {
         // Aligns a description without a title on the icon's center.
         card: 'first:mt-2',
-        bar: 'min-w-0',
+        bar: 'col-start-2',
       },
     },
   }),
@@ -98,7 +97,7 @@ const bannerVariants = {
     variants: {
       layout: {
         card: 'mt-4 flex-wrap',
-        bar: 'shrink-0',
+        bar: 'col-start-3 row-span-2 row-start-1 ms-8',
       },
     },
   }),
@@ -211,30 +210,30 @@ export function BannerContent({
   );
 
   return (
-    <BannerContentProvider value={{}}>
-      <div
-        className={cn(bannerVariants.content({ layout }), className)}
-        {...props}
-      >
-        {layout === 'card' ? (
-          <>
-            {iconElement && (
-              <div className='flex shrink-0 items-start py-4'>
-                {iconElement}
-              </div>
-            )}
-            <div className='me-8 flex min-w-0 flex-1 flex-col gap-4 py-4'>
-              {children}
-            </div>
-          </>
-        ) : (
-          <>
-            {iconElement && <div className='flex shrink-0'>{iconElement}</div>}
+    <div
+      className={cn(bannerVariants.content({ layout }), className)}
+      {...props}
+    >
+      {layout === 'card' ? (
+        <>
+          {iconElement && (
+            <div className='flex shrink-0 items-start py-4'>{iconElement}</div>
+          )}
+          <div className='me-8 flex min-w-0 flex-1 flex-col gap-4 py-4'>
             {children}
-          </>
-        )}
-      </div>
-    </BannerContentProvider>
+          </div>
+        </>
+      ) : (
+        <>
+          {iconElement && (
+            <div className='col-start-1 row-span-2 row-start-1 me-8 flex'>
+              {iconElement}
+            </div>
+          )}
+          {children}
+        </>
+      )}
+    </div>
   );
 }
 
@@ -248,10 +247,6 @@ export function BannerTitle({
   ...props
 }: BannerTitleProps) {
   const { layout } = useBannerContext({
-    consumerName: 'BannerTitle',
-    contextRequired: true,
-  });
-  useBannerContentContext({
     consumerName: 'BannerTitle',
     contextRequired: true,
   });
@@ -278,10 +273,6 @@ export function BannerDescription({
     consumerName: 'BannerDescription',
     contextRequired: true,
   });
-  useBannerContentContext({
-    consumerName: 'BannerDescription',
-    contextRequired: true,
-  });
 
   return (
     <div
@@ -296,10 +287,6 @@ export function BannerDescription({
  */
 export function BannerActions({ className, ...props }: BannerActionsProps) {
   const { layout } = useBannerContext({
-    consumerName: 'BannerActions',
-    contextRequired: true,
-  });
-  useBannerContentContext({
     consumerName: 'BannerActions',
     contextRequired: true,
   });

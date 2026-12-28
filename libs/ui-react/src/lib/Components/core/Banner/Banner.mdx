@@ -32,8 +32,6 @@ A banner shows a message about the page or the app: a status, a warning, an anno
 - **Icon**: Set with the `icon` prop, and shown at the start of `BannerContent` in the color of the appearance. There is no icon unless you set one.
 - **Close button**: Shown when `onClose` is set. The app hides the banner in `onClose`.
 
-`BannerTitle`, `BannerDescription` and `BannerActions` throw outside `BannerContent`.
-
 ## Properties
 
 <Controls of={BannerStories.Base} />
@@ -41,7 +39,7 @@ A banner shows a message about the page or the app: a status, a warning, an anno
 ### Layout
 
 - **`card`** (default): Sits in the content, next to what it is about. It has rounded corners.
-- **`bar`**: Spans the full width of the page, above it. `BannerContent` is centered on the full width, and `BannerTrailing` and the close button sit at the end. A title sits inline, before the description.
+- **`bar`**: Spans the full width of the page, above it. `BannerContent` is centered on the full width, and `BannerTrailing` and the close button sit at the end. A title sits above the description.
 
 <Canvas of={BannerStories.LayoutShowcase} />
 
