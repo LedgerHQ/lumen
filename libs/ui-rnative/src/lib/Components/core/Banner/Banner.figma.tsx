@@ -37,7 +37,12 @@ figma.connect(
         error: DeleteCircleFill,
       }),
       title: figma.string('title'),
-      description: figma.string('description'),
+      description: figma.boolean('show-description', {
+        true: (
+          <BannerDescription>{figma.string('description')}</BannerDescription>
+        ),
+        false: undefined,
+      }),
       actions: figma.boolean('show-actions', {
         true: figma.boolean('show-secondary-action', {
           true: (
@@ -74,7 +79,7 @@ figma.connect(
       >
         <BannerContent>
           <BannerTitle>{props.title}</BannerTitle>
-          <BannerDescription>{props.description}</BannerDescription>
+          {props.description}
           {props.actions}
         </BannerContent>
       </Banner>
@@ -104,7 +109,12 @@ figma.connect(
         warning: WarningFill,
         error: DeleteCircleFill,
       }),
-      description: figma.string('description'),
+      description: figma.boolean('show-description', {
+        true: (
+          <BannerDescription>{figma.string('description')}</BannerDescription>
+        ),
+        false: undefined,
+      }),
       actions: figma.boolean('show-actions', {
         true: figma.boolean('show-secondary-action', {
           true: (
@@ -140,7 +150,7 @@ figma.connect(
         closeAriaLabel='Close banner'
       >
         <BannerContent>
-          <BannerDescription>{props.description}</BannerDescription>
+          {props.description}
           {props.actions}
         </BannerContent>
       </Banner>

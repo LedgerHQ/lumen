@@ -63,7 +63,12 @@ figma.connect(
         false: undefined,
       }),
       title: figma.string('title'),
-      description: figma.string('description'),
+      description: figma.boolean('show-description', {
+        true: (
+          <BannerDescription>{figma.string('description')}</BannerDescription>
+        ),
+        false: undefined,
+      }),
     },
     example: (props) => (
       <Banner
@@ -73,7 +78,7 @@ figma.connect(
       >
         <BannerContent>
           <BannerTitle>{props.title}</BannerTitle>
-          <BannerDescription>{props.description}</BannerDescription>
+          {props.description}
           {props.actions}
         </BannerContent>
       </Banner>
@@ -129,7 +134,12 @@ figma.connect(
         }),
         false: undefined,
       }),
-      description: figma.string('description'),
+      description: figma.boolean('show-description', {
+        true: (
+          <BannerDescription>{figma.string('description')}</BannerDescription>
+        ),
+        false: undefined,
+      }),
     },
     example: (props) => (
       <Banner
@@ -138,7 +148,7 @@ figma.connect(
         onClose={props.onClose}
       >
         <BannerContent>
-          <BannerDescription>{props.description}</BannerDescription>
+          {props.description}
           {props.actions}
         </BannerContent>
       </Banner>
