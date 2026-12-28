@@ -25,15 +25,20 @@ describe('useHotkeys', () => {
     expect(handler).toHaveBeenCalledOnce();
   });
 
-  it.each([{ repeat: true }, { isComposing: true }])(
-    'should skip an event with %o',
-    (init) => {
-      const handler = vi.fn();
-      renderHook(() => useHotkeys([['escape', handler]]));
-      fireEvent.keyDown(document, { key: 'Escape', ...init });
-      expect(handler).not.toHaveBeenCalled();
-    },
-  );
+  it('should skip an event while composing', () => {
+    const handler = vi.fn();
+    renderHook(() => useHotkeys([['escape', handler]]));
+    fireEvent.keyDown(document, { key: 'Escape', isComposing: true });
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('should cancel a held key without running the handler again', () => {
+    const handler = vi.fn();
+    renderHook(() => useHotkeys([['escape', handler]]));
+    const repeat = { key: 'Escape', repeat: true };
+    expect(fireEvent.keyDown(document, repeat)).toBe(false);
+    expect(handler).not.toHaveBeenCalled();
+  });
 
   it('should skip an event already handled', () => {
     const handler = vi.fn();

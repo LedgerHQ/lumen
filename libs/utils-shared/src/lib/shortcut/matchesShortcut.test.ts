@@ -13,6 +13,7 @@ const press = (
   ctrlKey: false,
   altKey: false,
   shiftKey: false,
+  getModifierState: () => false,
   ...modifiers,
 });
 
@@ -55,6 +56,22 @@ describe('matchesShortcut', () => {
   it('should use the physical key on a non-Latin layout', () => {
     const event = press('л', 'KeyK', { ctrlKey: true });
     expect(matchesShortcut(event, ['mod', 'k'], 'other')).toBe(true);
+  });
+
+  it('should not use the physical key for a Latin or symbol character', () => {
+    const eszett = press('ß', 'Minus', { ctrlKey: true });
+    expect(matchesShortcut(eszett, ['mod', '-'], 'other')).toBe(false);
+  });
+
+  it('should not use the physical key while AltGr types', () => {
+    const germanBrace = press('{', 'Digit7', {
+      ctrlKey: true,
+      altKey: true,
+      getModifierState: () => true,
+    });
+    expect(matchesShortcut(germanBrace, ['mod', 'alt', '7'], 'other')).toBe(
+      false,
+    );
   });
 
   it('should follow the typed letter on another Latin layout', () => {

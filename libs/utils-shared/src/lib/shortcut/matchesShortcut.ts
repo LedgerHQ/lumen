@@ -11,6 +11,7 @@ export type ShortcutKeyboardEvent = {
   ctrlKey: boolean;
   altKey: boolean;
   shiftKey: boolean;
+  getModifierState: (key: 'AltGraph') => boolean;
 };
 
 const MODIFIERS = new Set<ShortcutKey>(['mod', 'ctrl', 'alt', 'shift']);
@@ -21,9 +22,11 @@ const SHIFT_AGNOSTIC = /^[\d+\-,./?]$/;
 /** Symbols sharing a physical key with another one, which Shift tells apart. */
 const SHIFTED_SYMBOLS = new Set(['?', '+']);
 
-/** A dead key or a non-ASCII character, as typed with Option or a non-Latin layout. */
+/** A letter or mark from a non-Latin layout. `ß` or `§` are typed as they read. */
+const NON_LATIN = /^[^\p{ASCII}\p{Script=Latin}\p{Script=Common}]$/u;
+
 const isForeignCharacter = (key: string): boolean =>
-  key === 'Dead' || (key.length === 1 && !/^[ -~]$/.test(key));
+  key === 'Dead' || NON_LATIN.test(key);
 
 const matchesModifiers = (
   event: ShortcutKeyboardEvent,
@@ -51,9 +54,12 @@ const matchesKey = (
       event.shiftKey === withShift || (!withShift && SHIFT_AGNOSTIC.test(key))
     );
   }
-  // Option on Mac can type any character, ASCII included.
+  // Option on Mac can type any character. Elsewhere, AltGr reports ctrl+alt
+  // while typing one, so its physical key is not a shortcut.
   const usesCode =
-    isMacOption || isForeignCharacter(event.key) || /^\d$/.test(key);
+    isMacOption ||
+    (!event.getModifierState('AltGraph') &&
+      (isForeignCharacter(event.key) || /^\d$/.test(key)));
   const isPhysicalShift =
     event.shiftKey === (withShift || SHIFTED_SYMBOLS.has(key));
   return usesCode && isPhysicalShift && event.code === code;

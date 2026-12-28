@@ -8,9 +8,9 @@ const EDITABLE =
 const isTyping = ({ target }: KeyboardEvent): boolean =>
   target instanceof Element && target.closest(EDITABLE) !== null;
 
-/** Held keys, IME input and events another listener already took. */
+/** IME input and events another listener already took. */
 const isIgnored = (event: KeyboardEvent): boolean =>
-  event.repeat || event.isComposing || event.defaultPrevented;
+  event.isComposing || event.defaultPrevented;
 
 /** Runs the handler of the first hotkey the event matches. */
 export const runHotkey = (
@@ -32,5 +32,6 @@ export const runHotkey = (
 
   const [, handler, options] = match;
   if (options?.preventDefault !== false) event.preventDefault();
-  handler(event);
+  // A held key stays canceled, but runs the handler only once.
+  if (!event.repeat) handler(event);
 };

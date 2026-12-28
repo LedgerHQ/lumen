@@ -126,6 +126,7 @@ useHotkeys([[SEARCH, openSearch]]);
 
 - `useHotkeys` ignores shortcuts typed in a field, unless you set `enableInInputs`.
 - A match cancels the browser's own behavior, unless you set `preventDefault: false`.
+- A canceled shortcut is not run again: when two `useHotkeys` listen for the same one, the first registered wins.
 - Use `enabled` to turn a shortcut off.
 - Name a shifted symbol by the character it types, such as `?`.
 - On Mac, `alt` shortcuts follow the key's position on a US keyboard. Prefer `mod` shortcuts when the letter matters.
