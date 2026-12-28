@@ -398,7 +398,7 @@ describe('Banner', () => {
       );
 
       const title = screen.getByRole('heading', { level: 3, name: 'Title' });
-      expect(title).toHaveClass('body-2-semi-bold');
+      expect(title).toHaveClass('body-1-semi-bold');
       expect(title).not.toHaveClass('line-clamp-2');
     });
   });

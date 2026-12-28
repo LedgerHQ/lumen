@@ -167,6 +167,7 @@ export const AppearanceShowcase: Story = {
             onClose={() => undefined}
           >
             <BannerContent>
+              <BannerTitle>Title</BannerTitle>
               <BannerDescription>
                 Description of the {appearance} bar.
               </BannerDescription>
