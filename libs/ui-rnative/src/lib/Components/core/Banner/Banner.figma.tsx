@@ -1,60 +1,83 @@
 import figma from '@figma/code-connect';
+import {
+  CheckmarkCircleFill,
+  DeleteCircleFill,
+  InformationFill,
+  WarningFill,
+} from '../../symbols';
 import { Button } from '../Button';
-import { Banner } from './Banner';
+import {
+  Banner,
+  BannerActions,
+  BannerContent,
+  BannerDescription,
+  BannerTitle,
+} from './Banner';
 
 figma.connect(
   Banner,
   'https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7?node-id=129%3A201',
   {
     imports: [
-      "import { Banner } from '@ledgerhq/lumen-ui-rnative'",
-      "import { Button } from '@ledgerhq/lumen-ui-rnative'",
+      "import { Banner, BannerContent, BannerTitle, BannerDescription, BannerActions, Button } from '@ledgerhq/lumen-ui-rnative'",
+      "import { InformationFill, CheckmarkCircleFill, WarningFill, DeleteCircleFill } from '@ledgerhq/lumen-ui-rnative/symbols'",
     ],
-    variant: { 'show-close': true },
+    variant: { 'show-title': true },
     props: {
       appearance: figma.enum('appearance', {
-        info: 'info',
-        success: 'success',
-        warning: 'warning',
-        error: 'error',
+        info: 'gray',
+        success: 'green',
+        warning: 'yellow',
+        error: 'red',
       }),
-      title: figma.boolean('show-title', {
-        true: figma.string('title'),
-        false: undefined,
+      icon: figma.enum('appearance', {
+        info: InformationFill,
+        success: CheckmarkCircleFill,
+        warning: WarningFill,
+        error: DeleteCircleFill,
       }),
-      description: figma.boolean('show-description', {
-        true: figma.string('description'),
-        false: undefined,
-      }),
-      primaryAction: figma.boolean('show-actions', {
-        true: (
-          <Button appearance='transparent' size='sm' onPress={() => {}}>
-            Primary Action
-          </Button>
-        ),
-        false: undefined,
-      }),
-      secondaryAction: figma.boolean('show-actions', {
+      title: figma.string('title'),
+      description: figma.string('description'),
+      actions: figma.boolean('show-actions', {
         true: figma.boolean('show-secondary-action', {
           true: (
-            <Button appearance='no-background' size='sm' onPress={() => {}}>
-              Secondary Action
-            </Button>
+            <BannerActions>
+              <Button appearance='transparent' size='sm' onPress={() => {}}>
+                Primary Action
+              </Button>
+              <Button appearance='no-background' size='sm' onPress={() => {}}>
+                Secondary Action
+              </Button>
+            </BannerActions>
+          ),
+          false: (
+            <BannerActions>
+              <Button appearance='transparent' size='sm' onPress={() => {}}>
+                Primary Action
+              </Button>
+            </BannerActions>
           ),
         }),
+        false: undefined,
+      }),
+      onClose: figma.boolean('show-close', {
+        true: () => {},
         false: undefined,
       }),
     },
     example: (props) => (
       <Banner
         appearance={props.appearance}
-        title={props.title}
-        description={props.description}
-        primaryAction={props.primaryAction}
-        secondaryAction={props.secondaryAction}
-        onClose={() => {}}
-        closeAriaLabel='Close Banner'
-      />
+        icon={props.icon}
+        onClose={props.onClose}
+        closeAriaLabel='Close banner'
+      >
+        <BannerContent>
+          <BannerTitle>{props.title}</BannerTitle>
+          <BannerDescription>{props.description}</BannerDescription>
+          {props.actions}
+        </BannerContent>
+      </Banner>
     ),
   },
 );
@@ -64,52 +87,63 @@ figma.connect(
   'https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7?node-id=129%3A201',
   {
     imports: [
-      "import { Banner } from '@ledgerhq/lumen-ui-rnative'",
-      "import { Button } from '@ledgerhq/lumen-ui-rnative'",
+      "import { Banner, BannerContent, BannerDescription, BannerActions, Button } from '@ledgerhq/lumen-ui-rnative'",
+      "import { InformationFill, CheckmarkCircleFill, WarningFill, DeleteCircleFill } from '@ledgerhq/lumen-ui-rnative/symbols'",
     ],
-    variant: { 'show-close': false },
+    variant: { 'show-title': false },
     props: {
       appearance: figma.enum('appearance', {
-        info: 'info',
-        success: 'success',
-        warning: 'warning',
-        error: 'error',
+        info: 'gray',
+        success: 'green',
+        warning: 'yellow',
+        error: 'red',
       }),
-      title: figma.boolean('show-title', {
-        true: figma.string('title'),
-        false: undefined,
+      icon: figma.enum('appearance', {
+        info: InformationFill,
+        success: CheckmarkCircleFill,
+        warning: WarningFill,
+        error: DeleteCircleFill,
       }),
-      description: figma.boolean('show-description', {
-        true: figma.string('description'),
-        false: undefined,
-      }),
-      primaryAction: figma.boolean('show-actions', {
-        true: (
-          <Button appearance='transparent' size='sm' onPress={() => {}}>
-            Primary Action
-          </Button>
-        ),
-        false: undefined,
-      }),
-      secondaryAction: figma.boolean('show-actions', {
+      description: figma.string('description'),
+      actions: figma.boolean('show-actions', {
         true: figma.boolean('show-secondary-action', {
           true: (
-            <Button appearance='no-background' size='sm' onPress={() => {}}>
-              Secondary Action
-            </Button>
+            <BannerActions>
+              <Button appearance='transparent' size='sm' onPress={() => {}}>
+                Primary Action
+              </Button>
+              <Button appearance='no-background' size='sm' onPress={() => {}}>
+                Secondary Action
+              </Button>
+            </BannerActions>
+          ),
+          false: (
+            <BannerActions>
+              <Button appearance='transparent' size='sm' onPress={() => {}}>
+                Primary Action
+              </Button>
+            </BannerActions>
           ),
         }),
+        false: undefined,
+      }),
+      onClose: figma.boolean('show-close', {
+        true: () => {},
         false: undefined,
       }),
     },
     example: (props) => (
       <Banner
         appearance={props.appearance}
-        title={props.title}
-        description={props.description}
-        primaryAction={props.primaryAction}
-        secondaryAction={props.secondaryAction}
-      />
+        icon={props.icon}
+        onClose={props.onClose}
+        closeAriaLabel='Close banner'
+      >
+        <BannerContent>
+          <BannerDescription>{props.description}</BannerDescription>
+          {props.actions}
+        </BannerContent>
+      </Banner>
     ),
   },
 );

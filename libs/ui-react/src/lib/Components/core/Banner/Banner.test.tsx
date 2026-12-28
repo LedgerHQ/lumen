@@ -3,185 +3,410 @@ import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom';
 
 import { Button } from '../Button';
-import { Banner } from './Banner';
+import {
+  Banner,
+  BannerActions,
+  BannerContent,
+  BannerDescription,
+  BannerTitle,
+  BannerTrailing,
+} from './Banner';
+import type { BannerAppearance } from './types';
 
-describe('Banner Component', () => {
-  it('should render correctly with minimal props', () => {
-    render(<Banner title='Basic Banner' />);
-    const bannerElement = screen.getByText('Basic Banner');
-    expect(bannerElement).toBeInTheDocument();
+function TestIcon({ className }: { className?: string }) {
+  return <svg data-testid='custom-icon' className={className} />;
+}
+
+describe('Banner', () => {
+  describe('Rendering', () => {
+    it('should render every part', () => {
+      render(
+        <Banner>
+          <BannerContent>
+            <BannerTitle>Network congestion</BannerTitle>
+            <BannerDescription>Transactions may take longer.</BannerDescription>
+            <BannerActions>
+              <Button size='sm'>Learn more</Button>
+            </BannerActions>
+          </BannerContent>
+          <BannerTrailing>
+            <span>1/3</span>
+          </BannerTrailing>
+        </Banner>,
+      );
+
+      expect(screen.getByText('Network congestion')).toBeInTheDocument();
+      expect(
+        screen.getByText('Transactions may take longer.'),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: 'Learn more' }),
+      ).toBeInTheDocument();
+      expect(screen.getByText('1/3')).toBeInTheDocument();
+    });
+
+    it('should render the parts through a Fragment', () => {
+      render(
+        <Banner>
+          <>
+            <BannerContent>
+              <BannerDescription>Message</BannerDescription>
+            </BannerContent>
+            <BannerTrailing>
+              <span>Trailing</span>
+            </BannerTrailing>
+          </>
+        </Banner>,
+      );
+
+      expect(screen.getByText('Message')).toBeInTheDocument();
+      expect(screen.getByText('Trailing')).toBeInTheDocument();
+    });
+
+    it('should render the card as a div that forwards ref and className', () => {
+      const ref = { current: null };
+      const { container } = render(
+        <Banner ref={ref} className='mb-16'>
+          <BannerContent>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(container.firstChild?.nodeName).toBe('DIV');
+      expect(container.firstChild).toHaveClass('mb-16');
+      expect(ref.current).toBe(container.firstChild);
+    });
+
+    it('should render the bar as a section', () => {
+      const { container } = render(
+        <Banner layout='bar' aria-label='Announcement'>
+          <BannerContent>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(container.firstChild?.nodeName).toBe('SECTION');
+    });
+
+    it('should throw when a part is rendered outside Banner', () => {
+      const error = vi
+        .spyOn(console, 'error')
+        .mockImplementation(() => undefined);
+
+      expect(() =>
+        render(
+          <BannerContent>
+            <span>Content</span>
+          </BannerContent>,
+        ),
+      ).toThrow('BannerContent must be used within Banner');
+      expect(() => render(<BannerTrailing>Trailing</BannerTrailing>)).toThrow(
+        'BannerTrailing must be used within Banner',
+      );
+      expect(() => render(<BannerTitle>Title</BannerTitle>)).toThrow(
+        'BannerTitle must be used within Banner',
+      );
+      error.mockRestore();
+    });
+
+    it('should throw when a text part is rendered outside BannerContent', () => {
+      const error = vi
+        .spyOn(console, 'error')
+        .mockImplementation(() => undefined);
+
+      expect(() =>
+        render(
+          <Banner>
+            <BannerTitle>Title</BannerTitle>
+          </Banner>,
+        ),
+      ).toThrow('BannerTitle must be used within BannerContent');
+      expect(() =>
+        render(
+          <Banner>
+            <BannerDescription>Message</BannerDescription>
+          </Banner>,
+        ),
+      ).toThrow('BannerDescription must be used within BannerContent');
+      expect(() =>
+        render(
+          <Banner>
+            <BannerActions>
+              <button>Action</button>
+            </BannerActions>
+          </Banner>,
+        ),
+      ).toThrow('BannerActions must be used within BannerContent');
+      error.mockRestore();
+    });
   });
 
-  it('should render with title and description', () => {
-    render(
-      <Banner title='Banner Title' description='Banner description text' />,
+  describe('Appearances', () => {
+    it('should default to the gray appearance', () => {
+      const { container } = render(
+        <Banner>
+          <BannerContent>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(container.firstChild).toHaveClass('bg-surface');
+    });
+
+    it.each<[BannerAppearance, string]>([
+      ['base', 'bg-canvas'],
+      ['gray', 'bg-surface'],
+      ['accent', 'bg-active-subtle'],
+      ['red', 'bg-error-transparent'],
+      ['green', 'bg-success-transparent'],
+      ['yellow', 'bg-warning-transparent'],
+    ])('should apply the %s card fill', (appearance, className) => {
+      const { container } = render(
+        <Banner appearance={appearance}>
+          <BannerContent>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(container.firstChild).toHaveClass(className);
+    });
+
+    it.each<[BannerAppearance, string]>([
+      ['base', 'bg-canvas'],
+      ['gray', 'bg-surface'],
+      ['accent', 'bg-active-subtle'],
+      ['red', 'bg-error-transparent'],
+      ['green', 'bg-success-transparent'],
+      ['yellow', 'bg-warning-transparent'],
+    ])('should apply the same %s fill on the bar', (appearance, className) => {
+      const { container } = render(
+        <Banner layout='bar' appearance={appearance} aria-label='Announcement'>
+          <BannerContent>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(container.firstChild).toHaveClass(className);
+    });
+  });
+
+  describe('Icon', () => {
+    it.each(['card', 'bar'] as const)(
+      'should show no icon on the %s by default',
+      (layout) => {
+        const { container } = render(
+          <Banner layout={layout} aria-label='Announcement'>
+            <BannerContent>
+              <BannerDescription>Message</BannerDescription>
+            </BannerContent>
+          </Banner>,
+        );
+
+        expect(container.querySelector('svg')).not.toBeInTheDocument();
+      },
     );
 
-    expect(screen.getByText('Banner Title')).toBeInTheDocument();
-    expect(screen.getByText('Banner description text')).toBeInTheDocument();
-  });
+    it.each(['card', 'bar'] as const)(
+      'should show the icon inside BannerContent on the %s',
+      (layout) => {
+        render(
+          <Banner layout={layout} aria-label='Announcement' icon={TestIcon}>
+            <BannerContent data-testid='content'>
+              <BannerDescription>Message</BannerDescription>
+            </BannerContent>
+          </Banner>,
+        );
 
-  it('should render with different appearances', () => {
-    const { container, rerender } = render(
-      <Banner title='Info Banner' appearance='info' />,
-    );
-    expect(container.firstChild).toHaveClass('bg-surface');
-
-    rerender(<Banner title='Success Banner' appearance='success' />);
-    expect(container.firstChild).toHaveClass('bg-success-transparent');
-
-    rerender(<Banner title='Warning Banner' appearance='warning' />);
-    expect(container.firstChild).toHaveClass('bg-warning-transparent');
-
-    rerender(<Banner title='Error Banner' appearance='error' />);
-    expect(container.firstChild).toHaveClass('bg-error-transparent');
-  });
-
-  it('should render primary action button', () => {
-    const handlePrimary = vi.fn();
-    render(
-      <Banner
-        title='Banner with Primary'
-        primaryAction={
-          <Button appearance='transparent' size='sm' onClick={handlePrimary}>
-            Primary
-          </Button>
-        }
-      />,
+        expect(screen.getByTestId('content')).toContainElement(
+          screen.getByTestId('custom-icon'),
+        );
+      },
     );
 
-    const primaryButton = screen.getByRole('button', { name: /primary/i });
-    expect(primaryButton).toBeInTheDocument();
-    fireEvent.click(primaryButton);
-    expect(handlePrimary).toHaveBeenCalledTimes(1);
+    it.each<[BannerAppearance, string]>([
+      ['base', 'text-base'],
+      ['gray', 'text-base'],
+      ['accent', 'text-base'],
+      ['red', 'text-error'],
+      ['green', 'text-success'],
+      ['yellow', 'text-warning'],
+    ])('should color the icon for the %s appearance', (appearance, color) => {
+      render(
+        <Banner appearance={appearance} icon={TestIcon}>
+          <BannerContent>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(screen.getByTestId('custom-icon')).toHaveClass(color);
+    });
   });
 
-  it('should render secondary action button', () => {
-    const handleSecondary = vi.fn();
-    render(
-      <Banner
-        title='Banner with Secondary'
-        secondaryAction={
-          <Button
-            appearance='no-background'
-            size='sm'
-            onClick={handleSecondary}
+  describe('Close button', () => {
+    it('should not render a close button without onClose', () => {
+      render(
+        <Banner>
+          <BannerContent>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    });
+
+    it('should call onClose on click', () => {
+      const handleClose = vi.fn();
+      render(
+        <Banner onClose={handleClose}>
+          <BannerContent>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      fireEvent.click(screen.getByRole('button'));
+      expect(handleClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('should use the default close label', () => {
+      render(
+        <Banner onClose={() => undefined}>
+          <BannerContent>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(screen.getByRole('button')).toHaveAttribute(
+        'aria-label',
+        'components.banner.closeAriaLabel',
+      );
+    });
+
+    it('should use closeAriaLabel when provided', () => {
+      render(
+        <Banner onClose={() => undefined} closeAriaLabel='Dismiss update'>
+          <BannerContent>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(
+        screen.getByRole('button', { name: 'Dismiss update' }),
+      ).toBeInTheDocument();
+    });
+
+    it.each(['card', 'bar'] as const)(
+      'should render BannerTrailing before the close button on the %s',
+      (layout) => {
+        render(
+          <Banner
+            layout={layout}
+            aria-label='Announcement'
+            onClose={() => undefined}
+            closeAriaLabel='Close'
           >
-            Secondary
-          </Button>
-        }
-      />,
-    );
+            <BannerContent>
+              <BannerDescription>Message</BannerDescription>
+            </BannerContent>
+            <BannerTrailing>
+              <a href='/news'>Read more</a>
+            </BannerTrailing>
+          </Banner>,
+        );
 
-    const secondaryButton = screen.getByRole('button', { name: /secondary/i });
-    expect(secondaryButton).toBeInTheDocument();
-    fireEvent.click(secondaryButton);
-    expect(handleSecondary).toHaveBeenCalledTimes(1);
-  });
+        const link = screen.getByRole('link', { name: 'Read more' });
+        const closeButton = screen.getByRole('button', { name: 'Close' });
 
-  it('should render both action buttons', () => {
-    const handlePrimary = vi.fn();
-    const handleSecondary = vi.fn();
-    render(
-      <Banner
-        title='Banner with Both Actions'
-        primaryAction={
-          <Button appearance='transparent' size='sm' onClick={handlePrimary}>
-            Primary
-          </Button>
-        }
-        secondaryAction={
-          <Button
-            appearance='no-background'
-            size='sm'
-            onClick={handleSecondary}
-          >
-            Secondary
-          </Button>
-        }
-      />,
-    );
-
-    expect(
-      screen.getByRole('button', { name: /primary/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: /secondary/i }),
-    ).toBeInTheDocument();
-  });
-
-  it('should render close button and handle click', () => {
-    const handleClose = vi.fn();
-    render(<Banner title='Closable Banner' onClose={handleClose} />);
-
-    const closeButton = screen.getByRole('button'); // assuming it's the only button
-    expect(closeButton).toBeInTheDocument();
-    fireEvent.click(closeButton);
-    expect(handleClose).toHaveBeenCalledTimes(1);
-  });
-
-  it('should apply custom className', () => {
-    const { container } = render(
-      <Banner title='Custom Banner' className='mb-16' />,
-    );
-    expect(container.firstChild).toHaveClass('mb-16');
-  });
-
-  it('should handle long title text with line clamping', () => {
-    const longTitle =
-      'This is a very long title that should be clamped to 2 lines when it exceeds the available space';
-    render(<Banner title={longTitle} />);
-
-    const titleElement = screen.getByText(longTitle);
-    expect(titleElement).toHaveClass('line-clamp-2');
-  });
-
-  it('should handle long description text with line clamping', () => {
-    const longDescription =
-      'This is a very long description that should be clamped to 5 lines when it exceeds the available space in the banner component';
-    render(<Banner title='Title' description={longDescription} />);
-
-    const descriptionElement = screen.getByText(longDescription);
-    expect(descriptionElement).toHaveClass('line-clamp-5');
-  });
-
-  it('should forward ref correctly', () => {
-    const ref = vi.fn();
-    render(<Banner title='Ref Test' ref={ref} />);
-    expect(ref).toHaveBeenCalled();
-  });
-
-  it('should not render close button if onClose is not provided', () => {
-    render(<Banner title='Banner' />);
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
-  });
-
-  it('should render close button when onClose is provided', () => {
-    const handleClose = vi.fn();
-    render(<Banner title='Banner' onClose={handleClose} />);
-    expect(screen.getByRole('button')).toBeInTheDocument();
-  });
-
-  it('should apply default aria-label to close button when closeAriaLabel is not provided', () => {
-    const handleClose = vi.fn();
-    render(<Banner title='Banner' onClose={handleClose} />);
-    const closeButton = screen.getByRole('button');
-    expect(closeButton).toHaveAttribute(
-      'aria-label',
-      'components.banner.closeAriaLabel',
+        expect(
+          link.compareDocumentPosition(closeButton) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
+      },
     );
   });
 
-  it('should apply custom aria-label to close button when provided', () => {
-    const handleClose = vi.fn();
-    render(
-      <Banner
-        title='Banner'
-        onClose={handleClose}
-        closeAriaLabel='Close notification'
-      />,
-    );
-    const closeButton = screen.getByRole('button');
-    expect(closeButton).toHaveAttribute('aria-label', 'Close notification');
+  describe('Accessibility', () => {
+    it('should not expose the card as a region', () => {
+      render(
+        <Banner>
+          <BannerContent>
+            <BannerTitle>Network congestion</BannerTitle>
+            <BannerDescription>Transactions may take longer.</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(screen.queryByRole('region')).not.toBeInTheDocument();
+    });
+
+    it('should name the bar region with aria-label', () => {
+      render(
+        <Banner layout='bar' aria-label='Announcement'>
+          <BannerContent>
+            <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(
+        screen.getByRole('region', { name: 'Announcement' }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  describe('BannerTitle', () => {
+    it('should render an h3 by default', () => {
+      render(
+        <Banner>
+          <BannerContent>
+            <BannerTitle>Title</BannerTitle>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(
+        screen.getByRole('heading', { level: 3, name: 'Title' }),
+      ).toBeInTheDocument();
+    });
+
+    it('should render the element passed to render', () => {
+      render(
+        <Banner>
+          <BannerContent>
+            {/* eslint-disable-next-line jsx-a11y/heading-has-content */}
+            <BannerTitle render={<h2 />}>Title</BannerTitle>
+          </BannerContent>
+        </Banner>,
+      );
+
+      expect(
+        screen.getByRole('heading', { level: 2, name: 'Title' }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole('heading', { level: 3 })).toBeNull();
+    });
+
+    it('should render a heading inside a bar', () => {
+      render(
+        <Banner layout='bar' aria-label='Announcement'>
+          <BannerContent>
+            <BannerTitle>Title</BannerTitle>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+
+      const title = screen.getByRole('heading', { level: 3, name: 'Title' });
+      expect(title).toHaveClass('body-2-semi-bold');
+      expect(title).not.toHaveClass('line-clamp-2');
+    });
   });
 });

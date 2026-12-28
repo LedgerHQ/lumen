@@ -1,8 +1,10 @@
-import { Meta, Story, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
 import * as BannerStories from './Banner.stories';
-import { Banner } from './Banner';
-import { Box } from '../../primitives';
-import { CustomTabs, Tab } from '../../../../../.storybook/components';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
 
 <Meta title='Core/Banner' of={BannerStories} />
 
@@ -13,19 +15,29 @@ import { CustomTabs, Tab } from '../../../../../.storybook/components';
 
 ## Introduction
 
-Banners are prominent message containers used to communicate system status, alerts, or informational notices to users. They support different appearance types to indicate the severity or type of message and can include optional descriptions, action buttons, and a dismissal option.
+A Banner shows a message about the screen or the app: a status, a notice, an alert. It can hold an icon, a title, a description, up to two actions, trailing content and a close button.
+
+It comes in two layouts:
+
+- **Card** (default): sits in the content.
+- **Bar**: spans the screen, with its message centered. A title sits inline, before the description.
 
 > View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=85-227&p=f&m=dev).
 
 ## Anatomy
 
-<Canvas of={BannerStories.WithFullFeatures} />
+<Canvas of={BannerStories.WithActions} />
 
-- **Icon**: Automatically displays based on appearance (info, success, warning, error)
-- **Title**: The main message or heading (required)
-- **Description (optional)**: Additional details or explanation
-- **Actions (optional)**: Primary and/or secondary buttons for user interaction. Pass Button components as React nodes (e.g. `primaryAction={<Button appearance="transparent" size="sm" onPress={() => {}}>Action</Button>}`).
-- **Close (optional)**: Button to dismiss the banner. Use the `onClose` prop with a callback function and optionally `closeAriaLabel` for accessibility.
+- **Banner**: The root. Sets the `appearance`, the `layout`, the `icon` and the close button.
+- **BannerContent**: Holds the icon, the title, the description and the actions. On the bar, it is the centered part.
+- **Icon** (optional): Set with the `icon` prop and colored to match the appearance. It sits at the start of `BannerContent`.
+- **BannerTitle** (optional): The heading. On the card, it wraps to two lines at most.
+- **BannerDescription**: The message. Text children are styled for you.
+- **BannerActions** (optional): Up to two buttons, primary first.
+- **BannerTrailing** (optional): A sibling of `BannerContent`, placed at the end, before the close button. Use it for a link or the carousel controls.
+- **Close button** (optional): Shown when `onClose` is set.
+
+`BannerTitle`, `BannerDescription` and `BannerActions` must be inside `BannerContent`; they throw otherwise.
 
 ## Properties
 
@@ -36,317 +48,145 @@ Banners are prominent message containers used to communicate system status, aler
 
 ### Appearance
 
-Banners have four appearances to convey different types of messages:
+Six appearances set the fill and the color of the icon:
 
-- **info** (default): General information
-- **success**: Positive outcomes or confirmations
-- **warning**: Caution or important notices
-- **error**: Problems or failures
+- **base**: canvas fill with a border, for a neutral message on a colored surface.
+- **gray** (default): general information.
+- **accent**: news and highlights.
+- **red**: errors and failures.
+- **green**: success and confirmations.
+- **yellow**: warnings and important notices.
+
+The card and the bar use the same fills.
+
+A color alone doesn't convey a status: people who don't see the color, and screen readers, miss it. On red, green and yellow, pass an icon and say the status in the text.
 
 <Canvas of={BannerStories.AppearanceShowcase} />
 
-### Content Variations
+On the bar, the single action is an underlined link or a button:
 
-Banners support various content configurations:
+<Canvas of={BannerStories.BarAppearanceShowcase} />
 
-- **Title only**: Basic message
-- **Title + Description**: Detailed information
-- **With Actions**: Includes primary and/or secondary buttons
-- **With Close**: Dismissible banner
-- **Complete**: All elements combined
+### Layout
 
-<Canvas of={BannerStories.ContentVariations} />
+The card sits in the content, aligned to the top, with the icon on the first line of text. The bar spans the screen: its content is centered on the full width, and `BannerTrailing` and the close button sit at the end.
 
-> **Note**: The title is required. Description, actions, and close are optional and can be combined as needed. Actions should be passed as Button components with their own styling and click handlers.
+<Canvas of={BannerStories.LayoutShowcase} />
 
-### Width Behavior
+### Actions
 
-Banners naturally flow within their containers and take the full width by default:
+`BannerActions` holds up to two buttons, primary first. On the card they sit under the description; on the bar they follow the message on the same line.
 
-<Canvas of={BannerStories.NaturalWidth} />
+<Canvas of={BannerStories.WithActions} />
 
-### Responsive Layout
+### Trailing content
 
-Banners adapt to their container constraints:
+`BannerTrailing` goes next to `BannerContent`, as a direct child of `Banner`, and sits before the close button on both layouts. On the bar, the content stays centered on the full width.
 
-<Canvas of={BannerStories.ResponsiveLayout} />
+<Canvas of={BannerStories.WithTrailing} />
 
-> **Key behaviors:**
->
-> - Banners flow naturally to fill their parent container width
-> - Container elements control the banner width, not the banner itself
-> - Title limited to 2 lines, description to 5 lines with truncation
-> - Icons and buttons maintain consistent sizing
+### Icon
+
+The icon is opt-in on both layouts: the banner shows none unless `icon` is set. Pass an icon component, and the banner colors it to match the appearance.
+
+Pick the icon that matches the status:
+
+- `DeleteCircleFill` on red.
+- `CheckmarkCircleFill` on green.
+- `WarningFill` on yellow.
+- `InformationFill` on base, gray and accent, when the message needs one.
+
+<Canvas of={BannerStories.WithIcon} />
 
 ## Accessibility
 
-To be implemented:
-
-- **Color contrast**: Ensure readable text on all background colors
-- **Text zoom**: Maintain layout integrity
-- **Keyboard navigation**: Tab order for actions and close
-- **Semantic labeling**: Proper ARIA roles for alerts
-- **Focus management**: Visible focus indicators on interactive elements
+- `BannerTitle` has the `header` accessibility role, so screen readers announce it as a heading.
+- The close button is labeled "Close" in the user's language. Set `closeAriaLabel` to name what it closes, such as "Close network banner".
+- Unlike on web, the bar needs no accessibility label: React Native has no region landmark to name.
+- On red, green and yellow, pass an icon and state the status in the text, so the meaning doesn't rely on color.
+- Use the `appearance` prop to change the colors, not `lx`, so the text keeps the contrast of the design.
 
 </Tab>
 <Tab label="Implementation">
 
-## Setup
-
-Install and set up the library with our [Setup Guide →](?path=/docs/getting-started-setup--docs).
+<SetupNote />
 
 ### Basic Usage
 
-```tsx
-import { Banner } from '@ledgerhq/lumen-ui-rnative';
+<Source of={BannerStories.Base} />
 
-function MyComponent() {
-  return (
-    <Banner
-      title='Information'
-      description='This is an informational message for the user'
-      appearance='info'
-    />
-  );
-}
-```
+### Card and bar
 
-### Banner Appearances
+<Source of={BannerStories.LayoutShowcase} />
 
-The Banner component supports four different appearances, each with its own semantic meaning and visual styling:
+### With Actions
 
-```tsx
-import { Banner, Box } from '@ledgerhq/lumen-ui-rnative';
+<Source of={BannerStories.WithActions} />
 
-function NotificationSystem() {
-  return (
-    <Box lx={{ flexDirection: 'column', gap: 's16' }}>
-      {/* Info - Default informational messages */}
-      <Banner
-        appearance='info'
-        title='Information'
-        description='General information or tips'
-      />
+### With Trailing content
 
-      {/* Success - Positive feedback or completion */}
-      <Banner
-        appearance='success'
-        title='Success'
-        description='Action completed successfully'
-      />
+<Source of={BannerStories.WithTrailing} />
 
-      {/* Warning - Caution or important notices */}
-      <Banner
-        appearance='warning'
-        title='Warning'
-        description='Please review this important information'
-      />
+### With an icon
 
-      {/* Error - Error states or critical issues */}
-      <Banner
-        appearance='error'
-        title='Error'
-        description='Something went wrong, please try again'
-      />
-    </Box>
-  );
-}
-```
+Icons come from `@ledgerhq/lumen-ui-rnative/symbols`.
 
-### With Action Buttons
+<Source of={BannerStories.WithIcon} />
 
-Banners can include primary and secondary action buttons to allow user interaction:
+### Dismissing
+
+The banner does not hide itself: `onClose` tells the app to hide it.
 
 ```tsx
-import { Banner, Button } from '@ledgerhq/lumen-ui-rnative';
-
-function ActionableBanner() {
-  const handleAccept = () => {
-    console.log('User accepted');
-  };
-
-  const handleDecline = () => {
-    console.log('User declined');
-  };
-
-  return (
-    <Banner
-      appearance='warning'
-      title='Terms of Service Updated'
-      description='Please review and accept the updated terms of service to continue using our platform'
-      primaryAction={
-        <Button appearance='transparent' size='sm' onPress={handleAccept}>
-          Accept
-        </Button>
-      }
-      secondaryAction={
-        <Button appearance='no-background' size='sm' onPress={handleDecline}>
-          Review Later
-        </Button>
-      }
-    />
-  );
-}
-```
-
-### Dismissible Banner
-
-Add a close button to make banners dismissible by the user:
-
-```tsx
-import { Banner } from '@ledgerhq/lumen-ui-rnative';
+import {
+  Banner,
+  BannerContent,
+  BannerDescription,
+} from '@ledgerhq/lumen-ui-rnative';
 import { useState } from 'react';
 
-function DismissibleBanner() {
+function UpdateBanner() {
   const [isVisible, setIsVisible] = useState(true);
 
   if (!isVisible) return null;
 
   return (
     <Banner
-      appearance='info'
-      title='Welcome!'
-      description='Thanks for joining our platform. Here are some tips to get started.'
+      layout='bar'
+      appearance='accent'
       onClose={() => setIsVisible(false)}
-      closeAriaLabel='Close welcome banner'
-    />
+      closeAriaLabel='Close update banner'
+    >
+      <BannerContent>
+        <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
+      </BannerContent>
+    </Banner>
   );
 }
 ```
 
-### Natural Width Behavior
+### Layout adjustments with lx
 
-Banners automatically flow to fill their parent container width. No additional props are needed:
-
-```tsx
-<Banner
-  title='System Maintenance'
-  description='Scheduled maintenance will occur tonight from 2:00 AM to 4:00 AM EST'
-  appearance='warning'
-  onClose={() => handleDismiss()}
-  closeAriaLabel='Dismiss'
-/>
-```
-
-To control banner width, use container elements with the `lx` prop:
+Use `lx` for layout only, such as margins. Use `appearance` to change the colors.
 
 ```tsx
-import { Banner, Box } from '@ledgerhq/lumen-ui-rnative';
-
-{/* Full viewport width */}
-<Banner
-  title='Full Width'
-  description='This banner fills the viewport width'
-/>
-
-{/* Constrained width */}
-<Box lx={{ maxWidth: 's400' }}>
-  <Banner
-    title='Constrained'
-    description='This banner is limited by its container'
-  />
-</Box>
-
-{/* With margin */}
-<Banner
-  title='With Layout Adjustment'
-  description='Use lx prop for layout adjustments'
-  lx={{ marginTop: 's16' }}
-/>
+<Banner lx={{ marginTop: 's16' }}>
+  <BannerContent>
+    <BannerDescription>
+      Transactions may take longer than usual.
+    </BannerDescription>
+  </BannerContent>
+</Banner>
 ```
 
-### Complete Example
+### Migrating from the props API
 
-Here's a comprehensive example showing all Banner features:
-
-```tsx
-import { Banner, Button, Box } from '@ledgerhq/lumen-ui-rnative';
-import { useState } from 'react';
-
-function NotificationCenter() {
-  const [notifications, setNotifications] = useState([
-    {
-      id: '1',
-      type: 'success',
-      title: 'Payment Processed',
-      description: 'Your payment of $299.99 has been successfully processed.',
-      dismissible: true,
-    },
-    {
-      id: '2',
-      type: 'warning',
-      title: 'Verification Required',
-      description:
-        'Please verify your email address to continue using all features.',
-      dismissible: true,
-      actions: true,
-    },
-  ]);
-
-  const dismissNotification = (id: string) => {
-    setNotifications((prev) => prev.filter((n) => n.id !== id));
-  };
-
-  const handleVerify = () => {
-    console.log('Redirecting to verification...');
-  };
-
-  const handleLater = () => {
-    console.log('Remind me later');
-  };
-
-  return (
-    <Box lx={{ flexDirection: 'column', gap: 's16' }}>
-      {notifications.map((notification) => (
-        <Banner
-          key={notification.id}
-          appearance={notification.type as any}
-          title={notification.title}
-          description={notification.description}
-          onClose={
-            notification.dismissible
-              ? () => dismissNotification(notification.id)
-              : undefined
-          }
-          closeAriaLabel='Close notification'
-          primaryAction={
-            notification.actions ? (
-              <Button appearance='transparent' size='sm' onPress={handleVerify}>
-                Verify Now
-              </Button>
-            ) : undefined
-          }
-          secondaryAction={
-            notification.actions ? (
-              <Button
-                appearance='no-background'
-                size='sm'
-                onPress={handleLater}
-              >
-                Later
-              </Button>
-            ) : undefined
-          }
-        />
-      ))}
-    </Box>
-  );
-}
-```
-
-### Layout Adjustments with lx
-
-Use the `lx` prop for layout adjustments like margins or positioning:
-
-```tsx
-<Banner
-  title='With Margin'
-  description='This banner has a top margin'
-  lx={{ marginTop: 's16', marginBottom: 's8' }}
-  appearance='info'
-/>
-```
-
+- Wrap the title, the description and the actions in `<BannerContent>`.
+- `title='…'` becomes `<BannerTitle>…</BannerTitle>`.
+- `description='…'` becomes `<BannerDescription>…</BannerDescription>`.
+- `primaryAction` and `secondaryAction` become the buttons of `<BannerActions>`, primary first.
+- The appearances are renamed: `info` → `gray`, `success` → `green`, `warning` → `yellow`, `error` → `red`.
+- The icon is no longer added for you. Pass the one the banner showed before: `icon={InformationFill}` for `info`, `CheckmarkCircleFill` for `success`, `WarningFill` for `warning` and `DeleteCircleFill` for `error`.
 
 </Tab>
 </CustomTabs>

@@ -1,14 +1,46 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
-import { useState } from 'react';
-import { Box, Text } from '../../primitives';
+import { Box } from '../../primitives';
+import {
+  Bell,
+  CheckmarkCircleFill,
+  DeleteCircleFill,
+  InformationFill,
+  WarningFill,
+} from '../../symbols';
 import { Button } from '../Button';
-import { Banner } from './Banner';
+import { Link } from '../Link';
+import {
+  Banner,
+  BannerActions,
+  BannerContent,
+  BannerDescription,
+  BannerTitle,
+  BannerTrailing,
+} from './Banner';
+
+const appearances = [
+  { appearance: 'base', icon: InformationFill },
+  { appearance: 'gray', icon: InformationFill },
+  { appearance: 'accent', icon: InformationFill },
+  { appearance: 'red', icon: DeleteCircleFill },
+  { appearance: 'green', icon: CheckmarkCircleFill },
+  { appearance: 'yellow', icon: WarningFill },
+] as const;
 
 const meta = {
   component: Banner,
   id: 'rnative-banner',
   title: 'Core/Banner',
+  subcomponents: {
+    BannerContent,
+    BannerTitle,
+    BannerDescription,
+    BannerActions,
+    BannerTrailing,
+  },
   parameters: {
+    layout: 'centered',
+    backgrounds: { default: 'light' },
     docs: {
       source: {
         language: 'tsx',
@@ -17,68 +49,24 @@ const meta = {
       },
     },
   },
+  decorators: [
+    (Story, { parameters }) =>
+      parameters.layout === 'fullscreen' ? (
+        <Story />
+      ) : (
+        <Box lx={{ padding: 's8', width: 's480' }}>
+          <Story />
+        </Box>
+      ),
+  ],
   argTypes: {
-    appearance: {
-      control: 'select',
-      options: ['info', 'success', 'warning', 'error'],
-      description: 'The visual style appearance of the banner',
-    },
-    title: {
-      control: 'text',
-      description: 'The title of the banner',
-    },
-    description: {
-      control: 'text',
-      description: 'Optional description text',
-    },
-    primaryAction: {
-      control: 'select',
-      description: 'Primary action Button',
-      options: ['Button', 'None'],
-      mapping: {
-        Button: (
-          <Button
-            appearance='transparent'
-            size='sm'
-            onPress={() => console.log('Primary clicked')}
-          >
-            Primary
-          </Button>
-        ),
-        None: undefined,
-      },
-    },
-    secondaryAction: {
-      control: 'select',
-      description: 'Secondary action Button',
-      options: ['Button', 'None'],
-      mapping: {
-        Button: (
-          <Button
-            appearance='no-background'
-            size='sm'
-            onPress={() => console.log('Secondary clicked')}
-          >
-            Secondary
-          </Button>
-        ),
-        None: undefined,
-      },
-    },
     onClose: {
       control: 'select',
-      description: 'Close action Button',
       options: ['With Close', 'None'],
       mapping: {
-        'With Close': () => {
-          console.log('Close clicked');
-        },
+        'With Close': () => {},
         None: undefined,
       },
-    },
-    closeAriaLabel: {
-      control: 'text',
-      description: 'Close action with onClick and ariaLabel',
     },
   },
 } satisfies Meta<typeof Banner>;
@@ -89,337 +77,186 @@ type Story = StoryObj<typeof Banner>;
 export const Base: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   args: {
-    appearance: 'info',
-    title: 'Information Banner',
-    primaryAction: 'None',
-    secondaryAction: 'None',
+    appearance: 'gray',
+    layout: 'card',
+    onClose: () => {},
   },
   render: (args) => (
-    // maxWidth container for visual presentation - not required for Banner component
-    <Box lx={{ maxWidth: 's400' }}>
-      <Banner
-        {...args}
-        description={'This is additional information about the banner.'}
-      />
-    </Box>
+    <Banner {...args}>
+      <BannerContent>
+        <BannerDescription>
+          Transactions may take longer than usual.
+        </BannerDescription>
+        <BannerActions>
+          <Button appearance='transparent' size='sm'>
+            Learn more
+          </Button>
+        </BannerActions>
+      </BannerContent>
+    </Banner>
   ),
 };
 
-export const WithDescription: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  args: {
-    appearance: 'info',
-    title: 'Banner with Description',
-    description: 'This is additional information about the banner.',
-  },
-  render: (args) => (
-    <Box lx={{ maxWidth: 's400' }}>
-      <Banner {...args} />
-    </Box>
-  ),
-};
-
-export const WithActions: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  args: {
-    appearance: 'info',
-    title: 'Banner with Actions',
-    primaryAction: 'Button',
-    secondaryAction: 'Button',
-  },
-  render: (args) => (
-    <Box lx={{ maxWidth: 's400' }}>
-      <Banner {...args} />
-    </Box>
-  ),
-};
-
-export const WithFullFeatures: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  args: {
-    appearance: 'info',
-    title: 'Banner with Full Features',
-    description: 'This is additional information about the banner.',
-    primaryAction: (
-      <Button
-        appearance='gray'
-        size='sm'
-        onPress={() => console.log('Primary clicked')}
-      >
-        Primary
-      </Button>
-    ),
-    secondaryAction: (
-      <Button
-        appearance='no-background'
-        size='sm'
-        onPress={() => console.log('Secondary clicked')}
-      >
-        Secondary
-      </Button>
-    ),
-    onClose: () => console.log('Closed'),
-    closeAriaLabel: 'Close banner',
-  },
-  render: (args) => (
-    <Box lx={{ maxWidth: 's400' }}>
-      <Banner {...args} />
+export const BarAppearanceShowcase: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Box lx={{ gap: 's24', paddingVertical: 's24' }}>
+      <Banner layout='bar'>
+        <BannerContent>
+          <BannerDescription>Label</BannerDescription>
+          <BannerActions>
+            <Link appearance='base' size='sm' underline onPress={() => {}}>
+              Label
+            </Link>
+          </BannerActions>
+        </BannerContent>
+      </Banner>
+      <Banner layout='bar'>
+        <BannerContent>
+          <BannerDescription>Label</BannerDescription>
+          <BannerActions>
+            <Button appearance='base' size='sm' onPress={() => {}}>
+              Label
+            </Button>
+          </BannerActions>
+        </BannerContent>
+      </Banner>
     </Box>
   ),
 };
 
 export const AppearanceShowcase: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  render: () => {
-    const appearances = [
-      { name: 'Info', appearance: 'info' },
-      { name: 'Success', appearance: 'success' },
-      { name: 'Warning', appearance: 'warning' },
-      { name: 'Error', appearance: 'error' },
-    ] as const;
-
-    return (
-      // maxWidth container for visual presentation - not required for Banner component
-      <Box
-        lx={{
-          flexDirection: 'column',
-          maxWidth: 's400',
-          gap: 's16',
-          padding: 's8',
-        }}
-      >
-        {appearances.map(({ name, appearance }) => (
-          <Banner
-            key={appearance}
-            appearance={appearance}
-            title={`${name} Banner`}
-            description={`${name} Banner Description`}
-            onClose={() => console.log('Closed')}
-            closeAriaLabel={`Close ${name} banner`}
-          />
-        ))}
-      </Box>
-    );
-  },
-};
-
-export const ContentVariations: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
-    <Box
-      lx={{
-        flexDirection: 'column',
-        maxWidth: 's400',
-        gap: 's16',
-        padding: 's8',
-      }}
-    >
-      <Banner title='Title Only' />
-      <Banner description='Description only without title' />
-      <Banner title='With Description' description='Additional details here.' />
-      <Banner
-        title='With Primary Action'
-        primaryAction={
-          <Button
-            appearance='gray'
-            size='sm'
-            onPress={() => console.log('Primary clicked')}
-          >
-            Primary
-          </Button>
-        }
-      />
-      <Banner
-        title='With Close'
-        description='Can be dismissed'
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close banner'
-      />
-      <Banner
-        title='With Actions and Description'
-        description='Details'
-        primaryAction={
-          <Button
-            appearance='gray'
-            size='sm'
-            onPress={() => console.log('Primary clicked')}
-          >
-            Primary
-          </Button>
-        }
-        secondaryAction={
-          <Button
-            appearance='no-background'
-            size='sm'
-            onPress={() => console.log('Secondary clicked')}
-          >
-            Secondary
-          </Button>
-        }
-      />
-      <Banner
-        appearance='info'
-        title='Banner with Full Features'
-        description='This is additional information about the banner.'
-        primaryAction={
-          <Button
-            appearance='gray'
-            size='sm'
-            onPress={() => console.log('Primary clicked')}
-          >
-            Primary
-          </Button>
-        }
-        secondaryAction={
-          <Button
-            appearance='no-background'
-            size='sm'
-            onPress={() => console.log('Secondary clicked')}
-          >
-            Secondary
-          </Button>
-        }
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close banner'
-      />
+    <Box lx={{ flexDirection: 'column', gap: 's16' }}>
+      {appearances.map(({ appearance, icon }) => (
+        <Banner
+          key={appearance}
+          appearance={appearance}
+          icon={icon}
+          onClose={() => {}}
+        >
+          <BannerContent>
+            <BannerTitle>Card title</BannerTitle>
+            <BannerDescription>The {appearance} appearance.</BannerDescription>
+          </BannerContent>
+        </Banner>
+      ))}
+      {appearances.map(({ appearance, icon }) => (
+        <Banner
+          key={appearance}
+          layout='bar'
+          appearance={appearance}
+          icon={icon}
+          onClose={() => {}}
+        >
+          <BannerContent>
+            <BannerDescription>The {appearance} appearance.</BannerDescription>
+          </BannerContent>
+        </Banner>
+      ))}
     </Box>
   ),
 };
 
-export const NaturalWidth: Story = {
+export const LayoutShowcase: Story = {
+  render: () => (
+    <Box lx={{ flexDirection: 'column', gap: 's16' }}>
+      <Banner appearance='yellow' icon={WarningFill} onClose={() => {}}>
+        <BannerContent>
+          <BannerTitle>Network congestion</BannerTitle>
+          <BannerDescription>
+            Transactions may take longer than usual.
+          </BannerDescription>
+        </BannerContent>
+      </Banner>
+      <Banner layout='bar' appearance='accent' onClose={() => {}}>
+        <BannerContent>
+          <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
+        </BannerContent>
+      </Banner>
+    </Box>
+  ),
+};
+
+export const WithActions: Story = {
+  render: () => (
+    <Banner
+      appearance='yellow'
+      icon={WarningFill}
+      onClose={() => {}}
+      closeAriaLabel='Close network banner'
+    >
+      <BannerContent>
+        <BannerTitle>Network congestion</BannerTitle>
+        <BannerDescription>
+          Transactions may take longer than usual.
+        </BannerDescription>
+        <BannerActions>
+          <Button appearance='transparent' size='sm'>
+            Learn more
+          </Button>
+          <Button appearance='no-background' size='sm'>
+            Dismiss
+          </Button>
+        </BannerActions>
+      </BannerContent>
+    </Banner>
+  ),
+};
+
+export const WithTrailing: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
     <Box lx={{ flexDirection: 'column', gap: 's16' }}>
-      <Text typography='body3' lx={{ color: 'muted' }}>
-        Banner without container constraints - takes full parent width:
-      </Text>
-      <Banner
-        title='Full Width Banner'
-        description='This banner demonstrates natural width behavior - it fills the full width of its parent container.'
-        primaryAction={
-          <Button
-            appearance='transparent'
-            size='sm'
-            onPress={() => console.log('Action clicked')}
-          >
-            Action
+      <Banner layout='bar' appearance='accent' onClose={() => {}}>
+        <BannerContent>
+          <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
+        </BannerContent>
+        <BannerTrailing>
+          <Link size='sm' onPress={() => {}}>
+            See what&apos;s new
+          </Link>
+        </BannerTrailing>
+      </Banner>
+      <Banner appearance='gray' onClose={() => {}}>
+        <BannerContent>
+          <BannerTitle>Back up your recovery phrase</BannerTitle>
+          <BannerDescription>It only takes a few minutes.</BannerDescription>
+        </BannerContent>
+        <BannerTrailing>
+          <Button appearance='gray' size='sm'>
+            Start
           </Button>
-        }
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close full width banner'
-      />
+        </BannerTrailing>
+      </Banner>
     </Box>
   ),
 };
 
-export const ResponsiveLayout: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
+export const WithIcon: Story = {
   render: () => (
-    <Box
-      lx={{
-        width: 's400',
-        flexDirection: 'column',
-        gap: 's16',
-        backgroundColor: 'mutedPressed',
-        padding: 's16',
-      }}
-    >
-      <Text typography='body4SemiBold' lx={{ color: 'muted' }}>
-        Container with a fixed width
-      </Text>
-      <Banner
-        title='Short Title'
-        description='Short description'
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close short banner'
-      />
-      <Banner
-        title='Constrained Width'
-        description='Banner width is controlled by a fixed width container'
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close constrained width banner'
-      />
-      <Banner
-        title='Longer Title That Might Overflow When Container is Smaller'
-        description='This is a longer description that demonstrates how the banner handles longer content within its constraints. It should be truncated at 5 lines with an ellipsis, so this line should not be visible.'
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close overflow banner'
-      />
+    <Box lx={{ flexDirection: 'column', gap: 's16' }}>
+      <Banner appearance='accent' icon={Bell}>
+        <BannerContent>
+          <BannerTitle>Notifications are on</BannerTitle>
+          <BannerDescription>
+            We will tell you when a transaction is confirmed.
+          </BannerDescription>
+        </BannerContent>
+      </Banner>
+      <Banner appearance='red' icon={DeleteCircleFill}>
+        <BannerContent>
+          <BannerTitle>Transaction failed</BannerTitle>
+          <BannerDescription>
+            The network rejected it. Try again.
+          </BannerDescription>
+        </BannerContent>
+      </Banner>
+      <Banner layout='bar' appearance='green' icon={CheckmarkCircleFill}>
+        <BannerContent>
+          <BannerDescription>Your device is up to date.</BannerDescription>
+        </BannerContent>
+      </Banner>
     </Box>
   ),
-};
-
-export const InteractiveDismiss: Story = {
-  render: (args) => {
-    const [visible, setVisible] = useState(true);
-
-    if (!visible) return <Text typography='body2'>Banner dismissed</Text>;
-
-    return (
-      <Box lx={{ maxWidth: 's400' }}>
-        <Banner
-          {...args}
-          title='Click close to dismiss'
-          onClose={() => setVisible(false)}
-          closeAriaLabel='Dismiss interactive banner'
-        />
-      </Box>
-    );
-  },
-};
-
-export const InteractiveActions: Story = {
-  render: (args) => {
-    const [state, setState] = useState('idle');
-
-    const handleAccept = () => {
-      setState('success');
-    };
-
-    const handleReject = () => {
-      setState('error');
-    };
-
-    return (
-      <Box lx={{ maxWidth: 's400' }}>
-        <Banner
-          {...args}
-          appearance={
-            state === 'success'
-              ? 'success'
-              : state === 'error'
-                ? 'error'
-                : 'info'
-          }
-          title={
-            state === 'success'
-              ? 'Accepted!'
-              : state === 'error'
-                ? 'Rejected!'
-                : 'Banner with Action'
-          }
-          primaryAction={
-            state === 'idle' ? (
-              <Button appearance='transparent' size='sm' onPress={handleAccept}>
-                Accept
-              </Button>
-            ) : undefined
-          }
-          secondaryAction={
-            state === 'idle' ? (
-              <Button
-                appearance='no-background'
-                size='sm'
-                onPress={handleReject}
-              >
-                Reject
-              </Button>
-            ) : undefined
-          }
-          onClose={() => setState('idle')}
-          closeAriaLabel='Reset banner state'
-        />
-      </Box>
-    );
-  },
 };
