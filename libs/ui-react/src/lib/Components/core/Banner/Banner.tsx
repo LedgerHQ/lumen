@@ -61,7 +61,7 @@ const bannerVariants = {
     variants: {
       layout: {
         card: 'flex-1 items-start',
-        bar: 'col-start-2 items-center',
+        bar: 'col-start-2 mx-auto w-fit max-w-full items-center',
       },
     },
   }),

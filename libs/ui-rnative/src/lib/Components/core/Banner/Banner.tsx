@@ -96,7 +96,9 @@ const usePartStyles = (layout: BannerLayout) => {
         gap: t.spacings.s8,
       },
       barContent: {
-        flex: 1,
+        flexGrow: 1,
+        flexShrink: 1,
+        flexBasis: 'auto',
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -111,6 +113,7 @@ const usePartStyles = (layout: BannerLayout) => {
         justifyContent: 'center',
         gap: t.spacings.s8,
       },
+      barDescription: { flexShrink: 1 },
       cardIcon: {
         flexShrink: 0,
         flexDirection: 'row',
@@ -205,7 +208,7 @@ export function Banner({
 }: BannerProps) {
   const { t } = useCommonTranslation();
   const styles = useRootStyles(appearance, !!onClose);
-  // The bar mirrors BannerTrailing's width at the start, so the content stays centered on the full width.
+  // The bar mirrors BannerTrailing's width at the start, so the content stays centered on the full width while there is room.
   const [trailingWidth, setTrailingWidth] = useState(0);
 
   const closeButton = onClose ? (
@@ -231,7 +234,11 @@ export function Banner({
         {...props}
       >
         {isBar && trailingWidth > 0 && (
-          <View style={{ width: trailingWidth }} />
+          <View
+            testID='banner-bar-spacer'
+            // Gives up its width before the text wraps. At 1000 the text still loses a fraction of a pixel, enough to wrap it.
+            style={{ width: trailingWidth, flexShrink: 100_000 }}
+          />
         )}
         {children}
         {closeButton &&
@@ -306,6 +313,7 @@ export function BannerTitle({ style, ...props }: BannerTitleProps) {
  * The banner's message.
  */
 export function BannerDescription({
+  style,
   children,
   ...props
 }: BannerDescriptionProps) {
@@ -316,7 +324,13 @@ export function BannerDescription({
   const styles = usePartStyles(layout);
 
   return (
-    <View {...props}>
+    <View
+      style={StyleSheet.flatten([
+        layout === 'bar' && styles.barDescription,
+        style,
+      ])}
+      {...props}
+    >
       {isTextChildren(children) ? (
         <Text style={styles.description}>{children}</Text>
       ) : (
