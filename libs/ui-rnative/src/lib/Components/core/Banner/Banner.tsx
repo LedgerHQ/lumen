@@ -24,10 +24,6 @@ import type {
 const [BannerProvider, useBannerContext] =
   createSafeContext<BannerContextValue>('Banner');
 
-// Lets the text parts require BannerContent, so they never land in the trailing area by mistake.
-const [BannerContentProvider, useBannerContentContext] =
-  createSafeContext<Record<string, never>>('BannerContent');
-
 const iconColors: Record<
   BannerAppearance,
   'base' | 'success' | 'warning' | 'error'
@@ -129,7 +125,8 @@ const usePartStyles = (layout: BannerLayout) => {
           ? t.typographies.body2SemiBold
           : t.typographies.body1SemiBold,
         { color: t.colors.text.base },
-        layout === 'bar' && { textAlign: 'center' as const },
+        // Takes its own line, so the bar stacks the title over the description.
+        layout === 'bar' && { width: '100%', textAlign: 'center' as const },
       ]),
       description: StyleSheet.flatten([
         t.typographies.body2,
@@ -262,28 +259,21 @@ export function BannerContent({
   const styles = usePartStyles(layout);
   const iconElement = Icon && <Icon lx={{ color: iconColors[appearance] }} />;
 
-  return (
-    <BannerContentProvider value={{}}>
-      {layout === 'card' ? (
-        <View
-          style={StyleSheet.flatten([styles.cardContent, style])}
-          {...props}
-        >
-          {iconElement && (
-            <View style={styles.cardIcon}>
-              <Text style={styles.iconSpacer} />
-              {iconElement}
-            </View>
-          )}
-          <View style={styles.cardText}>{children}</View>
-        </View>
-      ) : (
-        <View style={StyleSheet.flatten([styles.barContent, style])} {...props}>
+  return layout === 'card' ? (
+    <View style={StyleSheet.flatten([styles.cardContent, style])} {...props}>
+      {iconElement && (
+        <View style={styles.cardIcon}>
+          <Text style={styles.iconSpacer} />
           {iconElement}
-          {children}
         </View>
       )}
-    </BannerContentProvider>
+      <View style={styles.cardText}>{children}</View>
+    </View>
+  ) : (
+    <View style={StyleSheet.flatten([styles.barContent, style])} {...props}>
+      {iconElement}
+      {children}
+    </View>
   );
 }
 
@@ -292,10 +282,6 @@ export function BannerContent({
  */
 export function BannerTitle({ style, ...props }: BannerTitleProps) {
   const { layout } = useBannerContext({
-    consumerName: 'BannerTitle',
-    contextRequired: true,
-  });
-  useBannerContentContext({
     consumerName: 'BannerTitle',
     contextRequired: true,
   });
@@ -322,10 +308,6 @@ export function BannerDescription({
     consumerName: 'BannerDescription',
     contextRequired: true,
   });
-  useBannerContentContext({
-    consumerName: 'BannerDescription',
-    contextRequired: true,
-  });
   const styles = usePartStyles(layout);
 
   return (
@@ -344,10 +326,6 @@ export function BannerDescription({
  */
 export function BannerActions({ style, ...props }: BannerActionsProps) {
   const { layout } = useBannerContext({
-    consumerName: 'BannerActions',
-    contextRequired: true,
-  });
-  useBannerContentContext({
     consumerName: 'BannerActions',
     contextRequired: true,
   });
