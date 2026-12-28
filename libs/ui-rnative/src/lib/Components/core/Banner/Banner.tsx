@@ -98,6 +98,14 @@ const usePartStyles = (layout: BannerLayout) => {
       barContent: {
         flex: 1,
         flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: t.spacings.s8,
+      },
+      // Keeps the icon beside the whole text block while the parts wrap.
+      barText: {
+        flexShrink: 1,
+        flexDirection: 'row',
         flexWrap: 'wrap',
         alignItems: 'center',
         justifyContent: 'center',
@@ -272,7 +280,7 @@ export function BannerContent({
   ) : (
     <View style={StyleSheet.flatten([styles.barContent, style])} {...props}>
       {iconElement}
-      {children}
+      <View style={styles.barText}>{children}</View>
     </View>
   );
 }
