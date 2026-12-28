@@ -6,4 +6,7 @@ export { useHotkeys } from './utils/useHotkeys';
 export { getHotkeyHandler } from './utils/getHotkeyHandler';
 export type { Hotkey, HotkeyOptions } from './utils/getHotkeyHandler';
 export { useShortcutPlatform } from './utils/useShortcutPlatform';
-export { toAriaKeyShortcuts } from '@ledgerhq/lumen-utils-shared';
+export {
+  SHORTCUT_KEYS,
+  toAriaKeyShortcuts,
+} from '@ledgerhq/lumen-utils-shared';
