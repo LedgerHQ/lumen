@@ -129,12 +129,9 @@ const usePartStyles = (layout: BannerLayout) => {
         gap: t.spacings.s4,
       },
       title: StyleSheet.flatten([
-        layout === 'bar'
-          ? t.typographies.body2SemiBold
-          : t.typographies.body1SemiBold,
+        t.typographies.body1SemiBold,
         { color: t.colors.text.base },
-        // Takes its own line, so the bar stacks the title over the description.
-        layout === 'bar' && { width: '100%', textAlign: 'center' as const },
+        layout === 'bar' && { textAlign: 'center' as const },
       ]),
       description: StyleSheet.flatten([
         t.typographies.body2,

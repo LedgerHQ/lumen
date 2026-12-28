@@ -57,13 +57,11 @@ const bannerVariants = {
       },
     },
   }),
-  // On the bar, a grid stacks the title over the description, with the icon and
-  // the actions centered beside them; each part picks its cell.
-  content: cva('min-w-0', {
+  content: cva('flex min-w-0 gap-8', {
     variants: {
       layout: {
-        card: 'flex flex-1 items-start gap-8',
-        bar: 'col-start-2 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center',
+        card: 'flex-1 items-start',
+        bar: 'col-start-2 items-center',
       },
     },
   }),
@@ -79,11 +77,11 @@ const bannerVariants = {
       },
     },
   }),
-  title: cva('', {
+  title: cva('body-1-semi-bold', {
     variants: {
       layout: {
-        card: 'line-clamp-2 body-1-semi-bold',
-        bar: 'col-start-2 row-start-1 body-2-semi-bold',
+        card: 'line-clamp-2',
+        bar: 'min-w-0',
       },
     },
   }),
@@ -92,7 +90,7 @@ const bannerVariants = {
       layout: {
         // Aligns a description without a title on the icon's center.
         card: 'first:mt-2',
-        bar: 'col-start-2',
+        bar: 'min-w-0',
       },
     },
   }),
@@ -100,7 +98,7 @@ const bannerVariants = {
     variants: {
       layout: {
         card: 'mt-4 flex-wrap',
-        bar: 'col-start-3 row-span-2 row-start-1 ms-8',
+        bar: 'shrink-0',
       },
     },
   }),
@@ -238,11 +236,7 @@ export function BannerContent({
         </>
       ) : (
         <>
-          {iconElement && (
-            <div className='col-start-1 row-span-2 row-start-1 me-8 flex'>
-              {iconElement}
-            </div>
-          )}
+          {iconElement && <div className='flex shrink-0'>{iconElement}</div>}
           {children}
         </>
       )}
