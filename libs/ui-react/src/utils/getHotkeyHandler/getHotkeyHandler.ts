@@ -10,5 +10,8 @@ import type { Hotkey } from './types';
  */
 export const getHotkeyHandler =
   (hotkeys: readonly Hotkey[]): ((event: ReactKeyboardEvent) => void) =>
-  (event) =>
+  (event) => {
     runHotkey(event.nativeEvent, hotkeys, { ignoreInputs: false });
+    // React does not see a native cancel, and composed handlers check its flag.
+    if (event.nativeEvent.defaultPrevented) event.preventDefault();
+  };

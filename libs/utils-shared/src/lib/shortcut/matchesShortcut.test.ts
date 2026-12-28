@@ -37,6 +37,21 @@ describe('matchesShortcut', () => {
     expect(matchesShortcut(event, ['alt', 'k'], 'mac')).toBe(true);
   });
 
+  it('should use the physical key when Option types an ASCII character', () => {
+    const germanAt = press('@', 'KeyL', { altKey: true });
+    expect(matchesShortcut(germanAt, ['alt', 'l'], 'mac')).toBe(true);
+    expect(matchesShortcut(germanAt, ['alt', 'l'], 'other')).toBe(false);
+  });
+
+  it('should tell / from ? on the key they share', () => {
+    const slash = press('÷', 'Slash', { altKey: true });
+    const question = press('¿', 'Slash', { altKey: true, shiftKey: true });
+    expect(matchesShortcut(slash, ['alt', '/'], 'mac')).toBe(true);
+    expect(matchesShortcut(slash, ['alt', '?'], 'mac')).toBe(false);
+    expect(matchesShortcut(question, ['alt', '?'], 'mac')).toBe(true);
+    expect(matchesShortcut(question, ['alt', '/'], 'mac')).toBe(false);
+  });
+
   it('should use the physical key on a non-Latin layout', () => {
     const event = press('л', 'KeyK', { ctrlKey: true });
     expect(matchesShortcut(event, ['mod', 'k'], 'other')).toBe(true);
