@@ -5,12 +5,18 @@ import type { Hotkey } from './types';
 const EDITABLE =
   'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
 
-const isTyping = ({ target }: KeyboardEvent): boolean =>
-  target instanceof Element && target.closest(EDITABLE) !== null;
+/** Reads the path, as `target` is only the host of a shadow root. */
+const isTyping = (event: KeyboardEvent): boolean => {
+  const [target] = event.composedPath();
+  return target instanceof Element && target.closest(EDITABLE) !== null;
+};
 
 /** IME input and events another listener already took. */
 const isIgnored = (event: KeyboardEvent): boolean =>
-  event.isComposing || event.defaultPrevented;
+  event.isComposing ||
+  // Safari confirms a composition with `isComposing` already false.
+  event.keyCode === 229 ||
+  event.defaultPrevented;
 
 /** Runs the handler of the first hotkey the event matches. */
 export const runHotkey = (
@@ -32,6 +38,6 @@ export const runHotkey = (
 
   const [, handler, options] = match;
   if (options?.preventDefault !== false) event.preventDefault();
-  // A held key stays canceled, but runs the handler only once.
-  if (!event.repeat) handler(event);
+  // A held key stays canceled, even when the handler does not run again.
+  if (!event.repeat || options?.allowRepeat) handler(event);
 };

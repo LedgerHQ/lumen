@@ -124,7 +124,8 @@ useHotkeys([[SEARCH, openSearch]]);
 <TextInput onKeyDown={getHotkeyHandler([[['mod', 'enter'], submit]])} />
 ```
 
-- `useHotkeys` ignores shortcuts typed in a field, unless you set `enableInInputs`.
+- `useHotkeys` ignores shortcuts while a form field is focused, checkboxes and radios included, unless you set `enableInInputs`.
+- A held key runs the handler once. Set `allowRepeat` to repeat it, for example to move with arrows.
 - A match cancels the browser's own behavior, unless you set `preventDefault: false`.
 - A canceled shortcut is not run again: when two `useHotkeys` listen for the same one, the first registered wins.
 - Use `enabled` to turn a shortcut off.

@@ -16,6 +16,11 @@ export type HotkeyOptions = {
    * @default false
    */
   enableInInputs?: boolean;
+  /**
+   * Runs the handler again while the key is held.
+   * @default false
+   */
+  allowRepeat?: boolean;
 };
 
 export type Hotkey = readonly [

@@ -25,18 +25,40 @@ describe('useHotkeys', () => {
     expect(handler).toHaveBeenCalledOnce();
   });
 
-  it('should skip an event while composing', () => {
-    const handler = vi.fn();
-    renderHook(() => useHotkeys([['escape', handler]]));
-    fireEvent.keyDown(document, { key: 'Escape', isComposing: true });
-    expect(handler).not.toHaveBeenCalled();
-  });
+  it.each([{ isComposing: true }, { keyCode: 229 }])(
+    'should skip an event while composing with %o',
+    (init) => {
+      const handler = vi.fn();
+      renderHook(() => useHotkeys([['escape', handler]]));
+      fireEvent.keyDown(document, { key: 'Escape', ...init });
+      expect(handler).not.toHaveBeenCalled();
+    },
+  );
 
   it('should cancel a held key without running the handler again', () => {
     const handler = vi.fn();
     renderHook(() => useHotkeys([['escape', handler]]));
     const repeat = { key: 'Escape', repeat: true };
     expect(fireEvent.keyDown(document, repeat)).toBe(false);
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('should run the handler on repeats with allowRepeat', () => {
+    const handler = vi.fn();
+    renderHook(() => useHotkeys([['escape', handler, { allowRepeat: true }]]));
+    fireEvent.keyDown(document, { key: 'Escape', repeat: true });
+    expect(handler).toHaveBeenCalledOnce();
+  });
+
+  it('should ignore a text field inside a shadow root', () => {
+    const handler = vi.fn();
+    const host = document.body.appendChild(document.createElement('div'));
+    const input = host
+      .attachShadow({ mode: 'open' })
+      .appendChild(document.createElement('input'));
+    renderHook(() => useHotkeys([['escape', handler]]));
+    fireEvent.keyDown(input, { key: 'Escape', composed: true });
+    host.remove();
     expect(handler).not.toHaveBeenCalled();
   });
 
