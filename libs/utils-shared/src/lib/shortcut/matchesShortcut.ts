@@ -13,10 +13,10 @@ export type ShortcutKeyboardEvent = {
   shiftKey: boolean;
 };
 
-const MODIFIERS: readonly ShortcutKey[] = ['mod', 'ctrl', 'alt', 'shift'];
+const MODIFIERS = new Set<ShortcutKey>(['mod', 'ctrl', 'alt', 'shift']);
 
 /** Digits and symbols need Shift on some layouts, so it is not held against them. */
-const SHIFT_AGNOSTIC = /^[0-9+\-,./?]$/;
+const SHIFT_AGNOSTIC = /^[\d+\-,./?]$/;
 
 /** A dead key or a non-ASCII character, as typed with Option or a non-Latin layout. */
 const isForeignCharacter = (key: string): boolean =>
@@ -46,7 +46,7 @@ const matchesKey = (
   if (event.key.toLowerCase() === key.toLowerCase()) {
     return isExactShift || (!withShift && SHIFT_AGNOSTIC.test(key));
   }
-  const usesCode = isForeignCharacter(event.key) || /^[0-9]$/.test(key);
+  const usesCode = isForeignCharacter(event.key) || /^\d$/.test(key);
   return isExactShift && usesCode && event.code === code;
 };
 
@@ -60,7 +60,7 @@ export const matchesShortcut = (
   platform: ShortcutPlatform,
 ): boolean => {
   const keys = getShortcutKeys(shortcut, platform);
-  const [mainKey, ...others] = keys.filter((key) => !MODIFIERS.includes(key));
+  const [mainKey, ...others] = keys.filter((key) => !MODIFIERS.has(key));
   if (!mainKey || others.length > 0) return false;
 
   return (
