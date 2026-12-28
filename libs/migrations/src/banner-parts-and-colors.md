@@ -20,14 +20,10 @@ changes:
     surface: member
     ref: '@ledgerhq/lumen-ui-react#Banner.primaryAction'
     signal: loud
-    detect:
-      - { pattern: '\bprimaryAction=\{' }
   - change: removed
     surface: member
     ref: '@ledgerhq/lumen-ui-react#Banner.secondaryAction'
     signal: loud
-    detect:
-      - { pattern: '\bsecondaryAction=\{' }
   - change: renamed
     surface: value
     ref: '@ledgerhq/lumen-ui-react#Banner.appearance=info'
@@ -77,14 +73,10 @@ changes:
     surface: member
     ref: '@ledgerhq/lumen-ui-rnative#Banner.primaryAction'
     signal: loud
-    detect:
-      - { pattern: '\bprimaryAction=\{' }
   - change: removed
     surface: member
     ref: '@ledgerhq/lumen-ui-rnative#Banner.secondaryAction'
     signal: loud
-    detect:
-      - { pattern: '\bsecondaryAction=\{' }
   - change: renamed
     surface: value
     ref: '@ledgerhq/lumen-ui-rnative#Banner.appearance=info'
