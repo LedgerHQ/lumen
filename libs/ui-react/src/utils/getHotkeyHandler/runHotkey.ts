@@ -14,8 +14,9 @@ const isTyping = (event: KeyboardEvent): boolean => {
 /** IME input and events another listener already took. */
 const isIgnored = (event: KeyboardEvent): boolean =>
   event.isComposing ||
-  // Safari confirms a composition with `isComposing` already false.
-  event.keyCode === 229 ||
+  // Safari confirms a composition with `isComposing` already false, and only
+  // the deprecated `keyCode` still tells it apart.
+  event.keyCode === 229 || // NOSONAR
   event.defaultPrevented;
 
 /** Runs the handler of the first hotkey the event matches. */
