@@ -1,0 +1,89 @@
+import { fireEvent, render, renderHook } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { useHotkeys } from './useHotkeys';
+
+const pressSearch = (target: Element | Document = document): boolean =>
+  fireEvent.keyDown(target, { key: 'k', code: 'KeyK', ctrlKey: true });
+
+describe('useHotkeys', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('should run the handler and cancel the browser shortcut', () => {
+    const handler = vi.fn();
+    renderHook(() => useHotkeys([[['mod', 'k'], handler]]));
+    expect(pressSearch()).toBe(false);
+    expect(handler).toHaveBeenCalledOnce();
+  });
+
+  it('should read mod as Command on Mac', () => {
+    vi.stubGlobal('navigator', { platform: 'MacIntel' });
+    const handler = vi.fn();
+    renderHook(() => useHotkeys([[['mod', 'k'], handler]]));
+    fireEvent.keyDown(document, { key: 'k', code: 'KeyK', metaKey: true });
+    expect(handler).toHaveBeenCalledOnce();
+  });
+
+  it.each([{ repeat: true }, { isComposing: true }])(
+    'should skip an event with %o',
+    (init) => {
+      const handler = vi.fn();
+      renderHook(() => useHotkeys([['escape', handler]]));
+      fireEvent.keyDown(document, { key: 'Escape', ...init });
+      expect(handler).not.toHaveBeenCalled();
+    },
+  );
+
+  it('should skip an event already handled', () => {
+    const handler = vi.fn();
+    const { getByRole } = render(
+      <button onKeyDown={(event) => event.preventDefault()}>Close</button>,
+    );
+    renderHook(() => useHotkeys([['escape', handler]]));
+    fireEvent.keyDown(getByRole('button'), { key: 'Escape' });
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('should ignore text fields unless enableInInputs is set', () => {
+    const ignored = vi.fn();
+    const enabled = vi.fn();
+    const { getByRole } = render(<input />);
+    renderHook(() => useHotkeys([[['mod', 'k'], ignored]]));
+    renderHook(() =>
+      useHotkeys([[['mod', 'k'], enabled, { enableInInputs: true }]]),
+    );
+    pressSearch(getByRole('textbox'));
+    expect(ignored).not.toHaveBeenCalled();
+    expect(enabled).toHaveBeenCalledOnce();
+  });
+
+  it('should respect enabled and preventDefault', () => {
+    const disabled = vi.fn();
+    const passive = vi.fn();
+    renderHook(() =>
+      useHotkeys([
+        [['mod', 'k'], disabled, { enabled: false }],
+        [['mod', 'k'], passive, { preventDefault: false }],
+      ]),
+    );
+    expect(pressSearch()).toBe(true);
+    expect(disabled).not.toHaveBeenCalled();
+    expect(passive).toHaveBeenCalledOnce();
+  });
+
+  it('should use the latest hotkeys and stop on unmount', () => {
+    const first = vi.fn();
+    const second = vi.fn();
+    const { rerender, unmount } = renderHook(
+      ({ handler }) => useHotkeys([[['mod', 'k'], handler]]),
+      { initialProps: { handler: first } },
+    );
+    rerender({ handler: second });
+    pressSearch();
+    unmount();
+    pressSearch();
+    expect(first).not.toHaveBeenCalled();
+    expect(second).toHaveBeenCalledOnce();
+  });
+});

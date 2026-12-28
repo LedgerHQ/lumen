@@ -15,7 +15,7 @@ import {
 
 ## Introduction
 
-Kbd shows a keyboard key or shortcut, written the way the user's platform does. It only displays the shortcut: your app still has to listen for the keys.
+Kbd shows a keyboard key or shortcut, written the way the user's platform does. It only displays the shortcut: use `useHotkeys` or `getHotkeyHandler` to listen for the keys.
 
 > View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=24826-124389&m=dev).
 
@@ -54,7 +54,7 @@ Set `platform` only to force one, in tests or docs.
 
 - Renders a `<kbd>` element. Screen readers get the key names ("Command K") instead of the symbols.
 - The spoken key names follow the `locale` of the `ThemeProvider`. The visible keys stay the same in every language.
-- Set `aria-keyshortcuts` on the control the shortcut triggers.
+- Set `aria-keyshortcuts` on the control the shortcut triggers, with `toAriaKeyShortcuts`.
 - Do not use it in a `Tooltip`: its text does not have enough contrast on the inverted background.
 
 </Tab>
@@ -94,6 +94,42 @@ const SEARCH = ['mod', 'k'] as const satisfies Shortcut;
 
 <Kbd keys={SEARCH} />;
 ```
+
+### Listening for shortcuts
+
+Define the shortcut once, then use it to listen, display and announce it.
+
+```tsx
+import {
+  Kbd,
+  toAriaKeyShortcuts,
+  useHotkeys,
+  useShortcutPlatform,
+  type Shortcut,
+} from '@ledgerhq/lumen-ui-react';
+
+const SEARCH = ['mod', 'k'] as const satisfies Shortcut;
+
+const platform = useShortcutPlatform();
+useHotkeys([[SEARCH, openSearch]]);
+
+<Button aria-keyshortcuts={toAriaKeyShortcuts(SEARCH, platform)}>
+  Search <Kbd keys={SEARCH} />
+</Button>;
+```
+
+`useHotkeys` listens on the whole page. To listen only while an element is focused, use `getHotkeyHandler`:
+
+```tsx
+<TextInput onKeyDown={getHotkeyHandler([[['mod', 'enter'], submit]])} />
+```
+
+- `useHotkeys` ignores shortcuts typed in a field, unless you set `enableInInputs`.
+- A match cancels the browser's own behavior, unless you set `preventDefault: false`.
+- Use `enabled` to turn a shortcut off.
+- Name a shifted symbol by the character it types, such as `?`.
+- A shortcut takes one key besides its modifiers.
+- The browser keeps some shortcuts, such as `mod` with `W`, `N` or `T`.
 
 ### Server rendering
 
