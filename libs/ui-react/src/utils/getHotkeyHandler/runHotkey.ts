@@ -1,6 +1,6 @@
 import { matchesShortcut } from '@ledgerhq/lumen-utils-shared';
 import { getPlatform } from '../getPlatform/getPlatform';
-import type { Hotkey } from './types';
+import type { GlobalHotkey } from './types';
 
 const EDITABLE =
   'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
@@ -21,7 +21,7 @@ const isIgnored = (event: KeyboardEvent): boolean =>
 /** Runs the handler of the first hotkey the event matches. */
 export const runHotkey = (
   event: KeyboardEvent,
-  hotkeys: readonly Hotkey[],
+  hotkeys: readonly GlobalHotkey[],
   { ignoreInputs }: { ignoreInputs: boolean },
 ): void => {
   if (isIgnored(event)) return;

@@ -87,6 +87,12 @@ describe('matchesShortcut', () => {
     expect(matchesShortcut(shifted, ['mod', '1'], 'other')).toBe(true);
   });
 
+  it('should prefer the typed symbol over the digit of its key', () => {
+    const azertyMinus = press('-', 'Digit6', { ctrlKey: true });
+    expect(matchesShortcut(azertyMinus, ['mod', '-'], 'other')).toBe(true);
+    expect(matchesShortcut(azertyMinus, ['mod', '6'], 'other')).toBe(false);
+  });
+
   it('should ignore Shift for a symbol that may need it', () => {
     const event = press('?', 'Slash', { shiftKey: true });
     expect(matchesShortcut(event, '?', 'other')).toBe(true);

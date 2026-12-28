@@ -101,6 +101,7 @@ Define the shortcut once, then use it to listen, display and announce it.
 
 ```tsx
 import {
+  Button,
   Kbd,
   toAriaKeyShortcuts,
   useHotkeys,
@@ -110,18 +111,24 @@ import {
 
 const SEARCH = ['mod', 'k'] as const satisfies Shortcut;
 
-const platform = useShortcutPlatform();
-useHotkeys([[SEARCH, openSearch]]);
+function SearchButton() {
+  const platform = useShortcutPlatform();
+  useHotkeys([[SEARCH, openSearch]]);
 
-<Button aria-keyshortcuts={toAriaKeyShortcuts(SEARCH, platform)}>
-  Search <Kbd keys={SEARCH} />
-</Button>;
+  return (
+    <Button aria-keyshortcuts={toAriaKeyShortcuts(SEARCH, platform)}>
+      Search <Kbd keys={SEARCH} />
+    </Button>
+  );
+}
 ```
 
 `useHotkeys` listens on the whole page. To listen only while an element is focused, use `getHotkeyHandler`:
 
 ```tsx
-<TextInput onKeyDown={getHotkeyHandler([[['mod', 'enter'], submit]])} />
+import { getHotkeyHandler, TextInput } from '@ledgerhq/lumen-ui-react';
+
+<TextInput onKeyDown={getHotkeyHandler([[['mod', 'enter'], submit]])} />;
 ```
 
 - `useHotkeys` ignores shortcuts while a form field is focused, checkboxes and radios included, unless you set `enableInInputs`.

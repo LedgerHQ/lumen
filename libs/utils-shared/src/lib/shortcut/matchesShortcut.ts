@@ -25,8 +25,19 @@ const SHIFTED_SYMBOLS = new Set(['?', '+']);
 /** A letter or mark from a non-Latin layout. `ß` or `§` are typed as they read. */
 const NON_LATIN = /^[^\p{ASCII}\p{Script=Latin}\p{Script=Common}]$/u;
 
+const SUPPORTED_KEYS = new Set(
+  Object.values(SHORTCUT_KEYS).flatMap(({ mac, other }) => [
+    mac.key.toLowerCase(),
+    other.key.toLowerCase(),
+  ]),
+);
+
 const isForeignCharacter = (key: string): boolean =>
   key === 'Dead' || NON_LATIN.test(key);
+
+/** A digit key typing something else, unless that names a shortcut itself. */
+const isMaskedDigit = (typed: string, key: string): boolean =>
+  /^\d$/.test(key) && !SUPPORTED_KEYS.has(typed.toLowerCase());
 
 const matchesModifiers = (
   event: ShortcutKeyboardEvent,
@@ -59,7 +70,7 @@ const matchesKey = (
   const usesCode =
     isMacOption ||
     (!event.getModifierState('AltGraph') &&
-      (isForeignCharacter(event.key) || /^\d$/.test(key)));
+      (isForeignCharacter(event.key) || isMaskedDigit(event.key, key)));
   const isPhysicalShift =
     event.shiftKey === (withShift || SHIFTED_SYMBOLS.has(key));
   return usesCode && isPhysicalShift && event.code === code;

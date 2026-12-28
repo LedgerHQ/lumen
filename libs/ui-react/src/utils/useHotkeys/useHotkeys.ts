@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { runHotkey } from '../getHotkeyHandler';
-import type { Hotkey } from '../getHotkeyHandler';
+import type { GlobalHotkey } from '../getHotkeyHandler';
 
 /**
  * Listens for shortcuts on the whole page while the component is mounted.
@@ -9,7 +9,7 @@ import type { Hotkey } from '../getHotkeyHandler';
  * @example
  * useHotkeys([[['mod', 'k'], openSearch]]);
  */
-export const useHotkeys = (hotkeys: readonly Hotkey[]): void => {
+export const useHotkeys = (hotkeys: readonly GlobalHotkey[]): void => {
   const hotkeysRef = useRef(hotkeys);
 
   useEffect(() => {
