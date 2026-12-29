@@ -4,11 +4,25 @@ import { getHotkeyHandler } from '../../../../utils/getHotkeyHandler';
 import { toAriaKeyShortcuts } from '../../../../utils/shortcut';
 import { useHotkeys } from '../../../../utils/useHotkeys';
 import { useShortcutPlatform } from '../../../../utils/useShortcutPlatform';
-import { Search } from '../../symbols';
+import { ArrowDown, ArrowUp, Search, Settings, Wallet } from '../../symbols';
 import { Button } from '../Button';
+import {
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogHeader,
+  DialogTrigger,
+} from '../Dialog';
+import {
+  ListItem,
+  ListItemContent,
+  ListItemDescription,
+  ListItemLeading,
+  ListItemTitle,
+} from '../ListItem';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '../Menu';
 import { SearchInput } from '../SearchInput';
-import { TextInput } from '../TextInput';
+import { Spot } from '../Spot';
 import { Kbd } from './Kbd';
 
 const meta = {
@@ -129,34 +143,125 @@ export const WithComponents: Story = {
   },
 };
 
-export const ListeningForShortcuts: Story = {
-  render: function ListeningForShortcutsStory() {
-    const [last, setLast] = useState('none');
+export const WithGlobalSearch: Story = {
+  render: function WithGlobalSearchStory() {
+    const items = [
+      { title: 'Send', description: 'Transfer crypto', icon: ArrowUp },
+      { title: 'Receive', description: 'Get your address', icon: ArrowDown },
+      { title: 'Accounts', description: 'Balances and history', icon: Wallet },
+      { title: 'Settings', description: 'Language, currency', icon: Settings },
+    ];
+    const platform = useShortcutPlatform();
+    const [open, setOpen] = useState(false);
+    const [query, setQuery] = useState('');
+    const [active, setActive] = useState(0);
+    const [opened, setOpened] = useState('');
+    const results = items.filter(({ title }) =>
+      title.toLowerCase().includes(query.toLowerCase()),
+    );
+
+    const toggle = (next: boolean): void => {
+      setOpen(next);
+      setQuery('');
+      setActive(0);
+    };
+
+    const openResult = (index: number, where = ''): void => {
+      const result = results[index];
+      if (!result) return;
+      setOpened(`Opened ${result.title}${where}`);
+      toggle(false);
+    };
+
+    const move = (step: number): void =>
+      setActive((active + step + results.length) % (results.length || 1));
+
     useHotkeys([
       [
         ['mod', 'k'],
         (event) => {
-          // Keeps Storybook from opening its own search.
           event.stopPropagation();
-          setLast('useHotkeys');
+          toggle(!open);
         },
+        { enableInInputs: true },
       ],
     ]);
 
     return (
-      <div className='flex w-320 flex-col items-start gap-16'>
-        <span className='flex items-center gap-8 body-2 text-base'>
-          Press anywhere <Kbd keys={['mod', 'k']} />
-        </span>
-        <TextInput
-          className='w-full'
-          label='Press mod and Enter here'
-          onKeyDown={getHotkeyHandler([
-            [['mod', 'enter'], () => setLast('getHotkeyHandler')],
-          ])}
-        />
+      <div className='flex flex-col items-center gap-16'>
+        <Dialog open={open} onOpenChange={toggle}>
+          <DialogTrigger
+            render={
+              <Button
+                appearance='no-background'
+                icon={Search}
+                aria-keyshortcuts={toAriaKeyShortcuts(['mod', 'k'], platform)}
+              >
+                Search <Kbd keys={['mod', 'k']} />
+              </Button>
+            }
+          />
+          <DialogContent>
+            <DialogHeader
+              density='compact'
+              title='Search'
+              onClose={() => toggle(false)}
+            />
+            <DialogBody className='pt-2'>
+              <SearchInput
+                autoFocus
+                aria-label='Search'
+                placeholder='Where to?'
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setActive(0);
+                }}
+                onKeyDown={getHotkeyHandler([
+                  ['down', () => move(1), { allowRepeat: true }],
+                  ['up', () => move(-1), { allowRepeat: true }],
+                  ['enter', () => openResult(active)],
+                  [['mod', 'enter'], () => openResult(active, ' in a new tab')],
+                ])}
+              />
+              <div className='flex flex-col py-8'>
+                {results.map(({ title, description, icon }, index) => (
+                  <ListItem
+                    key={title}
+                    density='compact'
+                    active={index === active}
+                    onClick={() => openResult(index)}
+                  >
+                    <ListItemLeading>
+                      <Spot icon={icon} size={32} />
+                      <ListItemContent>
+                        <ListItemTitle>{title}</ListItemTitle>
+                        <ListItemDescription>{description}</ListItemDescription>
+                      </ListItemContent>
+                    </ListItemLeading>
+                  </ListItem>
+                ))}
+                {results.length === 0 && (
+                  <p className='body-2 text-muted'>No results</p>
+                )}
+              </div>
+              <div className='flex gap-16 body-3 text-muted'>
+                <span className='flex items-center gap-4'>
+                  <Kbd keys='up' size='sm' />
+                  <Kbd keys='down' size='sm' /> Navigate
+                </span>
+                <span className='flex items-center gap-4'>
+                  <Kbd keys='enter' size='sm' /> Open
+                </span>
+                <span className='flex items-center gap-4'>
+                  <Kbd keys={['mod', 'enter']} size='sm' /> New tab
+                </span>
+              </div>
+            </DialogBody>
+          </DialogContent>
+        </Dialog>
         <span role='status' className='body-2 text-muted'>
-          Last shortcut: {last}
+          {opened}
         </span>
       </div>
     );
