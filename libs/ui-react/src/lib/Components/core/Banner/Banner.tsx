@@ -25,8 +25,6 @@ const bannerVariants = {
     variants: {
       layout: {
         card: 'flex items-start gap-8 rounded-md p-12',
-        // Both side columns keep at least the trailing width, so the content stays
-        // centered on the full width even when the message wraps.
         bar: 'relative grid grid-cols-[minmax(var(--banner-trailing-width,0px),1fr)_auto_minmax(var(--banner-trailing-width,0px),1fr)] items-center gap-8 px-16 py-12',
       },
       appearance: {
@@ -45,7 +43,7 @@ const bannerVariants = {
     compoundVariants: [
       { layout: 'card', appearance: 'base', className: 'border' },
       { layout: 'bar', appearance: 'base', className: 'border-b' },
-      // The close button floats over the end edge: 56 = 16 inset + 32 button + 8 gap. Padding both sides keeps the content clear of it and still centered.
+      // 56 = 16 inset + 32 close button + 8 gap.
       { layout: 'bar', closable: true, className: 'px-56' },
     ],
   }),
@@ -88,7 +86,6 @@ const bannerVariants = {
   description: cva('body-2', {
     variants: {
       layout: {
-        // Aligns a description without a title on the icon's center.
         card: 'first:mt-2',
         bar: 'min-w-0',
       },
@@ -162,8 +159,6 @@ export function Banner({
 }: BannerProps) {
   const { t } = useCommonTranslation();
   const [trailingWidth, setTrailingWidth] = useState(0);
-  // The bar is a page-level landmark; a card is part of the content around it.
-  // Typed as section: both take the same props, and the ref is an HTMLElement either way.
   const Root = (layout === 'bar' ? 'section' : 'div') as 'section';
 
   return (
@@ -322,7 +317,6 @@ export function BannerTrailing({
   const localRef = useRef<HTMLDivElement>(null);
   const mergedRef = useMergedRef(ref, localRef);
 
-  // The bar reserves the same width at the start, so its content stays centered.
   useLayoutEffect(() => {
     const element = localRef.current;
     if (layout !== 'bar' || !element) return;

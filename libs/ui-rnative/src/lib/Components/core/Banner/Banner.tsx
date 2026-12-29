@@ -66,7 +66,7 @@ const useRootStyles = (appearance: BannerAppearance, closable: boolean) => {
           width: t.sizes.full,
           alignItems: 'center',
           gap: t.spacings.s8,
-          // The close button floats over the end edge: 56 = 16 inset + 32 button + 8 gap. Padding both sides keeps the content clear of it and still centered.
+          // 56 = 16 inset + 32 close button + 8 gap.
           paddingHorizontal: closable ? t.spacings.s56 : t.spacings.s16,
           paddingVertical: t.spacings.s12,
           backgroundColor: fills[appearance],
@@ -104,7 +104,6 @@ const usePartStyles = (layout: BannerLayout) => {
         justifyContent: 'center',
         gap: t.spacings.s8,
       },
-      // Keeps the icon beside the whole text block while the parts wrap.
       barText: {
         flexShrink: 1,
         flexDirection: 'row',
@@ -119,7 +118,6 @@ const usePartStyles = (layout: BannerLayout) => {
         flexDirection: 'row',
         alignItems: 'center',
       },
-      // Gives the icon row the title's line height, so the icon centers on the first line.
       iconSpacer: {
         ...t.typographies.body1SemiBold,
         width: 0,
@@ -208,7 +206,6 @@ export function Banner({
 }: BannerProps) {
   const { t } = useCommonTranslation();
   const styles = useRootStyles(appearance, !!onClose);
-  // The bar mirrors BannerTrailing's width at the start, so the content stays centered on the full width while there is room.
   const [trailingWidth, setTrailingWidth] = useState(0);
 
   const closeButton = onClose ? (
@@ -236,7 +233,7 @@ export function Banner({
         {isBar && trailingWidth > 0 && (
           <View
             testID='banner-bar-spacer'
-            // Gives up its width before the text wraps. At 1000 the text still loses a fraction of a pixel, enough to wrap it.
+            // Shrinks before the text wraps; 1000 still wraps it by a fraction of a pixel.
             style={{ width: trailingWidth, flexShrink: 100_000 }}
           />
         )}
