@@ -136,6 +136,27 @@ const ThemeToggle = () => {
 ```
 
 
+## Text direction
+
+React Native lays out `start`/`end` styles from `I18nManager.isRTL`, which only changes on app restart.
+The ThemeProvider follows it, and `useTheme` exposes it for the rare style that does not mirror on its own, such as a `translateX`:
+
+```tsx
+import { useTheme } from '@ledgerhq/lumen-ui-rnative/styles';
+
+const { direction } = useTheme();
+direction.value; // 'ltr' | 'rtl'
+direction.isRTL; // boolean
+```
+
+Pass the `direction` prop only to test or preview a direction: it does not change how React Native lays out the screen.
+
+```tsx
+<ThemeProvider themes={ledgerLiveThemes} direction="rtl">
+  <App />
+</ThemeProvider>
+```
+
 ## (Optional) Setup AI Assistant
 
 For better AI assistance (Cursor, Claude, VS Code Copilot, etc.), reference the included rules.

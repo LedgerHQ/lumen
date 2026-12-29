@@ -1,4 +1,5 @@
-import { render, renderHook, screen } from '@testing-library/react';
+import { useDirection } from '@base-ui/react/direction-provider';
+import { act, render, renderHook, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import '@testing-library/jest-dom';
@@ -26,10 +27,12 @@ const setupMatchMedia = (prefersDark: boolean) => {
 
 beforeEach(() => {
   root.className = '';
+  root.removeAttribute('dir');
 });
 
 afterEach(() => {
   root.className = '';
+  root.removeAttribute('dir');
 });
 
 describe('ThemeProvider', () => {
@@ -130,6 +133,49 @@ describe('useTheme', () => {
       );
 
       expect(screen.getByLabelText('Loading')).toBeInTheDocument();
+    });
+  });
+
+  describe('direction', () => {
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <ThemeProvider direction='rtl'>{children}</ThemeProvider>
+    );
+
+    it('returns the given direction and writes it to the root element', () => {
+      const { result } = renderHook(() => useTheme(), { wrapper });
+
+      expect(result.current.direction).toEqual({ value: 'rtl', isRTL: true });
+      expect(root).toHaveAttribute('dir', 'rtl');
+    });
+
+    it('passes the direction to Base UI components', () => {
+      const { result } = renderHook(() => useDirection(), { wrapper });
+
+      expect(result.current).toBe('rtl');
+    });
+
+    it('defaults to ltr when the root element has no dir', () => {
+      const { result } = renderHook(() => useTheme(), {
+        wrapper: ({ children }) => <ThemeProvider>{children}</ThemeProvider>,
+      });
+
+      expect(result.current.direction).toEqual({ value: 'ltr', isRTL: false });
+      expect(root).not.toHaveAttribute('dir');
+    });
+
+    it('follows the root element dir when no direction is given', async () => {
+      root.dir = 'rtl';
+      const { result } = renderHook(() => useTheme(), {
+        wrapper: ({ children }) => <ThemeProvider>{children}</ThemeProvider>,
+      });
+
+      expect(result.current.direction.value).toBe('rtl');
+
+      await act(async () => {
+        root.dir = 'ltr';
+      });
+
+      expect(result.current.direction.value).toBe('ltr');
     });
   });
 });

@@ -9,6 +9,13 @@ export const COLOR_SCHEMES = {
 
 export type ColorSchemeName = keyof typeof COLOR_SCHEMES;
 
+export type TextDirection = 'ltr' | 'rtl';
+
+export type ThemeDirection = {
+  value: TextDirection;
+  isRTL: boolean;
+};
+
 export type ThemeProviderProps = PropsWithChildren & {
   /**
    * The color scheme of the theme.
@@ -16,6 +23,11 @@ export type ThemeProviderProps = PropsWithChildren & {
    * @default 'system'
    */
   colorScheme?: ColorSchemeName;
+  /**
+   * The text direction, written to the root element's `dir` attribute.
+   * Without it, the provider follows that attribute.
+   */
+  direction?: TextDirection;
   /**
    * The locale to use for translations.
    * When changed, translations will be lazy-loaded automatically.
