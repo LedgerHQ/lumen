@@ -8,6 +8,14 @@ const EDITABLE =
 /** What `enter` or `space` activate. */
 const ACTIVATABLE = [
   'button',
+  'input[type="button"]',
+  'input[type="submit"]',
+  'input[type="reset"]',
+  'input[type="image"]',
+  'input[type="file"]',
+  'input[type="color"]',
+  'input[type="checkbox"]',
+  'input[type="radio"]',
   'a[href]',
   'summary',
   '[role="button"]',

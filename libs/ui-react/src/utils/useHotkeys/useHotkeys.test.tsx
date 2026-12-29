@@ -75,6 +75,20 @@ describe('useHotkeys', () => {
     expect(handler).not.toHaveBeenCalled();
   });
 
+  it.each(['button', 'submit', 'checkbox', 'radio'])(
+    'should leave space to a %s input, even with enableInInputs',
+    (type) => {
+      const handler = vi.fn();
+      const { container } = render(<input type={type} />);
+      renderHook(() =>
+        useHotkeys([['space', handler, { enableInInputs: true }]]),
+      );
+      const input = container.querySelector('input') as HTMLInputElement;
+      expect(fireEvent.keyDown(input, { key: ' ' })).toBe(true);
+      expect(handler).not.toHaveBeenCalled();
+    },
+  );
+
   it('should keep a modified enter on a focused button', () => {
     const handler = vi.fn();
     const { getByRole } = render(<button type='button'>Save</button>);

@@ -106,6 +106,23 @@ describe('matchesShortcut', () => {
     },
   );
 
+  it('should read _ as - wherever the key sits', () => {
+    const germanMinus = press('_', 'Slash', { ctrlKey: true, shiftKey: true });
+    expect(matchesShortcut(germanMinus, ['mod', 'shift', '-'], 'other')).toBe(
+      true,
+    );
+    expect(matchesShortcut(germanMinus, ['mod', 'shift', '/'], 'other')).toBe(
+      false,
+    );
+  });
+
+  it('should not guess punctuation from the position of a Latin letter', () => {
+    const turkish = press('Ö', 'Comma', { ctrlKey: true, shiftKey: true });
+    expect(matchesShortcut(turkish, ['mod', 'shift', ','], 'other')).toBe(
+      false,
+    );
+  });
+
   it('should ignore Shift for a symbol that may need it', () => {
     const event = press('?', 'Slash', { shiftKey: true });
     expect(matchesShortcut(event, '?', 'other')).toBe(true);
