@@ -11,3 +11,5 @@ export type {
   HotkeyOptions,
 } from './utils/getHotkeyHandler';
 export { useShortcutPlatform } from './utils/useShortcutPlatform';
+export { useMediaQuery } from './utils/useMediaQuery';
+export { useBreakpoint, type CustomBreakpoints } from './utils/useBreakpoint';
