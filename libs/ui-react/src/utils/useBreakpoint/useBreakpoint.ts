@@ -8,7 +8,7 @@ import { useMediaQuery } from '../useMediaQuery';
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type, @typescript-eslint/consistent-type-definitions, @typescript-eslint/no-empty-interface
 export interface CustomBreakpoints {}
 
-type BreakpointName = Breakpoint | keyof CustomBreakpoints;
+type BreakpointName = keyof (Record<Breakpoint, true> & CustomBreakpoints);
 
 /** The app's `--breakpoint-*` value, else Lumen's. */
 const getMinWidth = (name: BreakpointName): string | undefined => {
