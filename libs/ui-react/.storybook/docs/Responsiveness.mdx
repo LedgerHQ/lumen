@@ -40,6 +40,9 @@ Define them in your CSS, after the Lumen imports. Tailwind prefixes and
 For TypeScript to accept a new name, declare it once in your app:
 
 ```ts
+// The import makes this extend Lumen's types instead of replacing them.
+import '@ledgerhq/lumen-ui-react';
+
 declare module '@ledgerhq/lumen-ui-react' {
   interface CustomBreakpoints {
     tablet: true;
@@ -88,7 +91,13 @@ preferences.
 ```tsx
 import { useMediaQuery } from '@ledgerhq/lumen-ui-react';
 
-const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+function Banner() {
+  const prefersReducedMotion = useMediaQuery(
+    '(prefers-reduced-motion: reduce)',
+  );
+
+  return prefersReducedMotion ? <StaticBanner /> : <AnimatedBanner />;
+}
 ```
 
 ## Server rendering
