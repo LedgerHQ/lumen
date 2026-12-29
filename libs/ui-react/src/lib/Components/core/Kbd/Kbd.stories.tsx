@@ -156,7 +156,6 @@ export const WithGlobalSearch: Story = {
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
     const [active, setActive] = useState(0);
-    const [opened, setOpened] = useState('');
     const results = items.filter(({ title }) =>
       title.toLowerCase().includes(query.toLowerCase()),
     );
@@ -165,13 +164,6 @@ export const WithGlobalSearch: Story = {
       setOpen(next);
       setQuery('');
       setActive(0);
-    };
-
-    const openResult = (index: number, where = ''): void => {
-      const result = results[index];
-      if (!result) return;
-      setOpened(`Opened ${result.title}${where}`);
-      toggle(false);
     };
 
     const move = (step: number): void =>
@@ -226,8 +218,6 @@ export const WithGlobalSearch: Story = {
                 onKeyDown={getHotkeyHandler([
                   ['down', () => move(1), { allowRepeat: true }],
                   ['up', () => move(-1), { allowRepeat: true }],
-                  ['enter', () => openResult(active)],
-                  [['mod', 'enter'], () => openResult(active, ' in a new tab')],
                 ])}
               />
               <div className='flex flex-col gap-4'>
@@ -235,7 +225,7 @@ export const WithGlobalSearch: Story = {
                   <ListItem
                     key={title}
                     active={index === active}
-                    onClick={() => openResult(index)}
+                    onClick={() => toggle(false)}
                   >
                     <ListItemLeading>
                       <Spot icon={icon} size={48} />
@@ -255,19 +245,10 @@ export const WithGlobalSearch: Story = {
                   <Kbd keys='up' size='sm' />
                   <Kbd keys='down' size='sm' /> Navigate
                 </span>
-                <span className='flex items-center gap-4'>
-                  <Kbd keys='enter' size='sm' /> Open
-                </span>
-                <span className='flex items-center gap-4'>
-                  <Kbd keys={['mod', 'enter']} size='sm' /> New tab
-                </span>
               </div>
             </DialogBody>
           </DialogContent>
         </Dialog>
-        <span role='status' className='body-2 text-muted'>
-          {opened}
-        </span>
       </div>
     );
   },
