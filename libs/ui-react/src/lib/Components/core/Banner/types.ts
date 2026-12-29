@@ -104,5 +104,4 @@ export type BannerContextValue = {
   layout: BannerLayout;
   appearance: BannerAppearance;
   icon?: BannerProps['icon'];
-  setTrailingWidth: (width: number) => void;
 };

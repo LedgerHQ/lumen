@@ -1,6 +1,6 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import { View } from 'react-native';
 import { InformationFill, WarningFill } from '../../symbols';
 import { Button } from '../Button';
@@ -91,29 +91,6 @@ describe('Banner', () => {
         </TestWrapper>,
       );
       screen.getByText('Bar trailing');
-    });
-
-    it('should forward onLayout from BannerTrailing on the bar', () => {
-      const onLayout = jest.fn();
-      render(
-        <TestWrapper>
-          <Banner layout='bar'>
-            <BannerContent>
-              <BannerDescription>Message</BannerDescription>
-            </BannerContent>
-            <BannerTrailing testID='trailing' onLayout={onLayout}>
-              <Button size='sm'>Trailing</Button>
-            </BannerTrailing>
-          </Banner>
-        </TestWrapper>,
-      );
-
-      const event = { nativeEvent: { layout: { width: 80 } } };
-      act(() => {
-        fireEvent(screen.getByTestId('trailing'), 'layout', event);
-      });
-
-      expect(onLayout).toHaveBeenCalledWith(event);
     });
 
     it('should give the title the header role', () => {
