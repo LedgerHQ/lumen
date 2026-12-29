@@ -2,7 +2,6 @@ import {
   createSafeContext,
   isTextChildren,
 } from '@ledgerhq/lumen-utils-shared';
-import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
 import { useCommonTranslation } from '../../../../translations';
@@ -206,7 +205,6 @@ export function Banner({
 }: BannerProps) {
   const { t } = useCommonTranslation();
   const styles = useRootStyles(appearance, !!onClose);
-  const [trailingWidth, setTrailingWidth] = useState(0);
 
   const closeButton = onClose ? (
     <IconButton
@@ -224,19 +222,12 @@ export function Banner({
   const isBar = layout === 'bar';
 
   return (
-    <BannerProvider value={{ layout, appearance, icon, setTrailingWidth }}>
+    <BannerProvider value={{ layout, appearance, icon }}>
       <Box
         lx={lx}
         style={StyleSheet.flatten([isBar ? styles.bar : styles.card, style])}
         {...props}
       >
-        {isBar && trailingWidth > 0 && (
-          <View
-            testID='banner-bar-spacer'
-            // Shrinks before the text wraps; 1000 still wraps it by a fraction of a pixel.
-            style={{ width: trailingWidth, flexShrink: 100_000 }}
-          />
-        )}
         {children}
         {closeButton &&
           (isBar ? (
@@ -356,27 +347,14 @@ export function BannerActions({ style, ...props }: BannerActionsProps) {
  * Content placed at the end of the banner, before the close button, such as a link or the carousel controls.
  * A sibling of `BannerContent`.
  */
-export function BannerTrailing({
-  style,
-  onLayout,
-  ...props
-}: BannerTrailingProps) {
-  const { layout, setTrailingWidth } = useBannerContext({
+export function BannerTrailing({ style, ...props }: BannerTrailingProps) {
+  const { layout } = useBannerContext({
     consumerName: 'BannerTrailing',
     contextRequired: true,
   });
   const styles = usePartStyles(layout);
 
-  useEffect(() => () => setTrailingWidth(0), [setTrailingWidth]);
-
   return (
-    <View
-      style={StyleSheet.flatten([styles.trailing, style])}
-      onLayout={(event) => {
-        if (layout === 'bar') setTrailingWidth(event.nativeEvent.layout.width);
-        onLayout?.(event);
-      }}
-      {...props}
-    />
+    <View style={StyleSheet.flatten([styles.trailing, style])} {...props} />
   );
 }

@@ -1,8 +1,6 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { createSafeContext, useMergedRef } from '@ledgerhq/lumen-utils-shared';
+import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
-import type { CSSProperties } from 'react';
-import { useLayoutEffect, useRef, useState } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { useRender } from '../../../../utils/useRender';
 import { Close } from '../../symbols';
@@ -25,7 +23,7 @@ const bannerVariants = {
     variants: {
       layout: {
         card: 'flex items-start gap-8 rounded-md p-12',
-        bar: 'relative grid grid-cols-[minmax(var(--banner-trailing-width,0px),1fr)_auto_minmax(var(--banner-trailing-width,0px),1fr)] items-center gap-8 px-16 py-12',
+        bar: 'relative grid grid-cols-[1fr_auto_1fr] items-center gap-8 px-16 py-12',
       },
       appearance: {
         base: 'border-muted-subtle bg-canvas',
@@ -153,29 +151,19 @@ export function Banner({
   onClose,
   closeAriaLabel,
   className,
-  style,
   children,
   ...props
 }: BannerProps) {
   const { t } = useCommonTranslation();
-  const [trailingWidth, setTrailingWidth] = useState(0);
   const Root = (layout === 'bar' ? 'section' : 'div') as 'section';
 
   return (
-    <BannerProvider value={{ layout, appearance, icon, setTrailingWidth }}>
+    <BannerProvider value={{ layout, appearance, icon }}>
       <Root
         className={cn(
           bannerVariants.root({ layout, appearance, closable: !!onClose }),
           className,
         )}
-        style={
-          layout === 'bar'
-            ? ({
-                '--banner-trailing-width': `${trailingWidth}px`,
-                ...style,
-              } as CSSProperties)
-            : style
-        }
         {...props}
       >
         {children}
@@ -305,37 +293,13 @@ export function BannerActions({ className, ...props }: BannerActionsProps) {
  * Content placed at the end of the banner, before the close button, such as a link or the carousel controls.
  * A sibling of `BannerContent`.
  */
-export function BannerTrailing({
-  ref,
-  className,
-  ...props
-}: BannerTrailingProps) {
-  const { layout, setTrailingWidth } = useBannerContext({
+export function BannerTrailing({ className, ...props }: BannerTrailingProps) {
+  const { layout } = useBannerContext({
     consumerName: 'BannerTrailing',
     contextRequired: true,
   });
-  const localRef = useRef<HTMLDivElement>(null);
-  const mergedRef = useMergedRef(ref, localRef);
-
-  useLayoutEffect(() => {
-    const element = localRef.current;
-    if (layout !== 'bar' || !element) return;
-    const measure = (): void => setTrailingWidth(element.offsetWidth);
-    measure();
-    if (typeof ResizeObserver === 'undefined') {
-      return () => setTrailingWidth(0);
-    }
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-      setTrailingWidth(0);
-    };
-  }, [layout, setTrailingWidth]);
-
   return (
     <div
-      ref={mergedRef}
       className={cn(bannerVariants.trailing({ layout }), className)}
       {...props}
     />

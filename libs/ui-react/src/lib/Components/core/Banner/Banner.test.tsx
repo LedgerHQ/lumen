@@ -112,30 +112,6 @@ describe('Banner', () => {
     });
   });
 
-  describe('Bar centering', () => {
-    it('should reserve the trailing width at the start of a bar', () => {
-      const offsetWidth = vi
-        .spyOn(HTMLElement.prototype, 'offsetWidth', 'get')
-        .mockReturnValue(120);
-
-      render(
-        <Banner layout='bar' aria-label='Announcement'>
-          <BannerContent>
-            <BannerDescription>Message</BannerDescription>
-          </BannerContent>
-          <BannerTrailing>Trailing</BannerTrailing>
-        </Banner>,
-      );
-
-      expect(
-        screen
-          .getByRole('region', { name: 'Announcement' })
-          .style.getPropertyValue('--banner-trailing-width'),
-      ).toBe('120px');
-      offsetWidth.mockRestore();
-    });
-  });
-
   describe('Appearances', () => {
     it('should default to the gray appearance', () => {
       const { container } = render(
