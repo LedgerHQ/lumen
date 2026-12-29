@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { getHotkeyHandler } from '../../../../utils/getHotkeyHandler';
 import { toAriaKeyShortcuts } from '../../../../utils/shortcut';
 import { useHotkeys } from '../../../../utils/useHotkeys';
@@ -152,6 +152,7 @@ export const WithGlobalSearch: Story = {
       { title: 'Settings', description: 'Language, currency', icon: Settings },
     ];
     const platform = useShortcutPlatform();
+    const inputRef = useRef<HTMLInputElement>(null);
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
     const [active, setActive] = useState(0);
@@ -197,19 +198,24 @@ export const WithGlobalSearch: Story = {
                 icon={Search}
                 aria-keyshortcuts={toAriaKeyShortcuts(['mod', 'k'], platform)}
               >
-                Search <Kbd keys={['mod', 'k']} />
+                Search <Kbd keys={['mod', 'k']} className='ms-12' />
               </Button>
             }
           />
-          <DialogContent>
+          <DialogContent
+            onOpenAutoFocus={(event) => {
+              event.preventDefault();
+              inputRef.current?.focus();
+            }}
+          >
             <DialogHeader
               density='compact'
               title='Search'
               onClose={() => toggle(false)}
             />
-            <DialogBody className='pt-2'>
+            <DialogBody className='gap-16 pt-2'>
               <SearchInput
-                autoFocus
+                ref={inputRef}
                 aria-label='Search'
                 placeholder='Where to?'
                 value={query}
@@ -224,16 +230,15 @@ export const WithGlobalSearch: Story = {
                   [['mod', 'enter'], () => openResult(active, ' in a new tab')],
                 ])}
               />
-              <div className='flex flex-col py-8'>
+              <div className='flex flex-col gap-4'>
                 {results.map(({ title, description, icon }, index) => (
                   <ListItem
                     key={title}
-                    density='compact'
                     active={index === active}
                     onClick={() => openResult(index)}
                   >
                     <ListItemLeading>
-                      <Spot icon={icon} size={32} />
+                      <Spot icon={icon} size={48} />
                       <ListItemContent>
                         <ListItemTitle>{title}</ListItemTitle>
                         <ListItemDescription>{description}</ListItemDescription>
