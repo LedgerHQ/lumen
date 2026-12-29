@@ -1,11 +1,10 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
-import { resolveShortcut } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useCommonTranslation } from '../../../../translations';
-import { useShortcutPlatform } from '../../../../utils/useShortcutPlatform/useShortcutPlatform';
+import { resolveShortcut } from '../../../../utils/shortcut';
+import { useShortcutPlatform } from '../../../../utils/useShortcutPlatform';
 import type { KbdProps } from './types';
 
-// Same look as a gray Tag, which renders a div and so cannot sit in a kbd.
 const kbdStyles = cva(
   'inline-flex items-center justify-center rounded-xs bg-muted-transparent whitespace-nowrap text-muted select-none',
   {

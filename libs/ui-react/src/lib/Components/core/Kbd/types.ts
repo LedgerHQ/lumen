@@ -1,9 +1,9 @@
+import type { ComponentPropsWithRef } from 'react';
 import type {
   PlatformShortcut,
   Shortcut,
   ShortcutPlatform,
-} from '@ledgerhq/lumen-utils-shared';
-import type { ComponentPropsWithRef } from 'react';
+} from '../../../../utils/shortcut';
 
 export type KbdProps = {
   /**

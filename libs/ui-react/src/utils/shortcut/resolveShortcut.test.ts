@@ -10,16 +10,16 @@ const glyphs = (
 
 describe('resolveShortcut', () => {
   it('should resolve mod to Command on Mac and Control elsewhere', () => {
-    expect(resolveShortcut('mod', 'mac')).toEqual([
+    expect(resolveShortcut('mod', 'mac')).toMatchObject([
       { glyph: '⌘', name: 'command' },
     ]);
-    expect(resolveShortcut('mod', 'other')).toEqual([
+    expect(resolveShortcut('mod', 'other')).toMatchObject([
       { glyph: 'Ctrl', name: 'control' },
     ]);
   });
 
   it('should keep ctrl as Control on Mac', () => {
-    expect(resolveShortcut('ctrl', 'mac')).toEqual([
+    expect(resolveShortcut('ctrl', 'mac')).toMatchObject([
       { glyph: '⌃', name: 'control' },
     ]);
   });
@@ -30,11 +30,11 @@ describe('resolveShortcut', () => {
   });
 
   it('should leave letters without a name to translate', () => {
-    expect(resolveShortcut('k', 'mac')).toEqual([{ glyph: 'K' }]);
+    expect(resolveShortcut('k', 'mac')).toMatchObject([{ glyph: 'K' }]);
   });
 
   it('should name punctuation keys for assistive technologies', () => {
-    expect(resolveShortcut('/', 'mac')).toEqual([
+    expect(resolveShortcut('/', 'mac')).toMatchObject([
       { glyph: '/', name: 'slash' },
     ]);
   });

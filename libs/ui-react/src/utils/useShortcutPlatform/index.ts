@@ -1,0 +1,1 @@
+export { useShortcutPlatform } from './useShortcutPlatform';

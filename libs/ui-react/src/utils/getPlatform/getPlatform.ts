@@ -1,4 +1,4 @@
-import type { ShortcutPlatform } from '@ledgerhq/lumen-utils-shared';
+import type { ShortcutPlatform } from '../shortcut';
 
 type NavigatorWithUserAgentData = Navigator & {
   userAgentData?: { platform?: string };
