@@ -1,6 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { normalizeCss } from './testing/cssFingerprint.js';
-import { loadDesignSystem, lumenCss } from './testing/loadTailwind.js';
+import {
+  compileCss,
+  loadDesignSystem,
+  lumenCss,
+} from './testing/loadTailwind.js';
 
 type DesignSystem = Awaited<ReturnType<typeof loadDesignSystem>>;
 
@@ -60,9 +64,19 @@ describe('Lumen Tailwind classes', () => {
     expect(css('scrollbar-none')).toMatchInlineSnapshot(
       `".scrollbar-none { scrollbar-width: none; &::-webkit-scrollbar { display: none } }"`,
     );
+    expect(css('scrollbar-custom')).toMatchInlineSnapshot(
+      `".scrollbar-custom { scrollbar-width: thin; scrollbar-color: var(--background-muted-strong) transparent; &::-webkit-scrollbar { width: var(--size-10) } &::-webkit-scrollbar-track { background: transparent } &::-webkit-scrollbar-thumb { background-color: var(--background-muted-strong); border-radius: var(--border-radius-full); border: var(--size-2) solid transparent; background-clip: padding-box } &::-webkit-scrollbar-thumb:hover { background-color: var(--background-muted-strong-hover); border: var(--size-2) solid transparent } &::-webkit-scrollbar-thumb:active { background-color: var(--background-muted-strong-hover); border: var(--size-2) solid transparent } }"`,
+    );
     expect(css('mask-fade-y')).toMatchInlineSnapshot(
       `".mask-fade-y { -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent); mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent) }"`,
     );
+  });
+
+  it('applies the Lumen scrollbar to every element in the base layer', async () => {
+    const compiled = await compileCss(lumenCss('ledger-live.css'));
+    const baseRule = /@layer base \{\s*\* \{\s*scrollbar-width: thin;/;
+
+    expect(compiled.build([])).toMatch(baseRule);
   });
 
   it('layers trigger indicators above an open trigger but below toasts', () => {

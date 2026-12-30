@@ -57,10 +57,10 @@ const tableVariants = cva(
         plain: 'bg-surface',
       },
       overflowing: {
-        // A visible scrollbar lets mouse users without horizontal wheel or
+        // The scrollbar stays visible so mouse users without horizontal wheel or
         // trackpad scrolling reach hidden columns. overscroll-x-contain keeps
         // trackpad swipes from triggering the browser back navigation.
-        true: 'scrollbar-custom overscroll-x-contain',
+        true: 'overscroll-x-contain',
         false: 'scrollbar-none',
       },
     },

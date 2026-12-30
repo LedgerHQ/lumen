@@ -236,6 +236,12 @@
   }
 }
 
+@layer base {
+  * {
+    @apply scrollbar-custom;
+  }
+}
+
 @utility mask-fade-y {
   -webkit-mask-image: linear-gradient(
     to bottom,
