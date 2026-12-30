@@ -1,14 +1,9 @@
 import type { ComponentPropsWithRef, ComponentType, ReactNode } from 'react';
+import type { NumberOfLines } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
 import type { WithRenderProp } from '../../../../utils/useRender';
 import type { IconSize } from '../../symbols/Icon';
 
-export type BannerAppearance =
-  | 'base'
-  | 'gray'
-  | 'accent'
-  | 'red'
-  | 'green'
-  | 'yellow';
+export type BannerAppearance = 'gray' | 'accent' | 'red' | 'green' | 'yellow';
 
 export type BannerLayout = 'card' | 'bar';
 
@@ -73,6 +68,12 @@ export type BannerTitleProps = {
    * @required
    */
   children: ReactNode;
+  /**
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully.
+   * @default 2
+   */
+  numberOfLines?: NumberOfLines;
 } & WithRenderProp &
   Omit<ComponentPropsWithRef<'h3'>, 'children'>;
 
@@ -82,6 +83,12 @@ export type BannerDescriptionProps = {
    * @required
    */
   children: ReactNode;
+  /**
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully.
+   * @default 5 on the card, 2 on the bar
+   */
+  numberOfLines?: NumberOfLines;
 } & Omit<ComponentPropsWithRef<'div'>, 'children'>;
 
 export type BannerActionsProps = {

@@ -19,7 +19,6 @@ import {
 } from './Banner';
 
 const appearances = [
-  { appearance: 'base', icon: InformationFill },
   { appearance: 'gray', icon: InformationFill },
   { appearance: 'accent', icon: InformationFill },
   { appearance: 'red', icon: DeleteCircleFill },
@@ -169,7 +168,12 @@ export const LayoutShowcase: Story = {
           </BannerDescription>
         </BannerContent>
       </Banner>
-      <Banner layout='bar' appearance='accent' onClose={() => {}}>
+      <Banner
+        icon={InformationFill}
+        layout='bar'
+        appearance='accent'
+        onClose={() => {}}
+      >
         <BannerContent>
           <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
         </BannerContent>

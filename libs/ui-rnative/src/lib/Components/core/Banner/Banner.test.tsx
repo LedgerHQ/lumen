@@ -110,8 +110,7 @@ describe('Banner', () => {
 
   describe('Appearances', () => {
     it.each<[BannerAppearance, string, string]>([
-      ['base', colors.bg.canvas, colors.bg.canvas],
-      ['gray', colors.bg.surface, colors.bg.surface],
+      ['gray', colors.bg.surface, colors.bg.muted],
       ['accent', colors.bg.activeSubtle, colors.bg.activeSubtle],
       ['red', colors.bg.errorTransparent, colors.bg.errorTransparent],
       ['green', colors.bg.successTransparent, colors.bg.successTransparent],
@@ -201,7 +200,6 @@ describe('Banner', () => {
     );
 
     it.each<[BannerAppearance, string]>([
-      ['base', 'base'],
       ['gray', 'base'],
       ['accent', 'base'],
       ['red', 'error'],
@@ -292,22 +290,77 @@ describe('Banner', () => {
     });
   });
 
-  describe('Context', () => {
-    it('should render BannerTitle as a header in a bar', () => {
-      render(
+  describe('Description', () => {
+    it.each<['card' | 'bar', number]>([
+      ['card', 5],
+      ['bar', 2],
+    ])(
+      'should limit the text on the %s to %s lines by default',
+      (layout, lines) => {
+        render(
+          <TestWrapper>
+            <Banner layout={layout}>
+              <BannerContent>
+                <BannerDescription>Message</BannerDescription>
+              </BannerContent>
+            </Banner>
+          </TestWrapper>,
+        );
+
+        expect(screen.getByText('Message').props.numberOfLines).toBe(lines);
+      },
+    );
+
+    it.each([3, 0])(
+      'should apply numberOfLines=%s to the title and the description',
+      (numberOfLines) => {
+        render(
+          <TestWrapper>
+            <Banner>
+              <BannerContent>
+                <BannerTitle numberOfLines={numberOfLines}>Title</BannerTitle>
+                <BannerDescription numberOfLines={numberOfLines}>
+                  Message
+                </BannerDescription>
+              </BannerContent>
+            </Banner>
+          </TestWrapper>,
+        );
+
+        for (const text of ['Title', 'Message']) {
+          expect(screen.getByText(text).props.numberOfLines).toBe(
+            numberOfLines,
+          );
+        }
+      },
+    );
+
+    it('should center the bar text only without an icon', () => {
+      const { rerender } = render(
         <TestWrapper>
           <Banner layout='bar'>
             <BannerContent>
-              <BannerTitle>Title</BannerTitle>
+              <BannerDescription>Message</BannerDescription>
             </BannerContent>
           </Banner>
         </TestWrapper>,
       );
+      expect(screen.getByText('Message').props.style.textAlign).toBe('center');
 
-      const title = screen.getByRole('header', { name: 'Title' });
-      expect(title.props.numberOfLines).toBeUndefined();
+      rerender(
+        <TestWrapper>
+          <Banner layout='bar' icon={InformationFill}>
+            <BannerContent>
+              <BannerDescription>Message</BannerDescription>
+            </BannerContent>
+          </Banner>
+        </TestWrapper>,
+      );
+      expect(screen.getByText('Message').props.style.textAlign).toBeUndefined();
     });
+  });
 
+  describe('Context', () => {
     it.each([
       [
         'BannerContent',

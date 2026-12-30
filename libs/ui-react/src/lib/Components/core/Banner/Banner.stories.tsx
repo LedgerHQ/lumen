@@ -22,7 +22,6 @@ import {
 } from './Banner';
 
 const appearances = [
-  { appearance: 'base', icon: InformationFill },
   { appearance: 'gray', icon: InformationFill },
   { appearance: 'accent', icon: InformationFill },
   { appearance: 'red', icon: DeleteCircleFill },
@@ -182,7 +181,11 @@ export const LayoutShowcase: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
     <div className='flex flex-col gap-32'>
-      <Banner appearance='accent' onClose={() => undefined}>
+      <Banner
+        appearance='accent'
+        onClose={() => undefined}
+        icon={InformationFill}
+      >
         <BannerContent>
           <BannerTitle>Ledger Live 3.0 is out</BannerTitle>
           <BannerDescription>

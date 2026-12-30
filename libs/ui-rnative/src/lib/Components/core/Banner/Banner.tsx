@@ -27,7 +27,6 @@ const iconColors: Record<
   BannerAppearance,
   'base' | 'success' | 'warning' | 'error'
 > = {
-  base: 'base',
   gray: 'base',
   accent: 'base',
   red: 'error',
@@ -35,18 +34,20 @@ const iconColors: Record<
   yellow: 'warning',
 };
 
-const useRootStyles = (appearance: BannerAppearance, closable: boolean) => {
+const useRootStyles = (
+  appearance: BannerAppearance,
+  layout: BannerLayout,
+  closable: boolean,
+) => {
   return useStyleSheet(
     (t) => {
       const fills: Record<BannerAppearance, string> = {
-        base: t.colors.bg.canvas,
-        gray: t.colors.bg.surface,
+        gray: layout === 'bar' ? t.colors.bg.muted : t.colors.bg.surface,
         accent: t.colors.bg.activeSubtle,
         red: t.colors.bg.errorTransparent,
         green: t.colors.bg.successTransparent,
         yellow: t.colors.bg.warningTransparent,
       };
-      const isBase = appearance === 'base';
 
       return {
         card: {
@@ -55,10 +56,9 @@ const useRootStyles = (appearance: BannerAppearance, closable: boolean) => {
           alignItems: 'flex-start',
           gap: t.spacings.s8,
           borderRadius: t.borderRadius.md,
-          padding: t.spacings.s16,
+          paddingHorizontal: t.spacings.s12,
+          paddingVertical: t.spacings.s10,
           backgroundColor: fills[appearance],
-          borderWidth: isBase ? t.borderWidth.s1 : 0,
-          borderColor: t.colors.border.mutedSubtle,
         },
         bar: {
           flexDirection: 'row',
@@ -69,8 +69,6 @@ const useRootStyles = (appearance: BannerAppearance, closable: boolean) => {
           paddingHorizontal: closable ? t.spacings.s56 : t.spacings.s16,
           paddingVertical: t.spacings.s12,
           backgroundColor: fills[appearance],
-          borderBottomWidth: isBase ? t.borderWidth.s1 : 0,
-          borderColor: t.colors.border.mutedSubtle,
         },
         barClose: {
           position: 'absolute',
@@ -81,11 +79,11 @@ const useRootStyles = (appearance: BannerAppearance, closable: boolean) => {
         },
       };
     },
-    [appearance, closable],
+    [appearance, layout, closable],
   );
 };
 
-const usePartStyles = (layout: BannerLayout) => {
+const usePartStyles = (layout: BannerLayout, hasIcon = false) => {
   return useStyleSheet(
     (t) => ({
       cardContent: {
@@ -116,6 +114,7 @@ const usePartStyles = (layout: BannerLayout) => {
         flexShrink: 0,
         flexDirection: 'row',
         alignItems: 'center',
+        paddingTop: t.spacings.s4,
       },
       iconSpacer: {
         ...t.typographies.body1SemiBold,
@@ -124,6 +123,7 @@ const usePartStyles = (layout: BannerLayout) => {
       },
       cardText: {
         marginEnd: t.spacings.s8,
+        paddingVertical: t.spacings.s4,
         flex: 1,
         flexDirection: 'column',
         gap: t.spacings.s4,
@@ -131,12 +131,11 @@ const usePartStyles = (layout: BannerLayout) => {
       title: StyleSheet.flatten([
         t.typographies.body1SemiBold,
         { color: t.colors.text.base },
-        layout === 'bar' && { textAlign: 'center' as const },
       ]),
       description: StyleSheet.flatten([
         t.typographies.body2,
         { color: t.colors.text.base },
-        layout === 'bar' && { textAlign: 'center' as const },
+        layout === 'bar' && !hasIcon && { textAlign: 'center' as const },
       ]),
       actions: {
         flexDirection: 'row',
@@ -151,7 +150,7 @@ const usePartStyles = (layout: BannerLayout) => {
         gap: t.spacings.s8,
       },
     }),
-    [layout],
+    [layout, hasIcon],
   );
 };
 
@@ -204,7 +203,7 @@ export function Banner({
   ...props
 }: BannerProps) {
   const { t } = useCommonTranslation();
-  const styles = useRootStyles(appearance, !!onClose);
+  const styles = useRootStyles(appearance, layout, !!onClose);
 
   const closeButton = onClose ? (
     <IconButton
@@ -278,9 +277,13 @@ export function BannerContent({
 }
 
 /**
- * The banner's title, announced as a header.
+ * The title of a card, announced as a header.
  */
-export function BannerTitle({ style, ...props }: BannerTitleProps) {
+export function BannerTitle({
+  numberOfLines = 2,
+  style,
+  ...props
+}: BannerTitleProps) {
   const { layout } = useBannerContext({
     consumerName: 'BannerTitle',
     contextRequired: true,
@@ -290,7 +293,7 @@ export function BannerTitle({ style, ...props }: BannerTitleProps) {
   return (
     <Text
       accessibilityRole='header'
-      numberOfLines={layout === 'card' ? 2 : undefined}
+      numberOfLines={numberOfLines}
       style={StyleSheet.flatten([styles.title, style])}
       {...props}
     />
@@ -301,15 +304,16 @@ export function BannerTitle({ style, ...props }: BannerTitleProps) {
  * The banner's message.
  */
 export function BannerDescription({
+  numberOfLines,
   style,
   children,
   ...props
 }: BannerDescriptionProps) {
-  const { layout } = useBannerContext({
+  const { layout, icon } = useBannerContext({
     consumerName: 'BannerDescription',
     contextRequired: true,
   });
-  const styles = usePartStyles(layout);
+  const styles = usePartStyles(layout, !!icon);
 
   return (
     <View
@@ -320,7 +324,12 @@ export function BannerDescription({
       {...props}
     >
       {isTextChildren(children) ? (
-        <Text style={styles.description}>{children}</Text>
+        <Text
+          numberOfLines={numberOfLines ?? (layout === 'bar' ? 2 : 5)}
+          style={styles.description}
+        >
+          {children}
+        </Text>
       ) : (
         children
       )}

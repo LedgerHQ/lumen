@@ -126,7 +126,6 @@ describe('Banner', () => {
     });
 
     it.each<[BannerAppearance, string]>([
-      ['base', 'bg-canvas'],
       ['gray', 'bg-surface'],
       ['accent', 'bg-active-subtle'],
       ['red', 'bg-error-transparent'],
@@ -145,13 +144,12 @@ describe('Banner', () => {
     });
 
     it.each<[BannerAppearance, string]>([
-      ['base', 'bg-canvas'],
-      ['gray', 'bg-surface'],
+      ['gray', 'bg-muted'],
       ['accent', 'bg-active-subtle'],
       ['red', 'bg-error-transparent'],
       ['green', 'bg-success-transparent'],
       ['yellow', 'bg-warning-transparent'],
-    ])('should apply the same %s fill on the bar', (appearance, className) => {
+    ])('should apply the %s bar fill', (appearance, className) => {
       const { container } = render(
         <Banner layout='bar' appearance={appearance} aria-label='Announcement'>
           <BannerContent>
@@ -198,7 +196,6 @@ describe('Banner', () => {
     );
 
     it.each<[BannerAppearance, string]>([
-      ['base', 'text-base'],
       ['gray', 'text-base'],
       ['accent', 'text-base'],
       ['red', 'text-error'],
@@ -362,20 +359,74 @@ describe('Banner', () => {
       ).toBeInTheDocument();
       expect(screen.queryByRole('heading', { level: 3 })).toBeNull();
     });
+  });
 
-    it('should render a heading inside a bar', () => {
-      render(
+  describe('BannerDescription', () => {
+    it.each([
+      ['card', 'line-clamp-5'],
+      ['bar', 'line-clamp-2'],
+    ] as const)(
+      'should limit the description on the %s to %s by default',
+      (layout, className) => {
+        render(
+          <Banner layout={layout as 'bar'} aria-label='Announcement'>
+            <BannerContent>
+              <BannerDescription>Message</BannerDescription>
+            </BannerContent>
+          </Banner>,
+        );
+
+        expect(screen.getByText('Message')).toHaveClass(className);
+      },
+    );
+
+    it.each([
+      [3, 'line-clamp-3'],
+      [0, undefined],
+    ] as const)(
+      'should apply numberOfLines=%s to the title and the description',
+      (numberOfLines, className) => {
+        render(
+          <Banner>
+            <BannerContent>
+              <BannerTitle numberOfLines={numberOfLines}>Title</BannerTitle>
+              <BannerDescription numberOfLines={numberOfLines}>
+                Message
+              </BannerDescription>
+            </BannerContent>
+          </Banner>,
+        );
+
+        for (const text of ['Title', 'Message']) {
+          const element = screen.getByText(text);
+          if (className) expect(element).toHaveClass(className);
+          else expect(element.className).not.toContain('line-clamp');
+        }
+      },
+    );
+
+    it('should center the bar text only without an icon', () => {
+      const { rerender } = render(
         <Banner layout='bar' aria-label='Announcement'>
-          <BannerContent>
-            <BannerTitle>Title</BannerTitle>
+          <BannerContent data-testid='content'>
             <BannerDescription>Message</BannerDescription>
           </BannerContent>
         </Banner>,
       );
+      expect(screen.getByTestId('content')).toHaveClass('text-center');
 
-      const title = screen.getByRole('heading', { level: 3, name: 'Title' });
-      expect(title).toHaveClass('body-1-semi-bold');
-      expect(title).not.toHaveClass('line-clamp-2');
+      rerender(
+        <Banner
+          layout='bar'
+          aria-label='Announcement'
+          icon={() => <svg aria-hidden='true' />}
+        >
+          <BannerContent data-testid='content'>
+            <BannerDescription>Message</BannerDescription>
+          </BannerContent>
+        </Banner>,
+      );
+      expect(screen.getByTestId('content')).not.toHaveClass('text-center');
     });
   });
 });

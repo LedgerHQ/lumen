@@ -2,6 +2,7 @@ import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
 import { cva } from 'class-variance-authority';
 import { useCommonTranslation } from '../../../../translations';
+import { getNumberOfLinesClass } from '../../../../utils/getNumberOfLinesClass/getNumberOfLinesClass';
 import { useRender } from '../../../../utils/useRender';
 import { Close } from '../../symbols';
 import { IconButton } from '../IconButton';
@@ -26,8 +27,7 @@ const bannerVariants = {
         bar: 'relative grid grid-cols-[1fr_auto_1fr] items-center gap-8 px-16 py-12',
       },
       appearance: {
-        base: 'border-muted-subtle bg-canvas',
-        gray: 'bg-surface',
+        gray: '',
         accent: 'bg-active-subtle',
         red: 'bg-error-transparent',
         green: 'bg-success-transparent',
@@ -39,8 +39,8 @@ const bannerVariants = {
       },
     },
     compoundVariants: [
-      { layout: 'card', appearance: 'base', className: 'border' },
-      { layout: 'bar', appearance: 'base', className: 'border-b' },
+      { layout: 'card', appearance: 'gray', className: 'bg-surface' },
+      { layout: 'bar', appearance: 'gray', className: 'bg-muted' },
       // 56 = 16 inset + 32 close button + 8 gap.
       { layout: 'bar', closable: true, className: 'px-56' },
     ],
@@ -59,12 +59,18 @@ const bannerVariants = {
         card: 'flex-1 items-start',
         bar: 'col-start-2 mx-auto w-fit max-w-full items-center',
       },
+      hasIcon: {
+        true: '',
+        false: '',
+      },
     },
+    compoundVariants: [
+      { layout: 'bar', hasIcon: false, className: 'text-center' },
+    ],
   }),
   icon: cva('', {
     variants: {
       appearance: {
-        base: 'text-base',
         gray: 'text-base',
         accent: 'text-base',
         red: 'text-error',
@@ -73,19 +79,12 @@ const bannerVariants = {
       },
     },
   }),
-  title: cva('body-1-semi-bold', {
-    variants: {
-      layout: {
-        card: 'line-clamp-2',
-        bar: 'min-w-0',
-      },
-    },
-  }),
+  title: 'body-1-semi-bold',
   description: cva('body-2', {
     variants: {
       layout: {
         card: 'first:mt-2',
-        bar: 'min-w-0',
+        bar: 'max-w-256 sm:max-w-lg xl:max-w-3xl 2xl:max-w-5xl',
       },
     },
   }),
@@ -205,7 +204,10 @@ export function BannerContent({
 
   return (
     <div
-      className={cn(bannerVariants.content({ layout }), className)}
+      className={cn(
+        bannerVariants.content({ layout, hasIcon: !!Icon }),
+        className,
+      )}
       {...props}
     >
       {layout === 'card' ? (
@@ -228,15 +230,16 @@ export function BannerContent({
 }
 
 /**
- * The banner's title. Renders an `h3`; use `render` to change the heading level.
+ * The title of a card. Renders an `h3`; use `render` to change the heading level.
  */
 export function BannerTitle({
   render,
+  numberOfLines = 2,
   className,
   children,
   ...props
 }: BannerTitleProps) {
-  const { layout } = useBannerContext({
+  useBannerContext({
     consumerName: 'BannerTitle',
     contextRequired: true,
   });
@@ -245,7 +248,11 @@ export function BannerTitle({
     render,
     defaultTagName: 'h3',
     props: {
-      className: cn(bannerVariants.title({ layout }), className),
+      className: cn(
+        getNumberOfLinesClass(numberOfLines),
+        bannerVariants.title,
+        className,
+      ),
       children,
       ...props,
     },
@@ -256,6 +263,7 @@ export function BannerTitle({
  * The banner's message.
  */
 export function BannerDescription({
+  numberOfLines,
   className,
   ...props
 }: BannerDescriptionProps) {
@@ -266,7 +274,11 @@ export function BannerDescription({
 
   return (
     <div
-      className={cn(bannerVariants.description({ layout }), className)}
+      className={cn(
+        getNumberOfLinesClass(numberOfLines ?? (layout === 'bar' ? 2 : 5)),
+        bannerVariants.description({ layout }),
+        className,
+      )}
       {...props}
     />
   );
