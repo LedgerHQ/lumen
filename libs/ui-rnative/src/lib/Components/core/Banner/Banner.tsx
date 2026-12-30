@@ -34,15 +34,11 @@ const iconColors: Record<
   yellow: 'warning',
 };
 
-const useRootStyles = (
-  appearance: BannerAppearance,
-  layout: BannerLayout,
-  closable: boolean,
-) => {
+const useRootStyles = (appearance: BannerAppearance, closable: boolean) => {
   return useStyleSheet(
     (t) => {
       const fills: Record<BannerAppearance, string> = {
-        gray: layout === 'bar' ? t.colors.bg.muted : t.colors.bg.surface,
+        gray: t.colors.bg.surface,
         accent: t.colors.bg.activeSubtle,
         red: t.colors.bg.errorTransparent,
         green: t.colors.bg.successTransparent,
@@ -79,7 +75,7 @@ const useRootStyles = (
         },
       };
     },
-    [appearance, layout, closable],
+    [appearance, closable],
   );
 };
 
@@ -203,7 +199,7 @@ export function Banner({
   ...props
 }: BannerProps) {
   const { t } = useCommonTranslation();
-  const styles = useRootStyles(appearance, layout, !!onClose);
+  const styles = useRootStyles(appearance, !!onClose);
 
   const closeButton = onClose ? (
     <IconButton

@@ -27,7 +27,7 @@ const bannerVariants = {
         bar: 'relative grid grid-cols-[1fr_auto_1fr] items-center gap-8 px-16 py-12',
       },
       appearance: {
-        gray: '',
+        gray: 'bg-surface',
         accent: 'bg-active-subtle',
         red: 'bg-error-transparent',
         green: 'bg-success-transparent',
@@ -39,8 +39,6 @@ const bannerVariants = {
       },
     },
     compoundVariants: [
-      { layout: 'card', appearance: 'gray', className: 'bg-surface' },
-      { layout: 'bar', appearance: 'gray', className: 'bg-muted' },
       // 56 = 16 inset + 32 close button + 8 gap.
       { layout: 'bar', closable: true, className: 'px-56' },
     ],

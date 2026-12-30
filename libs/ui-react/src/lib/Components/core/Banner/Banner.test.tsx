@@ -144,7 +144,7 @@ describe('Banner', () => {
     });
 
     it.each<[BannerAppearance, string]>([
-      ['gray', 'bg-muted'],
+      ['gray', 'bg-surface'],
       ['accent', 'bg-active-subtle'],
       ['red', 'bg-error-transparent'],
       ['green', 'bg-success-transparent'],
