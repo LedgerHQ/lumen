@@ -282,22 +282,6 @@ describe('Carousel', () => {
       expect(scrollTo).toHaveBeenLastCalledWith({ x: 0, y: 0, animated: true });
     });
 
-    it('should not start without a pause button', () => {
-      render(
-        <Carousel autoPlay accessibilityLabel='Assets'>
-          <CarouselContent>
-            <CarouselItem testID='item' />
-            <CarouselItem testID='item' />
-          </CarouselContent>
-        </Carousel>,
-        { wrapper: TestWrapper },
-      );
-      layout();
-
-      wait(10000);
-      expect(scrollTo).not.toHaveBeenCalled();
-    });
-
     it('should stop and restart with the pause button', () => {
       renderCarousel({ autoPlay: true });
 

@@ -15,8 +15,6 @@ type UseCarouselAutoPlayResult = {
   stopped: boolean;
   setStopped: (stopped: boolean) => void;
   setHovered: (hovered: boolean) => void;
-  /** Rotation needs a way to stop it, so it waits for the pause button. */
-  setHasPlayPause: (mounted: boolean) => void;
   /** Call on a press, so it is never followed by a turn right away. */
   restartWait: () => void;
 };
@@ -31,15 +29,13 @@ export const useCarouselAutoPlay = ({
 }: UseCarouselAutoPlayParams): UseCarouselAutoPlayResult => {
   const [stopped, setStopped] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const [hasPlayPause, setHasPlayPause] = useState(false);
   const [waits, setWaits] = useState(0);
 
   useLayoutEffect(() => {
     if (autoPlay && prefersReducedMotion()) setStopped(true);
   }, [autoPlay]);
 
-  const rotating =
-    autoPlay && canRotate && hasPlayPause && !stopped && !hovered;
+  const rotating = autoPlay && canRotate && !stopped && !hovered;
 
   useEffect(() => {
     if (!rotating) return;
@@ -53,7 +49,6 @@ export const useCarouselAutoPlay = ({
     stopped,
     setStopped,
     setHovered,
-    setHasPlayPause,
     restartWait: useCallback(() => setWaits((count) => count + 1), []),
   };
 };

@@ -50,7 +50,7 @@ With `loop`, Next goes back to the first item after the last, and Previous goes 
 
 ### Auto play
 
-With `autoPlay`, the carousel moves to the next page every 5 seconds. It needs a `CarouselPlayPause` and doesn't start without one. After the last item, it slides back to the first.
+With `autoPlay`, the carousel moves to the next page every 5 seconds. After the last item, it slides back to the first.
 
 The rotation waits while the mouse is over the carousel or the tab is hidden. It stops when keyboard focus enters the carousel, until it is restarted.
 
@@ -90,6 +90,7 @@ The buttons sit on top of the items and show on hover or keyboard focus. On touc
 - `aria-label` or `aria-labelledby` is required. Name the carousel after its content, such as `'Announcements'`, without the word "carousel", which screen readers already say.
 - The items are a list, so screen readers give the position of each one.
 - Pressing a button announces the page, such as "Page 2 of 3". The rotation is never announced.
+- With `autoPlay`, always add a `CarouselPlayPause`, or another way to stop the rotation. Content that moves on its own for more than 5 seconds must be stoppable (WCAG 2.2.2).
 
 </Tab>
 <Tab label="Implementation">

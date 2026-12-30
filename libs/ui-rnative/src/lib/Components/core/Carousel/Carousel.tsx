@@ -254,7 +254,7 @@ export function CarouselNext({
 }
 
 /**
- * Stops and restarts the rotation. It only shows with `autoPlay`, which doesn't start without it.
+ * Stops and restarts the rotation. It only shows with `autoPlay`.
  */
 export function CarouselPlayPause({
   style,
@@ -263,16 +263,10 @@ export function CarouselPlayPause({
 }: CarouselPlayPauseProps) {
   const { t } = useCommonTranslation();
   const styles = useStyles();
-  const { autoPlay, measured, fits, stopped, setStopped, setHasPlayPause } =
-    useCarouselContext({
-      consumerName: 'CarouselPlayPause',
-      contextRequired: true,
-    });
-
-  useEffect(() => {
-    setHasPlayPause(true);
-    return () => setHasPlayPause(false);
-  }, [setHasPlayPause]);
+  const { autoPlay, measured, fits, stopped, setStopped } = useCarouselContext({
+    consumerName: 'CarouselPlayPause',
+    contextRequired: true,
+  });
 
   if (!autoPlay || fits) return null;
 

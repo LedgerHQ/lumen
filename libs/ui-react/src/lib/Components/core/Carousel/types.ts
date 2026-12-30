@@ -23,7 +23,8 @@ export type CarouselProps = {
    */
   itemsPerView?: number;
   /**
-   * Moves to the next page every 5 seconds. It needs a `CarouselPlayPause`.
+   * Moves to the next page every 5 seconds. Add a `CarouselPlayPause`, so
+   * users can stop it.
    * @default false
    */
   autoPlay?: boolean;
@@ -103,5 +104,4 @@ export type CarouselContextValue = {
   goNext: () => void;
   stopped: boolean;
   setStopped: (stopped: boolean) => void;
-  setHasPlayPause: (mounted: boolean) => void;
 };

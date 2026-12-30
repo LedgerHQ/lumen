@@ -343,20 +343,6 @@ describe('Carousel', () => {
       expect(offset).toBe(0);
     });
 
-    it('should not start without a pause button', () => {
-      render(
-        <Carousel aria-label='Assets' autoPlay>
-          <CarouselContent>
-            <CarouselItem>Bitcoin</CarouselItem>
-            <CarouselItem>Ethereum</CarouselItem>
-          </CarouselContent>
-        </Carousel>,
-      );
-
-      wait(10000);
-      expect(offset).toBe(0);
-    });
-
     it('should stop and restart with the pause button', () => {
       render(carousel({ autoPlay: true }));
 
