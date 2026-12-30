@@ -49,7 +49,7 @@ changes:
   - change: changed
     surface: export
     ref: '@ledgerhq/lumen-ui-react#Banner'
-    signal: visual # no default icon, new markup and classes, and the description is no longer clamped
+    signal: visual # no default icon, and new markup and classes
     detect:
       - { pattern: '<Banner\b', expect: review }
       - { pattern: '<Banner\b[^>]*\bclassName=[^>]*(line-clamp|\[&)', expect: review }
@@ -102,7 +102,7 @@ changes:
   - change: changed
     surface: export
     ref: '@ledgerhq/lumen-ui-rnative#Banner'
-    signal: visual # no default icon, and the description is no longer clamped to 5 lines
+    signal: visual # no default icon, and smaller card padding
     detect:
       - { pattern: '<Banner\b', expect: review }
 ---
@@ -138,7 +138,7 @@ import { WarningFill } from '@ledgerhq/lumen-ui-react/symbols';
 <Banner appearance='yellow' icon={WarningFill} onClose={hide}>
   <BannerContent>
     <BannerTitle>Network congestion</BannerTitle>
-    <BannerDescription>Transactions may take longer.</BannerDescription>
+    <BannerDescription numberOfLines={0}>Transactions may take longer.</BannerDescription>
     <BannerActions>
       <Button size='sm' onClick={learnMore}>
         Learn more
@@ -169,10 +169,11 @@ React Native: the same, imported from `@ledgerhq/lumen-ui-rnative` and
   `warning` → `yellow`, `error` → `red`. A Banner without `appearance` keeps
   the same fill (`gray` is the default). A dynamic value (a variable or a ternary) needs its source
   mapped too, including any type that lists the old values.
-- The description is no longer clamped to 5 lines. A selector that undoes the
-  clamp (such as `[&_.line-clamp-5]:line-clamp-none`) is now useless: remove
-  it. Other selectors on Banner's inner elements no longer match: style
-  the part you pass instead. Default: remove the selector.
+- The description is still clamped to 5 lines. If a selector undid the clamp (such
+  as `[&_.line-clamp-5]:line-clamp-none`), remove it and pass
+  `numberOfLines={0}` to `BannerDescription`.
+- Other selectors on Banner's inner elements no longer match: style the part
+  you pass instead. Default: remove the selector.
 - Leave `layout` out: the old Banner is the default `card` layout.
 
 ## Verify

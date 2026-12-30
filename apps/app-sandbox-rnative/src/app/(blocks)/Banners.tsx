@@ -20,7 +20,6 @@ import {
 import { useState } from 'react';
 
 const appearances: BannerAppearance[] = [
-  'base',
   'gray',
   'accent',
   'red',
@@ -88,7 +87,7 @@ export default function Banners() {
         </BannerTrailing>
       </Banner>
       {showCard ? (
-        <Banner appearance='base' onClose={() => setShowCard(false)}>
+        <Banner appearance='gray' onClose={() => setShowCard(false)}>
           <BannerContent>
             <BannerTitle>Backup complete</BannerTitle>
             <BannerDescription>Close me, then bring me back.</BannerDescription>
@@ -123,7 +122,6 @@ export default function Banners() {
       </Banner>
       <Banner layout='bar' appearance='yellow' icon={WarningFill}>
         <BannerContent>
-          <BannerTitle>Scheduled maintenance</BannerTitle>
           <BannerDescription>
             Swaps are paused on Sunday from 2 to 4 AM.
           </BannerDescription>

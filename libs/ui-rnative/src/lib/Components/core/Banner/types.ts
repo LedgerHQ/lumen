@@ -3,13 +3,7 @@ import type { TextProps, ViewProps } from 'react-native';
 import type { StyledViewProps } from '../../../../styles';
 import type { IconProps } from '../../symbols/Icon';
 
-export type BannerAppearance =
-  | 'base'
-  | 'gray'
-  | 'accent'
-  | 'red'
-  | 'green'
-  | 'yellow';
+export type BannerAppearance = 'gray' | 'accent' | 'red' | 'green' | 'yellow';
 
 export type BannerLayout = 'card' | 'bar';
 
@@ -59,7 +53,13 @@ export type BannerTitleProps = {
    * @required
    */
   children: ReactNode;
-} & Omit<TextProps, 'children'>;
+  /**
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully.
+   * @default 2
+   */
+  numberOfLines?: number;
+} & Omit<TextProps, 'children' | 'numberOfLines'>;
 
 export type BannerDescriptionProps = {
   /**
@@ -67,6 +67,12 @@ export type BannerDescriptionProps = {
    * @required
    */
   children: ReactNode;
+  /**
+   * Maximum number of lines before the text is cut with an ellipsis.
+   * `0` means no limit: the text wraps fully. Only applies to text children.
+   * @default 5 on the card, 2 on the bar
+   */
+  numberOfLines?: number;
 } & Omit<ViewProps, 'children'>;
 
 export type BannerActionsProps = {
