@@ -6,12 +6,14 @@ import { useCommonTranslation } from '../../../../translations';
 import { Box } from '../../primitives';
 import { ChevronLeft, ChevronRight, Pause, Play } from '../../symbols';
 import { IconButton } from '../IconButton';
+import { PageIndicator } from '../PageIndicator';
 import { useCarousel } from './hooks/useCarousel';
 import type {
   CarouselContentProps,
   CarouselContextValue,
   CarouselItemProps,
   CarouselNextProps,
+  CarouselPageIndicatorProps,
   CarouselPlayPauseProps,
   CarouselPreviousProps,
   CarouselProps,
@@ -286,6 +288,32 @@ export function CarouselPlayPause({
         onPress?.(event);
         setStopped(!stopped);
       }}
+    />
+  );
+}
+
+/**
+ * Dots that show the current page. Hidden when every item is visible.
+ */
+export function CarouselPageIndicator({
+  style,
+  ...props
+}: CarouselPageIndicatorProps) {
+  const styles = useStyles();
+  const { measured, fits, page, total } = useCarouselContext({
+    consumerName: 'CarouselPageIndicator',
+    contextRequired: true,
+  });
+  if (fits) return null;
+
+  return (
+    <PageIndicator
+      accessibilityElementsHidden
+      importantForAccessibility='no-hide-descendants'
+      style={[!measured && styles.hidden, style]}
+      {...props}
+      currentPage={page}
+      totalPages={total}
     />
   );
 }

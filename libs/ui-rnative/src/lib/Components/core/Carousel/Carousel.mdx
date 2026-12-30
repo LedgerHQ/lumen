@@ -25,6 +25,7 @@ A carousel shows a row of items one page at a time: the messages of a bar banner
 - **CarouselContent**: The scrolling row.
 - **CarouselItem**: One item. It holds any content.
 - **CarouselPrevious**, **CarouselNext**, **CarouselPlayPause**: The buttons. Place the ones you need anywhere inside `Carousel`.
+- **CarouselPageIndicator**: Dots that show the current page. Place it anywhere inside `Carousel`.
 
 ## Properties
 
@@ -35,6 +36,12 @@ A carousel shows a row of items one page at a time: the messages of a bar banner
 By default, items keep their own width and as many as fit are visible. Set `itemsPerView` to share the width between that many items. `1` shows one message at a time; a value such as `2.5` lets the next item peek in.
 
 <Canvas of={CarouselStories.ItemsPerViewShowcase} />
+
+### Page indicator
+
+`CarouselPageIndicator` shows the current page and how many there are, with up to 4 dots visible at a time. The dots can't be pressed: people move with the buttons or by swiping.
+
+<Canvas of={CarouselStories.WithPageIndicator} />
 
 ### Loop
 
@@ -69,7 +76,7 @@ A phone has little room beside the message, so show the pause button only: peopl
 ## Behavior
 
 - **Next** brings the first item that isn't fully visible to the start. **Previous** does the reverse.
-- The buttons are hidden when every item is visible, and nothing rotates.
+- The buttons and the page indicator are hidden when every item is visible, and nothing rotates.
 - Under reduced motion, pages change at once and the rotation doesn't start on its own.
 
 ## When to use
@@ -81,6 +88,7 @@ A phone has little room beside the message, so show the pause button only: peopl
 
 - `accessibilityLabel` is required. Name the carousel after its content, such as `'Announcements'`.
 - Pressing a button announces the page, such as "Page 2 of 3". The rotation is never announced.
+- The page indicator is hidden from screen readers, which already get the page.
 - With `autoPlay`, always add a `CarouselPlayPause`, or another way to stop the rotation. Content that moves on its own for more than 5 seconds must be stoppable (WCAG 2.2.2).
 
 </Tab>
@@ -115,6 +123,10 @@ import {
 ## Buttons on each side
 
 <Source of={CarouselStories.WithSideButtons} />
+
+## Page indicator
+
+<Source of={CarouselStories.WithPageIndicator} />
 
 ## Loop
 

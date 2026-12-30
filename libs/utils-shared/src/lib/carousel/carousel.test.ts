@@ -1,6 +1,7 @@
 import type { CarouselRow } from './carousel';
 import {
   getCarouselEdges,
+  getCarouselPage,
   getCarouselPages,
   getCarouselTarget,
 } from './carousel';
@@ -70,5 +71,24 @@ describe('getCarouselEdges', () => {
       atEnd: true,
     });
     expect(getCarouselEdges(0, 1).fits).toBe(true);
+  });
+});
+
+describe('getCarouselPage', () => {
+  const pages = [0, 220, 330];
+
+  it('gives the page at rest', () => {
+    expect(getCarouselPage(pages, 0)).toEqual({ page: 1, total: 3 });
+    expect(getCarouselPage(pages, 329)).toEqual({ page: 3, total: 3 });
+  });
+
+  it('changes page halfway', () => {
+    expect(getCarouselPage(pages, 109).page).toBe(1);
+    expect(getCarouselPage(pages, 111).page).toBe(2);
+  });
+
+  it('stays in range past the ends', () => {
+    expect(getCarouselPage(pages, -50).page).toBe(1);
+    expect(getCarouselPage(pages, 400).page).toBe(3);
   });
 });

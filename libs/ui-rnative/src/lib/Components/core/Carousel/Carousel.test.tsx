@@ -10,12 +10,14 @@ import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { ReactElement, ReactNode } from 'react';
 import { AccessibilityInfo, ScrollView } from 'react-native';
+import { PageIndicator } from '../PageIndicator';
 import { ThemeProvider } from '../ThemeProvider/ThemeProvider';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
+  CarouselPageIndicator,
   CarouselPlayPause,
   CarouselPrevious,
 } from './Carousel';
@@ -242,6 +244,66 @@ describe('Carousel', () => {
 
       fireEvent.press(next());
       expect(scrollTo).toHaveBeenLastCalledWith({ x: 0, y: 0, animated: true });
+    });
+  });
+
+  describe('page indicator', () => {
+    const renderIndicator = (view?: number): void => {
+      render(
+        <Carousel accessibilityLabel='Assets'>
+          <CarouselContent>
+            <CarouselItem testID='item' />
+            <CarouselItem testID='item' />
+            <CarouselItem testID='item' />
+          </CarouselContent>
+          <CarouselNext />
+          <CarouselPageIndicator />
+        </Carousel>,
+        { wrapper: TestWrapper },
+      );
+      layout(view);
+    };
+    const shown = (): [number, number] => {
+      const { currentPage, totalPages } =
+        screen.UNSAFE_getByType(PageIndicator).props;
+      return [currentPage, totalPages];
+    };
+
+    it('should follow a swipe', () => {
+      renderIndicator();
+      expect(shown()).toEqual([1, 3]);
+
+      fireEvent(scrollView(), 'scrollBeginDrag');
+      scroll(2 * STEP - 20);
+      expect(shown()).toEqual([3, 3]);
+    });
+
+    it('should show the new page as soon as a button is pressed', () => {
+      renderIndicator();
+      scrollTo.mockImplementation(() => undefined);
+      fireEvent.press(next());
+      expect(shown()).toEqual([2, 3]);
+
+      scroll(5);
+      expect(shown()).toEqual([2, 3]);
+
+      scroll(STEP);
+      expect(shown()).toEqual([2, 3]);
+    });
+
+    it('should follow a swipe that interrupts a slide', () => {
+      renderIndicator();
+      scrollTo.mockImplementation(() => undefined);
+      fireEvent.press(next());
+      fireEvent(scrollView(), 'scrollBeginDrag');
+      scroll(5);
+
+      expect(shown()).toEqual([1, 3]);
+    });
+
+    it('should hide when every item is visible', () => {
+      renderIndicator(400);
+      expect(screen.UNSAFE_queryByType(PageIndicator)).toBeNull();
     });
   });
 

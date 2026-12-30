@@ -16,6 +16,7 @@ import {
   CarouselContent,
   CarouselItem,
   CarouselNext,
+  CarouselPageIndicator,
   CarouselPlayPause,
   CarouselPrevious,
 } from './Carousel';
@@ -30,6 +31,7 @@ const meta = {
     CarouselPrevious,
     CarouselNext,
     CarouselPlayPause,
+    CarouselPageIndicator,
   },
   decorators: [
     (Story, { parameters }) =>
@@ -263,6 +265,40 @@ export const WithFadeEdges: Story = {
           </CarouselItem>
         ))}
       </CarouselContent>
+    </Carousel>
+  ),
+};
+
+export const WithPageIndicator: Story = {
+  render: () => (
+    <Carousel aria-label='Explore assets' className='flex flex-col gap-12'>
+      <CarouselContent>
+        {[
+          'Bitcoin',
+          'Ethereum',
+          'Solana',
+          'XRP',
+          'Cardano',
+          'Polkadot',
+          'Litecoin',
+          'Cosmos',
+          'Dogecoin',
+          'Tron',
+        ].map((name) => (
+          <CarouselItem key={name}>
+            <Tile appearance='card' className='w-128'>
+              <TileContent>
+                <TileTitle>{name}</TileTitle>
+              </TileContent>
+            </Tile>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <div className='flex items-center justify-center gap-12'>
+        <CarouselPrevious />
+        <CarouselPageIndicator />
+        <CarouselNext />
+      </div>
     </Carousel>
   ),
 };

@@ -15,7 +15,7 @@ import {
   CarouselContent,
   CarouselItem,
   CarouselNext,
-  CarouselPlayPause,
+  CarouselPageIndicator,
   CarouselPrevious,
 } from '../Carousel';
 import { IconButton } from '../IconButton';
@@ -359,11 +359,10 @@ export const WithCarousel: Story = {
       onClose={() => {}}
     >
       <Carousel
-        autoPlay
         loop
         itemsPerView={1}
         aria-label='Announcements'
-        className='col-span-full grid grid-cols-subgrid items-center'
+        className='col-span-full grid grid-cols-subgrid items-center gap-y-8'
       >
         <CarouselContent className='col-start-2 items-center'>
           <CarouselItem>
@@ -391,11 +390,11 @@ export const WithCarousel: Story = {
             </BannerContent>
           </CarouselItem>
         </CarouselContent>
-        <BannerTrailing className='transition-opacity duration-200 group-hover/banner:opacity-100 has-focus-visible:opacity-100 [@media(hover:hover)]:opacity-0'>
-          <CarouselPlayPause />
-          <CarouselPrevious className='max-sm:hidden' />
-          <CarouselNext className='max-sm:hidden' />
+        <BannerTrailing className='row-span-2 opacity-0 transition-opacity duration-200 group-hover/banner:opacity-100 has-focus-visible:opacity-100'>
+          <CarouselPrevious />
+          <CarouselNext />
         </BannerTrailing>
+        <CarouselPageIndicator className='col-start-2' />
       </Carousel>
     </Banner>
   ),

@@ -6,6 +6,7 @@ import type {
 } from '@ledgerhq/lumen-utils-shared';
 import {
   getCarouselEdges,
+  getCarouselPage,
   getCarouselPages,
   getCarouselTarget,
   shallowEqual,
@@ -53,6 +54,8 @@ type UseCarouselResult = {
   fits: boolean;
   atStart: boolean;
   atEnd: boolean;
+  page: number;
+  total: number;
   canGoPrevious: boolean;
   canGoNext: boolean;
   goPrevious: () => void;
@@ -66,36 +69,48 @@ export const useCarousel = ({
   loop,
 }: UseCarouselParams): UseCarouselResult => {
   const [content, contentRef] = useState<HTMLUListElement | null>(null);
-  const [edges, setEdges] = useState<CarouselEdges | null>(null);
+  const [place, setPlace] = useState<(CarouselEdges & CarouselPage) | null>(
+    null,
+  );
   const [pressedPage, setPressedPage] = useState<CarouselPage | null>(null);
 
   useLayoutEffect(() => {
     if (!content) return;
-    const update = (): void => {
+    // Kept between scroll events, to not measure every item on each one.
+    let pages = [0];
+    const follow = (): void => {
       if (!content.clientWidth || !content.children.length) return;
-      const next = getCarouselEdges(getPosition(content), getMax(content));
-      setEdges((prev) => (prev && shallowEqual(prev, next) ? prev : next));
+      const position = getPosition(content);
+      const next = {
+        ...getCarouselEdges(position, getMax(content)),
+        ...getCarouselPage(pages, position),
+      };
+      setPlace((prev) => (prev && shallowEqual(prev, next) ? prev : next));
+    };
+    const measure = (): void => {
+      pages = getCarouselPages(readRow(content));
+      follow();
     };
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
         ? undefined
-        : new ResizeObserver(update);
+        : new ResizeObserver(measure);
     const observe = (): void => {
       resizeObserver?.disconnect();
       [content, ...Array.from(content.children)].forEach((element) =>
         resizeObserver?.observe(element),
       );
-      update();
+      measure();
     };
     const mutationObserver = new MutationObserver(observe);
     mutationObserver.observe(content, { childList: true });
-    content.addEventListener('scroll', update, { passive: true });
+    content.addEventListener('scroll', follow, { passive: true });
     observe();
     return () => {
       resizeObserver?.disconnect();
       mutationObserver.disconnect();
-      content.removeEventListener('scroll', update);
-      setEdges(null);
+      content.removeEventListener('scroll', follow);
+      setPlace(null);
     };
   }, [content]);
 
@@ -116,7 +131,7 @@ export const useCarousel = ({
 
   const { restartWait, ...rotation } = useCarouselAutoPlay({
     autoPlay,
-    canRotate: !!edges && !edges.fits,
+    canRotate: !!place && !place.fits,
     onTurn: useCallback(() => {
       setPressedPage(null);
       go('next');
@@ -130,12 +145,14 @@ export const useCarousel = ({
 
   return {
     contentRef,
-    measured: !!edges,
-    fits: !!edges?.fits,
-    atStart: edges?.atStart ?? true,
-    atEnd: edges?.atEnd ?? true,
-    canGoPrevious: loop || !edges?.atStart,
-    canGoNext: loop || !edges?.atEnd,
+    measured: !!place,
+    fits: !!place?.fits,
+    atStart: place?.atStart ?? true,
+    atEnd: place?.atEnd ?? true,
+    page: place?.page ?? 1,
+    total: place?.total ?? 1,
+    canGoPrevious: loop || !place?.atStart,
+    canGoNext: loop || !place?.atEnd,
     goPrevious: () => press('previous'),
     goNext: () => press('next'),
     pressedPage,

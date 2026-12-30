@@ -8,6 +8,7 @@ import {
   CarouselContent,
   CarouselItem,
   CarouselNext,
+  CarouselPageIndicator,
   CarouselPlayPause,
   CarouselPrevious,
   Text,
@@ -102,6 +103,7 @@ export default function Carousels() {
             </CarouselItem>
           ))}
         </CarouselContent>
+        <CarouselPageIndicator />
       </Carousel>
 
       <Carousel

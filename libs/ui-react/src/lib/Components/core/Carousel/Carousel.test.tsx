@@ -15,6 +15,7 @@ import {
   CarouselContent,
   CarouselItem,
   CarouselNext,
+  CarouselPageIndicator,
   CarouselPlayPause,
   CarouselPrevious,
 } from './Carousel';
@@ -292,6 +293,60 @@ describe('Carousel', () => {
       fireEvent.click(next());
       expect(offset).toBe(0);
       expect(screen.getByRole('status')).toHaveTextContent('Page 1 of 3');
+    });
+  });
+
+  describe('page indicator', () => {
+    const indicator = (loop = false) => (
+      <Carousel aria-label='Assets' loop={loop}>
+        <CarouselContent>
+          <CarouselItem>1</CarouselItem>
+          <CarouselItem>2</CarouselItem>
+          <CarouselItem>3</CarouselItem>
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+        <CarouselPageIndicator data-testid='dots' />
+      </Carousel>
+    );
+    const dots = (): boolean[] =>
+      Array.from(screen.getByTestId('dots').querySelectorAll('span'), (dot) =>
+        dot.classList.contains('bg-muted-strong'),
+      );
+
+    it('should show the current page', () => {
+      render(indicator(true));
+      expect(dots()).toEqual([true, false, false]);
+
+      fireEvent.click(next());
+      expect(dots()).toEqual([false, true, false]);
+
+      fireEvent.click(previous());
+      fireEvent.click(previous());
+      expect(dots()).toEqual([false, false, true]);
+    });
+
+    it('should follow the scroll', () => {
+      render(indicator());
+      offset = 160;
+      fireEvent.scroll(screen.getByRole('list'));
+
+      expect(dots()).toEqual([false, false, true]);
+    });
+
+    it('should be hidden from screen readers', () => {
+      render(indicator());
+      expect(screen.getByTestId('dots')).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('should hide when every item is visible', () => {
+      view = 300;
+      render(indicator());
+      expect(screen.queryByTestId('dots')).not.toBeInTheDocument();
+    });
+
+    it('should be out of sight on the server', () => {
+      expect(renderToString(indicator()).match(/invisible/g)).toHaveLength(3);
     });
   });
 

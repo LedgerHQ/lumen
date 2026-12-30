@@ -63,3 +63,17 @@ export const getCarouselEdges = (
   atStart: position <= TOLERANCE,
   atEnd: position >= max - TOLERANCE,
 });
+
+/**
+ * The page nearest to the position, counted from 1.
+ */
+export const getCarouselPage = (
+  pages: number[],
+  position: number,
+): CarouselPage => {
+  const distances = pages.map((page) => Math.abs(page - position));
+  return {
+    page: distances.indexOf(Math.min(...distances)) + 1,
+    total: pages.length,
+  };
+};

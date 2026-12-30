@@ -80,7 +80,13 @@ Any other icon works too, such as a gift for a referral announcement.
 
 ### Carousel
 
-To rotate several messages in a bar, put a `Carousel` in it: one `BannerContent` per item, and the pause, previous and next buttons in `BannerTrailing`. Here the buttons show when the banner is hovered or when one of them has keyboard focus. On touch screens they always show, because there is no hover.
+To show several messages in a bar, put a `Carousel` in it, with one `BannerContent` per item.
+
+Put the previous and next buttons in `BannerTrailing`. Here they show when the banner is hovered or when one of them has keyboard focus.
+
+A `CarouselPageIndicator` sits under the message. Give `BannerTrailing` the `row-span-2` class so its buttons stay in line with the close button.
+
+To rotate the messages with `autoPlay`, add a `CarouselPlayPause` in `BannerTrailing`, and keep it always visible.
 
 <Canvas of={BannerStories.WithCarousel} sourceState='none' />
 

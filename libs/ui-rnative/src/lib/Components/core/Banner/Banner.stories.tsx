@@ -12,7 +12,7 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselPlayPause,
+  CarouselPageIndicator,
 } from '../Carousel';
 import { Link } from '../Link';
 import {
@@ -248,18 +248,11 @@ export const WithCarousel: Story = {
   render: () => (
     <Banner layout='bar' appearance='accent' onClose={() => {}}>
       <Carousel
-        autoPlay
-        loop
         itemsPerView={1}
         accessibilityLabel='Announcements'
-        lx={{
-          flex: 1,
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: 's8',
-        }}
+        lx={{ flex: 1, gap: 's8' }}
       >
-        <CarouselContent lx={{ flex: 1 }}>
+        <CarouselContent>
           <CarouselItem>
             <BannerContent>
               <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
@@ -285,9 +278,7 @@ export const WithCarousel: Story = {
             </BannerContent>
           </CarouselItem>
         </CarouselContent>
-        <BannerTrailing>
-          <CarouselPlayPause />
-        </BannerTrailing>
+        <CarouselPageIndicator />
       </Carousel>
     </Banner>
   ),

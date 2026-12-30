@@ -18,6 +18,7 @@ import {
   CarouselContent,
   CarouselItem,
   CarouselNext,
+  CarouselPageIndicator,
   CarouselPlayPause,
   CarouselPrevious,
 } from './Carousel';
@@ -32,6 +33,7 @@ const meta = {
     CarouselPrevious,
     CarouselNext,
     CarouselPlayPause,
+    CarouselPageIndicator,
   },
   decorators: [
     (Story, { parameters }) =>
@@ -245,6 +247,36 @@ export const WithSideButtons: Story = {
         )}
       </CarouselContent>
       <CarouselNext />
+    </Carousel>
+  ),
+};
+
+export const WithPageIndicator: Story = {
+  render: () => (
+    <Carousel accessibilityLabel='Explore assets' lx={{ gap: 's12' }}>
+      <CarouselContent>
+        {[
+          'Bitcoin',
+          'Ethereum',
+          'Solana',
+          'XRP',
+          'Cardano',
+          'Polkadot',
+          'Litecoin',
+          'Cosmos',
+          'Dogecoin',
+          'Tron',
+        ].map((name) => (
+          <CarouselItem key={name}>
+            <Tile appearance='card' lx={{ width: 's128' }}>
+              <TileContent>
+                <TileTitle>{name}</TileTitle>
+              </TileContent>
+            </Tile>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+      <CarouselPageIndicator />
     </Carousel>
   ),
 };

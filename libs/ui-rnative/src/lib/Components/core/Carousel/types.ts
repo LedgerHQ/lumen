@@ -2,6 +2,7 @@ import type { Dispatch, ReactNode, RefObject, SetStateAction } from 'react';
 import type { ScrollView, ScrollViewProps } from 'react-native';
 import type { StyledViewProps } from '../../../../styles';
 import type { IconButtonProps } from '../IconButton';
+import type { PageIndicatorProps } from '../PageIndicator';
 
 export type CarouselProps = {
   /**
@@ -65,6 +66,11 @@ export type CarouselPlayPauseProps = Omit<
   'accessibilityLabel'
 >;
 
+export type CarouselPageIndicatorProps = Omit<
+  PageIndicatorProps,
+  'currentPage' | 'totalPages'
+>;
+
 /** Where each item sits in the row, by item id. */
 export type CarouselItemFrames = Record<string, { start: number; end: number }>;
 
@@ -79,6 +85,9 @@ export type CarouselContextValue = {
   swiping: boolean;
   measured: boolean;
   fits: boolean;
+  /** Counted from 1. */
+  page: number;
+  total: number;
   canGoPrevious: boolean;
   canGoNext: boolean;
   goPrevious: () => void;

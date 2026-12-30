@@ -1,5 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import type { IconButtonProps } from '../IconButton';
+import type { PageIndicatorProps } from '../PageIndicator';
 
 type CarouselName =
   | {
@@ -90,12 +91,20 @@ export type CarouselNextProps = CarouselButtonProps;
 
 export type CarouselPlayPauseProps = Omit<CarouselButtonProps, 'aria-label'>;
 
+export type CarouselPageIndicatorProps = Omit<
+  PageIndicatorProps,
+  'currentPage' | 'totalPages'
+>;
+
 export type CarouselContextValue = {
   itemsPerView?: number;
   autoPlay: boolean;
   contentRef: (element: HTMLUListElement | null) => void;
   measured: boolean;
   fits: boolean;
+  /** Counted from 1. */
+  page: number;
+  total: number;
   atStart: boolean;
   atEnd: boolean;
   canGoPrevious: boolean;

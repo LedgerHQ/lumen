@@ -25,6 +25,7 @@ A carousel shows a row of items one page at a time: the messages of a bar banner
 - **CarouselContent**: The scrolling row.
 - **CarouselItem**: One item. It holds any content.
 - **CarouselPrevious**, **CarouselNext**, **CarouselPlayPause**: The buttons. Place the ones you need anywhere inside `Carousel`.
+- **CarouselPageIndicator**: Dots that show the current page. Place it anywhere inside `Carousel`.
 
 ## Properties
 
@@ -41,6 +42,12 @@ By default, items keep their own width and as many as fit are visible. Set `item
 `fadeEdges` on `CarouselContent` fades the items out at each edge that has more to show. It works on any background. Don't use it with `itemsPerView={1}`, where it would fade the only visible item.
 
 <Canvas of={CarouselStories.WithFadeEdges} />
+
+### Page indicator
+
+`CarouselPageIndicator` shows the current page and how many there are, with up to 4 dots visible at a time. The dots can't be pressed: people move with the buttons or by swiping.
+
+<Canvas of={CarouselStories.WithPageIndicator} />
 
 ### Loop
 
@@ -77,7 +84,7 @@ The buttons sit on top of the items and show on hover or keyboard focus. On touc
 ## Behavior
 
 - **Next** brings the first item that isn't fully visible to the start. **Previous** does the reverse.
-- The buttons are hidden when every item is visible, and nothing rotates.
+- The buttons and the page indicator are hidden when every item is visible, and nothing rotates.
 - Under reduced motion, pages change at once and the rotation doesn't start on its own.
 
 ## When to use
@@ -90,6 +97,7 @@ The buttons sit on top of the items and show on hover or keyboard focus. On touc
 - `aria-label` or `aria-labelledby` is required. Name the carousel after its content, such as `'Announcements'`, without the word "carousel", which screen readers already say.
 - The items are a list, so screen readers give the position of each one.
 - Pressing a button announces the page, such as "Page 2 of 3". The rotation is never announced.
+- The page indicator is hidden from screen readers, which already get the page.
 - With `autoPlay`, always add a `CarouselPlayPause`, or another way to stop the rotation. Content that moves on its own for more than 5 seconds must be stoppable (WCAG 2.2.2).
 
 </Tab>
@@ -134,6 +142,10 @@ import {
 ## Fade edges
 
 <Source of={CarouselStories.WithFadeEdges} />
+
+## Page indicator
+
+<Source of={CarouselStories.WithPageIndicator} />
 
 ## Loop
 

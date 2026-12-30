@@ -3,12 +3,14 @@ import { createSafeContext, useMergedRef } from '@ledgerhq/lumen-utils-shared';
 import { useCommonTranslation } from '../../../../translations';
 import { ChevronLeft, ChevronRight, Pause, Play } from '../../symbols';
 import { IconButton } from '../IconButton';
+import { PageIndicator } from '../PageIndicator';
 import { useCarousel } from './hooks/useCarousel';
 import type {
   CarouselContentProps,
   CarouselContextValue,
   CarouselItemProps,
   CarouselNextProps,
+  CarouselPageIndicatorProps,
   CarouselPlayPauseProps,
   CarouselPreviousProps,
   CarouselProps,
@@ -264,6 +266,30 @@ export function CarouselPlayPause({
         onClick?.(event);
         setStopped(!stopped);
       }}
+    />
+  );
+}
+
+/**
+ * Dots that show the current page. Hidden when every item is visible.
+ */
+export function CarouselPageIndicator({
+  className,
+  ...props
+}: CarouselPageIndicatorProps) {
+  const { measured, fits, page, total } = useCarouselContext({
+    consumerName: 'CarouselPageIndicator',
+    contextRequired: true,
+  });
+  if (fits) return null;
+
+  return (
+    <PageIndicator
+      aria-hidden
+      className={cn(!measured && 'invisible', className)}
+      {...props}
+      currentPage={page}
+      totalPages={total}
     />
   );
 }
