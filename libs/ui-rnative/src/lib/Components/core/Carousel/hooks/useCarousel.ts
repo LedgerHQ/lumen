@@ -37,7 +37,7 @@ export const useCarousel = ({
   const positionRef = useRef(0);
   /** Item at the start, as an index in `snapOffsets`. */
   const currentRef = useRef(0);
-  /** Where a slide is going, so the page shown doesn't go back while it moves. */
+  /** Where a slide is going, so the buttons and the page don't wait for its end. */
   const slideRef = useRef<number | null>(null);
 
   const measured = view > 0 && contentWidth > 0;
@@ -55,15 +55,15 @@ export const useCarousel = ({
   const follow = useCallback(
     (position: number): void => {
       positionRef.current = position;
-      const { atStart, atEnd } = getCarouselEdges(position, max);
       const slide = slideRef.current;
-      const sliding = slide !== null && Math.abs(slide - position) > 1;
-      if (!sliding) slideRef.current = null;
-      const { page } = getCarouselPage(pages, position);
-      setPlace((prev) => {
-        const next = { atStart, atEnd, page: sliding ? prev.page : page };
-        return shallowEqual(prev, next) ? prev : next;
-      });
+      if (slide !== null && Math.abs(slide - position) <= 1) {
+        slideRef.current = null;
+      }
+      const heading = slideRef.current ?? position;
+      const { atStart, atEnd } = getCarouselEdges(heading, max);
+      const { page } = getCarouselPage(pages, heading);
+      const next = { atStart, atEnd, page };
+      setPlace((prev) => (shallowEqual(prev, next) ? prev : next));
     },
     [max, pages],
   );
@@ -73,7 +73,7 @@ export const useCarousel = ({
       slideRef.current = animated ? x : null;
       scrollRef.current?.scrollTo({ x, y: 0, animated });
       // iOS doesn't always send an event for a jump.
-      if (!animated) follow(x);
+      follow(animated ? positionRef.current : x);
     },
     [follow],
   );
@@ -96,10 +96,10 @@ export const useCarousel = ({
 
   const go = useCallback(
     (direction: CarouselDirection): number => {
-      const target = getCarouselTarget(pages, positionRef.current, direction);
+      const from = slideRef.current ?? positionRef.current;
+      const target = getCarouselTarget(pages, from, direction);
       currentRef.current = Math.max(0, snapOffsets.indexOf(pages[target]));
       scrollTo(pages[target], !reducedMotion);
-      setPlace((prev) => ({ ...prev, page: target + 1 }));
       return target + 1;
     },
     [pages, snapOffsets, reducedMotion, scrollTo],

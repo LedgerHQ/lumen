@@ -12,7 +12,7 @@ import {
   shallowEqual,
 } from '@ledgerhq/lumen-utils-shared';
 import type { RefCallback } from 'react';
-import { useCallback, useLayoutEffect, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { prefersReducedMotion } from '../../../../../utils/prefersReducedMotion/prefersReducedMotion';
 import { useCarouselAutoPlay } from './useCarouselAutoPlay';
 
@@ -45,6 +45,9 @@ const readRow = (content: HTMLElement): CarouselRow => {
   };
 };
 
+type Place = CarouselEdges &
+  CarouselPage & { canGoPrevious: boolean; canGoNext: boolean };
+
 type UseCarouselParams = { autoPlay: boolean; loop: boolean };
 
 type UseCarouselResult = {
@@ -67,9 +70,9 @@ export const useCarousel = ({
   loop,
 }: UseCarouselParams): UseCarouselResult => {
   const [content, setContent] = useState<HTMLUListElement | null>(null);
-  const [place, setPlace] = useState<(CarouselEdges & CarouselPage) | null>(
-    null,
-  );
+  const [place, setPlace] = useState<Place | null>(null);
+  /** Where a slide is going, so the buttons and the page don't wait for its end. */
+  const slideRef = useRef<number | null>(null);
 
   useLayoutEffect(() => {
     if (!content) return;
@@ -78,15 +81,28 @@ export const useCarousel = ({
     const follow = (): void => {
       if (!content.clientWidth) return;
       const position = getPosition(content);
+      const max = getMax(content);
+      const slide = slideRef.current;
+      if (slide !== null && Math.abs(slide - position) <= 1) {
+        slideRef.current = null;
+      }
+      const heading = slideRef.current ?? position;
+      const { atStart, atEnd } = getCarouselEdges(heading, max);
       const next = {
-        ...getCarouselEdges(position, getMax(content)),
-        ...getCarouselPage(pages, position),
+        ...getCarouselEdges(position, max),
+        ...getCarouselPage(pages, heading),
+        canGoPrevious: !atStart,
+        canGoNext: !atEnd,
       };
       setPlace((prev) => (prev && shallowEqual(prev, next) ? prev : next));
     };
+    const endSlide = (): void => {
+      slideRef.current = null;
+      follow();
+    };
     const measure = (): void => {
       pages = getCarouselPages(readRow(content));
-      follow();
+      endSlide();
     };
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
@@ -102,11 +118,17 @@ export const useCarousel = ({
     const mutationObserver = new MutationObserver(observe);
     mutationObserver.observe(content, { childList: true });
     content.addEventListener('scroll', follow, { passive: true });
+    // Touch and wheel take over a slide before it ends.
+    const ends = ['scrollend', 'touchstart', 'wheel'];
+    ends.forEach((type) =>
+      content.addEventListener(type, endSlide, { passive: true }),
+    );
     observe();
     return () => {
       resizeObserver?.disconnect();
       mutationObserver.disconnect();
       content.removeEventListener('scroll', follow);
+      ends.forEach((type) => content.removeEventListener(type, endSlide));
       setPlace(null);
     };
   }, [content]);
@@ -115,7 +137,9 @@ export const useCarousel = ({
     (direction: CarouselDirection): void => {
       if (!content) return;
       const pages = getCarouselPages(readRow(content));
-      const target = getCarouselTarget(pages, getPosition(content), direction);
+      const from = slideRef.current ?? getPosition(content);
+      const target = getCarouselTarget(pages, from, direction);
+      slideRef.current = pages[target];
       // Not scrollIntoView, which would also scroll the page.
       content.scrollTo({
         left: isRtl(content) ? -pages[target] : pages[target],
@@ -144,8 +168,8 @@ export const useCarousel = ({
     atEnd: place?.atEnd ?? true,
     page: place?.page ?? 1,
     total: place?.total ?? 1,
-    canGoPrevious: loop || !place?.atStart,
-    canGoNext: loop || !place?.atEnd,
+    canGoPrevious: loop || !!place?.canGoPrevious,
+    canGoNext: loop || !!place?.canGoNext,
     goPrevious: () => press('previous'),
     goNext: () => press('next'),
     ...rotation,

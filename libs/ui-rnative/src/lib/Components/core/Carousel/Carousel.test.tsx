@@ -169,6 +169,29 @@ describe('Carousel', () => {
       });
     });
 
+    it('should update the buttons before a slide ends', () => {
+      renderCarousel({ count: 2 });
+      scrollTo.mockImplementation(() => undefined);
+
+      fireEvent.press(next());
+      expect(next()).toBeDisabled();
+      expect(previous()).toBeEnabled();
+    });
+
+    it('should count a second press from where the slide is going', () => {
+      renderCarousel({ count: 4 });
+      scrollTo.mockImplementation(() => undefined);
+
+      fireEvent.press(next());
+      scroll(5);
+      fireEvent.press(next());
+      expect(scrollTo).toHaveBeenLastCalledWith({
+        x: 2 * STEP,
+        y: 0,
+        animated: true,
+      });
+    });
+
     it('should snap to the start of the items', () => {
       renderCarousel();
       expect(scrollView().props.snapToOffsets).toEqual([0, STEP, 2 * STEP]);

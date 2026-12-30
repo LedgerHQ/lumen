@@ -221,6 +221,52 @@ describe('Carousel', () => {
       expect(next()).toBeEnabled();
     });
 
+    describe('during a slide', () => {
+      const slideTo = (position: number): void => {
+        offset = position;
+        fireEvent.scroll(screen.getByRole('list'));
+      };
+
+      beforeEach(() => {
+        Element.prototype.scrollTo = vi.fn();
+      });
+
+      it('should update the buttons and the page before it ends', () => {
+        render(carousel({ count: 2 }));
+
+        fireEvent.click(next());
+        slideTo(5);
+        expect(next()).toBeDisabled();
+        expect(previous()).toBeEnabled();
+        expect(screen.getByRole('status')).toHaveTextContent('Page 2 of 2');
+      });
+
+      it('should count a second press from where it is going', () => {
+        render(carousel({ count: 4 }));
+
+        fireEvent.click(next());
+        slideTo(5);
+        fireEvent.click(next());
+        expect(Element.prototype.scrollTo).toHaveBeenLastCalledWith({
+          left: 200,
+          behavior: 'smooth',
+        });
+      });
+
+      it.each(['touchstart', 'wheel', 'scrollend'])(
+        'should follow the scroll again after %s',
+        (type) => {
+          render(carousel({ count: 2 }));
+
+          fireEvent.click(next());
+          slideTo(5);
+          fireEvent(screen.getByRole('list'), new Event(type));
+          expect(next()).toBeEnabled();
+          expect(screen.getByRole('status')).toHaveTextContent('Page 1 of 2');
+        },
+      );
+    });
+
     it('should move by a full page when several items are visible', () => {
       view = 250;
       render(carousel({ count: 8 }));
