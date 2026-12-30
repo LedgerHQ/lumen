@@ -178,6 +178,16 @@ describe('Carousel', () => {
       expect(screen.getAllByText('Message 1')).toHaveLength(1);
     });
 
+    it('should remove the buttons and stop when the items are removed', async () => {
+      const { rerender } = render(carousel({ autoPlay: true }));
+
+      await act(async () => rerender(carousel({ autoPlay: true, count: 0 })));
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
+      wait(10000);
+      expect(Element.prototype.scrollTo).not.toHaveBeenCalled();
+    });
+
     it('should keep the buttons out of sight until the row is measured', () => {
       view = 0;
       render(carousel());
@@ -235,16 +245,26 @@ describe('Carousel', () => {
       });
     });
 
-    it('should announce the page on a press only', () => {
-      render(carousel({ autoPlay: true }));
+    it('should announce the page after a press or a swipe', () => {
+      render(carousel());
       const status = screen.getByRole('status');
-
-      wait(5000);
-      expect(offset).toBe(100);
-      expect(status).toBeEmptyDOMElement();
+      expect(status).toHaveAttribute('aria-live', 'polite');
 
       fireEvent.click(next());
-      expect(status).toHaveTextContent('Page 3 of 3');
+      expect(status).toHaveTextContent('Page 2 of 3');
+
+      offset = 0;
+      fireEvent.scroll(screen.getByRole('list'));
+      expect(status).toHaveTextContent('Page 1 of 3');
+    });
+
+    it('should not announce the rotation', () => {
+      render(carousel({ autoPlay: true }));
+      const status = screen.getByRole('status');
+      expect(status).toHaveAttribute('aria-live', 'off');
+
+      fireEvent.click(screen.getByRole('button', { name: 'Stop rotation' }));
+      expect(status).toHaveAttribute('aria-live', 'polite');
     });
 
     it('should call the onClick of a button placed alone', () => {
@@ -421,6 +441,22 @@ describe('Carousel', () => {
 
       fireEvent.pointerLeave(root);
       wait(5000);
+      expect(offset).toBe(100);
+    });
+
+    it('should wait during a touch, then a full turn', () => {
+      render(carousel({ autoPlay: true }));
+      const list = screen.getByRole('list');
+
+      wait(4000);
+      fireEvent.touchStart(list);
+      wait(10000);
+      expect(offset).toBe(0);
+
+      fireEvent.touchEnd(list);
+      wait(4000);
+      expect(offset).toBe(0);
+      wait(1000);
       expect(offset).toBe(100);
     });
 

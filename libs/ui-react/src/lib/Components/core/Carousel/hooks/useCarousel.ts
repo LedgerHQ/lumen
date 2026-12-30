@@ -39,8 +39,8 @@ const readRow = (content: HTMLElement): CarouselRow => {
     }),
     view:
       content.clientWidth -
-      (parseFloat(paddingLeft) || 0) -
-      (parseFloat(paddingRight) || 0),
+      (Number.parseFloat(paddingLeft) || 0) -
+      (Number.parseFloat(paddingRight) || 0),
     max: getMax(content),
   };
 };
@@ -60,26 +60,23 @@ type UseCarouselResult = {
   canGoNext: boolean;
   goPrevious: () => void;
   goNext: () => void;
-  /** Set by a press only, so the rotation is never announced. */
-  pressedPage: CarouselPage | null;
 } & Omit<ReturnType<typeof useCarouselAutoPlay>, 'restartWait'>;
 
 export const useCarousel = ({
   autoPlay,
   loop,
 }: UseCarouselParams): UseCarouselResult => {
-  const [content, contentRef] = useState<HTMLUListElement | null>(null);
+  const [content, setContent] = useState<HTMLUListElement | null>(null);
   const [place, setPlace] = useState<(CarouselEdges & CarouselPage) | null>(
     null,
   );
-  const [pressedPage, setPressedPage] = useState<CarouselPage | null>(null);
 
   useLayoutEffect(() => {
     if (!content) return;
     // Kept between scroll events, to not measure every item on each one.
     let pages = [0];
     const follow = (): void => {
-      if (!content.clientWidth || !content.children.length) return;
+      if (!content.clientWidth) return;
       const position = getPosition(content);
       const next = {
         ...getCarouselEdges(position, getMax(content)),
@@ -115,8 +112,8 @@ export const useCarousel = ({
   }, [content]);
 
   const go = useCallback(
-    (direction: CarouselDirection): CarouselPage | null => {
-      if (!content) return null;
+    (direction: CarouselDirection): void => {
+      if (!content) return;
       const pages = getCarouselPages(readRow(content));
       const target = getCarouselTarget(pages, getPosition(content), direction);
       // Not scrollIntoView, which would also scroll the page.
@@ -124,7 +121,6 @@ export const useCarousel = ({
         left: isRtl(content) ? -pages[target] : pages[target],
         behavior: prefersReducedMotion() ? 'instant' : 'smooth',
       });
-      return { page: target + 1, total: pages.length };
     },
     [content],
   );
@@ -132,19 +128,16 @@ export const useCarousel = ({
   const { restartWait, ...rotation } = useCarouselAutoPlay({
     autoPlay,
     canRotate: !!place && !place.fits,
-    onTurn: useCallback(() => {
-      setPressedPage(null);
-      go('next');
-    }, [go]),
+    onTurn: useCallback(() => go('next'), [go]),
   });
 
   const press = (direction: CarouselDirection): void => {
-    setPressedPage(go(direction));
+    go(direction);
     restartWait();
   };
 
   return {
-    contentRef,
+    contentRef: setContent,
     measured: !!place,
     fits: !!place?.fits,
     atStart: place?.atStart ?? true,
@@ -155,7 +148,6 @@ export const useCarousel = ({
     canGoNext: loop || !place?.atEnd,
     goPrevious: () => press('previous'),
     goNext: () => press('next'),
-    pressedPage,
     ...rotation,
   };
 };

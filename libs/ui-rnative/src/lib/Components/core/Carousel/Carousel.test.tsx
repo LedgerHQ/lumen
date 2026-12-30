@@ -190,10 +190,20 @@ describe('Carousel', () => {
       expect(scrollView().props.scrollEventThrottle).toBe(60_000);
 
       fireEvent(scrollView(), 'scrollBeginDrag');
+      expect(scrollView().props.scrollEventThrottle).toBe(16);
       fireEvent(scrollView(), 'scrollEndDrag', at(2 * STEP));
+      fireEvent(scrollView(), 'momentumScrollBegin');
       expect(scrollView().props.scrollEventThrottle).toBe(16);
 
       fireEvent(scrollView(), 'momentumScrollEnd', at(2 * STEP));
+      expect(scrollView().props.scrollEventThrottle).toBe(60_000);
+    });
+
+    it('should end a swipe that has no momentum', () => {
+      renderCarousel();
+      fireEvent(scrollView(), 'scrollBeginDrag');
+      fireEvent(scrollView(), 'scrollEndDrag', at(STEP));
+
       expect(scrollView().props.scrollEventThrottle).toBe(60_000);
     });
 

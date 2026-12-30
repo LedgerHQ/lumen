@@ -9,13 +9,12 @@ import { IconButton } from '../IconButton';
 import { PageIndicator } from '../PageIndicator';
 import { useCarousel } from './hooks/useCarousel';
 import type {
+  CarouselButtonProps,
   CarouselContentProps,
   CarouselContextValue,
   CarouselItemProps,
-  CarouselNextProps,
   CarouselPageIndicatorProps,
   CarouselPlayPauseProps,
-  CarouselPreviousProps,
   CarouselProps,
 } from './types';
 
@@ -195,7 +194,7 @@ export function CarouselPrevious({
   style,
   onPress,
   ...props
-}: CarouselPreviousProps) {
+}: CarouselButtonProps) {
   const { t } = useCommonTranslation();
   const styles = useStyles();
   const { measured, fits, canGoPrevious, goPrevious } = useCarouselContext({
@@ -229,7 +228,7 @@ export function CarouselNext({
   style,
   onPress,
   ...props
-}: CarouselNextProps) {
+}: CarouselButtonProps) {
   const { t } = useCommonTranslation();
   const styles = useStyles();
   const { measured, fits, canGoNext, goNext } = useCarouselContext({

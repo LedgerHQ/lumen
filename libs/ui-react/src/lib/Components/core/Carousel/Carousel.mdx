@@ -96,7 +96,7 @@ The buttons sit on top of the items and show on hover or keyboard focus. On touc
 
 - `aria-label` or `aria-labelledby` is required. Name the carousel after its content, such as `'Announcements'`, without the word "carousel", which screen readers already say.
 - The items are a list, so screen readers give the position of each one.
-- Pressing a button announces the page, such as "Page 2 of 3". The rotation is never announced.
+- A page change is announced, such as "Page 2 of 3", but never while the carousel rotates.
 - The page indicator is hidden from screen readers, which already get the page.
 - With `autoPlay`, always add a `CarouselPlayPause`, or another way to stop the rotation. Content that moves on its own for more than 5 seconds must be stoppable (WCAG 2.2.2).
 

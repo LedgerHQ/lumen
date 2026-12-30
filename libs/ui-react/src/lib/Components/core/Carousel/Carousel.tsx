@@ -6,13 +6,12 @@ import { IconButton } from '../IconButton';
 import { PageIndicator } from '../PageIndicator';
 import { useCarousel } from './hooks/useCarousel';
 import type {
+  CarouselButtonProps,
   CarouselContentProps,
   CarouselContextValue,
   CarouselItemProps,
-  CarouselNextProps,
   CarouselPageIndicatorProps,
   CarouselPlayPauseProps,
-  CarouselPreviousProps,
   CarouselProps,
 } from './types';
 
@@ -54,11 +53,14 @@ export function Carousel({
   children,
   onPointerEnter,
   onPointerLeave,
+  onTouchStart,
+  onTouchEnd,
+  onTouchCancel,
   onFocus,
   ...props
 }: CarouselProps) {
   const { t } = useCommonTranslation();
-  const { pressedPage, setHovered, ...carousel } = useCarousel({
+  const { rotating, setHovered, setTouched, ...carousel } = useCarousel({
     autoPlay,
     loop,
   });
@@ -78,6 +80,18 @@ export function Carousel({
           onPointerLeave?.(event);
           setHovered(false);
         }}
+        onTouchStart={(event) => {
+          onTouchStart?.(event);
+          setTouched(true);
+        }}
+        onTouchEnd={(event) => {
+          onTouchEnd?.(event);
+          setTouched(false);
+        }}
+        onTouchCancel={(event) => {
+          onTouchCancel?.(event);
+          setTouched(false);
+        }}
         onFocus={(event) => {
           onFocus?.(event);
           // Keyboard focus only: a click focuses the pause button too, and stopping here would make that click restart the rotation.
@@ -86,11 +100,16 @@ export function Carousel({
         {...props}
       >
         {children}
-        <span role='status' className='sr-only'>
-          {pressedPage &&
+        <span
+          role='status'
+          aria-live={rotating ? 'off' : 'polite'}
+          className='sr-only'
+        >
+          {carousel.measured &&
+            !carousel.fits &&
             t('components.carousel.pageStatus', {
-              page: pressedPage.page,
-              total: pressedPage.total,
+              page: carousel.page,
+              total: carousel.total,
             })}
         </span>
       </div>
@@ -176,7 +195,7 @@ export function CarouselPrevious({
   disabled,
   onClick,
   ...props
-}: CarouselPreviousProps) {
+}: CarouselButtonProps) {
   const { t } = useCommonTranslation();
   const { measured, fits, canGoPrevious, goPrevious } = useCarouselContext({
     consumerName: 'CarouselPrevious',
@@ -209,7 +228,7 @@ export function CarouselNext({
   disabled,
   onClick,
   ...props
-}: CarouselNextProps) {
+}: CarouselButtonProps) {
   const { t } = useCommonTranslation();
   const { measured, fits, canGoNext, goNext } = useCarouselContext({
     consumerName: 'CarouselNext',

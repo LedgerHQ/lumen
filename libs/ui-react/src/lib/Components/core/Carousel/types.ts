@@ -65,7 +65,7 @@ export type CarouselItemProps = {
   children?: ReactNode;
 } & Omit<ComponentPropsWithRef<'li'>, 'children'>;
 
-type CarouselButtonProps = {
+export type CarouselButtonProps = {
   /**
    * Accessible label of the button. Translated by default.
    */
@@ -84,10 +84,6 @@ type CarouselButtonProps = {
   IconButtonProps,
   'aria-label' | 'appearance' | 'size' | 'icon' | 'loading' | 'children'
 >;
-
-export type CarouselPreviousProps = CarouselButtonProps;
-
-export type CarouselNextProps = CarouselButtonProps;
 
 export type CarouselPlayPauseProps = Omit<CarouselButtonProps, 'aria-label'>;
 

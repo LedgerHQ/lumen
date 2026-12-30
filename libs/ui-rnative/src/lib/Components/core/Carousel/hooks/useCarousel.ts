@@ -136,8 +136,11 @@ export const useCarousel = ({
         },
         onScrollEndDrag: (event) => {
           setDragging(false);
+          // A slow drag ends without momentum.
+          setSwiping(false);
           settle(event.nativeEvent.contentOffset.x);
         },
+        onMomentumScrollBegin: () => setSwiping(true),
         onMomentumScrollEnd: (event) => {
           setSwiping(false);
           settle(event.nativeEvent.contentOffset.x);
