@@ -362,39 +362,41 @@ export const WithCarousel: Story = {
         loop
         itemsPerView={1}
         aria-label='Announcements'
-        className='col-span-full grid grid-cols-subgrid items-center gap-y-8'
+        className='col-span-full grid grid-cols-subgrid items-center'
       >
-        <CarouselContent className='col-start-2 items-center'>
-          <CarouselItem>
-            <BannerContent>
-              <BannerDescription>
-                Ledger Live 3.0 is out.{' '}
-                <Link href='#' appearance='base' size='sm'>
-                  See what’s new
-                </Link>
-              </BannerDescription>
-            </BannerContent>
-          </CarouselItem>
-          <CarouselItem>
-            <BannerContent>
-              <BannerDescription>
-                Maintenance on Sunday, 02:00–04:00 UTC.
-              </BannerDescription>
-            </BannerContent>
-          </CarouselItem>
-          <CarouselItem>
-            <BannerContent>
-              <BannerDescription>
-                The Help Center is now in Japanese.
-              </BannerDescription>
-            </BannerContent>
-          </CarouselItem>
-        </CarouselContent>
-        <BannerTrailing className='row-span-2 opacity-0 transition-opacity duration-200 group-hover/banner:opacity-100 has-focus-visible:opacity-100'>
+        <div className='col-start-2 flex min-w-0 flex-col gap-8'>
+          <CarouselContent className='items-center'>
+            <CarouselItem>
+              <BannerContent>
+                <BannerDescription>
+                  Ledger Live 3.0 is out.{' '}
+                  <Link href='#' appearance='base' size='sm'>
+                    See what’s new
+                  </Link>
+                </BannerDescription>
+              </BannerContent>
+            </CarouselItem>
+            <CarouselItem>
+              <BannerContent>
+                <BannerDescription>
+                  Maintenance on Sunday, 02:00–04:00 UTC.
+                </BannerDescription>
+              </BannerContent>
+            </CarouselItem>
+            <CarouselItem>
+              <BannerContent>
+                <BannerDescription>
+                  The Help Center is now in Japanese.
+                </BannerDescription>
+              </BannerContent>
+            </CarouselItem>
+          </CarouselContent>
+          <CarouselPageIndicator />
+        </div>
+        <BannerTrailing className='opacity-0 transition-opacity duration-200 group-hover/banner:opacity-100 has-focus-visible:opacity-100'>
           <CarouselPrevious />
           <CarouselNext />
         </BannerTrailing>
-        <CarouselPageIndicator className='col-start-2' />
       </Carousel>
     </Banner>
   ),

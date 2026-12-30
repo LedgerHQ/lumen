@@ -84,7 +84,7 @@ To show several messages in a bar, put a `Carousel` in it, with one `BannerConte
 
 Put the previous and next buttons in `BannerTrailing`. Here they show when the banner is hovered or when one of them has keyboard focus.
 
-A `CarouselPageIndicator` sits under the message. Give `BannerTrailing` the `row-span-2` class so its buttons stay in line with the close button.
+To show dots under the message, wrap `CarouselContent` and a `CarouselPageIndicator` in one element, so the buttons stay centered on the bar.
 
 To rotate the messages with `autoPlay`, add a `CarouselPlayPause` in `BannerTrailing`, and keep it always visible.
 
