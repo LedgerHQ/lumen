@@ -25,6 +25,14 @@
     "banner": {
       "closeAriaLabel": "닫기"
     },
+    "carousel": {
+      "roleDescription": "캐러셀",
+      "previousPageAriaLabel": "이전 페이지",
+      "nextPageAriaLabel": "다음 페이지",
+      "stopRotationAriaLabel": "자동 전환 중지",
+      "startRotationAriaLabel": "자동 전환 시작",
+      "pageStatus": "{{total}}페이지 중 {{page}}페이지"
+    },
     "breadcrumb": {
       "navigationAriaLabel": "탐색 경로",
       "showPathAriaLabel": "경로 표시"

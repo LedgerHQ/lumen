@@ -25,6 +25,13 @@
     "banner": {
       "closeAriaLabel": "Kapat"
     },
+    "carousel": {
+      "previousPageAriaLabel": "Önceki sayfa",
+      "nextPageAriaLabel": "Sonraki sayfa",
+      "stopRotationAriaLabel": "Döndürmeyi durdur",
+      "startRotationAriaLabel": "Döndürmeyi başlat",
+      "pageStatus": "Sayfa {{page}} / {{total}}"
+    },
     "stepper": {
       "progressAriaLabel": "Adım {{totalSteps}} / {{currentStep}}"
     },

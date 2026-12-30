@@ -25,6 +25,13 @@
     "banner": {
       "closeAriaLabel": "閉じる"
     },
+    "carousel": {
+      "previousPageAriaLabel": "前のページ",
+      "nextPageAriaLabel": "次のページ",
+      "stopRotationAriaLabel": "自動切り替えを停止",
+      "startRotationAriaLabel": "自動切り替えを開始",
+      "pageStatus": "{{page}} / {{total}} ページ"
+    },
     "stepper": {
       "progressAriaLabel": "ステップ{{currentStep}}/{{totalSteps}}"
     },

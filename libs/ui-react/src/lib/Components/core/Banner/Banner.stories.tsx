@@ -10,6 +10,14 @@ import {
   WarningFill,
 } from '../../symbols';
 import { Button } from '../Button';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPlayPause,
+  CarouselPrevious,
+} from '../Carousel';
 import { IconButton } from '../IconButton';
 import { Link } from '../Link';
 import {
@@ -338,6 +346,59 @@ export const WithTrailing: Story = {
       </div>
     );
   },
+};
+
+export const WithCarousel: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Banner
+      layout='bar'
+      appearance='accent'
+      aria-label='Announcements'
+      className='group/banner'
+      onClose={() => {}}
+    >
+      <Carousel
+        autoPlay
+        loop
+        itemsPerView={1}
+        aria-label='Announcements'
+        className='col-span-full grid grid-cols-subgrid items-center'
+      >
+        <CarouselContent className='col-start-2 items-center'>
+          <CarouselItem>
+            <BannerContent>
+              <BannerDescription>
+                Ledger Live 3.0 is out.{' '}
+                <Link href='#' appearance='base' size='sm'>
+                  See what’s new
+                </Link>
+              </BannerDescription>
+            </BannerContent>
+          </CarouselItem>
+          <CarouselItem>
+            <BannerContent>
+              <BannerDescription>
+                Maintenance on Sunday, 02:00–04:00 UTC.
+              </BannerDescription>
+            </BannerContent>
+          </CarouselItem>
+          <CarouselItem>
+            <BannerContent>
+              <BannerDescription>
+                The Help Center is now in Japanese.
+              </BannerDescription>
+            </BannerContent>
+          </CarouselItem>
+        </CarouselContent>
+        <BannerTrailing className='transition-opacity duration-200 group-hover/banner:opacity-100 has-focus-visible:opacity-100 [@media(hover:hover)]:opacity-0'>
+          <CarouselPlayPause />
+          <CarouselPrevious className='max-sm:hidden' />
+          <CarouselNext className='max-sm:hidden' />
+        </BannerTrailing>
+      </Carousel>
+    </Banner>
+  ),
 };
 
 export const WithClose: Story = {

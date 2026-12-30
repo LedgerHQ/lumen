@@ -25,6 +25,13 @@
     "banner": {
       "closeAriaLabel": "Schließen"
     },
+    "carousel": {
+      "previousPageAriaLabel": "Vorherige Seite",
+      "nextPageAriaLabel": "Nächste Seite",
+      "stopRotationAriaLabel": "Rotation anhalten",
+      "startRotationAriaLabel": "Rotation starten",
+      "pageStatus": "Seite {{page}} von {{total}}"
+    },
     "stepper": {
       "progressAriaLabel": "Schritt {{currentStep}} von {{totalSteps}}"
     },

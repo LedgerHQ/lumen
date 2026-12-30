@@ -8,6 +8,12 @@ import {
   WarningFill,
 } from '../../symbols';
 import { Button } from '../Button';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPlayPause,
+} from '../Carousel';
 import { Link } from '../Link';
 import {
   Banner,
@@ -234,6 +240,56 @@ export const WithTrailing: Story = {
         </BannerTrailing>
       </Banner>
     </Box>
+  ),
+};
+
+export const WithCarousel: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Banner layout='bar' appearance='accent' onClose={() => {}}>
+      <Carousel
+        autoPlay
+        loop
+        itemsPerView={1}
+        accessibilityLabel='Announcements'
+        lx={{
+          flex: 1,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 's8',
+        }}
+      >
+        <CarouselContent lx={{ flex: 1 }}>
+          <CarouselItem>
+            <BannerContent>
+              <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
+              <BannerActions>
+                <Link appearance='base' size='sm' underline onPress={() => {}}>
+                  See what’s new
+                </Link>
+              </BannerActions>
+            </BannerContent>
+          </CarouselItem>
+          <CarouselItem>
+            <BannerContent>
+              <BannerDescription>
+                Maintenance on Sunday, 02:00–04:00 UTC.
+              </BannerDescription>
+            </BannerContent>
+          </CarouselItem>
+          <CarouselItem>
+            <BannerContent>
+              <BannerDescription>
+                The Help Center is now in Japanese.
+              </BannerDescription>
+            </BannerContent>
+          </CarouselItem>
+        </CarouselContent>
+        <BannerTrailing>
+          <CarouselPlayPause />
+        </BannerTrailing>
+      </Carousel>
+    </Banner>
   ),
 };
 

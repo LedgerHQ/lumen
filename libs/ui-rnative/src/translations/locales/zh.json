@@ -25,6 +25,13 @@
     "banner": {
       "closeAriaLabel": "关闭"
     },
+    "carousel": {
+      "previousPageAriaLabel": "上一页",
+      "nextPageAriaLabel": "下一页",
+      "stopRotationAriaLabel": "停止轮播",
+      "startRotationAriaLabel": "开始轮播",
+      "pageStatus": "第 {{page}} 页，共 {{total}} 页"
+    },
     "stepper": {
       "progressAriaLabel": "第 {{currentStep}} / {{totalSteps}} 步"
     },

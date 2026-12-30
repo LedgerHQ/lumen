@@ -78,6 +78,12 @@ Any other icon works too, such as a gift for a referral announcement.
 
 <Canvas of={BannerStories.WithTrailing} />
 
+### Carousel
+
+To rotate several messages in a bar, put a `Carousel` in it: one `BannerContent` per item, and the pause, previous and next buttons in `BannerTrailing`. Here the buttons show when the banner is hovered or when one of them has keyboard focus. On touch screens they always show, because there is no hover.
+
+<Canvas of={BannerStories.WithCarousel} sourceState='none' />
+
 ### Close
 
 <Canvas of={BannerStories.WithClose} />
@@ -154,6 +160,10 @@ import { WarningFill } from '@ledgerhq/lumen-ui-react/symbols';
 ## With trailing content
 
 <Source of={BannerStories.WithTrailing} />
+
+## With a carousel
+
+<Source of={BannerStories.WithCarousel} />
 
 ## Dismissible
 

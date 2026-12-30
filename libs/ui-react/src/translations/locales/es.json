@@ -25,6 +25,14 @@
     "banner": {
       "closeAriaLabel": "Cerrar"
     },
+    "carousel": {
+      "roleDescription": "carrusel",
+      "previousPageAriaLabel": "Página anterior",
+      "nextPageAriaLabel": "Página siguiente",
+      "stopRotationAriaLabel": "Detener la rotación",
+      "startRotationAriaLabel": "Iniciar la rotación",
+      "pageStatus": "Página {{page}} de {{total}}"
+    },
     "breadcrumb": {
       "navigationAriaLabel": "Ruta de navegación",
       "showPathAriaLabel": "Mostrar ruta"
