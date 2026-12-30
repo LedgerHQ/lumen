@@ -53,10 +53,7 @@ export function LottieView({
   const wasPausedRef = useRef(paused);
 
   const source = toNativeSource(
-    resolveLottieSource(
-      animation,
-      colorScheme ?? (themeColorScheme === 'light' ? 'light' : 'dark'),
-    ),
+    resolveLottieSource(animation, colorScheme ?? themeColorScheme),
   );
   const loopsFromJs = loop && onLoop !== undefined;
 

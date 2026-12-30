@@ -1,4 +1,7 @@
-import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
+import {
+  type ColorScheme,
+  createSafeContext,
+} from '@ledgerhq/lumen-utils-shared';
 import { useMemo } from 'react';
 import type { ColorSchemeName } from 'react-native';
 import { useColorScheme as useReactNativeColorScheme } from 'react-native';
@@ -8,9 +11,27 @@ import { COLOR_SCHEMES, type LumenStyleSheetProviderProps } from './types';
 
 const DEFAULT_COLOR_SCHEME = COLOR_SCHEMES.dark;
 
+const isColorScheme = (
+  scheme: ColorSchemeName | null | undefined,
+): scheme is ColorScheme =>
+  scheme === COLOR_SCHEMES.light || scheme === COLOR_SCHEMES.dark;
+
+/**
+ * The prop wins, then the device setting; React Native can report
+ * `unspecified` (or nothing), which falls back to dark.
+ */
+const resolveColorScheme = (
+  colorScheme: ColorSchemeName | undefined,
+  nativeColorScheme: ColorSchemeName | null | undefined,
+): ColorScheme => {
+  if (isColorScheme(colorScheme)) return colorScheme;
+  if (isColorScheme(nativeColorScheme)) return nativeColorScheme;
+  return DEFAULT_COLOR_SCHEME;
+};
+
 export type LumenStyleSheetContextValue = {
   theme: LumenStyleSheetTheme;
-  colorScheme: ColorSchemeName;
+  colorScheme: ColorScheme;
 };
 
 const [LumenStyleSheetContextProvider, _useLumenStyleSheetContext] =
@@ -24,17 +45,15 @@ export function LumenStyleSheetProvider({
   children,
 }: LumenStyleSheetProviderProps) {
   const nativeColorScheme = useReactNativeColorScheme();
-  const currentColorScheme =
-    colorScheme ?? nativeColorScheme ?? DEFAULT_COLOR_SCHEME;
+  const currentColorScheme = resolveColorScheme(colorScheme, nativeColorScheme);
 
-  const contextValue = useMemo(() => {
-    const currentTheme =
-      themes[currentColorScheme as keyof typeof COLOR_SCHEMES];
-    return {
-      theme: createStylesheetTheme(currentTheme),
+  const contextValue = useMemo(
+    () => ({
+      theme: createStylesheetTheme(themes[currentColorScheme]),
       colorScheme: currentColorScheme,
-    };
-  }, [themes, currentColorScheme]);
+    }),
+    [themes, currentColorScheme],
+  );
 
   return (
     <LumenStyleSheetContextProvider value={contextValue}>

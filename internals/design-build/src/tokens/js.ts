@@ -14,6 +14,7 @@ import {
   themeLayers,
   coreFiles,
   orderedBreakpoints,
+  type Theme,
 } from './modes.js';
 import {
   camelKey,
@@ -333,7 +334,7 @@ const motionLiteral = (motion: JsonObject): Literal => {
 };
 
 /** A brand's colors, pointing at the shared gradients instead of repeating them. */
-const colorsLiteral = (colors: JsonObject, mode: string): string => {
+const colorsLiteral = (colors: JsonObject, mode: Theme): string => {
   const { gradients: _gradients, ...semantic } = colors;
   return literal({
     ...semantic,

@@ -1,8 +1,9 @@
+import type { ColorScheme } from '@ledgerhq/lumen-utils-shared';
 import { useLayoutEffect, useSyncExternalStore } from 'react';
 import type { ColorSchemeName } from './ThemeProvider.types';
 import { COLOR_SCHEMES } from './ThemeProvider.types';
 
-const getSystemColorScheme = (): 'light' | 'dark' =>
+const getSystemColorScheme = (): ColorScheme =>
   window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
 const subscribeToSystemColorScheme = (callback: () => void): (() => void) => {
@@ -15,20 +16,20 @@ const subscribeToSystemColorScheme = (callback: () => void): (() => void) => {
 const noopSubscribe = (): (() => void) => () => {};
 
 /**
- * Returns the resolved color scheme ('light' | 'dark'), handling 'system' by
+ * Returns the resolved color scheme, handling 'system' by
  * subscribing to `prefers-color-scheme` changes.
  *
- * When colorScheme is explicit ('light' | 'dark'), the media-query listener
+ * When colorScheme is explicit, the media-query listener
  * is skipped entirely to avoid unnecessary subscriptions and re-renders.
  */
 export const useResolvedColorScheme = (
   colorScheme: ColorSchemeName,
-): 'light' | 'dark' => {
+): ColorScheme => {
   const isSystem = colorScheme === COLOR_SCHEMES.system;
 
   return useSyncExternalStore(
     isSystem ? subscribeToSystemColorScheme : noopSubscribe,
-    isSystem ? getSystemColorScheme : () => colorScheme as 'light' | 'dark',
+    isSystem ? getSystemColorScheme : () => colorScheme,
     () => 'light' as const,
   );
 };
@@ -38,7 +39,7 @@ export const useResolvedColorScheme = (
  * This allows the design-system theme config to be applied.
  */
 export const useRootColorModeSideEffect = (
-  resolvedColorScheme: 'light' | 'dark',
+  resolvedColorScheme: ColorScheme,
 ): void => {
   useLayoutEffect(() => {
     const root = window.document.documentElement;

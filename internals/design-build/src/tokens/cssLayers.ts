@@ -8,7 +8,7 @@ import {
   type TokenModel,
 } from '@lumen/design-sources';
 import { groupOf } from './groups.js';
-import { breakpointLayers, themeLayers } from './modes.js';
+import { breakpointLayers, type Theme, themeLayers } from './modes.js';
 import { cssReference, cssVariableName } from './naming.js';
 
 /** Custom property → value, in source order. */
@@ -16,7 +16,7 @@ export type Declarations = Record<string, string>;
 
 export type CssLayers = {
   primitives: Declarations;
-  themes: { brand: string; theme: string; declarations: Declarations }[];
+  themes: { brand: string; theme: Theme; declarations: Declarations }[];
   /** Base breakpoint first. */
   breakpoints: { breakpoint: string; declarations: Declarations }[];
 };

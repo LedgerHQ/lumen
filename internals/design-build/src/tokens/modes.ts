@@ -85,11 +85,15 @@ export const assertEveryCollectionBuilt = (model: TokenModel): TokenModel => {
  * the collections whose tokens belong to it (the rest are what it references).
  */
 export type Layer = { files: SourceFile[]; own: string[] };
-export type ThemeLayer = Layer & { brand: string; theme: string };
+export type ThemeLayer = Layer & { brand: string; theme: Theme };
 export type BreakpointLayer = Layer & { breakpoint: string };
 
 /** Every output maps these two: `:root` and `.dark` on the web, `light` and `dark` in React Native. */
-export const THEMES = ['dark', 'light'];
+export const THEMES = ['dark', 'light'] as const;
+export type Theme = (typeof THEMES)[number];
+
+const isThemeList = (modes: string[]): modes is Theme[] =>
+  modes.join() === THEMES.join();
 
 /**
  * Every brand × theme. Fails when Figma's themes aren't light and dark, rather
@@ -97,7 +101,7 @@ export const THEMES = ['dark', 'light'];
  */
 export const themeLayers = (model: TokenModel): ThemeLayer[] => {
   const themes = model.modesOf('theme');
-  if (themes.join() !== THEMES.join()) {
+  if (!isThemeList(themes)) {
     throw new Error(
       `The theme modes must be ${THEMES.join(' and ')}, Figma has ${themes.join(', ')}: every output builds a light and a dark theme`,
     );

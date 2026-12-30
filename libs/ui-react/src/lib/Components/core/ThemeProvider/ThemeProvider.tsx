@@ -2,7 +2,10 @@ import type {
   LedgerLiveDarkTheme,
   LedgerLiveLightTheme,
 } from '@ledgerhq/lumen-design-core';
-import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
+import {
+  type ColorScheme,
+  createSafeContext,
+} from '@ledgerhq/lumen-utils-shared';
 import { useMemo } from 'react';
 import { TranslationsProvider } from '../../../../translations';
 import type { ThemeProviderProps } from './ThemeProvider.types';
@@ -14,7 +17,7 @@ import {
 
 type ThemeProviderState = {
   theme: LedgerLiveDarkTheme | LedgerLiveLightTheme;
-  colorScheme: 'light' | 'dark';
+  colorScheme: ColorScheme;
 };
 
 const [ThemeProviderContext, useThemeContext] =

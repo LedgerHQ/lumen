@@ -87,6 +87,18 @@ describe('LumenStyleSheetProvider', () => {
     expect(getByTestId('bg-color').props.children).toBe('#FFFFFF');
   });
 
+  it('resolves an unspecified color scheme to light or dark', () => {
+    const { getByTestId } = render(
+      <TestComponent initialColorScheme='unspecified' />,
+    );
+    const colorScheme = getByTestId('color-scheme').props.children;
+
+    expect(['light', 'dark']).toContain(colorScheme);
+    expect(getByTestId('bg-color').props.children).toBe(
+      testThemes[colorScheme].colors.bg.base,
+    );
+  });
+
   it('switches theme when setColorScheme is called', async () => {
     const { getByTestId } = render(
       <TestComponent initialColorScheme='light' />,
