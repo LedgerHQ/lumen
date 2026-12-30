@@ -109,42 +109,39 @@ describe('Banner', () => {
   });
 
   describe('Appearances', () => {
-    it.each<[BannerAppearance, string, string]>([
-      ['gray', colors.bg.surface, colors.bg.muted],
-      ['accent', colors.bg.activeSubtle, colors.bg.activeSubtle],
-      ['red', colors.bg.errorTransparent, colors.bg.errorTransparent],
-      ['green', colors.bg.successTransparent, colors.bg.successTransparent],
-      ['yellow', colors.bg.warningTransparent, colors.bg.warningTransparent],
-    ])(
-      'should apply the %s fill on both layouts',
-      (appearance, cardFill, barFill) => {
-        const { rerender } = render(
-          <TestWrapper>
-            <Banner testID='banner' appearance={appearance}>
-              <BannerContent>
-                <BannerDescription>Message</BannerDescription>
-              </BannerContent>
-            </Banner>
-          </TestWrapper>,
-        );
-        expect(screen.getByTestId('banner').props.style.backgroundColor).toBe(
-          cardFill,
-        );
+    it.each<[BannerAppearance, string]>([
+      ['gray', colors.bg.surface],
+      ['accent', colors.bg.activeSubtle],
+      ['red', colors.bg.errorTransparent],
+      ['green', colors.bg.successTransparent],
+      ['yellow', colors.bg.warningTransparent],
+    ])('should apply the %s fill on both layouts', (appearance, fill) => {
+      const { rerender } = render(
+        <TestWrapper>
+          <Banner testID='banner' appearance={appearance}>
+            <BannerContent>
+              <BannerDescription>Message</BannerDescription>
+            </BannerContent>
+          </Banner>
+        </TestWrapper>,
+      );
+      expect(screen.getByTestId('banner').props.style.backgroundColor).toBe(
+        fill,
+      );
 
-        rerender(
-          <TestWrapper>
-            <Banner testID='banner' appearance={appearance} layout='bar'>
-              <BannerContent>
-                <BannerDescription>Message</BannerDescription>
-              </BannerContent>
-            </Banner>
-          </TestWrapper>,
-        );
-        expect(screen.getByTestId('banner').props.style.backgroundColor).toBe(
-          barFill,
-        );
-      },
-    );
+      rerender(
+        <TestWrapper>
+          <Banner testID='banner' appearance={appearance} layout='bar'>
+            <BannerContent>
+              <BannerDescription>Message</BannerDescription>
+            </BannerContent>
+          </Banner>
+        </TestWrapper>,
+      );
+      expect(screen.getByTestId('banner').props.style.backgroundColor).toBe(
+        fill,
+      );
+    });
 
     it('should default to the gray appearance', () => {
       render(
