@@ -3,6 +3,7 @@ import { Meta, Story, Canvas, Controls } from '@storybook/addon-docs/blocks';
 <Meta title='Getting Started/Setup' />
 
 ## Installation
+
 Install the packages and their peer dependencies:
 
 ```bash
@@ -12,8 +13,6 @@ npm install @ledgerhq/lumen-ui-rnative @ledgerhq/lumen-design-core
 # Install peer dependencies
 npm install react-native@~0.86.3 react@^19.0.0
 ```
-
-
 
 ## Font Family Setup
 
@@ -40,11 +39,17 @@ npx expo install expo-font @expo-google-fonts/inter
 ```
 
 ```tsx
-import { useFonts, Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
+import {
+  useFonts,
+  Inter_400Regular,
+  Inter_500Medium,
+  Inter_600SemiBold,
+  Inter_700Bold,
+} from '@expo-google-fonts/inter';
 
 function App() {
   const [fontsLoaded] = useFonts({
-    'Inter': Inter_400Regular,
+    Inter: Inter_400Regular,
     'Inter-Medium': Inter_500Medium,
     'Inter-SemiBold': Inter_600SemiBold,
     'Inter-Bold': Inter_700Bold,
@@ -52,7 +57,11 @@ function App() {
 
   if (!fontsLoaded) return null;
 
-  return <ThemeProvider themes={ledgerLiveThemes}><YourApp /></ThemeProvider>;
+  return (
+    <ThemeProvider themes={ledgerLiveThemes}>
+      <YourApp />
+    </ThemeProvider>
+  );
 }
 ```
 
@@ -68,73 +77,14 @@ import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 
 function App() {
   return (
-    <ThemeProvider 
-      themes={ledgerLiveThemes}
-      colorScheme="dark"
-      locale="en"
-    >
+    <ThemeProvider themes={ledgerLiveThemes} colorScheme='dark' locale='en'>
       <YourApp />
     </ThemeProvider>
   );
 }
 ```
 
-## Themes
-
-Use the themes prop to pass theme objects to the ThemeProvider.
-
-Three themes are currently available:
-- enterprise
-- ledger-live
-- websites
-
-Once provided, the active theme can be accessed using Lumen style-system utilities.
-
-```tsx
-import { ThemeProvider } from '@ledgerhq/lumen-ui-rnative';
-import { ledgerLiveThemes, enterpriseThemes, websitesThemes } from '@ledgerhq/lumen-design-core';
-
-function App() {
-  return (
-    <ThemeProvider themes={ledgerLiveThemes}>
-      <App />
-    </ThemeProvider>
-```
-
-## Color Scheme
-
-The `colorScheme` prop controls the theme color scheme.
-If not provided, the theme will follow the device settings.
-
-- `"dark"` - Forces dark color scheme
-- `"light"` - Forces light color scheme
-
-
-```tsx
-<ThemeProvider 
-  themes={ledgerLiveThemes}
-  colorScheme="dark"
->
-  <App />
-</ThemeProvider>
-```
-
-The ThemeProvider's colorScheme is controlled; you can use the [`useTheme`](/?path=/docs/style-system-usetheme--docs) hook to get the theme mode at runtime:
-
-```tsx
-import { useTheme } from '@ledgerhq/lumen-ui-rnative/styles';
-
-const ThemeToggle = () => {
-  const { colorScheme } = useTheme();
-  
-  return (
-    <View>
-      Current: {colorScheme}
-    </View>
-  );
-};
-```
-
+See [Theme Provider](/?path=/docs/getting-started-theme-provider-overview--docs) for themes, color scheme and locale.
 
 ## (Optional) Setup AI Assistant
 
@@ -147,22 +97,3 @@ For better AI assistance (Cursor, Claude, VS Code Copilot, etc.), reference the 
 ```
 
 [Learn more about AI rules →](https://www.npmjs.com/package/@ledgerhq/lumen-ui-rnative#-ai-assistant-setup)
-
-## Internationalization
-
-The ThemeProvider also manages the app’s locale using React Context.  
-You can just pass the locale to the `ThemeProvider` and the translations will be loaded automatically.
-
-```tsx
-import { ThemeProvider, type SupportedLocale, Languages } from '@ledgerhq/lumen-ui-rnative';
-
-function AppProviders() {
-  const [locale, setLocale] = useState<SupportedLocale>(Languages.en.id);
-  return (
-    <ThemeProvider locale={locale}>
-      <App />
-      <Button onClick={() => setLocale('fr')}>Switch to French</Button>
-    </ThemeProvider>
-  );
-}
-```

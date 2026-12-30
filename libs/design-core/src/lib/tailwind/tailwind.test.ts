@@ -46,7 +46,7 @@ describe('Lumen Tailwind classes', () => {
 
   it('keeps the hand-written wiring of lumen.css', () => {
     expect(css('dark:bg-base')).toMatchInlineSnapshot(
-      `".dark\\:bg-base { &:is(.dark *) { background-color: var(--background-base) } }"`,
+      `".dark\\:bg-base { &:is(.dark, .dark *):not(:where(.dark .light, .dark .light *)) { background-color: var(--background-base) } }"`,
     );
     expect(css('md:p-16')).toMatchInlineSnapshot(
       `".md\\:p-16 { @media (width >= 768px) { padding: var(--spacing-16) } }"`,

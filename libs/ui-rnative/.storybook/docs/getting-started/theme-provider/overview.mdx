@@ -1,0 +1,87 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Getting Started/Theme Provider/Overview' />
+
+# Theme Provider
+
+The `ThemeProvider` from `@ledgerhq/lumen-ui-rnative` manages the app's themes, color scheme and locale. Define it at the top level of your app, as shown in [Setup](/?path=/docs/getting-started-setup--docs).
+
+## Themes
+
+Use the themes prop to pass theme objects to the ThemeProvider.
+
+Three themes are currently available:
+
+- enterprise
+- ledger-live
+- websites
+
+Once provided, the active theme can be accessed using Lumen style-system utilities.
+
+```tsx
+import { ThemeProvider } from '@ledgerhq/lumen-ui-rnative';
+import {
+  ledgerLiveThemes,
+  enterpriseThemes,
+  websitesThemes,
+} from '@ledgerhq/lumen-design-core';
+
+function App() {
+  return (
+    <ThemeProvider themes={ledgerLiveThemes}>
+      <App />
+    </ThemeProvider>
+  );
+}
+```
+
+## Color Scheme
+
+The `colorScheme` prop controls the theme color scheme.
+If not provided, the theme will follow the device settings.
+
+- `"dark"` - Forces dark color scheme
+- `"light"` - Forces light color scheme
+
+```tsx
+<ThemeProvider themes={ledgerLiveThemes} colorScheme='dark'>
+  <App />
+</ThemeProvider>
+```
+
+The ThemeProvider's colorScheme is controlled; you can use the [`useTheme`](/?path=/docs/style-system-usetheme--docs) hook to get the theme mode at runtime:
+
+```tsx
+import { useTheme } from '@ledgerhq/lumen-ui-rnative/styles';
+
+const ThemeToggle = () => {
+  const { colorScheme } = useTheme();
+
+  return <View>Current: {colorScheme}</View>;
+};
+```
+
+To force light or dark on only part of the screen, see [Scoped Color Scheme](/?path=/docs/rnative-scopedcolorscheme--docs).
+
+## Internationalization
+
+The ThemeProvider also manages the app’s locale using React Context.  
+You can just pass the locale to the `ThemeProvider` and the translations will be loaded automatically.
+
+```tsx
+import {
+  ThemeProvider,
+  type SupportedLocale,
+  Languages,
+} from '@ledgerhq/lumen-ui-rnative';
+
+function AppProviders() {
+  const [locale, setLocale] = useState<SupportedLocale>(Languages.en.id);
+  return (
+    <ThemeProvider locale={locale}>
+      <App />
+      <Button onClick={() => setLocale('fr')}>Switch to French</Button>
+    </ThemeProvider>
+  );
+}
+```
