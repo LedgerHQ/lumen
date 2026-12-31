@@ -1,1 +1,1 @@
-export { useBreakpoint, type CustomBreakpoints } from './useBreakpoint';
+export { useBreakpoint } from './useBreakpoint';

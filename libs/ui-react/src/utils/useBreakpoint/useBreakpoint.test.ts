@@ -1,8 +1,16 @@
 import { renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useBreakpoint } from './useBreakpoint';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { useBreakpoint as UseBreakpoint } from './useBreakpoint';
 
 describe('useBreakpoint', () => {
+  let useBreakpoint: typeof UseBreakpoint;
+
+  // A fresh module per test, so widths cached by one do not leak into another.
+  beforeEach(async () => {
+    vi.resetModules();
+    ({ useBreakpoint } = await import('./useBreakpoint'));
+  });
+
   const stubMatchMedia = () => {
     const matchMedia = vi.fn().mockReturnValue({
       matches: true,
@@ -14,6 +22,7 @@ describe('useBreakpoint', () => {
   };
 
   afterEach(() => {
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
     document.documentElement.removeAttribute('style');
   });
@@ -41,6 +50,25 @@ describe('useBreakpoint', () => {
     document.documentElement.style.setProperty('--breakpoint-tablet', '56rem');
     renderHook(() => useBreakpoint('tablet' as 'md'));
     expect(matchMedia).toHaveBeenCalledWith('(min-width: 56rem)');
+  });
+
+  it("should read the app's CSS value once", () => {
+    stubMatchMedia();
+    document.documentElement.style.setProperty('--breakpoint-md', '716px');
+    const getComputedStyle = vi.spyOn(window, 'getComputedStyle');
+    const { rerender } = renderHook(() => useBreakpoint('md'));
+    rerender();
+    renderHook(() => useBreakpoint('md'));
+    expect(getComputedStyle).toHaveBeenCalledTimes(1);
+  });
+
+  it("should pick up the app's CSS value when it loads after the first render", () => {
+    const matchMedia = stubMatchMedia();
+    const { rerender } = renderHook(() => useBreakpoint('md'));
+    expect(matchMedia).toHaveBeenLastCalledWith('(min-width: 768px)');
+    document.documentElement.style.setProperty('--breakpoint-md', '716px');
+    rerender();
+    expect(matchMedia).toHaveBeenLastCalledWith('(min-width: 716px)');
   });
 
   it('should match nothing for an unknown breakpoint', () => {
