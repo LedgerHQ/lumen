@@ -12,8 +12,16 @@ import {
   BottomSheetView,
   Box,
   Button,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPageIndicator,
   LinearGradient,
   Text,
+  Tile,
+  TileContent,
+  TileDescription,
+  TileTitle,
   useBottomSheetRef,
 } from '@ledgerhq/lumen-ui-rnative';
 import { useState } from 'react';
@@ -444,6 +452,68 @@ const BottomSheetFooterWithDynamicSize = ({
   );
 };
 
+const BottomSheetWithCarousel = ({ ref, ...props }: BottomSheetProps) => {
+  const items = Array.from({ length: 8 }, (_, i) => `Item ${i + 1}`);
+
+  return (
+    <BottomSheet
+      {...props}
+      ref={ref}
+      snapPoints={['50%', '90%']}
+      backdropPressBehavior='close'
+    >
+      <BottomSheetScrollView>
+        <BottomSheetHeader
+          title='With carousel'
+          density='compact'
+          description='Swipe sideways on a carousel, then drag the sheet up and down'
+        />
+        <Box lx={{ gap: 's32' }}>
+          <Carousel
+            itemsPerView={1}
+            accessibilityLabel='One item per page'
+            lx={{ gap: 's12' }}
+          >
+            <CarouselContent>
+              {items.slice(0, 4).map((item) => (
+                <CarouselItem key={item}>
+                  <Tile appearance='card'>
+                    <TileContent>
+                      <TileTitle>{item}</TileTitle>
+                      <TileDescription>Full width</TileDescription>
+                    </TileContent>
+                  </Tile>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPageIndicator />
+          </Carousel>
+          <Carousel accessibilityLabel='Tiles' lx={{ gap: 's12' }}>
+            <CarouselContent>
+              {items.map((item) => (
+                <CarouselItem key={item}>
+                  <Tile appearance='card' lx={{ width: 's128' }}>
+                    <TileContent>
+                      <TileTitle>{item}</TileTitle>
+                      <TileDescription>Fixed width</TileDescription>
+                    </TileContent>
+                  </Tile>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPageIndicator />
+          </Carousel>
+          {items.map((item) => (
+            <Text key={item} typography='body2' lx={{ color: 'base' }}>
+              {item}: Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            </Text>
+          ))}
+        </Box>
+      </BottomSheetScrollView>
+    </BottomSheet>
+  );
+};
+
 export default function BottomSheets() {
   const flatListsRef = useBottomSheetRef();
   const dynamicSizeRef = useBottomSheetRef();
@@ -454,6 +524,7 @@ export default function BottomSheets() {
   const withFooterRef = useBottomSheetRef();
   const footerFlatListRef = useBottomSheetRef();
   const footerDynamicRef = useBottomSheetRef();
+  const carouselRef = useBottomSheetRef();
 
   return (
     <>
@@ -505,6 +576,9 @@ export default function BottomSheets() {
       >
         Footer + Dynamic Size
       </Button>
+      <Button appearance='base' onPress={() => carouselRef.current?.present()}>
+        With Carousel
+      </Button>
       <BottomSheetFlatLists ref={flatListsRef} />
       <BottomSheetDynamicSize ref={dynamicSizeRef} />
       <BottomSheetWithGradient ref={gradientRef} />
@@ -514,6 +588,7 @@ export default function BottomSheets() {
       <BottomSheetWithFooter ref={withFooterRef} />
       <BottomSheetFooterWithFlatList ref={footerFlatListRef} />
       <BottomSheetFooterWithDynamicSize ref={footerDynamicRef} />
+      <BottomSheetWithCarousel ref={carouselRef} />
     </>
   );
 }
