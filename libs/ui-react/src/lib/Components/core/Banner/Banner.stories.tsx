@@ -178,7 +178,6 @@ export const AppearanceShowcase: Story = {
 };
 
 export const LayoutShowcase: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
     <div className='flex flex-col gap-32'>
       <Banner

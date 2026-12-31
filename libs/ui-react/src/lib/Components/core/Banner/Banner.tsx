@@ -284,7 +284,7 @@ export function BannerDescription({
 }
 
 /**
- * Holds up to two buttons, primary first.
+ * Holds up to two actions, buttons or links, primary first.
  */
 export function BannerActions({ className, ...props }: BannerActionsProps) {
   const { layout } = useBannerContext({

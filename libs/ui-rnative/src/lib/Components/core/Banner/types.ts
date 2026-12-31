@@ -77,7 +77,7 @@ export type BannerDescriptionProps = {
 
 export type BannerActionsProps = {
   /**
-   * Up to two buttons, primary first.
+   * Up to two actions, buttons or links, primary first.
    * @required
    */
   children: ReactNode;
