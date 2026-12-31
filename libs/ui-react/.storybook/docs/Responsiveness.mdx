@@ -110,10 +110,11 @@ Use Tailwind prefixes. They are mobile-first: `md:` applies from the `md` width 
 To follow the width of a parent instead of the viewport, use
 [container queries](https://tailwindcss.com/docs/responsive-design#container-queries).
 
-## Behavior
+## Hooks
 
 When CSS is not enough, for example to mount another component or pass another
-prop, use a hook:
+prop, use `useBreakpoint` or `useBreakpointValue`. Both follow your app's
+breakpoints and update when the viewport crosses one.
 
 <div className='my-24 overflow-hidden rounded-lg'>
   <table className='w-full'>
@@ -156,9 +157,11 @@ prop, use a hook:
 
 In a long list, call the hook once in the parent and pass the result down.
 
-### One threshold
+### useBreakpoint
 
-`useBreakpoint('md')` is `true` when `md:` applies.
+Answers one yes or no question: is the viewport at least this wide? It takes a
+breakpoint name and returns a boolean. `useBreakpoint('md')` is `true` when `md:`
+applies.
 
 ```tsx
 import { useBreakpoint } from '@ledgerhq/lumen-ui-react';
@@ -172,11 +175,12 @@ function Filters() {
 
 For "below `md`", negate it: `const isMobile = !useBreakpoint('md')`.
 
-### One value per breakpoint
+### useBreakpointValue
 
-`useBreakpointValue` returns one of the values you pass. It is mobile-first:
-each value applies from its breakpoint up, and `base`, which is required, below
-the first one. The key order does not matter.
+Picks one value among several. It takes a value per breakpoint and returns the
+one for the current width. It is mobile-first: each value applies from its
+breakpoint up, and `base`, which is required, below the first one. The key order
+does not matter.
 
 ```tsx
 import { Pagination, useBreakpointValue } from '@ledgerhq/lumen-ui-react';
@@ -188,8 +192,10 @@ function TableFooter(props) {
 }
 ```
 
-Use it rather than several `useBreakpoint` calls to tell sizes apart: exactly
-one applies, and adding a size is adding a key. Lumen has no `isMobile` or
+#### Naming your screen sizes
+
+To tell sizes apart, use `useBreakpointValue` rather than several
+`useBreakpoint` calls: exactly one applies, and adding a size is adding a key. Lumen has no `isMobile` or
 `isTablet`, because apps draw those lines at different widths. Name your own in
 one place:
 
@@ -211,9 +217,9 @@ export function useScreenSize() {
 }
 ```
 
-### Other media queries
+### useMediaQuery
 
-Use `useMediaQuery` for what is not a width, such as height, pointer or motion
+Takes any media query and returns a boolean. Use it for what is not a width, such as height, pointer or motion
 preferences.
 
 ```tsx
