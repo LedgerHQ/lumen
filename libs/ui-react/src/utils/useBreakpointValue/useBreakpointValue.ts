@@ -16,7 +16,7 @@ const SEPARATOR = '|';
 // Only orders the steps. Media queries resolve `rem` from the browser's font
 // size, 16px by default, not from the page's.
 const toPx = (width: string): number =>
-  parseFloat(width) * (width.endsWith('em') ? 16 : 1);
+  Number.parseFloat(width) * (width.endsWith('em') ? 16 : 1);
 
 /** Widest first, so the first match wins whatever the key order. */
 const getSteps = <T>(values: BreakpointValues<T>): Step[] =>
