@@ -5,7 +5,7 @@ changes:
     ref: '@ledgerhq/lumen-ui-rnative#useTheme.colorScheme'
     signal: silent # narrower type: most code still compiles, fallbacks become dead code
     detect:
-      - { pattern: 'colorScheme\s*(===?|!==?)\s*.(unspecified|null)|colorScheme\s*\?\?', expect: review }
+      - { pattern: 'colorScheme\s*(===?|!==?)\s*(["'']unspecified["'']|null|undefined)|colorScheme\s*\?\?', expect: review }
 ---
 
 ## Before → after
