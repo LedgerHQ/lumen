@@ -19,3 +19,10 @@ export type ThemeProviderProps = PropsWithChildren & {
    */
   themes: LumenThemes;
 };
+
+export type ScopedColorSchemeProps = PropsWithChildren & {
+  /**
+   * The color scheme forced on everything inside, whatever the app's scheme.
+   */
+  colorScheme: 'light' | 'dark';
+};

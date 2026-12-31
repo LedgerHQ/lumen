@@ -4,6 +4,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cva } from 'class-variance-authority';
 import type { ComponentProps } from 'react';
 import { useRender } from '../../../../utils/useRender';
+import { useScopedColorScheme } from '../ThemeProvider';
 import { DialogHeader } from './DialogHeader/DialogHeader';
 import type {
   DialogBodyProps,
@@ -199,6 +200,7 @@ export function DialogContent({
     contextRequired: true,
   });
   const isAnimated = animated && height === 'fit';
+  const scopedColorScheme = useScopedColorScheme();
   const animatedRef = useMergedRef(ref, useAnimatedHeight(isAnimated));
 
   return (
@@ -207,7 +209,11 @@ export function DialogContent({
       <DialogPrimitive.Content
         ref={animatedRef}
         data-slot='dialog-content'
-        className={cn(dialogContentVariants({ height }), className)}
+        className={cn(
+          dialogContentVariants({ height }),
+          scopedColorScheme,
+          className,
+        )}
         {...props}
       >
         {children}
@@ -254,7 +260,7 @@ export function DialogBody({
       className={cn(
         '-mb-24 flex min-h-0 grow flex-col overflow-y-auto px-24 pb-24',
         height === 'fit' ? 'basis-auto' : 'basis-0',
-        scrollbarWidth === 'auto' ? 'scrollbar-custom' : 'scrollbar-none',
+        scrollbarWidth === 'none' && 'scrollbar-none',
         className,
       )}
       {...props}
