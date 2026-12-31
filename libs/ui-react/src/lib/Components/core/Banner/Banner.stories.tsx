@@ -383,7 +383,7 @@ export const WithCarousel: Story = {
           </CarouselContent>
           <CarouselPageIndicator />
         </div>
-        <BannerTrailing className='opacity-0 transition-opacity duration-200 group-hover/banner:opacity-100 has-focus-visible:opacity-100'>
+        <BannerTrailing className='pointer-events-none opacity-0 transition-opacity duration-200 group-hover/banner:pointer-events-auto group-hover/banner:opacity-100 has-focus-visible:pointer-events-auto has-focus-visible:opacity-100'>
           <CarouselPrevious />
           <CarouselNext />
         </BannerTrailing>
