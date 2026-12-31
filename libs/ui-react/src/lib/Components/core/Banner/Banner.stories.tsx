@@ -1,62 +1,78 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import {
+  CheckmarkCircleFill,
+  ChevronLeft,
+  ChevronRight,
+  DeleteCircleFill,
+  Gift,
+  InformationFill,
+  WarningFill,
+} from '../../symbols';
 import { Button } from '../Button';
-import { Banner } from './Banner';
+import { IconButton } from '../IconButton';
+import { Link } from '../Link';
+import {
+  Banner,
+  BannerActions,
+  BannerContent,
+  BannerDescription,
+  BannerTitle,
+  BannerTrailing,
+} from './Banner';
+
+const appearances = [
+  { appearance: 'gray', icon: InformationFill },
+  { appearance: 'accent', icon: InformationFill },
+  { appearance: 'red', icon: DeleteCircleFill },
+  { appearance: 'green', icon: CheckmarkCircleFill },
+  { appearance: 'yellow', icon: WarningFill },
+] as const;
+
+const iconOptions = {
+  InformationFill,
+  CheckmarkCircleFill,
+  WarningFill,
+  DeleteCircleFill,
+  Gift,
+};
 
 const meta = {
   component: Banner,
   id: 'react-banner',
   title: 'Core/Banner',
+  subcomponents: {
+    BannerContent,
+    BannerTitle,
+    BannerDescription,
+    BannerActions,
+    BannerTrailing,
+  },
+  decorators: [
+    (Story, { parameters }) =>
+      parameters.layout === 'fullscreen' ? (
+        <Story />
+      ) : (
+        <div className='w-560'>
+          <Story />
+        </div>
+      ),
+  ],
+  argTypes: {
+    icon: {
+      options: Object.keys(iconOptions),
+      mapping: iconOptions,
+      control: { type: 'select' },
+    },
+  },
   parameters: {
+    layout: 'centered',
+    backgrounds: { default: 'light' },
     docs: {
       source: {
         language: 'tsx',
         format: true,
         type: 'code',
-      },
-    },
-  },
-  argTypes: {
-    primaryAction: {
-      control: 'select',
-      options: ['Button', 'None'],
-      mapping: {
-        Button: (
-          <Button
-            appearance='transparent'
-            size='sm'
-            onClick={() => console.log('Primary clicked')}
-          >
-            Primary
-          </Button>
-        ),
-        None: undefined,
-      },
-    },
-    secondaryAction: {
-      control: 'select',
-      options: ['Button', 'None'],
-      mapping: {
-        Button: (
-          <Button
-            appearance='no-background'
-            size='sm'
-            onClick={() => console.log('Secondary clicked')}
-          >
-            Secondary
-          </Button>
-        ),
-        None: undefined,
-      },
-    },
-    onClose: {
-      control: 'select',
-      options: ['With Close', 'None'],
-      mapping: {
-        'With Close': () => {
-          console.log('Close clicked');
-        },
-        None: undefined,
       },
     },
   },
@@ -66,315 +82,334 @@ export default meta;
 type Story = StoryObj<typeof Banner>;
 
 export const Base: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
+  parameters: {
+    docs: { source: { type: 'dynamic' } },
+    jsx: {
+      functionValue: (fn: unknown) =>
+        Object.entries(iconOptions).find(([, icon]) => icon === fn)?.[0] ??
+        '() => {}',
+    },
+  },
   args: {
-    appearance: 'info',
-    title: 'Information Banner',
-    primaryAction: 'None',
-    secondaryAction: 'None',
+    appearance: 'yellow',
+    layout: 'inline',
+    icon: WarningFill,
+    onClose: () => undefined,
   },
   render: (args) => (
-    // max-w-md container for visual presentation - not required for Banner component
-    <div className='max-w-md'>
-      <Banner {...args} />
-    </div>
+    <Banner {...args}>
+      <BannerContent>
+        <BannerTitle>Network congestion</BannerTitle>
+        <BannerDescription>
+          Transactions may take longer than usual to confirm.
+        </BannerDescription>
+      </BannerContent>
+    </Banner>
   ),
 };
 
-export const WithDescription: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  args: {
-    appearance: 'info',
-    title: 'Banner with Description',
-    description: 'This is additional information about the banner.',
-  },
-  render: (args) => (
-    <div className='max-w-md'>
-      <Banner {...args} />
-    </div>
-  ),
-};
-
-export const WithActions: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  args: {
-    appearance: 'info',
-    title: 'Banner with Actions',
-    primaryAction: 'Button',
-    secondaryAction: 'Button',
-  },
-  render: (args) => (
-    <div className='max-w-md'>
-      <Banner {...args} />
-    </div>
-  ),
-};
-
-export const WithFullFeatures: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  args: {
-    appearance: 'info',
-    title: 'Banner with Full Features',
-    description: 'This is additional information about the banner.',
-    primaryAction: (
-      <Button
-        appearance='gray'
-        size='sm'
-        onClick={() => console.log('Primary clicked')}
-      >
-        Primary
-      </Button>
-    ),
-    secondaryAction: (
-      <Button
-        appearance='no-background'
-        size='sm'
-        onClick={() => console.log('Secondary clicked')}
-      >
-        Secondary
-      </Button>
-    ),
-    onClose: () => console.log('Closed'),
-    closeAriaLabel: 'Close banner',
-  },
-  render: (args) => (
-    <div className='max-w-md'>
-      <Banner {...args} />
+export const GlobalAppearanceShowcase: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div className='flex flex-col gap-24 py-24'>
+      <Banner layout='global' aria-label='Announcement'>
+        <BannerContent>
+          <BannerDescription>Label</BannerDescription>
+          <BannerActions>
+            <Link appearance='base' size='sm' href='#' underline>
+              Label
+            </Link>
+          </BannerActions>
+        </BannerContent>
+      </Banner>
+      <Banner layout='global' aria-label='Announcement'>
+        <BannerContent>
+          <BannerDescription>Label</BannerDescription>
+          <BannerActions>
+            <Button appearance='base' size='sm'>
+              Label
+            </Button>
+          </BannerActions>
+        </BannerContent>
+      </Banner>
     </div>
   ),
 };
 
 export const AppearanceShowcase: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  render: () => {
-    const appearances = [
-      { name: 'Info', appearance: 'info' },
-      { name: 'Success', appearance: 'success' },
-      { name: 'Warning', appearance: 'warning' },
-      { name: 'Error', appearance: 'error' },
-    ] as const;
-
-    return (
-      // max-w-md container for visual presentation - not required for Banner component
-      <div className='flex max-w-md flex-col gap-16 p-8'>
-        {appearances.map(({ name, appearance }) => (
+  render: () => (
+    <div className='flex flex-col gap-32'>
+      <div className='flex flex-col gap-16'>
+        {appearances.map(({ appearance, icon }) => (
           <Banner
             key={appearance}
             appearance={appearance}
-            title={`${name} Banner`}
-            description={`${name} Banner Description`}
-            onClose={() => console.log('Closed')}
-            closeAriaLabel={`Close ${name} banner`}
-          />
+            icon={icon}
+            onClose={() => undefined}
+          >
+            <BannerContent>
+              <BannerTitle>Title</BannerTitle>
+              <BannerDescription>
+                Description of the {appearance} inline banner.
+              </BannerDescription>
+            </BannerContent>
+          </Banner>
         ))}
       </div>
+      <div className='flex flex-col gap-16'>
+        {appearances.map(({ appearance }) => (
+          <Banner
+            key={appearance}
+            layout='global'
+            appearance={appearance}
+            aria-label='Announcement'
+            onClose={() => undefined}
+          >
+            <BannerContent>
+              <BannerDescription>
+                Description of the {appearance} global banner.
+              </BannerDescription>
+            </BannerContent>
+          </Banner>
+        ))}
+      </div>
+    </div>
+  ),
+};
+
+export const LayoutShowcase: Story = {
+  render: () => (
+    <div className='flex flex-col gap-32'>
+      <Banner
+        appearance='accent'
+        onClose={() => undefined}
+        icon={InformationFill}
+      >
+        <BannerContent>
+          <BannerTitle>Ledger Live 3.0 is out</BannerTitle>
+          <BannerDescription>
+            Update to get the new portfolio view.
+          </BannerDescription>
+        </BannerContent>
+      </Banner>
+      <Banner
+        layout='global'
+        appearance='accent'
+        aria-label='Announcement'
+        onClose={() => undefined}
+      >
+        <BannerContent>
+          <BannerDescription>
+            Ledger Live 3.0 is out. Update to get the new portfolio view.
+          </BannerDescription>
+        </BannerContent>
+      </Banner>
+    </div>
+  ),
+};
+
+export const WithIcon: Story = {
+  render: () => (
+    <div className='flex flex-col gap-32'>
+      <Banner appearance='red' icon={DeleteCircleFill}>
+        <BannerContent>
+          <BannerTitle>Transaction failed</BannerTitle>
+          <BannerDescription>
+            The network rejected the transaction. Try again with a higher fee.
+          </BannerDescription>
+        </BannerContent>
+      </Banner>
+      <Banner appearance='accent' icon={Gift}>
+        <BannerContent>
+          <BannerTitle>Referral program</BannerTitle>
+          <BannerDescription>
+            Invite a friend and you both get a reward.
+          </BannerDescription>
+        </BannerContent>
+      </Banner>
+      <Banner
+        layout='global'
+        appearance='green'
+        aria-label='Sync status'
+        icon={CheckmarkCircleFill}
+      >
+        <BannerContent>
+          <BannerDescription>Your accounts are synced.</BannerDescription>
+        </BannerContent>
+      </Banner>
+    </div>
+  ),
+};
+
+export const WithActions: Story = {
+  render: () => (
+    <div className='flex flex-col gap-32'>
+      <Banner appearance='yellow' icon={WarningFill} onClose={() => undefined}>
+        <BannerContent>
+          <BannerTitle>Verify your email</BannerTitle>
+          <BannerDescription>
+            Verify your email address to keep using every feature.
+          </BannerDescription>
+          <BannerActions>
+            <Button appearance='transparent' size='sm'>
+              Verify now
+            </Button>
+            <Button appearance='no-background' size='sm'>
+              Later
+            </Button>
+          </BannerActions>
+        </BannerContent>
+      </Banner>
+      <Banner
+        layout='global'
+        appearance='yellow'
+        aria-label='Email verification'
+        icon={WarningFill}
+        onClose={() => undefined}
+      >
+        <BannerContent>
+          <BannerDescription>
+            Verify your email address to keep using every feature.
+          </BannerDescription>
+          <BannerActions>
+            <Button appearance='transparent' size='sm'>
+              Verify now
+            </Button>
+          </BannerActions>
+        </BannerContent>
+      </Banner>
+    </div>
+  ),
+};
+
+export const WithTrailing: Story = {
+  render: () => {
+    const messages = [
+      'Ledger Live 3.0 is out.',
+      'Staking rewards are now paid weekly.',
+      'Scheduled maintenance tonight from 2:00 to 4:00 AM UTC.',
+    ];
+    const [index, setIndex] = useState(0);
+
+    return (
+      <div className='flex flex-col gap-32'>
+        <Banner
+          layout='global'
+          appearance='accent'
+          aria-label='Announcements'
+          onClose={() => undefined}
+        >
+          <BannerContent>
+            <BannerDescription>{messages[index]}</BannerDescription>
+          </BannerContent>
+          <BannerTrailing>
+            <IconButton
+              appearance='transparent'
+              size='xs'
+              icon={ChevronLeft}
+              aria-label='Previous announcement'
+              disabled={index === 0}
+              onClick={() => setIndex(index - 1)}
+            />
+            <IconButton
+              appearance='transparent'
+              size='xs'
+              icon={ChevronRight}
+              aria-label='Next announcement'
+              disabled={index === messages.length - 1}
+              onClick={() => setIndex(index + 1)}
+            />
+          </BannerTrailing>
+        </Banner>
+        <Banner icon={InformationFill} onClose={() => undefined}>
+          <BannerContent>
+            <BannerTitle>New fee settings</BannerTitle>
+            <BannerDescription>
+              You can now pick the network fee for each transaction.
+            </BannerDescription>
+          </BannerContent>
+          <BannerTrailing>
+            <Link appearance='base' size='sm' href='#'>
+              Learn more
+            </Link>
+          </BannerTrailing>
+        </Banner>
+      </div>
     );
   },
 };
 
-export const ContentVariations: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  render: () => (
-    // max-w-md container for visual presentation - not required for Banner component
-    <div className='flex max-w-md flex-col gap-16 p-8'>
-      <Banner title='Title Only' />
-      <Banner description='Description only without title' />
-      <Banner title='With Description' description='Additional details here.' />
-      <Banner
-        title='With Primary Action'
-        primaryAction={
-          <Button
-            appearance='transparent'
-            size='sm'
-            onClick={() => console.log('Primary clicked')}
-          >
-            Primary
-          </Button>
-        }
-      />
-      <Banner
-        title='With Close'
-        description='Can be dismissed'
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close banner'
-      />
-      <Banner
-        title='With Actions and Description'
-        description='Details'
-        primaryAction={
-          <Button
-            appearance='transparent'
-            size='sm'
-            onClick={() => console.log('Primary clicked')}
-          >
-            Primary
-          </Button>
-        }
-        secondaryAction={
-          <Button
-            appearance='no-background'
-            size='sm'
-            onClick={() => console.log('Secondary clicked')}
-          >
-            Secondary
-          </Button>
-        }
-      />
-      <Banner
-        appearance='info'
-        title='Banner with Full Features'
-        description='This is additional information about the banner.'
-        primaryAction={
-          <Button
-            appearance='gray'
-            size='sm'
-            onClick={() => console.log('Primary clicked')}
-          >
-            Primary
-          </Button>
-        }
-        secondaryAction={
-          <Button
-            appearance='no-background'
-            size='sm'
-            onClick={() => console.log('Secondary clicked')}
-          >
-            Secondary
-          </Button>
-        }
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close banner'
-      />
-    </div>
-  ),
-};
-
-export const NaturalWidth: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  render: () => (
-    <div className='space-y-4'>
-      <p className='body-3 text-muted'>
-        Banner without container constraints - takes full parent width:
-      </p>
-      <Banner
-        title='Full Width Banner'
-        description='This banner demonstrates natural width behavior - it fills the full width of its parent container.'
-        primaryAction={
-          <Button
-            appearance='transparent'
-            size='sm'
-            onClick={() => console.log('Action clicked')}
-          >
-            Action
-          </Button>
-        }
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close full width banner'
-      />
-    </div>
-  ),
-};
-
-export const ResponsiveLayout: Story = {
-  parameters: { docs: { source: { type: 'dynamic' } } },
-  render: () => (
-    <div className='grid w-400 grid-cols-1 gap-16 bg-muted-pressed p-16'>
-      <div className='body-4-semi-bold text-muted'>
-        Container with a fixed width
-      </div>
-      <Banner
-        title='Short Title'
-        description='Short description'
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close short banner'
-      />
-      <Banner
-        title='Constrained Width'
-        description='Banner width is controlled by a fixed width container'
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close constrained width banner'
-      />
-      <Banner
-        title='Longer Title That Might Overflow When Container is Smaller'
-        description='This is a longer description that demonstrates how the banner handles longer content within its constraints. It should be truncated at 5 lines with an ellipsis, so this line should not be visible.'
-        onClose={() => console.log('Closed')}
-        closeAriaLabel='Close overflow banner'
-      />
-    </div>
-  ),
-};
-
-export const InteractiveDismiss: Story = {
-  render: (args) => {
+export const WithClose: Story = {
+  render: () => {
     const [visible, setVisible] = useState(true);
 
-    if (!visible) return <p>Banner dismissed</p>;
+    if (!visible) {
+      return (
+        <Button size='sm' onClick={() => setVisible(true)}>
+          Show banner
+        </Button>
+      );
+    }
 
     return (
-      <div className='max-w-md'>
-        <Banner
-          {...args}
-          title='Click close to dismiss'
-          onClose={() => setVisible(false)}
-          closeAriaLabel='Dismiss interactive banner'
-        />
-      </div>
+      <Banner
+        appearance='green'
+        icon={CheckmarkCircleFill}
+        onClose={() => setVisible(false)}
+        closeAriaLabel='Dismiss backup confirmation'
+      >
+        <BannerContent>
+          <BannerTitle>Backup complete</BannerTitle>
+          <BannerDescription>
+            Your recovery phrase is saved. You can close this message.
+          </BannerDescription>
+        </BannerContent>
+      </Banner>
     );
   },
 };
 
-export const InteractiveActions: Story = {
-  render: (args) => {
-    const [state, setState] = useState('idle');
-
-    const handleAccept = () => {
-      setState('success');
-    };
-
-    const handleReject = () => {
-      setState('error');
-    };
-
-    return (
-      <div className='max-w-md'>
+export const ResponsivenessShowcase: Story = {
+  render: () => (
+    <div className='flex flex-col gap-32'>
+      <div className='w-320'>
         <Banner
-          {...args}
-          appearance={
-            state === 'success'
-              ? 'success'
-              : state === 'error'
-                ? 'error'
-                : 'info'
-          }
-          title={
-            state === 'success'
-              ? 'Accepted!'
-              : state === 'error'
-                ? 'Rejected!'
-                : 'Banner with Action'
-          }
-          primaryAction={
-            state === 'idle' ? (
-              <Button appearance='transparent' size='sm' onClick={handleAccept}>
-                Accept
+          appearance='red'
+          icon={DeleteCircleFill}
+          onClose={() => undefined}
+        >
+          <BannerContent>
+            <BannerTitle>
+              Transaction failed because the network did not confirm it in time
+            </BannerTitle>
+            <BannerDescription>
+              The fee was too low for the current network load. Try again with a
+              higher fee, or wait until the network is less busy.
+            </BannerDescription>
+            <BannerActions>
+              <Button appearance='transparent' size='sm'>
+                Try again
               </Button>
-            ) : undefined
-          }
-          secondaryAction={
-            state === 'idle' ? (
-              <Button
-                appearance='no-background'
-                size='sm'
-                onClick={handleReject}
-              >
-                Reject
+              <Button appearance='no-background' size='sm'>
+                Cancel
               </Button>
-            ) : undefined
-          }
-          onClose={() => setState('idle')}
-          closeAriaLabel='Reset banner state'
-        />
+            </BannerActions>
+          </BannerContent>
+        </Banner>
       </div>
-    );
-  },
+      <Banner
+        layout='global'
+        appearance='gray'
+        aria-label='Maintenance'
+        onClose={() => undefined}
+      >
+        <BannerContent>
+          <BannerDescription>
+            Scheduled maintenance tonight from 2:00 to 4:00 AM UTC. Some
+            features may be unavailable during this window.
+          </BannerDescription>
+        </BannerContent>
+      </Banner>
+    </div>
+  ),
 };
