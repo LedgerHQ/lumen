@@ -72,6 +72,7 @@ const preview: Preview = {
             'Composition',
             'Theme Provider',
             ['Overview', 'Scoped Color Scheme'],
+            'Responsiveness',
             'Changelog',
           ],
           'Foundations',

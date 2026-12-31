@@ -173,6 +173,15 @@ To verify or discover additional values, explore:
   - `bg-gradient-{name}` is a background image and coexists with `bg-*` colors. `bg-gradient-{n}` / `bg-gradient-overlay-{n}` are color tokens
 - Not merged (both kept, CSS order decides): `icon-*`, `spot-*`, `z-*`, `scrollbar-*`, `mask-fade-*`, `animate-*`, and app-defined custom classes
 
+### Responsiveness
+
+- Keep Lumen's breakpoints unless the app asks for its own. Customize them only in CSS, never in JS
+- Change one with `@theme { --breakpoint-md: 716px; }`; add one with `@theme static`, and declare its name in the `CustomBreakpoints` interface
+- Style with mobile-first prefixes (`md:flex-row`)
+- For behavior CSS cannot express, use `useBreakpoint('md')` for one threshold, never `window.innerWidth`
+- To pick a value or a size among several, use `useBreakpointValue({ base: 40, md: 48, lg: 56 })`, not several `useBreakpoint` calls. `base` is required
+- Use `useMediaQuery` only for non-width queries (height, pointer, motion)
+
 ---
 
 ## Component Pattern Examples
