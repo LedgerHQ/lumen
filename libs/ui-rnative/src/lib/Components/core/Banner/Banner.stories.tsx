@@ -246,7 +246,7 @@ export const WithTrailing: Story = {
 export const WithCarousel: Story = {
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <Banner layout='bar' appearance='accent' onClose={() => {}}>
+    <Banner layout='global' appearance='accent' onClose={() => {}}>
       <Carousel
         itemsPerView={1}
         accessibilityLabel='Announcements'

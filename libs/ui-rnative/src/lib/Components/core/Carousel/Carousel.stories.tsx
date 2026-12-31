@@ -110,7 +110,7 @@ export const WithBanner: Story = {
 
     return (
       <Banner
-        layout='bar'
+        layout='global'
         appearance='accent'
         onClose={() => setVisible(false)}
       >

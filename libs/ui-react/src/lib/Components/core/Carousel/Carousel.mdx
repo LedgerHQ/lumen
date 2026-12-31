@@ -15,7 +15,7 @@ import {
 
 ## Introduction
 
-A carousel shows a row of items one page at a time: the messages of a bar banner, or a row of tiles or cards. People move with the buttons, by swiping, or by scrolling sideways.
+A carousel shows a row of items one page at a time: the messages of a global banner, or a row of tiles or cards. People move with the buttons, by swiping, or by scrolling sideways.
 
 <Canvas of={CarouselStories.Base} />
 
@@ -67,9 +67,9 @@ The rotation waits while the mouse is over the carousel, while an item has keybo
 
 ## Layouts
 
-### In a bar banner
+### In a global banner
 
-The carousel reuses the columns of the bar, so the messages stay centered on the page. On small screens, hide the previous and next buttons to leave room for the text, and keep the pause button: people swipe between messages.
+The carousel reuses the columns of the banner, so the messages stay centered on the page. On small screens, hide the previous and next buttons to leave room for the text, and keep the pause button: people swipe between messages.
 
 <Canvas of={CarouselStories.WithBanner} sourceState='none' />
 
@@ -127,9 +127,9 @@ import {
 
 <Source of={CarouselStories.Base} />
 
-## In a bar banner
+## In a global banner
 
-`col-span-full grid grid-cols-subgrid` gives the carousel the columns of the bar, and `col-start-2` places the messages in the centered one.
+`col-span-full grid grid-cols-subgrid` gives the carousel the columns of the banner, and `col-start-2` places the messages in the centered one.
 
 <Source of={CarouselStories.WithBanner} />
 

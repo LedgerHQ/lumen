@@ -43,7 +43,7 @@ export default function Carousels() {
     <Box lx={{ gap: 's32', width: 'full' }}>
       {visible && (
         <Banner
-          layout='bar'
+          layout='global'
           appearance='accent'
           onClose={() => setVisible(false)}
         >

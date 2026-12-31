@@ -108,7 +108,7 @@ export const WithBanner: Story = {
 
     return (
       <Banner
-        layout='bar'
+        layout='global'
         appearance='accent'
         aria-label='Announcements'
         onClose={() => setVisible(false)}
