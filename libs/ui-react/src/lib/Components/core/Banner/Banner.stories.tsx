@@ -2,15 +2,20 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import {
   CheckmarkCircleFill,
-  ChevronLeft,
-  ChevronRight,
   DeleteCircleFill,
   Gift,
   InformationFill,
   WarningFill,
 } from '../../symbols';
 import { Button } from '../Button';
-import { IconButton } from '../IconButton';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPageIndicator,
+  CarouselPrevious,
+} from '../Carousel';
 import { Link } from '../Link';
 import {
   Banner,
@@ -283,60 +288,107 @@ export const WithActions: Story = {
 };
 
 export const WithTrailing: Story = {
-  render: () => {
-    const messages = [
-      'Ledger Live 3.0 is out.',
-      'Staking rewards are now paid weekly.',
-      'Scheduled maintenance tonight from 2:00 to 4:00 AM UTC.',
-    ];
-    const [index, setIndex] = useState(0);
-
-    return (
-      <div className='flex flex-col gap-32'>
-        <Banner
-          layout='global'
-          appearance='accent'
+  render: () => (
+    <div className='flex flex-col gap-32'>
+      <Banner
+        layout='global'
+        appearance='accent'
+        aria-label='Announcements'
+        onClose={() => undefined}
+      >
+        <Carousel
+          itemsPerView={1}
           aria-label='Announcements'
-          onClose={() => undefined}
+          className='col-span-full grid grid-cols-subgrid items-center'
         >
-          <BannerContent>
-            <BannerDescription>{messages[index]}</BannerDescription>
-          </BannerContent>
+          <CarouselContent className='col-start-2 items-center'>
+            {[
+              'Ledger Live 3.0 is out.',
+              'Staking rewards are now paid weekly.',
+              'Scheduled maintenance tonight from 2:00 to 4:00 AM UTC.',
+            ].map((message) => (
+              <CarouselItem key={message}>
+                <BannerContent>
+                  <BannerDescription>{message}</BannerDescription>
+                </BannerContent>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
           <BannerTrailing>
-            <IconButton
-              appearance='transparent'
-              size='xs'
-              icon={ChevronLeft}
-              aria-label='Previous announcement'
-              disabled={index === 0}
-              onClick={() => setIndex(index - 1)}
-            />
-            <IconButton
-              appearance='transparent'
-              size='xs'
-              icon={ChevronRight}
-              aria-label='Next announcement'
-              disabled={index === messages.length - 1}
-              onClick={() => setIndex(index + 1)}
-            />
+            <CarouselPrevious />
+            <CarouselNext />
           </BannerTrailing>
-        </Banner>
-        <Banner icon={InformationFill} onClose={() => undefined}>
-          <BannerContent>
-            <BannerTitle>New fee settings</BannerTitle>
-            <BannerDescription>
-              You can now pick the network fee for each transaction.
-            </BannerDescription>
-          </BannerContent>
-          <BannerTrailing>
-            <Link appearance='base' size='sm' href='#'>
-              Learn more
-            </Link>
-          </BannerTrailing>
-        </Banner>
-      </div>
-    );
-  },
+        </Carousel>
+      </Banner>
+      <Banner icon={InformationFill} onClose={() => undefined}>
+        <BannerContent>
+          <BannerTitle>New fee settings</BannerTitle>
+          <BannerDescription>
+            You can now pick the network fee for each transaction.
+          </BannerDescription>
+        </BannerContent>
+        <BannerTrailing>
+          <Link appearance='base' size='sm' href='#'>
+            Learn more
+          </Link>
+        </BannerTrailing>
+      </Banner>
+    </div>
+  ),
+};
+
+export const WithCarousel: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Banner
+      layout='global'
+      appearance='accent'
+      aria-label='Announcements'
+      className='group/banner'
+      onClose={() => {}}
+    >
+      <Carousel
+        loop
+        itemsPerView={1}
+        aria-label='Announcements'
+        className='col-span-full grid grid-cols-subgrid items-center'
+      >
+        <div className='col-start-2 flex min-w-0 flex-col gap-8'>
+          <CarouselContent className='items-center'>
+            <CarouselItem>
+              <BannerContent>
+                <BannerDescription>
+                  Ledger Live 3.0 is out.{' '}
+                  <Link href='#' appearance='base' size='sm'>
+                    See what’s new
+                  </Link>
+                </BannerDescription>
+              </BannerContent>
+            </CarouselItem>
+            <CarouselItem>
+              <BannerContent>
+                <BannerDescription>
+                  Maintenance on Sunday, 02:00–04:00 UTC.
+                </BannerDescription>
+              </BannerContent>
+            </CarouselItem>
+            <CarouselItem>
+              <BannerContent>
+                <BannerDescription>
+                  The Help Center is now in Japanese.
+                </BannerDescription>
+              </BannerContent>
+            </CarouselItem>
+          </CarouselContent>
+          <CarouselPageIndicator />
+        </div>
+        <BannerTrailing className='pointer-events-none opacity-0 transition-opacity duration-200 group-hover/banner:pointer-events-auto group-hover/banner:opacity-100 has-focus-visible:pointer-events-auto has-focus-visible:opacity-100'>
+          <CarouselPrevious />
+          <CarouselNext />
+        </BannerTrailing>
+      </Carousel>
+    </Banner>
+  ),
 };
 
 export const WithClose: Story = {

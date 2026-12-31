@@ -178,6 +178,7 @@ export function PageIndicator({
   currentPage,
   totalPages,
   lx = {},
+  style,
   ...props
 }: PageIndicatorProps) {
   const styles = usePageIndicatorStyles();
@@ -204,7 +205,7 @@ export function PageIndicator({
     <Box
       accessibilityRole='none'
       lx={{ ...lx }}
-      style={styles.container}
+      style={[styles.container, style]}
       {...props}
     >
       <Box style={[styles.viewport, { width: viewportWidth }]}>

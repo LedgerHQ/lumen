@@ -25,6 +25,14 @@
     "banner": {
       "closeAriaLabel": "Kapat"
     },
+    "carousel": {
+      "roleDescription": "karusel",
+      "previousPageAriaLabel": "Önceki sayfa",
+      "nextPageAriaLabel": "Sonraki sayfa",
+      "stopRotationAriaLabel": "Döndürmeyi durdur",
+      "startRotationAriaLabel": "Döndürmeyi başlat",
+      "pageStatus": "Sayfa {{page}} / {{total}}"
+    },
     "breadcrumb": {
       "navigationAriaLabel": "Gezinti yolu",
       "showPathAriaLabel": "Yolu göster"

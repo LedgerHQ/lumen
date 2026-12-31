@@ -78,6 +78,18 @@ Any other icon works too, such as a gift for a referral announcement.
 
 <Canvas of={BannerStories.WithTrailing} />
 
+### Carousel
+
+To show several messages in a global banner, put a `Carousel` in it, with one `BannerContent` per item.
+
+Put the previous and next buttons in `BannerTrailing`. Here they show when the banner is hovered or when one of them has keyboard focus.
+
+To show dots under the message, wrap `CarouselContent` and a `CarouselPageIndicator` in one element, so the buttons stay centered on the global banner.
+
+To rotate the messages with `autoPlay`, add a `CarouselPlayPause` in `BannerTrailing`, and keep it always visible.
+
+<Canvas of={BannerStories.WithCarousel} sourceState='none' />
+
 ### Close
 
 <Canvas of={BannerStories.WithClose} />
@@ -154,6 +166,10 @@ import { WarningFill } from '@ledgerhq/lumen-ui-react/symbols';
 ## With trailing content
 
 <Source of={BannerStories.WithTrailing} />
+
+## With a carousel
+
+<Source of={BannerStories.WithCarousel} />
 
 ## Dismissible
 

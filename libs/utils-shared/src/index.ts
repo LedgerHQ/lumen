@@ -16,4 +16,5 @@ export * from './lib/debounce';
 export * from './lib/shallowEqual';
 export * from './lib/resolveBaseInputPlaceholder';
 export * from './lib/translations';
+export * from './lib/carousel';
 export * from './lib/slider';

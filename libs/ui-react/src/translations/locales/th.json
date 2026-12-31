@@ -25,6 +25,14 @@
     "banner": {
       "closeAriaLabel": "ปิด"
     },
+    "carousel": {
+      "roleDescription": "ภาพสไลด์",
+      "previousPageAriaLabel": "หน้าก่อนหน้า",
+      "nextPageAriaLabel": "หน้าถัดไป",
+      "stopRotationAriaLabel": "หยุดการเลื่อนอัตโนมัติ",
+      "startRotationAriaLabel": "เริ่มการเลื่อนอัตโนมัติ",
+      "pageStatus": "หน้า {{page}} จาก {{total}}"
+    },
     "breadcrumb": {
       "navigationAriaLabel": "เส้นทางการนำทาง",
       "showPathAriaLabel": "แสดงเส้นทาง"

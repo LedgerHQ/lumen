@@ -80,6 +80,12 @@ The inline banner sits in the content, aligned to the top, with the icon on the 
 
 <Canvas of={BannerStories.WithTrailing} />
 
+### Carousel
+
+To show several messages in a global banner, put a `Carousel` in it: one `BannerContent` per item, and a `CarouselPageIndicator` below them. The messages don't rotate on their own: people swipe between them. To use `autoPlay`, add a `CarouselPlayPause` in `BannerTrailing`.
+
+<Canvas of={BannerStories.WithCarousel} sourceState='none' />
+
 ### Icon
 
 The icon is opt-in on both layouts: the banner shows none unless `icon` is set. Pass an icon component, and the banner colors it to match the appearance.
@@ -121,6 +127,10 @@ Pick the icon that matches the status:
 ### With Trailing content
 
 <Source of={BannerStories.WithTrailing} />
+
+### With a carousel
+
+<Source of={BannerStories.WithCarousel} />
 
 ### With an icon
 

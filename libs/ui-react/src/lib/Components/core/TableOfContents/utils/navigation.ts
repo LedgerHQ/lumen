@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from '../../../../../utils/prefersReducedMotion/prefersReducedMotion';
 import { getRootTop, getSectionTop } from './measure';
 import { listen } from './scrollEvents';
 
@@ -13,12 +14,9 @@ export const scrollToSection = (
   instant = false,
 ): number => {
   const top = getSectionTop(element, getRootTop(scrollRoot)) - offset;
-  const reduceMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches;
   (scrollRoot ?? window).scrollBy({
     top,
-    behavior: instant || reduceMotion ? 'instant' : 'smooth',
+    behavior: instant || prefersReducedMotion() ? 'instant' : 'smooth',
   });
   return top;
 };

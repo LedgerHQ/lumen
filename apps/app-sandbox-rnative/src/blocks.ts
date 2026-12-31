@@ -14,6 +14,7 @@ export const blocks: BlockMeta[] = [
   { slug: 'BottomSheets', title: 'BottomSheet' },
   { slug: 'Buttons', title: 'Button' },
   { slug: 'Cards', title: 'Card' },
+  { slug: 'Carousels', title: 'Carousel' },
   { slug: 'Checkboxes', title: 'Checkbox' },
   { slug: 'Clipboards', title: 'Clipboard' },
   { slug: 'ContentBanners', title: 'ContentBanner' },

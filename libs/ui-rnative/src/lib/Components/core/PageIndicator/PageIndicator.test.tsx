@@ -34,6 +34,21 @@ describe('PageIndicator Component', () => {
       expect(screen.getByTestId('page-indicator')).toBeTruthy();
     });
 
+    it('should keep the dots centered with a custom style', () => {
+      renderWithProvider(
+        <PageIndicator
+          testID='page-indicator'
+          currentPage={1}
+          totalPages={5}
+          style={{ opacity: 0 }}
+        />,
+      );
+      expect(screen.getByTestId('page-indicator')).toHaveStyle({
+        alignItems: 'center',
+        opacity: 0,
+      });
+    });
+
     it('should have correct accessibility role', () => {
       renderWithProvider(
         <PageIndicator

@@ -25,6 +25,14 @@
     "banner": {
       "closeAriaLabel": "閉じる"
     },
+    "carousel": {
+      "roleDescription": "カルーセル",
+      "previousPageAriaLabel": "前のページ",
+      "nextPageAriaLabel": "次のページ",
+      "stopRotationAriaLabel": "自動切り替えを停止",
+      "startRotationAriaLabel": "自動切り替えを開始",
+      "pageStatus": "{{page}} / {{total}} ページ"
+    },
     "breadcrumb": {
       "navigationAriaLabel": "パンくずリスト",
       "showPathAriaLabel": "パスを表示"

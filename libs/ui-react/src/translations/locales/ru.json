@@ -25,6 +25,14 @@
     "banner": {
       "closeAriaLabel": "Закрыть"
     },
+    "carousel": {
+      "roleDescription": "карусель",
+      "previousPageAriaLabel": "Предыдущая страница",
+      "nextPageAriaLabel": "Следующая страница",
+      "stopRotationAriaLabel": "Остановить прокрутку",
+      "startRotationAriaLabel": "Запустить прокрутку",
+      "pageStatus": "Страница {{page}} из {{total}}"
+    },
     "breadcrumb": {
       "navigationAriaLabel": "Навигационная цепочка",
       "showPathAriaLabel": "Показать путь"

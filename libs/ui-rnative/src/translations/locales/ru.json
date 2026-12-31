@@ -25,6 +25,13 @@
     "banner": {
       "closeAriaLabel": "Закрыть"
     },
+    "carousel": {
+      "previousPageAriaLabel": "Предыдущая страница",
+      "nextPageAriaLabel": "Следующая страница",
+      "stopRotationAriaLabel": "Остановить прокрутку",
+      "startRotationAriaLabel": "Запустить прокрутку",
+      "pageStatus": "Страница {{page}} из {{total}}"
+    },
     "stepper": {
       "progressAriaLabel": "Шаг {{currentStep}} из {{totalSteps}}"
     },

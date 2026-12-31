@@ -1,0 +1,179 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as CarouselStories from './Carousel.stories';
+import {
+  CustomTabs,
+  Tab,
+  SetupNote,
+} from '../../../../../.storybook/components';
+
+<Meta title='Core/Carousel' of={CarouselStories} />
+
+# Carousel
+
+<CustomTabs>
+  <Tab label="Overview">
+
+## Introduction
+
+A carousel shows a row of items one page at a time: the messages of a global banner, or a row of tiles or cards. People move with the buttons, by swiping, or by scrolling sideways.
+
+<Canvas of={CarouselStories.Base} />
+
+## Anatomy
+
+- **Carousel**: The root. Holds the state and the accessible name. It has no layout of its own: set it with `className`.
+- **CarouselContent**: The scrolling row.
+- **CarouselItem**: One item. It holds any content.
+- **CarouselPrevious**, **CarouselNext**, **CarouselPlayPause**: The buttons. Place the ones you need anywhere inside `Carousel`.
+- **CarouselPageIndicator**: Dots that show the current page. Place it anywhere inside `Carousel`.
+
+## Properties
+
+<Controls of={CarouselStories.Base} />
+
+### Items per view
+
+By default, items keep their own width and as many as fit are visible. Set `itemsPerView` to share the width between that many items. `1` shows one message at a time; a value such as `2.5` lets the next item peek in.
+
+<Canvas of={CarouselStories.ItemsPerViewShowcase} />
+
+### Fade edges
+
+`fadeEdges` on `CarouselContent` fades the items out at each edge that has more to show. It works on any background. Don't use it with `itemsPerView={1}`, where it would fade the only visible item.
+
+<Canvas of={CarouselStories.WithFadeEdges} />
+
+### Page indicator
+
+`CarouselPageIndicator` shows the current page and how many there are, with up to 4 dots visible at a time. The dots can't be pressed: people move with the buttons or by swiping.
+
+<Canvas of={CarouselStories.WithPageIndicator} />
+
+### Follow and change the page
+
+`onPageChange` tells you which page is showing, to track views or write "2 of 5". Buttons, swipes, the rotation and `goToPage` all call it, as soon as a slide starts. It isn't called for the first page.
+
+`goToPage`, on the `ref` of `Carousel`, slides to a page from your own controls, such as thumbnails or a Continue button.
+
+Pages are counted from 1. A page is one item with `itemsPerView={1}`, and a group of items when several are visible.
+
+<Canvas of={CarouselStories.WithGoToPage} />
+
+### Loop
+
+With `loop`, Next goes back to the first item after the last, and Previous goes to the last one before the first. Without it, the buttons are disabled at the ends.
+
+<Canvas of={CarouselStories.WithLoop} />
+
+### Auto play
+
+With `autoPlay`, the carousel moves to the next page every 5 seconds. After the last item, it slides back to the first.
+
+**`CarouselPlayPause` is mandatory with `autoPlay`**, and must stay visible. Without it, the carousel fails accessibility requirements.
+
+The rotation waits while the mouse or a finger is on the carousel, while an item has keyboard focus, or while the tab is hidden. Only `CarouselPlayPause` stops it for good.
+
+<Canvas of={CarouselStories.WithAutoPlay} />
+
+## Layouts
+
+### In a global banner
+
+The carousel reuses the columns of the banner, so the messages stay centered on the page. On small screens, hide the previous and next buttons to leave room for the text, and keep the pause button: people swipe between messages.
+
+<Canvas of={CarouselStories.WithBanner} sourceState='none' />
+
+### Under a heading
+
+<Canvas of={CarouselStories.WithHeading} />
+
+### Buttons on each side
+
+The buttons sit on top of the items and show on hover or keyboard focus. On touch screens they always show, because there is no hover. The button that has no page to go to is hidden.
+
+<Canvas of={CarouselStories.WithSideButtons} />
+
+## Behavior
+
+- **Next** brings the first item that isn't fully visible to the start. **Previous** does the reverse.
+- The buttons and the page indicator are hidden when every item is visible, and nothing rotates.
+- Under reduced motion, pages change at once and the rotation doesn't start on its own.
+
+## When to use
+
+- Use a carousel for short, optional content of equal importance, such as announcements or suggestions.
+- Don't use it for content people must see or compare: items out of view are easy to miss. Use a list or a grid.
+
+## Accessibility
+
+- `aria-label` or `aria-labelledby` is required. Name the carousel after its content, such as `'Announcements'`, without the word "carousel", which screen readers already say.
+- The items are a list, so screen readers give the position of each one.
+- A page change is announced, such as "Page 2 of 3", but never while the carousel rotates.
+- The page indicator is hidden from screen readers, which already get the page.
+- `CarouselPlayPause` is mandatory with `autoPlay`: users must be able to stop content that moves on its own for more than 5 seconds (WCAG 2.2.2). Pausing on hover, touch or focus is not enough.
+
+</Tab>
+<Tab label="Implementation">
+
+## Installation
+
+```bash
+npm install @ledgerhq/lumen-ui-react
+```
+
+<SetupNote />
+
+## Basic Usage
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@ledgerhq/lumen-ui-react';
+```
+
+<Source of={CarouselStories.Base} />
+
+## In a global banner
+
+`col-span-full grid grid-cols-subgrid` gives the carousel the columns of the banner, and `col-start-2` places the messages in the centered one.
+
+<Source of={CarouselStories.WithBanner} />
+
+## Under a heading
+
+<Source of={CarouselStories.WithHeading} />
+
+## Buttons on each side
+
+<Source of={CarouselStories.WithSideButtons} />
+
+## Fade edges
+
+<Source of={CarouselStories.WithFadeEdges} />
+
+## Page indicator
+
+<Source of={CarouselStories.WithPageIndicator} />
+
+## Follow and change the page
+
+The `ref` gives access to `goToPage`, typed as `CarouselRef`. It isn't the DOM element: put a `ref` on `CarouselContent` for that.
+
+<Source of={CarouselStories.WithGoToPage} />
+
+## Loop
+
+Set `loop` to keep the buttons enabled at both ends.
+
+<Source of={CarouselStories.WithLoop} />
+
+## Auto play
+
+<Source of={CarouselStories.WithAutoPlay} />
+
+</Tab>
+</CustomTabs>

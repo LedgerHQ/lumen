@@ -18,7 +18,7 @@ function PageIndicatorDot({ isActive, isShrunk }: PageIndicatorDotProps) {
     <span
       className={cn(
         'shrink-0 rounded-full transition-all duration-200',
-        isActive ? 'bg-muted-strong' : 'bg-muted',
+        isActive ? 'bg-muted-strong' : 'bg-muted-hover',
         isShrunk ? 'size-4' : 'size-6',
       )}
     />
