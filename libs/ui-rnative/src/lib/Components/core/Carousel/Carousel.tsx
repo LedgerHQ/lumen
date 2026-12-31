@@ -39,7 +39,7 @@ const useStyles = () =>
   );
 
 /**
- * Shows a row of items one page at a time, such as the messages of a bar banner or a row of tiles.
+ * Shows a row of items one page at a time, such as the messages of a global banner or a row of tiles.
  *
  * It holds the state and the accessible name. Lay out `CarouselContent` and the buttons inside it with `lx`.
  *

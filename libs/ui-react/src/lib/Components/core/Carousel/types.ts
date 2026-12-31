@@ -29,6 +29,7 @@ type CarouselName =
 export type CarouselProps = {
   /**
    * How many items share the visible width. Items keep their own width when unset.
+   * Keep the default gap of `CarouselContent`: the width of the items is based on it.
    */
   itemsPerView?: number;
   /**
