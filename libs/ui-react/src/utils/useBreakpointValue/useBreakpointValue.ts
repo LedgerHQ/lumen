@@ -9,6 +9,14 @@ export type BreakpointValues<T> = { base: T } & Partial<
   Record<BreakpointName, T>
 >;
 
+// Inferring the whole object, not one `T`, lets the values have different types.
+type UnknownKeys<V> = Record<Exclude<keyof V, BreakpointName | 'base'>, never>;
+
+// An `undefined` breakpoint is skipped, but an `undefined` base is returned.
+type ValueOf<V extends BreakpointValues<unknown>> =
+  | V['base']
+  | Exclude<V[keyof V & BreakpointName], undefined>;
+
 type Step = { name: BreakpointName; width: string };
 
 const SEPARATOR = '|';
@@ -19,8 +27,8 @@ const toPx = (width: string): number =>
   Number.parseFloat(width) * (width.endsWith('em') ? 16 : 1);
 
 /** Widest first, so the first match wins whatever the key order. */
-const getSteps = <T>(values: BreakpointValues<T>): Step[] =>
-  (Object.keys(values) as (keyof BreakpointValues<T>)[])
+const getSteps = (values: BreakpointValues<unknown>): Step[] =>
+  (Object.keys(values) as (keyof BreakpointValues<unknown>)[])
     .flatMap((name) => {
       if (name === 'base' || values[name] === undefined) return [];
       const width = getBreakpointWidth(name);
@@ -39,7 +47,9 @@ const getServerName = (): 'base' => 'base';
  * `useBreakpoint`.
  */
 // `const` keeps literals, so the result fits a union-typed prop.
-export const useBreakpointValue = <const T>(values: BreakpointValues<T>): T => {
+export const useBreakpointValue = <const V extends BreakpointValues<unknown>>(
+  values: V & UnknownKeys<V>,
+): ValueOf<V> => {
   const steps = getSteps(values);
   const widths = steps.map(({ width }) => width).join(SEPARATOR);
 
@@ -61,5 +71,5 @@ export const useBreakpointValue = <const T>(values: BreakpointValues<T>): T => {
     getServerName,
   );
 
-  return values[name] as T;
+  return values[name] as ValueOf<V>;
 };

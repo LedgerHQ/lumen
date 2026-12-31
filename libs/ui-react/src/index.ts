@@ -17,4 +17,7 @@ export {
   type BreakpointValues,
   useBreakpointValue,
 } from './utils/useBreakpointValue';
-export type { CustomBreakpoints } from './utils/getBreakpointWidth';
+export type {
+  BreakpointName,
+  CustomBreakpoints,
+} from './utils/getBreakpointWidth';

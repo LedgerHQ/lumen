@@ -10,7 +10,10 @@ import {
   it,
   vi,
 } from 'vitest';
-import type { useBreakpointValue as UseBreakpointValue } from './useBreakpointValue';
+import type {
+  BreakpointValues,
+  useBreakpointValue as UseBreakpointValue,
+} from './useBreakpointValue';
 
 const toPx = (query: string): number => {
   const [, value, unit] = /\(min-width: ([\d.]+)(px|rem)\)/.exec(query) ?? [];
@@ -93,7 +96,11 @@ describe('useBreakpointValue', () => {
   it("should order the app's breakpoints by width, across units", () => {
     document.documentElement.style.setProperty('--breakpoint-md', '716px');
     document.documentElement.style.setProperty('--breakpoint-tablet', '56rem');
-    const values = { base: 'base', lg: 'lg', tablet: 'tablet', md: 'md' };
+    // `tablet` is not declared in `CustomBreakpoints` here.
+    const values: BreakpointValues<string> = Object.assign(
+      { base: 'base', lg: 'lg', md: 'md' },
+      { tablet: 'tablet' },
+    );
     const viewport = stubViewport(715);
     const { result } = renderHook(() => useBreakpointValue(values));
     const seen = [715, 716, 895, 896, 1024].map((width) => {
@@ -126,7 +133,10 @@ describe('useBreakpointValue', () => {
 
   it('should skip an unknown breakpoint', () => {
     stubViewport(1400);
-    const values = { base: 'base', unknown: 'unknown' };
+    const values: BreakpointValues<string> = Object.assign(
+      { base: 'base' },
+      { unknown: 'unknown' },
+    );
     const { result } = renderHook(() => useBreakpointValue(values));
     expect(result.current).toBe('base');
   });
@@ -161,6 +171,33 @@ describe('useBreakpointValue', () => {
     });
     expect(container.textContent).toBe('desktop');
     expect(onRecoverableError).not.toHaveBeenCalled();
+  });
+
+  it('should accept values of different types', () => {
+    stubViewport(800);
+    const { result } = renderHook(() =>
+      useBreakpointValue({ base: 'auto', md: 3, lg: false }),
+    );
+    expect(result.current).toBe(3);
+    expectTypeOf(result.current).toEqualTypeOf<'auto' | 3 | false>();
+  });
+
+  it('should type an undefined base, but not a skipped breakpoint', () => {
+    stubViewport(320);
+    const { result } = renderHook(() =>
+      useBreakpointValue({ base: undefined, md: 'sm', lg: undefined }),
+    );
+    expect(result.current).toBeUndefined();
+    expectTypeOf(result.current).toEqualTypeOf<'sm' | undefined>();
+  });
+
+  it('should keep the type when a generic hook wraps it', () => {
+    stubViewport(800);
+    const useWrapped = <T,>(values: BreakpointValues<T>): T =>
+      useBreakpointValue(values);
+    const { result } = renderHook(() => useWrapped<number>({ base: 1, md: 2 }));
+    expect(result.current).toBe(2);
+    expectTypeOf(result.current).toEqualTypeOf<number>();
   });
 
   it('should infer a union of the values and check the keys', () => {

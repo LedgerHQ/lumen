@@ -7,6 +7,7 @@ import { type Breakpoint, breakpoints } from '@ledgerhq/lumen-design-core';
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type, @typescript-eslint/consistent-type-definitions, @typescript-eslint/no-empty-interface
 export interface CustomBreakpoints {}
 
+/** A Lumen breakpoint, or one the app declares in `CustomBreakpoints`. */
 export type BreakpointName = keyof (Record<Breakpoint, true> &
   CustomBreakpoints);
 

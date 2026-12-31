@@ -21,7 +21,10 @@ follow the app's CSS breakpoints. Replace the app's own hooks with them.
 
 ## Before → after
 
-One threshold:
+One threshold, in an app that renders only in the browser. A server-rendered app
+keeps this hook: it returns `false` on the server (wide layout), while
+`!useBreakpoint('md')` returns `true` there (narrow layout), which changes the
+first paint.
 
 ```tsx before
 export function useIsMobile() {
@@ -81,7 +84,8 @@ const iconSize = useBreakpointValue({ base: 40, md: 48, lg: 56 });
 - A size that only picks class names needs no hook. Default: use Tailwind
   prefixes when the edit is local, else leave it.
 - On a server-rendered page, the hooks return `false` or `base` until hydration.
-  Default: leave a hook whose server value is the wide layout, and report it.
+  Default: leave a hook whose server value is the wide layout, like the
+  `useIsMobile` above, and report it.
 - The hooks read the CSS variables kept by
   `@import '@ledgerhq/lumen-ui-react/tailwind.css'`. Add it if it is missing.
 - Queries that are not a width (motion, pointer, color scheme): use
