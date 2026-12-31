@@ -43,6 +43,16 @@ By default, items keep their own width and as many as fit are visible. Set `item
 
 <Canvas of={CarouselStories.WithPageIndicator} />
 
+### Follow and change the page
+
+`onPageChange` tells you which page is showing, to track views or write "2 of 5". Buttons, swipes, the rotation and `goToPage` all call it, as soon as a slide starts. It isn't called for the first page.
+
+`goToPage`, on the `ref` of `Carousel`, slides to a page from your own controls, such as thumbnails or a Continue button.
+
+Pages are counted from 1. A page is one item with `itemsPerView={1}`, and a group of items when several are visible.
+
+<Canvas of={CarouselStories.WithGoToPage} />
+
 ### Loop
 
 With `loop`, Next goes back to the first item after the last, and Previous goes to the last one before the first. Without it, the buttons are disabled at the ends.
@@ -129,6 +139,12 @@ import {
 ## Page indicator
 
 <Source of={CarouselStories.WithPageIndicator} />
+
+## Follow and change the page
+
+The `ref` gives access to `goToPage`, typed as `CarouselRef`. Call it once the carousel is on screen: before its first layout there is no page to go to.
+
+<Source of={CarouselStories.WithGoToPage} />
 
 ## Loop
 

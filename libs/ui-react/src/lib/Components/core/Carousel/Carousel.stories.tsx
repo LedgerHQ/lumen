@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Apps, Coins, Settings, User, Wallet } from '../../symbols';
 import {
   Banner,
@@ -20,6 +20,7 @@ import {
   CarouselPlayPause,
   CarouselPrevious,
 } from './Carousel';
+import type { CarouselRef } from './types';
 
 const meta = {
   component: Carousel,
@@ -301,6 +302,54 @@ export const WithPageIndicator: Story = {
       </div>
     </Carousel>
   ),
+};
+
+export const WithGoToPage: Story = {
+  render: () => {
+    const names = ['Bitcoin', 'Ethereum', 'Solana'];
+    const ref = useRef<CarouselRef>(null);
+    const [page, setPage] = useState(1);
+
+    return (
+      <div className='flex flex-col gap-12'>
+        <Carousel
+          ref={ref}
+          itemsPerView={1}
+          onPageChange={setPage}
+          aria-label='Explore assets'
+        >
+          <CarouselContent>
+            {names.map((name) => (
+              <CarouselItem key={name}>
+                <Tile appearance='card' className='w-full'>
+                  <TileContent>
+                    <TileTitle>{name}</TileTitle>
+                    <TileDescription>Trending</TileDescription>
+                  </TileContent>
+                </Tile>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+        <div className='flex items-center gap-8'>
+          {names.map((name, index) => (
+            <Button
+              key={name}
+              size='sm'
+              appearance={page === index + 1 ? 'base' : 'gray'}
+              aria-pressed={page === index + 1}
+              onClick={() => ref.current?.goToPage(index + 1)}
+            >
+              {name}
+            </Button>
+          ))}
+          <span className='ms-auto body-3 text-muted'>
+            {page} of {names.length}
+          </span>
+        </div>
+      </div>
+    );
+  },
 };
 
 export const WithLoop: Story = {

@@ -1,8 +1,17 @@
-import type { Dispatch, ReactNode, RefObject, SetStateAction } from 'react';
+import type { CarouselRef } from '@ledgerhq/lumen-utils-shared';
+import type {
+  Dispatch,
+  ReactNode,
+  Ref,
+  RefObject,
+  SetStateAction,
+} from 'react';
 import type { ScrollView, ScrollViewProps } from 'react-native';
 import type { StyledViewProps } from '../../../../styles';
 import type { IconButtonProps } from '../IconButton';
 import type { PageIndicatorProps } from '../PageIndicator';
+
+export type { CarouselRef };
 
 export type CarouselProps = {
   /**
@@ -26,11 +35,19 @@ export type CarouselProps = {
    */
   loop?: boolean;
   /**
+   * Called with the new page, counted from 1, when a button, a swipe, the rotation or `goToPage` changes it.
+   */
+  onPageChange?: (page: number) => void;
+  /**
+   * Gives access to `goToPage`.
+   */
+  ref?: Ref<CarouselRef>;
+  /**
    * `CarouselContent` and the buttons, in any layout.
    * @required
    */
   children: ReactNode;
-} & Omit<StyledViewProps, 'children' | 'accessibilityLabel'>;
+} & Omit<StyledViewProps, 'children' | 'accessibilityLabel' | 'ref'>;
 
 export type CarouselContentProps = {
   /**

@@ -19,6 +19,7 @@ import {
   CarouselPlayPause,
   CarouselPrevious,
 } from './Carousel';
+import type { CarouselRef } from './types';
 
 // jsdom has no PointerEvent, so fireEvent would drop pointerType.
 vi.stubGlobal(
@@ -84,7 +85,10 @@ const mockLayout = (): void => {
 };
 
 type Options = Partial<
-  Pick<ComponentProps<typeof Carousel>, 'autoPlay' | 'loop' | 'itemsPerView'>
+  Pick<
+    ComponentProps<typeof Carousel>,
+    'autoPlay' | 'loop' | 'itemsPerView' | 'onPageChange' | 'ref'
+  >
 > & { count?: number };
 
 const carousel = ({ count = 3, ...props }: Options = {}) => (
@@ -137,11 +141,10 @@ describe('Carousel', () => {
     });
 
     it('should forward refs, className and props to each part', () => {
-      const root = createRef<HTMLDivElement>();
       const content = createRef<HTMLUListElement>();
       const item = createRef<HTMLLIElement>();
       render(
-        <Carousel ref={root} aria-label='Assets' className='flex' id='root'>
+        <Carousel aria-label='Assets' className='flex' id='root'>
           <CarouselContent ref={content} className='flex-1'>
             <CarouselItem ref={item} className='self-center'>
               Bitcoin
@@ -150,8 +153,9 @@ describe('Carousel', () => {
         </Carousel>,
       );
 
-      expect(root.current).toHaveClass('flex');
-      expect(root.current).toHaveAttribute('id', 'root');
+      const root = screen.getByRole('group', { name: 'Assets' });
+      expect(root).toHaveClass('flex');
+      expect(root).toHaveAttribute('id', 'root');
       expect(content.current).toHaveClass('flex-1');
       expect(item.current).toHaveClass('self-center');
     });
@@ -359,6 +363,77 @@ describe('Carousel', () => {
       fireEvent.click(next());
       expect(offset).toBe(0);
       expect(screen.getByRole('status')).toHaveTextContent('Page 1 of 3');
+    });
+  });
+
+  describe('onPageChange', () => {
+    it('should be called once per change, and not at first', () => {
+      const onPageChange = vi.fn();
+      render(carousel({ onPageChange }));
+      expect(onPageChange).not.toHaveBeenCalled();
+
+      fireEvent.click(next());
+      expect(onPageChange).toHaveBeenLastCalledWith(2);
+
+      offset = 200;
+      fireEvent.scroll(screen.getByRole('list'));
+      expect(onPageChange).toHaveBeenLastCalledWith(3);
+      expect(onPageChange).toHaveBeenCalledTimes(2);
+    });
+
+    it('should be called when the rotation turns the page', () => {
+      const onPageChange = vi.fn();
+      render(carousel({ autoPlay: true, onPageChange }));
+
+      wait(5000);
+      expect(onPageChange).toHaveBeenCalledExactlyOnceWith(2);
+    });
+
+    it('should not be called when only the function changes', () => {
+      const onPageChange = vi.fn();
+      const { rerender } = render(carousel());
+      fireEvent.click(next());
+
+      rerender(carousel({ onPageChange }));
+      expect(onPageChange).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('goToPage', () => {
+    it('should slide to the page', () => {
+      const ref = createRef<CarouselRef>();
+      const onPageChange = vi.fn();
+      render(carousel({ ref, onPageChange }));
+
+      act(() => ref.current?.goToPage(3));
+      expect(Element.prototype.scrollTo).toHaveBeenLastCalledWith({
+        left: 200,
+        behavior: 'smooth',
+      });
+      expect(onPageChange).toHaveBeenCalledExactlyOnceWith(3);
+      expect(next()).toBeDisabled();
+    });
+
+    it('should go to the nearest page when out of range', () => {
+      const ref = createRef<CarouselRef>();
+      render(carousel({ ref }));
+
+      act(() => ref.current?.goToPage(9));
+      expect(offset).toBe(200);
+      act(() => ref.current?.goToPage(0));
+      expect(offset).toBe(0);
+    });
+
+    it('should be followed by a full wait', () => {
+      const ref = createRef<CarouselRef>();
+      render(carousel({ autoPlay: true, ref }));
+
+      wait(4000);
+      act(() => ref.current?.goToPage(2));
+      wait(4000);
+      expect(offset).toBe(100);
+      wait(1000);
+      expect(offset).toBe(200);
     });
   });
 

@@ -1,5 +1,6 @@
 import { cn } from '@ledgerhq/lumen-design-core/cn';
 import { createSafeContext, useMergedRef } from '@ledgerhq/lumen-utils-shared';
+import { useImperativeHandle } from 'react';
 import { useCommonTranslation } from '../../../../translations';
 import { ChevronLeft, ChevronRight, Pause, Play } from '../../symbols';
 import { IconButton } from '../IconButton';
@@ -49,6 +50,8 @@ export function Carousel({
   itemsPerView,
   autoPlay = false,
   loop = false,
+  onPageChange,
+  ref,
   className,
   children,
   onPointerEnter,
@@ -59,10 +62,10 @@ export function Carousel({
   ...props
 }: CarouselProps) {
   const { t } = useCommonTranslation();
-  const { rotating, setHovered, setTouched, ...carousel } = useCarousel({
-    autoPlay,
-    loop,
-  });
+  const { rotating, setHovered, setTouched, goToPage, ...carousel } =
+    useCarousel({ autoPlay, loop, onPageChange });
+
+  useImperativeHandle(ref, () => ({ goToPage }), [goToPage]);
 
   return (
     <CarouselProvider value={{ itemsPerView, autoPlay, ...carousel }}>

@@ -1,7 +1,11 @@
-import type { CarouselDirection } from '@ledgerhq/lumen-utils-shared';
+import type {
+  CarouselDirection,
+  CarouselRef,
+} from '@ledgerhq/lumen-utils-shared';
 import {
   getCarouselEdges,
   getCarouselPage,
+  getCarouselPageIndex,
   getCarouselPages,
   getCarouselTarget,
   shallowEqual,
@@ -14,16 +18,21 @@ import type { CarouselContextValue, CarouselItemFrames } from '../types';
 import { useCalmMotion } from './useCalmMotion';
 import { useCarouselAutoPlay } from './useCarouselAutoPlay';
 
-type UseCarouselParams = { autoPlay: boolean; loop: boolean };
+type UseCarouselParams = {
+  autoPlay: boolean;
+  loop: boolean;
+  onPageChange?: (page: number) => void;
+};
 
 type UseCarouselResult = {
   context: Omit<CarouselContextValue, 'itemsPerView' | 'autoPlay'>;
   setTouched: (touched: boolean) => void;
-};
+} & CarouselRef;
 
 export const useCarousel = ({
   autoPlay,
   loop,
+  onPageChange,
 }: UseCarouselParams): UseCarouselResult => {
   const { t } = useCommonTranslation();
   const { reducedMotion, screenReader } = useCalmMotion();
@@ -94,13 +103,28 @@ export const useCarousel = ({
     currentRef.current = Math.max(0, distances.indexOf(Math.min(...distances)));
   };
 
-  const go = useCallback(
-    (direction: CarouselDirection): number => {
-      const from = slideRef.current ?? positionRef.current;
-      const target = getCarouselTarget(pages, from, direction);
-      currentRef.current = Math.max(0, snapOffsets.indexOf(pages[target]));
-      scrollTo(pages[target], !reducedMotion);
-      return target + 1;
+  const { page } = place;
+  const reportedPageRef = useRef(1);
+  useEffect(() => {
+    if (page === reportedPageRef.current) return;
+    reportedPageRef.current = page;
+    onPageChange?.(page);
+  }, [page, onPageChange]);
+
+  const getTarget = useCallback(
+    (direction: CarouselDirection): number =>
+      getCarouselTarget(
+        pages,
+        slideRef.current ?? positionRef.current,
+        direction,
+      ),
+    [pages],
+  );
+
+  const slideTo = useCallback(
+    (index: number): void => {
+      currentRef.current = Math.max(0, snapOffsets.indexOf(pages[index]));
+      scrollTo(pages[index], !reducedMotion);
     },
     [pages, snapOffsets, reducedMotion, scrollTo],
   );
@@ -109,16 +133,22 @@ export const useCarousel = ({
     autoPlay,
     canRotate: measured && !fits && !dragging,
     calm: reducedMotion || screenReader,
-    onTurn: useCallback(() => go('next'), [go]),
+    onTurn: useCallback(() => slideTo(getTarget('next')), [slideTo, getTarget]),
   });
 
-  const press = (direction: CarouselDirection): void => {
-    const page = go(direction);
-    AccessibilityInfo.announceForAccessibility(
-      t('components.carousel.pageStatus', { page, total: pages.length }),
-    );
-    restartWait();
-  };
+  const press = useCallback(
+    (index: number): void => {
+      slideTo(index);
+      AccessibilityInfo.announceForAccessibility(
+        t('components.carousel.pageStatus', {
+          page: index + 1,
+          total: pages.length,
+        }),
+      );
+      restartWait();
+    },
+    [slideTo, t, pages, restartWait],
+  );
 
   return {
     context: {
@@ -150,14 +180,18 @@ export const useCarousel = ({
       swiping,
       measured,
       fits: measured && fits,
-      page: place.page,
+      page,
       total: pages.length,
       canGoPrevious: loop || !place.atStart,
       canGoNext: loop || !place.atEnd,
-      goPrevious: () => press('previous'),
-      goNext: () => press('next'),
+      goPrevious: () => press(getTarget('previous')),
+      goNext: () => press(getTarget('next')),
       ...rotation,
     },
     setTouched,
+    goToPage: useCallback(
+      (target) => press(getCarouselPageIndex(pages, target)),
+      [press, pages],
+    ),
   };
 };

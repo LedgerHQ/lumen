@@ -1,5 +1,5 @@
 import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
-import { useEffect, useId } from 'react';
+import { useEffect, useId, useImperativeHandle } from 'react';
 import { Platform, ScrollView, StyleSheet } from 'react-native';
 import { useStyleSheet, useTheme } from '../../../../styles';
 import { useCommonTranslation } from '../../../../translations';
@@ -70,13 +70,21 @@ export function Carousel({
   itemsPerView,
   autoPlay = false,
   loop = false,
+  onPageChange,
+  ref,
   children,
   onTouchStart,
   onTouchEnd,
   onTouchCancel,
   ...props
 }: CarouselProps) {
-  const { context, setTouched } = useCarousel({ autoPlay, loop });
+  const { context, setTouched, goToPage } = useCarousel({
+    autoPlay,
+    loop,
+    onPageChange,
+  });
+
+  useImperativeHandle(ref, () => ({ goToPage }), [goToPage]);
 
   return (
     <CarouselProvider value={{ itemsPerView, autoPlay, ...context }}>

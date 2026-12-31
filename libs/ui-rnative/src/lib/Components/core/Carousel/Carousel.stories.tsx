@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native-web-vite';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Box, Text } from '../../primitives';
 import { Apps, Settings, User, Wallet } from '../../symbols';
 import {
@@ -22,6 +22,7 @@ import {
   CarouselPlayPause,
   CarouselPrevious,
 } from './Carousel';
+import type { CarouselRef } from './types';
 
 const meta = {
   component: Carousel,
@@ -279,6 +280,53 @@ export const WithPageIndicator: Story = {
       <CarouselPageIndicator />
     </Carousel>
   ),
+};
+
+export const WithGoToPage: Story = {
+  render: () => {
+    const names = ['Bitcoin', 'Ethereum', 'Solana'];
+    const ref = useRef<CarouselRef>(null);
+    const [page, setPage] = useState(1);
+
+    return (
+      <Box lx={{ gap: 's12' }}>
+        <Carousel
+          ref={ref}
+          itemsPerView={1}
+          onPageChange={setPage}
+          accessibilityLabel='Explore assets'
+        >
+          <CarouselContent>
+            {names.map((name) => (
+              <CarouselItem key={name}>
+                <Tile appearance='card' lx={{ width: 'full' }}>
+                  <TileContent>
+                    <TileTitle>{name}</TileTitle>
+                    <TileDescription>Trending</TileDescription>
+                  </TileContent>
+                </Tile>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+        <Box lx={{ flexDirection: 'row', alignItems: 'center', gap: 's8' }}>
+          {names.map((name, index) => (
+            <Button
+              key={name}
+              size='sm'
+              appearance={page === index + 1 ? 'base' : 'gray'}
+              onPress={() => ref.current?.goToPage(index + 1)}
+            >
+              {name}
+            </Button>
+          ))}
+          <Text typography='body3' lx={{ color: 'muted' }}>
+            {page} of {names.length}
+          </Text>
+        </Box>
+      </Box>
+    );
+  },
 };
 
 export const WithLoop: Story = {

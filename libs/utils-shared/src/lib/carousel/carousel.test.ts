@@ -2,6 +2,7 @@ import type { CarouselRow } from './carousel';
 import {
   getCarouselEdges,
   getCarouselPage,
+  getCarouselPageIndex,
   getCarouselPages,
   getCarouselTarget,
 } from './carousel';
@@ -90,5 +91,14 @@ describe('getCarouselPage', () => {
   it('stays in range past the ends', () => {
     expect(getCarouselPage(pages, -50).page).toBe(1);
     expect(getCarouselPage(pages, 400).page).toBe(3);
+  });
+});
+
+describe('getCarouselPageIndex', () => {
+  it('stays within the pages', () => {
+    const pages = [0, 220, 330];
+    expect(getCarouselPageIndex(pages, 2)).toBe(1);
+    expect(getCarouselPageIndex(pages, 0)).toBe(0);
+    expect(getCarouselPageIndex(pages, 9)).toBe(2);
   });
 });

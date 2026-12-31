@@ -1,18 +1,25 @@
 import type {
-  CarouselDirection,
   CarouselEdges,
   CarouselPage,
+  CarouselRef,
   CarouselRow,
 } from '@ledgerhq/lumen-utils-shared';
 import {
   getCarouselEdges,
   getCarouselPage,
+  getCarouselPageIndex,
   getCarouselPages,
   getCarouselTarget,
   shallowEqual,
 } from '@ledgerhq/lumen-utils-shared';
 import type { RefCallback } from 'react';
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { prefersReducedMotion } from '../../../../../utils/prefersReducedMotion/prefersReducedMotion';
 import { useCarouselAutoPlay } from './useCarouselAutoPlay';
 
@@ -45,10 +52,22 @@ const readRow = (content: HTMLElement): CarouselRow => {
   };
 };
 
+type GetPageIndex = (pages: number[], position: number) => number;
+
+const getNextIndex: GetPageIndex = (pages, position) =>
+  getCarouselTarget(pages, position, 'next');
+
+const getPreviousIndex: GetPageIndex = (pages, position) =>
+  getCarouselTarget(pages, position, 'previous');
+
 type Place = CarouselEdges &
   CarouselPage & { canGoPrevious: boolean; canGoNext: boolean };
 
-type UseCarouselParams = { autoPlay: boolean; loop: boolean };
+type UseCarouselParams = {
+  autoPlay: boolean;
+  loop: boolean;
+  onPageChange?: (page: number) => void;
+};
 
 type UseCarouselResult = {
   contentRef: RefCallback<HTMLUListElement>;
@@ -63,11 +82,13 @@ type UseCarouselResult = {
   canGoNext: boolean;
   goPrevious: () => void;
   goNext: () => void;
-} & Omit<ReturnType<typeof useCarouselAutoPlay>, 'restartWait'>;
+} & CarouselRef &
+  Omit<ReturnType<typeof useCarouselAutoPlay>, 'restartWait'>;
 
 export const useCarousel = ({
   autoPlay,
   loop,
+  onPageChange,
 }: UseCarouselParams): UseCarouselResult => {
   const [content, setContent] = useState<HTMLUListElement | null>(null);
   const [place, setPlace] = useState<Place | null>(null);
@@ -133,16 +154,24 @@ export const useCarousel = ({
     };
   }, [content]);
 
-  const go = useCallback(
-    (direction: CarouselDirection): void => {
+  const page = place?.page ?? 1;
+  const reportedPageRef = useRef(1);
+  useEffect(() => {
+    if (page === reportedPageRef.current) return;
+    reportedPageRef.current = page;
+    onPageChange?.(page);
+  }, [page, onPageChange]);
+
+  const slide = useCallback(
+    (getIndex: GetPageIndex): void => {
       if (!content) return;
       const pages = getCarouselPages(readRow(content));
       const from = slideRef.current ?? getPosition(content);
-      const target = getCarouselTarget(pages, from, direction);
-      slideRef.current = pages[target];
+      const target = pages[getIndex(pages, from)];
+      slideRef.current = target;
       // Not scrollIntoView, which would also scroll the page.
       content.scrollTo({
-        left: isRtl(content) ? -pages[target] : pages[target],
+        left: isRtl(content) ? -target : target,
         behavior: prefersReducedMotion() ? 'instant' : 'smooth',
       });
     },
@@ -152,13 +181,16 @@ export const useCarousel = ({
   const { restartWait, ...rotation } = useCarouselAutoPlay({
     autoPlay,
     canRotate: !!place && !place.fits,
-    onTurn: useCallback(() => go('next'), [go]),
+    onTurn: useCallback(() => slide(getNextIndex), [slide]),
   });
 
-  const press = (direction: CarouselDirection): void => {
-    go(direction);
-    restartWait();
-  };
+  const press = useCallback(
+    (getIndex: GetPageIndex): void => {
+      slide(getIndex);
+      restartWait();
+    },
+    [slide, restartWait],
+  );
 
   return {
     contentRef: setContent,
@@ -166,12 +198,16 @@ export const useCarousel = ({
     fits: !!place?.fits,
     atStart: place?.atStart ?? true,
     atEnd: place?.atEnd ?? true,
-    page: place?.page ?? 1,
+    page,
     total: place?.total ?? 1,
     canGoPrevious: loop || !!place?.canGoPrevious,
     canGoNext: loop || !!place?.canGoNext,
-    goPrevious: () => press('previous'),
-    goNext: () => press('next'),
+    goPrevious: () => press(getPreviousIndex),
+    goNext: () => press(getNextIndex),
+    goToPage: useCallback(
+      (target) => press((pages) => getCarouselPageIndex(pages, target)),
+      [press],
+    ),
     ...rotation,
   };
 };

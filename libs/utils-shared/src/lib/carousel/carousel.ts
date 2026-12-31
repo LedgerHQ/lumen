@@ -10,6 +10,13 @@ export type CarouselDirection = 'next' | 'previous';
 
 export type CarouselPage = { page: number; total: number };
 
+export type CarouselRef = {
+  /**
+   * Slides to a page, counted from 1. A page out of range goes to the nearest one.
+   */
+  goToPage: (page: number) => void;
+};
+
 export type CarouselEdges = { fits: boolean; atStart: boolean; atEnd: boolean };
 
 /** Scroll offsets get rounded, so two offsets this close are the same. */
@@ -54,6 +61,12 @@ export const getCarouselTarget = (
   const before = pages.filter((page) => page < position - TOLERANCE).length;
   return (before || pages.length) - 1;
 };
+
+/**
+ * Index of a page counted from 1, kept within the existing pages.
+ */
+export const getCarouselPageIndex = (pages: number[], page: number): number =>
+  Math.min(Math.max(page, 1), pages.length) - 1;
 
 export const getCarouselEdges = (
   position: number,

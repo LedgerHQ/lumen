@@ -8,6 +8,7 @@ import {
 } from '@jest/globals';
 import { ledgerLiveThemes } from '@ledgerhq/lumen-design-core';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { createRef } from 'react';
 import type { ReactElement, ReactNode } from 'react';
 import { AccessibilityInfo, ScrollView } from 'react-native';
 import { PageIndicator } from '../PageIndicator';
@@ -21,7 +22,7 @@ import {
   CarouselPlayPause,
   CarouselPrevious,
 } from './Carousel';
-import type { CarouselProps } from './types';
+import type { CarouselProps, CarouselRef } from './types';
 
 const TestWrapper = ({ children }: { children: ReactNode }) => (
   <ThemeProvider themes={ledgerLiveThemes} colorScheme='dark' locale='en'>
@@ -34,7 +35,10 @@ const GAP = 12;
 const STEP = WIDTH + GAP;
 
 type Options = Partial<
-  Pick<CarouselProps, 'autoPlay' | 'loop' | 'itemsPerView'>
+  Pick<
+    CarouselProps,
+    'autoPlay' | 'loop' | 'itemsPerView' | 'onPageChange' | 'ref'
+  >
 > & { count?: number };
 
 const carousel = ({
@@ -277,6 +281,75 @@ describe('Carousel', () => {
 
       fireEvent.press(next());
       expect(scrollTo).toHaveBeenLastCalledWith({ x: 0, y: 0, animated: true });
+    });
+  });
+
+  describe('onPageChange', () => {
+    it('should be called once per change, and not at first', () => {
+      const onPageChange = jest.fn();
+      renderCarousel({ onPageChange });
+      expect(onPageChange).not.toHaveBeenCalled();
+
+      fireEvent.press(next());
+      expect(onPageChange).toHaveBeenLastCalledWith(2);
+
+      fireEvent(scrollView(), 'scrollBeginDrag');
+      scroll(2 * STEP);
+      expect(onPageChange).toHaveBeenLastCalledWith(3);
+      expect(onPageChange).toHaveBeenCalledTimes(2);
+    });
+
+    it('should be called when the rotation turns the page', () => {
+      const onPageChange = jest.fn();
+      renderCarousel({ autoPlay: true, onPageChange });
+
+      wait(5000);
+      expect(onPageChange).toHaveBeenCalledTimes(1);
+      expect(onPageChange).toHaveBeenCalledWith(2);
+    });
+  });
+
+  describe('goToPage', () => {
+    it('should slide to the page and announce it', () => {
+      const ref = createRef<CarouselRef>();
+      const onPageChange = jest.fn();
+      renderCarousel({ ref, onPageChange });
+      scrollTo.mockImplementation(() => undefined);
+
+      act(() => ref.current?.goToPage(3));
+      expect(scrollTo).toHaveBeenLastCalledWith({
+        x: 2 * STEP,
+        y: 0,
+        animated: true,
+      });
+      expect(onPageChange).toHaveBeenCalledTimes(1);
+      expect(onPageChange).toHaveBeenCalledWith(3);
+      expect(AccessibilityInfo.announceForAccessibility).toHaveBeenCalledWith(
+        'Page 3 of 3',
+      );
+    });
+
+    it('should go to the nearest page when out of range', () => {
+      const ref = createRef<CarouselRef>();
+      renderCarousel({ ref });
+
+      act(() => ref.current?.goToPage(9));
+      expect(next()).toBeDisabled();
+      act(() => ref.current?.goToPage(0));
+      expect(previous()).toBeDisabled();
+    });
+
+    it('should be followed by a full wait', () => {
+      const ref = createRef<CarouselRef>();
+      renderCarousel({ autoPlay: true, ref });
+
+      wait(4000);
+      act(() => ref.current?.goToPage(2));
+      scrollTo.mockClear();
+      wait(4000);
+      expect(scrollTo).not.toHaveBeenCalled();
+      wait(1000);
+      expect(scrollTo).toHaveBeenCalledTimes(1);
     });
   });
 
