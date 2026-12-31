@@ -1,4 +1,4 @@
-import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
+import { createSafeContext, shallowEqual } from '@ledgerhq/lumen-utils-shared';
 import { useEffect, useId, useImperativeHandle } from 'react';
 import { Platform, ScrollView, StyleSheet } from 'react-native';
 import { useStyleSheet, useTheme } from '../../../../styles';
@@ -184,10 +184,13 @@ export function CarouselItem({ style, onLayout, ...props }: CarouselItemProps) {
       onLayout={(event) => {
         onLayout?.(event);
         const { x, width: itemWidth } = event.nativeEvent.layout;
-        setFrames((frames) => ({
-          ...frames,
-          [id]: { start: x, end: x + itemWidth },
-        }));
+        const frame = { start: x, end: x + itemWidth };
+        // A height change alone must not pull back a swipe.
+        setFrames((frames) =>
+          frames[id] && shallowEqual(frames[id], frame)
+            ? frames
+            : { ...frames, [id]: frame },
+        );
       }}
       {...props}
     />

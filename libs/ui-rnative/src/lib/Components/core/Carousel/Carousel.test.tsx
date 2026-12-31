@@ -414,6 +414,18 @@ describe('Carousel', () => {
   });
 
   describe('resizing', () => {
+    it('should not move when only the height of an item changes', () => {
+      renderCarousel();
+      scrollTo.mockClear();
+
+      fireEvent(scrollView(), 'scrollBeginDrag');
+      scroll(70);
+      fireEvent(screen.getAllByTestId('item')[1], 'layout', {
+        nativeEvent: { layout: { x: STEP, y: 0, width: WIDTH, height: 80 } },
+      });
+      expect(scrollTo).not.toHaveBeenCalled();
+    });
+
     it('should keep the current item at the start', () => {
       renderCarousel();
       fireEvent.press(next());

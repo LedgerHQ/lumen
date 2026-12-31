@@ -123,7 +123,11 @@ export const useCarousel = ({
     };
     const measure = (): void => {
       pages = getCarouselPages(readRow(content));
-      endSlide();
+      // Items added during a slide don't stop it.
+      if ((slideRef.current ?? 0) > getMax(content) + 1) {
+        slideRef.current = null;
+      }
+      follow();
     };
     const resizeObserver =
       typeof ResizeObserver === 'undefined'
@@ -150,6 +154,7 @@ export const useCarousel = ({
       mutationObserver.disconnect();
       content.removeEventListener('scroll', follow);
       ends.forEach((type) => content.removeEventListener(type, endSlide));
+      slideRef.current = null;
       setPlace(null);
     };
   }, [content]);
@@ -168,7 +173,9 @@ export const useCarousel = ({
       const pages = getCarouselPages(readRow(content));
       const from = slideRef.current ?? getPosition(content);
       const target = pages[getIndex(pages, from)];
-      slideRef.current = target;
+      // Without a move, no scroll event would end the slide.
+      slideRef.current =
+        Math.abs(target - getPosition(content)) > 1 ? target : null;
       // Not scrollIntoView, which would also scroll the page.
       content.scrollTo({
         left: isRtl(content) ? -target : target,

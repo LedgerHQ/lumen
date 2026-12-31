@@ -269,6 +269,47 @@ describe('Carousel', () => {
           expect(screen.getByRole('status')).toHaveTextContent('Page 1 of 2');
         },
       );
+
+      it('should keep going when items are added', async () => {
+        const onPageChange = vi.fn();
+        const { rerender } = render(carousel({ onPageChange }));
+
+        fireEvent.click(next());
+        slideTo(5);
+        await act(async () => rerender(carousel({ onPageChange, count: 5 })));
+        expect(screen.getByRole('status')).toHaveTextContent('Page 2 of 5');
+        expect(onPageChange).toHaveBeenCalledExactlyOnceWith(2);
+      });
+
+      it('should end when the content is replaced', () => {
+        const messages = (key: string) => (
+          <Carousel aria-label='Announcements'>
+            <CarouselContent key={key}>
+              <CarouselItem>Message 1</CarouselItem>
+              <CarouselItem>Message 2</CarouselItem>
+            </CarouselContent>
+            <CarouselNext />
+          </Carousel>
+        );
+        const { rerender } = render(messages('old'));
+        fireEvent.click(next());
+        slideTo(0);
+        expect(screen.getByRole('status')).toHaveTextContent('Page 2 of 2');
+
+        rerender(messages('new'));
+        expect(screen.getByRole('status')).toHaveTextContent('Page 1 of 2');
+      });
+
+      it('should end when its page is removed', async () => {
+        const { rerender } = render(carousel());
+
+        fireEvent.click(next());
+        slideTo(5);
+        fireEvent.click(next());
+        slideTo(10);
+        await act(async () => rerender(carousel({ count: 2 })));
+        expect(screen.getByRole('status')).toHaveTextContent('Page 1 of 2');
+      });
     });
 
     it('should move by a full page when several items are visible', () => {
@@ -422,6 +463,17 @@ describe('Carousel', () => {
       expect(offset).toBe(200);
       act(() => ref.current?.goToPage(0));
       expect(offset).toBe(0);
+    });
+
+    it('should follow the scroll after going to the current page', () => {
+      const ref = createRef<CarouselRef>();
+      render(carousel({ ref }));
+      Element.prototype.scrollTo = vi.fn();
+
+      act(() => ref.current?.goToPage(1));
+      offset = 100;
+      fireEvent.scroll(screen.getByRole('list'));
+      expect(screen.getByRole('status')).toHaveTextContent('Page 2 of 3');
     });
 
     it('should be followed by a full wait', () => {
