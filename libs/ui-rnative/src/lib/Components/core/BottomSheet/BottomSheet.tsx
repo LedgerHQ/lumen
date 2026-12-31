@@ -3,6 +3,7 @@ import { BottomSheetModal as GorhomBottomSheetModal } from '@gorhom/bottom-sheet
 import { createSafeContext, useMergedRef } from '@ledgerhq/lumen-utils-shared';
 import {
   useCallback,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -11,6 +12,10 @@ import {
 } from 'react';
 import { StyleSheet } from 'react-native';
 import { useStyleSheet } from '../../../../styles';
+import {
+  LumenStyleSheetContextProvider,
+  useLumenStyleSheetContext,
+} from '../../../../styles/provider';
 import { RuntimeConstants } from '../../../utils';
 import type { BottomSheetHeaderSlot } from './BottomSheetHeaderSlot';
 import {
@@ -19,6 +24,10 @@ import {
 } from './BottomSheetHeaderSlot';
 import { CustomBackdrop } from './CustomBackdrop';
 import { CustomHandle, HiddenHandle } from './CustomHandle';
+import {
+  createStyleSheetBridge,
+  withStyleSheetBridge,
+} from './StyleSheetBridge';
 import type { BottomSheetProps } from './types';
 
 const OFFSET_TOP = 25;
@@ -110,10 +119,38 @@ export function BottomSheet({
   const [isOpen, setIsOpen] = useState(false);
   const [hasFooter, setHasFooter] = useState(false);
   const [headerSlot] = useState(createHeaderSlot);
+
+  // gorhom renders the sheet through a portal, under the app's portal host:
+  // provide the theme of the place the sheet is declared again, so a sheet
+  // opened inside a ScopedColorScheme keeps its scheme.
+  const styleSheetContext = useLumenStyleSheetContext({
+    consumerName: 'BottomSheet',
+    contextRequired: true,
+  });
+  const [styleSheetBridge] = useState(() =>
+    createStyleSheetBridge(styleSheetContext),
+  );
+  useLayoutEffect(() => {
+    styleSheetBridge.set(styleSheetContext);
+  }, [styleSheetBridge, styleSheetContext]);
+
   const [handles] = useState(() => ({
-    visible: createHandleWithHeader(headerSlot, CustomHandle),
-    hidden: createHandleWithHeader(headerSlot, HiddenHandle),
+    visible: withStyleSheetBridge(
+      styleSheetBridge,
+      createHandleWithHeader(headerSlot, CustomHandle),
+    ),
+    hidden: withStyleSheetBridge(
+      styleSheetBridge,
+      createHandleWithHeader(headerSlot, HiddenHandle),
+    ),
   }));
+  const bridgedBackgroundComponent = useMemo(
+    () =>
+      backgroundComponent
+        ? withStyleSheetBridge(styleSheetBridge, backgroundComponent)
+        : backgroundComponent,
+    [styleSheetBridge, backgroundComponent],
+  );
 
   const styles = useStyles({
     shadow: hideBackdrop && isOpen,
@@ -155,14 +192,16 @@ export function BottomSheet({
   const renderBackdrop = useCallback(
     (backdropProps: React.ComponentProps<typeof CustomBackdrop>) => {
       return (
-        <CustomBackdrop
-          backdropPressBehavior={backdropPressBehavior}
-          onPress={onBackdropPress}
-          {...backdropProps}
-        />
+        <LumenStyleSheetContextProvider value={styleSheetContext}>
+          <CustomBackdrop
+            backdropPressBehavior={backdropPressBehavior}
+            onPress={onBackdropPress}
+            {...backdropProps}
+          />
+        </LumenStyleSheetContextProvider>
       );
     },
-    [backdropPressBehavior, onBackdropPress],
+    [backdropPressBehavior, onBackdropPress, styleSheetContext],
   );
 
   const handleChange: BottomSheetProps['onChange'] = useCallback(
@@ -200,7 +239,7 @@ export function BottomSheet({
       ref={mergedRefs}
       style={styles.root}
       backgroundStyle={backgroundComponent ? undefined : styles.background}
-      backgroundComponent={backgroundComponent}
+      backgroundComponent={bridgedBackgroundComponent}
       onChange={handleChange}
       onAnimate={handleAnimate}
       /**
@@ -228,18 +267,20 @@ export function BottomSheet({
       handleComponent={hideHandle ? handles.hidden : handles.visible}
       backdropComponent={hideBackdrop ? undefined : renderBackdrop}
     >
-      <BottomSheetProvider
-        value={{
-          onBack,
-          hideCloseButton,
-          onHeaderClosePressed,
-          hasFooter,
-          setHasFooter,
-          headerSlot,
-        }}
-      >
-        {children}
-      </BottomSheetProvider>
+      <LumenStyleSheetContextProvider value={styleSheetContext}>
+        <BottomSheetProvider
+          value={{
+            onBack,
+            hideCloseButton,
+            onHeaderClosePressed,
+            hasFooter,
+            setHasFooter,
+            headerSlot,
+          }}
+        >
+          {children}
+        </BottomSheetProvider>
+      </LumenStyleSheetContextProvider>
     </GorhomBottomSheetModal>
   );
 }

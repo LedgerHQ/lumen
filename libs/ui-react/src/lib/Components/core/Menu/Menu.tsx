@@ -10,6 +10,7 @@ import { useControllableState } from '../../../../utils/useControllableState';
 import { Check, ChevronRight } from '../../symbols';
 import { Divider } from '../Divider';
 import { Switch } from '../Switch';
+import { useScopedColorScheme } from '../ThemeProvider';
 import type {
   MenuProps,
   MenuTriggerProps,
@@ -131,12 +132,13 @@ function MenuSubContent({
   onClick,
   ...props
 }: MenuSubContentProps) {
+  const scopedColorScheme = useScopedColorScheme();
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner className='z-menu' side='right' sideOffset={4}>
         <MenuPrimitive.Popup
           data-slot='menu-sub-content'
-          className={cn(contentStyles, className)}
+          className={cn(contentStyles, scopedColorScheme, className)}
           onClick={(e) => {
             e.stopPropagation();
             onClick?.(e);
@@ -161,6 +163,7 @@ function MenuContent({
   onClick,
   ...props
 }: MenuContentProps) {
+  const scopedColorScheme = useScopedColorScheme();
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
@@ -173,7 +176,7 @@ function MenuContent({
       >
         <MenuPrimitive.Popup
           data-slot='menu-content'
-          className={cn(contentStyles, className)}
+          className={cn(contentStyles, scopedColorScheme, className)}
           onClick={(e) => {
             e.stopPropagation();
             onClick?.(e);

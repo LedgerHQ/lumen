@@ -14,3 +14,16 @@
  * `dist` becomes a one-line change here instead of a breaking change for them.
  */
 @source "./dist/lib";
+
+/*
+ * `useBreakpoint` reads `--breakpoint-*` in the browser. Tailwind drops theme
+ * variables no CSS uses, so use each one here to keep it, app override included.
+ */
+:root {
+  --lumen-breakpoint-xs: var(--breakpoint-xs);
+  --lumen-breakpoint-sm: var(--breakpoint-sm);
+  --lumen-breakpoint-md: var(--breakpoint-md);
+  --lumen-breakpoint-lg: var(--breakpoint-lg);
+  --lumen-breakpoint-xl: var(--breakpoint-xl);
+  --lumen-breakpoint-2xl: var(--breakpoint-2xl);
+}

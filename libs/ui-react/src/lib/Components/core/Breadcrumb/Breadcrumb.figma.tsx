@@ -3,7 +3,7 @@ import { Breadcrumb, BreadcrumbItem } from './Breadcrumb';
 
 figma.connect(
   Breadcrumb,
-  'https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7?node-id=23359-119881',
+  'https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7?node-id=23363-119977',
   {
     imports: [
       "import { Breadcrumb, BreadcrumbItem } from '@ledgerhq/lumen-ui-react'",

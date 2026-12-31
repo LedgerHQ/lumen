@@ -69,6 +69,14 @@ Use `density='compact'` where space is tight, such as a table footer. It keeps t
 <Pagination className='hidden md:flex' {...paginationProps} />
 ```
 
+Without server rendering, `useBreakpointValue` does it with a single `Pagination`. See [Responsiveness →](?path=/docs/getting-started-responsiveness--docs).
+
+```tsx
+const density = useBreakpointValue({ base: 'compact', md: 'expanded' });
+
+<Pagination density={density} {...paginationProps} />;
+```
+
 ## Accessibility
 
 - Root element is a `<nav>` with an accessible name
