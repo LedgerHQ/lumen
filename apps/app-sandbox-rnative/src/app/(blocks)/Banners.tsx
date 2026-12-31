@@ -35,7 +35,7 @@ export default function Banners() {
 
   return (
     <Box lx={{ flexDirection: 'column', gap: 's16', width: 'full' }}>
-      {/* Card */}
+      {/* Inline */}
       <Banner appearance='gray' icon={InformationFill}>
         <BannerContent>
           <BannerTitle>Network congestion</BannerTitle>
@@ -95,12 +95,12 @@ export default function Banners() {
         </Banner>
       ) : (
         <Button appearance='gray' size='sm' onPress={() => setShowCard(true)}>
-          Show the card again
+          Show the inline banner again
         </Button>
       )}
 
-      {/* Bar */}
-      <Banner layout='bar'>
+      {/* Global */}
+      <Banner layout='global'>
         <BannerContent>
           <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
           <BannerActions>
@@ -110,7 +110,7 @@ export default function Banners() {
           </BannerActions>
         </BannerContent>
       </Banner>
-      <Banner layout='bar' appearance='accent'>
+      <Banner layout='global' appearance='accent'>
         <BannerContent>
           <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
           <BannerActions>
@@ -120,14 +120,14 @@ export default function Banners() {
           </BannerActions>
         </BannerContent>
       </Banner>
-      <Banner layout='bar' appearance='yellow' icon={WarningFill}>
+      <Banner layout='global' appearance='yellow' icon={WarningFill}>
         <BannerContent>
           <BannerDescription>
             Swaps are paused on Sunday from 2 to 4 AM.
           </BannerDescription>
         </BannerContent>
       </Banner>
-      <Banner layout='bar' appearance='accent' onClose={noop}>
+      <Banner layout='global' appearance='accent' onClose={noop}>
         <BannerContent>
           <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
           <BannerActions>
@@ -142,7 +142,7 @@ export default function Banners() {
       </Banner>
       {showBar ? (
         <Banner
-          layout='bar'
+          layout='global'
           appearance='green'
           icon={CheckmarkCircleFill}
           onClose={() => setShowBar(false)}
@@ -158,15 +158,15 @@ export default function Banners() {
         </Banner>
       ) : (
         <Button appearance='gray' size='sm' onPress={() => setShowBar(true)}>
-          Show the bar again
+          Show the global banner again
         </Button>
       )}
 
-      {/* Bar colors */}
+      {/* Global colors */}
       {appearances.map((appearance) => (
-        <Banner key={appearance} layout='bar' appearance={appearance}>
+        <Banner key={appearance} layout='global' appearance={appearance}>
           <BannerContent>
-            <BannerDescription>{`Bar in ${appearance}`}</BannerDescription>
+            <BannerDescription>{`Global in ${appearance}`}</BannerDescription>
           </BannerContent>
         </Banner>
       ))}

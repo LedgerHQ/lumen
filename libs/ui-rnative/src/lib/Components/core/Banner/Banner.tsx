@@ -46,7 +46,7 @@ const useRootStyles = (appearance: BannerAppearance, closable: boolean) => {
       };
 
       return {
-        card: {
+        inline: {
           flexDirection: 'row',
           width: t.sizes.full,
           alignItems: 'flex-start',
@@ -56,7 +56,7 @@ const useRootStyles = (appearance: BannerAppearance, closable: boolean) => {
           paddingVertical: t.spacings.s10,
           backgroundColor: fills[appearance],
         },
-        bar: {
+        global: {
           flexDirection: 'row',
           width: t.sizes.full,
           alignItems: 'center',
@@ -66,7 +66,7 @@ const useRootStyles = (appearance: BannerAppearance, closable: boolean) => {
           paddingVertical: t.spacings.s12,
           backgroundColor: fills[appearance],
         },
-        barClose: {
+        globalClose: {
           position: 'absolute',
           top: 0,
           bottom: 0,
@@ -82,13 +82,13 @@ const useRootStyles = (appearance: BannerAppearance, closable: boolean) => {
 const usePartStyles = (layout: BannerLayout, hasIcon = false) => {
   return useStyleSheet(
     (t) => ({
-      cardContent: {
+      inlineContent: {
         flex: 1,
         flexDirection: 'row',
         alignItems: 'flex-start',
         gap: t.spacings.s8,
       },
-      barContent: {
+      globalContent: {
         flexGrow: 1,
         flexShrink: 1,
         flexBasis: 'auto',
@@ -97,7 +97,7 @@ const usePartStyles = (layout: BannerLayout, hasIcon = false) => {
         justifyContent: 'center',
         gap: t.spacings.s8,
       },
-      barText: {
+      globalText: {
         flexShrink: 1,
         flexDirection: 'row',
         flexWrap: 'wrap',
@@ -105,8 +105,8 @@ const usePartStyles = (layout: BannerLayout, hasIcon = false) => {
         justifyContent: 'center',
         gap: t.spacings.s8,
       },
-      barDescription: { flexShrink: 1 },
-      cardIcon: {
+      globalDescription: { flexShrink: 1 },
+      inlineIcon: {
         flexShrink: 0,
         flexDirection: 'row',
         alignItems: 'center',
@@ -117,7 +117,7 @@ const usePartStyles = (layout: BannerLayout, hasIcon = false) => {
         width: 0,
         overflow: 'hidden',
       },
-      cardText: {
+      inlineText: {
         marginEnd: t.spacings.s8,
         paddingVertical: t.spacings.s4,
         flex: 1,
@@ -131,13 +131,13 @@ const usePartStyles = (layout: BannerLayout, hasIcon = false) => {
       description: StyleSheet.flatten([
         t.typographies.body2,
         { color: t.colors.text.base },
-        layout === 'bar' && !hasIcon && { textAlign: 'center' as const },
+        layout === 'global' && !hasIcon && { textAlign: 'center' as const },
       ]),
       actions: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         gap: t.spacings.s4,
-        marginTop: layout === 'card' ? t.spacings.s4 : 0,
+        marginTop: layout === 'inline' ? t.spacings.s4 : 0,
       },
       trailing: {
         flexShrink: 0,
@@ -153,7 +153,7 @@ const usePartStyles = (layout: BannerLayout, hasIcon = false) => {
 /**
  * A message about the screen or the app, with an optional icon, title, actions and close button.
  *
- * The `card` layout sits in the content. The `bar` layout spans the screen,
+ * The `inline` layout sits in the content. The `global` layout spans the screen,
  * with its content centered and `BannerTrailing` and the close button at the end.
  *
  * @see {@link https://lumen-storybook-rn.ledger.com/?path=/docs/rnative-banner--docs Guidelines}
@@ -181,7 +181,7 @@ const usePartStyles = (layout: BannerLayout, hasIcon = false) => {
  *   </BannerContent>
  * </Banner>
  *
- * <Banner layout='bar' appearance='accent' onClose={hide}>
+ * <Banner layout='global' appearance='accent' onClose={hide}>
  *   <BannerContent>
  *     <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
  *   </BannerContent>
@@ -189,7 +189,7 @@ const usePartStyles = (layout: BannerLayout, hasIcon = false) => {
  */
 export function Banner({
   appearance = 'gray',
-  layout = 'card',
+  layout = 'inline',
   icon,
   onClose,
   closeAriaLabel,
@@ -214,19 +214,22 @@ export function Banner({
     />
   ) : null;
 
-  const isBar = layout === 'bar';
+  const isGlobal = layout === 'global';
 
   return (
     <BannerProvider value={{ layout, appearance, icon }}>
       <Box
         lx={lx}
-        style={StyleSheet.flatten([isBar ? styles.bar : styles.card, style])}
+        style={StyleSheet.flatten([
+          isGlobal ? styles.global : styles.inline,
+          style,
+        ])}
         {...props}
       >
         {children}
         {closeButton &&
-          (isBar ? (
-            <View style={styles.barClose}>{closeButton}</View>
+          (isGlobal ? (
+            <View style={styles.globalClose}>{closeButton}</View>
           ) : (
             closeButton
           ))}
@@ -236,7 +239,7 @@ export function Banner({
 }
 
 /**
- * Holds the icon, title, description and actions. On the bar, it is the centered part.
+ * Holds the icon, title, description and actions. On the global banner, it is the centered part.
  */
 export function BannerContent({
   style,
@@ -254,26 +257,26 @@ export function BannerContent({
   const styles = usePartStyles(layout);
   const iconElement = Icon && <Icon lx={{ color: iconColors[appearance] }} />;
 
-  return layout === 'card' ? (
-    <View style={StyleSheet.flatten([styles.cardContent, style])} {...props}>
+  return layout === 'inline' ? (
+    <View style={StyleSheet.flatten([styles.inlineContent, style])} {...props}>
       {iconElement && (
-        <View style={styles.cardIcon}>
+        <View style={styles.inlineIcon}>
           <Text style={styles.iconSpacer} />
           {iconElement}
         </View>
       )}
-      <View style={styles.cardText}>{children}</View>
+      <View style={styles.inlineText}>{children}</View>
     </View>
   ) : (
-    <View style={StyleSheet.flatten([styles.barContent, style])} {...props}>
+    <View style={StyleSheet.flatten([styles.globalContent, style])} {...props}>
       {iconElement}
-      <View style={styles.barText}>{children}</View>
+      <View style={styles.globalText}>{children}</View>
     </View>
   );
 }
 
 /**
- * The title of a card, announced as a header.
+ * The title of an inline banner, announced as a header.
  */
 export function BannerTitle({
   numberOfLines = 2,
@@ -314,14 +317,14 @@ export function BannerDescription({
   return (
     <View
       style={StyleSheet.flatten([
-        layout === 'bar' && styles.barDescription,
+        layout === 'global' && styles.globalDescription,
         style,
       ])}
       {...props}
     >
       {isTextChildren(children) ? (
         <Text
-          numberOfLines={numberOfLines ?? (layout === 'bar' ? 2 : 5)}
+          numberOfLines={numberOfLines ?? (layout === 'global' ? 2 : 5)}
           style={styles.description}
         >
           {children}

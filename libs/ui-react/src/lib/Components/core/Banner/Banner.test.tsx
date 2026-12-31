@@ -63,7 +63,7 @@ describe('Banner', () => {
       expect(screen.getByText('Trailing')).toBeInTheDocument();
     });
 
-    it('should render the card as a div that forwards ref and className', () => {
+    it('should render the inline banner as a div that forwards ref and className', () => {
       const ref = { current: null };
       const { container } = render(
         <Banner ref={ref} className='mb-16'>
@@ -78,9 +78,9 @@ describe('Banner', () => {
       expect(ref.current).toBe(container.firstChild);
     });
 
-    it('should render the bar as a section', () => {
+    it('should render the global banner as a section', () => {
       const { container } = render(
-        <Banner layout='bar' aria-label='Announcement'>
+        <Banner layout='global' aria-label='Announcement'>
           <BannerContent>
             <BannerDescription>Message</BannerDescription>
           </BannerContent>
@@ -131,7 +131,7 @@ describe('Banner', () => {
       ['red', 'bg-error-transparent'],
       ['green', 'bg-success-transparent'],
       ['yellow', 'bg-warning-transparent'],
-    ])('should apply the %s card fill', (appearance, className) => {
+    ])('should apply the %s inline fill', (appearance, className) => {
       const { container } = render(
         <Banner appearance={appearance}>
           <BannerContent>
@@ -149,9 +149,13 @@ describe('Banner', () => {
       ['red', 'bg-error-transparent'],
       ['green', 'bg-success-transparent'],
       ['yellow', 'bg-warning-transparent'],
-    ])('should apply the %s bar fill', (appearance, className) => {
+    ])('should apply the %s global fill', (appearance, className) => {
       const { container } = render(
-        <Banner layout='bar' appearance={appearance} aria-label='Announcement'>
+        <Banner
+          layout='global'
+          appearance={appearance}
+          aria-label='Announcement'
+        >
           <BannerContent>
             <BannerDescription>Message</BannerDescription>
           </BannerContent>
@@ -163,7 +167,7 @@ describe('Banner', () => {
   });
 
   describe('Icon', () => {
-    it.each(['card', 'bar'] as const)(
+    it.each(['inline', 'global'] as const)(
       'should show no icon on the %s by default',
       (layout) => {
         const { container } = render(
@@ -178,7 +182,7 @@ describe('Banner', () => {
       },
     );
 
-    it.each(['card', 'bar'] as const)(
+    it.each(['inline', 'global'] as const)(
       'should show the icon inside BannerContent on the %s',
       (layout) => {
         render(
@@ -270,7 +274,7 @@ describe('Banner', () => {
       ).toBeInTheDocument();
     });
 
-    it.each(['card', 'bar'] as const)(
+    it.each(['inline', 'global'] as const)(
       'should render BannerTrailing before the close button on the %s',
       (layout) => {
         render(
@@ -301,7 +305,7 @@ describe('Banner', () => {
   });
 
   describe('Accessibility', () => {
-    it('should not expose the card as a region', () => {
+    it('should not expose the inline banner as a region', () => {
       render(
         <Banner>
           <BannerContent>
@@ -314,9 +318,9 @@ describe('Banner', () => {
       expect(screen.queryByRole('region')).not.toBeInTheDocument();
     });
 
-    it('should name the bar region with aria-label', () => {
+    it('should name the global region with aria-label', () => {
       render(
-        <Banner layout='bar' aria-label='Announcement'>
+        <Banner layout='global' aria-label='Announcement'>
           <BannerContent>
             <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
           </BannerContent>
@@ -363,13 +367,13 @@ describe('Banner', () => {
 
   describe('BannerDescription', () => {
     it.each([
-      ['card', 'line-clamp-5'],
-      ['bar', 'line-clamp-2'],
+      ['inline', 'line-clamp-5'],
+      ['global', 'line-clamp-2'],
     ] as const)(
       'should limit the description on the %s to %s by default',
       (layout, className) => {
         render(
-          <Banner layout={layout as 'bar'} aria-label='Announcement'>
+          <Banner layout={layout as 'global'} aria-label='Announcement'>
             <BannerContent>
               <BannerDescription>Message</BannerDescription>
             </BannerContent>
@@ -405,9 +409,9 @@ describe('Banner', () => {
       },
     );
 
-    it('should center the bar text only without an icon', () => {
+    it('should center the global text only without an icon', () => {
       const { rerender } = render(
-        <Banner layout='bar' aria-label='Announcement'>
+        <Banner layout='global' aria-label='Announcement'>
           <BannerContent data-testid='content'>
             <BannerDescription>Message</BannerDescription>
           </BannerContent>
@@ -417,7 +421,7 @@ describe('Banner', () => {
 
       rerender(
         <Banner
-          layout='bar'
+          layout='global'
           aria-label='Announcement'
           icon={() => <svg aria-hidden='true' />}
         >

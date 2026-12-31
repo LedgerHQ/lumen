@@ -5,7 +5,7 @@ import type { IconProps } from '../../symbols/Icon';
 
 export type BannerAppearance = 'gray' | 'accent' | 'red' | 'green' | 'yellow';
 
-export type BannerLayout = 'card' | 'bar';
+export type BannerLayout = 'inline' | 'global';
 
 export type BannerProps = {
   /**
@@ -15,8 +15,8 @@ export type BannerProps = {
    */
   appearance?: BannerAppearance;
   /**
-   * A card sits in the content; a bar spans the screen with its content centered.
-   * @default card
+   * `inline` sits in the content; `global` spans the screen with its content centered.
+   * @default inline
    */
   layout?: BannerLayout;
   /**
@@ -70,7 +70,7 @@ export type BannerDescriptionProps = {
   /**
    * Maximum number of lines before the text is cut with an ellipsis.
    * `0` means no limit: the text wraps fully. Only applies to text children.
-   * @default 5 on the card, 2 on the bar
+   * @default 5 on `inline`, 2 on `global`
    */
   numberOfLines?: number;
 } & Omit<ViewProps, 'children'>;

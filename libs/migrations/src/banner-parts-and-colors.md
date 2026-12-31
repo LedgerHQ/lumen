@@ -102,7 +102,7 @@ changes:
   - change: changed
     surface: export
     ref: '@ledgerhq/lumen-ui-rnative#Banner'
-    signal: visual # no default icon, and smaller card padding
+    signal: visual # no default icon, and smaller padding
     detect:
       - { pattern: '<Banner\b', expect: review }
 ---
@@ -174,7 +174,7 @@ React Native: the same, imported from `@ledgerhq/lumen-ui-rnative` and
   `numberOfLines={0}` to `BannerDescription`.
 - Other selectors on Banner's inner elements no longer match: style the part
   you pass instead. Default: remove the selector.
-- Leave `layout` out: the old Banner is the default `card` layout.
+- Leave `layout` out: the old Banner is the default `inline` layout.
 
 ## Verify
 
