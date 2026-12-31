@@ -109,4 +109,5 @@ export type CarouselContextValue = {
   goNext: () => void;
   stopped: boolean;
   setStopped: (stopped: boolean) => void;
+  setFocused: (focused: boolean) => void;
 };

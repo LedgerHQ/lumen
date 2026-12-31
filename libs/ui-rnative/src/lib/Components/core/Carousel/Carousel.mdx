@@ -53,6 +53,8 @@ With `loop`, Next goes back to the first item after the last, and Previous goes 
 
 With `autoPlay`, the carousel moves to the next page every 5 seconds. After the last item, it slides back to the first.
 
+**`CarouselPlayPause` is mandatory with `autoPlay`**, and must stay visible. Without it, the carousel fails accessibility requirements.
+
 The rotation waits while a finger is on the carousel or the app is in the background. It doesn't start on its own when a screen reader is on.
 
 <Canvas of={CarouselStories.WithAutoPlay} />
@@ -89,7 +91,7 @@ A phone has little room beside the message, so show the pause button only: peopl
 - `accessibilityLabel` is required. Name the carousel after its content, such as `'Announcements'`.
 - Pressing a button announces the page, such as "Page 2 of 3". The rotation is never announced.
 - The page indicator is hidden from screen readers, which already get the page.
-- With `autoPlay`, always add a `CarouselPlayPause`, or another way to stop the rotation. Content that moves on its own for more than 5 seconds must be stoppable (WCAG 2.2.2).
+- `CarouselPlayPause` is mandatory with `autoPlay`: users must be able to stop content that moves on its own for more than 5 seconds (WCAG 2.2.2). Pausing on touch is not enough.
 
 </Tab>
 <Tab label="Implementation">

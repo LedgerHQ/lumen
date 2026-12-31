@@ -56,7 +56,6 @@ export function Carousel({
   onTouchStart,
   onTouchEnd,
   onTouchCancel,
-  onFocus,
   ...props
 }: CarouselProps) {
   const { t } = useCommonTranslation();
@@ -67,7 +66,6 @@ export function Carousel({
 
   return (
     <CarouselProvider value={{ itemsPerView, autoPlay, ...carousel }}>
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the handlers only pause the rotation. */}
       <div
         role='group'
         aria-roledescription={t('components.carousel.roleDescription')}
@@ -91,11 +89,6 @@ export function Carousel({
         onTouchCancel={(event) => {
           onTouchCancel?.(event);
           setTouched(false);
-        }}
-        onFocus={(event) => {
-          onFocus?.(event);
-          // Keyboard focus only: a click focuses the pause button too, and stopping here would make that click restart the rotation.
-          if (event.target.matches(':focus-visible')) carousel.setStopped(true);
         }}
         {...props}
       >
@@ -125,16 +118,18 @@ export function CarouselContent({
   fadeEdges = false,
   className,
   children,
+  onFocus,
+  onBlur,
   ...props
 }: CarouselContentProps) {
-  const { contentRef, atStart, atEnd } = useCarouselContext({
+  const { contentRef, atStart, atEnd, setFocused } = useCarouselContext({
     consumerName: 'CarouselContent',
     contextRequired: true,
   });
   const mergedRef = useMergedRef(ref, contentRef);
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-redundant-roles -- Safari drops the list semantics of a list without markers.
+    // eslint-disable-next-line jsx-a11y/no-redundant-roles, jsx-a11y/no-noninteractive-element-interactions -- Safari drops the list semantics of a list without markers, and the handlers only pause the rotation.
     <ul
       ref={mergedRef}
       role='list'
@@ -151,6 +146,17 @@ export function CarouselContent({
           'ltr:mask-r-from-[calc(100%-48px)] rtl:mask-l-from-[calc(100%-48px)]',
         className,
       )}
+      onFocus={(event) => {
+        onFocus?.(event);
+        // Keyboard focus only: after a click, the mouse already pauses the rotation.
+        if (event.target.matches(':focus-visible')) setFocused(true);
+      }}
+      onBlur={(event) => {
+        onBlur?.(event);
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(false);
+        }
+      }}
       {...props}
     >
       {children}

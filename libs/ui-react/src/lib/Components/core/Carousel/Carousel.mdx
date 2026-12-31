@@ -59,7 +59,9 @@ With `loop`, Next goes back to the first item after the last, and Previous goes 
 
 With `autoPlay`, the carousel moves to the next page every 5 seconds. After the last item, it slides back to the first.
 
-The rotation waits while the mouse is over the carousel or the tab is hidden. It stops when keyboard focus enters the carousel, until it is restarted.
+**`CarouselPlayPause` is mandatory with `autoPlay`**, and must stay visible. Without it, the carousel fails accessibility requirements.
+
+The rotation waits while the mouse is over the carousel, while an item has keyboard focus, or while the tab is hidden. Only `CarouselPlayPause` stops it for good.
 
 <Canvas of={CarouselStories.WithAutoPlay} />
 
@@ -98,7 +100,7 @@ The buttons sit on top of the items and show on hover or keyboard focus. On touc
 - The items are a list, so screen readers give the position of each one.
 - A page change is announced, such as "Page 2 of 3", but never while the carousel rotates.
 - The page indicator is hidden from screen readers, which already get the page.
-- With `autoPlay`, always add a `CarouselPlayPause`, or another way to stop the rotation. Content that moves on its own for more than 5 seconds must be stoppable (WCAG 2.2.2).
+- `CarouselPlayPause` is mandatory with `autoPlay`: users must be able to stop content that moves on its own for more than 5 seconds (WCAG 2.2.2). Pausing on hover, touch or focus is not enough.
 
 </Tab>
 <Tab label="Implementation">

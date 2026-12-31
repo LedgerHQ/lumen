@@ -506,18 +506,42 @@ describe('Carousel', () => {
       expect(offset).toBe(100);
     });
 
-    it('should stop when the keyboard focus enters the carousel', () => {
-      render(carousel({ autoPlay: true }));
-      const button = pause();
-      const matches = vi.spyOn(button, 'matches').mockReturnValue(true);
+    it('should wait while the keyboard focus is on the items', () => {
+      render(
+        <Carousel autoPlay aria-label='Assets'>
+          <CarouselContent>
+            <CarouselItem>
+              <button>Buy</button>
+              <button>Sell</button>
+            </CarouselItem>
+            <CarouselItem>Ethereum</CarouselItem>
+          </CarouselContent>
+          <CarouselPlayPause />
+        </Carousel>,
+      );
+      const buy = screen.getByRole('button', { name: 'Buy' });
+      const sell = screen.getByRole('button', { name: 'Sell' });
+      vi.spyOn(buy, 'matches').mockReturnValue(true);
 
-      fireEvent.focus(button);
-      matches.mockRestore();
+      fireEvent.focus(buy);
+      fireEvent.blur(buy, { relatedTarget: sell });
       wait(10000);
       expect(offset).toBe(0);
-      expect(
-        screen.getByRole('button', { name: 'Start rotation' }),
-      ).toBeInTheDocument();
+      expect(pause()).toBeInTheDocument();
+
+      fireEvent.blur(sell, { relatedTarget: pause() });
+      wait(5000);
+      expect(offset).toBe(100);
+    });
+
+    it('should stay stopped after the focus leaves the items', () => {
+      render(carousel({ autoPlay: true }));
+      const list = screen.getByRole('list');
+
+      fireEvent.click(pause());
+      fireEvent.blur(list, { relatedTarget: document.body });
+      wait(10000);
+      expect(offset).toBe(0);
     });
 
     it('should wait while the tab is hidden', () => {
