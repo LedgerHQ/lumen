@@ -27,7 +27,7 @@ A banner shows a message about the page or the app: a status, a warning, an anno
 - **BannerContent**: Holds the icon, the title, the description and the actions. On the global banner, it is the centered part.
 - **BannerTitle**: The title of an inline banner, inside `BannerContent`. Renders an `h3`; use `render` to change the heading level.
 - **BannerDescription**: The message, inside `BannerContent`.
-- **BannerActions**: Up to two buttons, primary first, inside `BannerContent`.
+- **BannerActions**: Up to two actions, buttons or links, primary first, inside `BannerContent`.
 - **BannerTrailing**: A sibling of `BannerContent`, placed at the end, before the close button. Use it for a link or for the carousel controls.
 - **Icon**: Set with the `icon` prop, and shown at the start of `BannerContent` in the color of the appearance. There is no icon unless you set one.
 - **Close button**: Shown when `onClose` is set. The app hides the banner in `onClose`.
@@ -68,7 +68,7 @@ Any other icon works too, such as a gift for a referral announcement.
 
 ### Actions
 
-`BannerActions` holds up to two buttons, primary first. On the inline banner they sit under the message; on the global banner they follow it on the same line.
+`BannerActions` holds up to two actions, buttons or links, primary first. On the inline banner they sit under the message; on the global banner they follow it on the same line.
 
 <Canvas of={BannerStories.WithActions} />
 

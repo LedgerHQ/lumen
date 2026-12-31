@@ -99,14 +99,20 @@ jobs:
           REPO: ${{ github.repository }}
         run: gh api -X POST "repos/${REPO}/issues/${PR}/labels" -f 'labels[]=preview'
 
+      - name: Get the update time
+        id: updated
+        run: echo "at=$(date -u +'%b %-d, %Y %-I:%M%P')" >> "$GITHUB_OUTPUT"
+
       - uses: marocchino/sticky-pull-request-comment@773744901bac0e8cbb5a0dc842800d45e9b2b405 # v2.9.4
         with:
           header: docs-preview
+          # The bare SHA is deliberate: GitHub turns it into a short commit link.
           message: |
-            🚀 **Docs preview environments**
+            **The latest updates on your Storybook previews.**
 
-            **React:** https://lumen-react-pr-${{ github.event.pull_request.number }}.aws.sbx.ldg-tech.com
-            **React Native:** https://lumen-react-native-pr-${{ github.event.pull_request.number }}.aws.sbx.ldg-tech.com
-            **Commit:** `${{ github.event.pull_request.head.sha }}`
+            | Project | Deployment | Preview | Commit | Updated (UTC) |
+            | :--- | :--- | :--- | :--- | :--- |
+            | **lumen-react** | 🟢 Built | [Visit Preview](https://lumen-react-pr-${{ env.PR }}.aws.sbx.ldg-tech.com) | ${{ github.event.pull_request.head.sha }} | ${{ steps.updated.outputs.at }} |
+            | **lumen-react-native** | 🟢 Built | [Visit Preview](https://lumen-react-native-pr-${{ env.PR }}.aws.sbx.ldg-tech.com) | ${{ github.event.pull_request.head.sha }} | ${{ steps.updated.outputs.at }} |
 
-            ArgoCD syncs each env within ~30–60s after its image is pushed.
+            <sub>ArgoCD syncs each preview within ~30–60s after its image is pushed.</sub>

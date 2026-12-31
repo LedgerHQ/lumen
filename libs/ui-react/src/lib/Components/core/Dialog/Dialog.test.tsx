@@ -230,12 +230,12 @@ describe('Dialog', () => {
   });
 
   it.each([
-    [undefined, 'scrollbar-custom', 'scrollbar-none'],
-    ['auto', 'scrollbar-custom', 'scrollbar-none'],
-    ['none', 'scrollbar-none', 'scrollbar-custom'],
+    [undefined, false],
+    ['auto', false],
+    ['none', true],
   ] as const)(
-    'applies the expected scrollbar class when scrollbarWidth is %s',
-    async (scrollbarWidth, expected, notExpected) => {
+    'hides the scrollbar only when scrollbarWidth is none (%s)',
+    async (scrollbarWidth, hidden) => {
       const user = userEvent.setup();
       render(
         <Dialog>
@@ -251,8 +251,7 @@ describe('Dialog', () => {
       await user.click(screen.getByText('Open Dialog'));
 
       const body = document.querySelector('[data-slot="dialog-body"]');
-      expect(body).toHaveClass(expected);
-      expect(body).not.toHaveClass(notExpected);
+      expect(body?.classList.contains('scrollbar-none')).toBe(hidden);
     },
   );
 

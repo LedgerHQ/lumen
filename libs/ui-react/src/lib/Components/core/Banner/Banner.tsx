@@ -83,7 +83,7 @@ const bannerVariants = {
     variants: {
       layout: {
         inline: 'first:mt-2',
-        global: 'max-w-256 sm:max-w-lg xl:max-w-3xl 2xl:max-w-5xl',
+        global: '',
       },
     },
   }),
@@ -284,7 +284,7 @@ export function BannerDescription({
 }
 
 /**
- * Holds up to two buttons, primary first.
+ * Holds up to two actions, buttons or links, primary first.
  */
 export function BannerActions({ className, ...props }: BannerActionsProps) {
   const { layout } = useBannerContext({

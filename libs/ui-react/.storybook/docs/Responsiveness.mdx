@@ -1,0 +1,241 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Getting Started/Responsiveness' />
+
+# Responsiveness
+
+Lumen ships default breakpoints, shared by Ledger apps. Keep them unless your app
+needs its own.
+
+<div className='my-24 overflow-hidden rounded-lg'>
+  <table className='w-full'>
+    <thead>
+      <tr className='border-b border-muted bg-muted'>
+        <th className='p-12 text-left text-on-accent body-2'>Key</th>
+        <th className='p-12 text-left text-on-accent body-2'>Min width</th>
+      </tr>
+    </thead>
+    <tbody className='bg-canvas'>
+      <tr className='border-b border-muted'>
+        <td className='text-accent p-12'>
+          <code>xs</code>
+        </td>
+        <td className='p-12 text-muted'>360px</td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='text-accent p-12'>
+          <code>sm</code>
+        </td>
+        <td className='p-12 text-muted'>640px</td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='text-accent p-12'>
+          <code>md</code>
+        </td>
+        <td className='p-12 text-muted'>768px</td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='text-accent p-12'>
+          <code>lg</code>
+        </td>
+        <td className='p-12 text-muted'>1024px</td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='text-accent p-12'>
+          <code>xl</code>
+        </td>
+        <td className='p-12 text-muted'>1280px</td>
+      </tr>
+      <tr>
+        <td className='text-accent p-12'>
+          <code>2xl</code>
+        </td>
+        <td className='p-12 text-muted'>1536px</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Custom breakpoints
+
+Define them in your CSS, after the Lumen imports. Tailwind prefixes and the
+breakpoint hooks all use these values, so there is nothing to repeat in JS.
+
+```css
+@import 'tailwindcss';
+@import '@ledgerhq/lumen-design-core/themes/tailwind/ledger-live.css';
+@import '@ledgerhq/lumen-ui-react/tailwind.css';
+
+/* Change a Lumen breakpoint. */
+@theme {
+  --breakpoint-md: 716px;
+}
+
+/* Add one. `static` keeps the variable for the hooks to read. */
+@theme static {
+  --breakpoint-tablet: 900px;
+}
+```
+
+For TypeScript to accept a new name, declare it once in your app:
+
+```ts
+// The import makes this extend Lumen's types instead of replacing them.
+import '@ledgerhq/lumen-ui-react';
+
+declare module '@ledgerhq/lumen-ui-react' {
+  interface CustomBreakpoints {
+    tablet: true;
+  }
+}
+```
+
+Before changing a value:
+
+- Lumen components that use breakpoints, such as `Table`, follow it too.
+- The `breakpoints` object from `@ledgerhq/lumen-design-core` keeps Lumen's
+  values. Use the hooks to follow your app's.
+- The `@ledgerhq/lumen-ui-react/tailwind.css` import is required: without it,
+  the hooks can fall back to Lumen's values.
+- The hooks read each value once. After changing it, reload the page.
+
+## Styling
+
+Use Tailwind prefixes. They are mobile-first: `md:` applies from the `md` width up.
+
+```tsx
+<div className='flex flex-col md:flex-row' />
+```
+
+To follow the width of a parent instead of the viewport, use
+[container queries](https://tailwindcss.com/docs/responsive-design#container-queries).
+
+## Hooks
+
+When CSS is not enough, for example to mount another component or pass another
+prop, use `useBreakpoint` or `useBreakpointValue`. Both follow your app's
+breakpoints and update when the viewport crosses one.
+
+<div className='my-24 overflow-hidden rounded-lg'>
+  <table className='w-full'>
+    <thead>
+      <tr className='border-b border-muted bg-muted'>
+        <th className='p-12 text-left text-on-accent body-2'>Need</th>
+        <th className='p-12 text-left text-on-accent body-2'>Use</th>
+      </tr>
+    </thead>
+    <tbody className='bg-canvas'>
+      <tr className='border-b border-muted'>
+        <td className='text-accent p-12'>Layout and styling</td>
+        <td className='p-12 text-muted'>Tailwind prefixes</td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='text-accent p-12'>
+          One threshold: is it at least this wide?
+        </td>
+        <td className='p-12 text-muted'>
+          <code>useBreakpoint</code>
+        </td>
+      </tr>
+      <tr className='border-b border-muted'>
+        <td className='text-accent p-12'>A value or a size among several</td>
+        <td className='p-12 text-muted'>
+          <code>useBreakpointValue</code>
+        </td>
+      </tr>
+      <tr>
+        <td className='text-accent p-12'>
+          Not a width: height, pointer, motion
+        </td>
+        <td className='p-12 text-muted'>
+          <code>useMediaQuery</code>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+In a long list, call the hook once in the parent and pass the result down.
+
+### useBreakpoint
+
+Answers one yes or no question: is the viewport at least this wide? It takes a
+breakpoint name and returns a boolean. `useBreakpoint('md')` is `true` when `md:`
+applies.
+
+```tsx
+import { useBreakpoint } from '@ledgerhq/lumen-ui-react';
+
+function Filters() {
+  const isWide = useBreakpoint('md');
+
+  return isWide ? <FiltersSidebar /> : <FiltersDialog />;
+}
+```
+
+For "below `md`", negate it: `const isMobile = !useBreakpoint('md')`.
+
+### useBreakpointValue
+
+Picks one value among several. It takes a value per breakpoint and returns the
+one for the current width. It is mobile-first: each value applies from its
+breakpoint up, and `base`, which is required, below the first one. The key order
+does not matter.
+
+```tsx
+import { Pagination, useBreakpointValue } from '@ledgerhq/lumen-ui-react';
+
+function TableFooter(props) {
+  const density = useBreakpointValue({ base: 'compact', md: 'expanded' });
+
+  return <Pagination density={density} {...props} />;
+}
+```
+
+#### Naming your screen sizes
+
+To tell sizes apart, use `useBreakpointValue` rather than several
+`useBreakpoint` calls: exactly one applies, and adding a size is adding a key. Lumen has no `isMobile` or
+`isTablet`, because apps draw those lines at different widths. Name your own in
+one place:
+
+```tsx
+import { useBreakpointValue } from '@ledgerhq/lumen-ui-react';
+
+export function useScreenSize() {
+  const size = useBreakpointValue({
+    base: 'mobile',
+    md: 'tablet',
+    lg: 'desktop',
+  });
+
+  return {
+    isMobile: size === 'mobile',
+    isTablet: size === 'tablet',
+    isLargerThanTablet: size === 'desktop',
+  };
+}
+```
+
+### useMediaQuery
+
+Takes any media query and returns a boolean. Use it for what is not a width, such as height, pointer or motion
+preferences.
+
+```tsx
+import { useMediaQuery } from '@ledgerhq/lumen-ui-react';
+
+function Banner() {
+  const prefersReducedMotion = useMediaQuery(
+    '(prefers-reduced-motion: reduce)',
+  );
+
+  return prefersReducedMotion ? <StaticBanner /> : <AnimatedBanner />;
+}
+```
+
+## Server rendering
+
+On the server and during hydration, `useBreakpoint` and `useMediaQuery` return
+`false` and `useBreakpointValue` returns `base`, then they update. Wide screens
+can see the narrow version for a moment, so keep layout in CSS.

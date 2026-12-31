@@ -33,7 +33,7 @@ It comes in two layouts:
 - **Icon** (optional): Set with the `icon` prop and colored to match the appearance. It sits at the start of `BannerContent`.
 - **BannerTitle** (optional): The heading of an inline banner. Cut after two lines by default, see `numberOfLines`.
 - **BannerDescription**: The message. Text children are styled for you and cut after five lines on an inline banner and two on a global one by default, see `numberOfLines`. Pass `0` to remove the limit.
-- **BannerActions** (optional): Up to two buttons, primary first.
+- **BannerActions** (optional): Up to two actions, buttons or links, primary first.
 - **BannerTrailing** (optional): A sibling of `BannerContent`, placed at the end, before the close button. Use it for a link or the carousel controls.
 - **Close button** (optional): Shown when `onClose` is set.
 
@@ -70,7 +70,7 @@ The inline banner sits in the content, aligned to the top, with the icon on the 
 
 ### Actions
 
-`BannerActions` holds up to two buttons, primary first. On the inline banner they sit under the description; on the global banner they follow the message on the same line.
+`BannerActions` holds up to two actions, buttons or links, primary first. On the inline banner they sit under the description; on the global banner they follow the message on the same line.
 
 <Canvas of={BannerStories.WithActions} />
 

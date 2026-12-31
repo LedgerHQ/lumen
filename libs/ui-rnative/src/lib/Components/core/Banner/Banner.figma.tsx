@@ -94,7 +94,6 @@ figma.connect(
         appearance={props.appearance}
         icon={props.icon}
         onClose={props.onClose}
-        closeAriaLabel='Close banner'
       >
         <BannerContent>
           <BannerTitle>{props.title}</BannerTitle>
@@ -184,7 +183,6 @@ figma.connect(
         appearance={props.appearance}
         icon={props.icon}
         onClose={props.onClose}
-        closeAriaLabel='Close banner'
       >
         <BannerContent>
           {props.description}
@@ -256,7 +254,6 @@ figma.connect(
         appearance={props.appearance}
         icon={props.icon}
         onClose={props.onClose}
-        closeAriaLabel='Close banner'
       >
         <BannerContent>
           {props.description}

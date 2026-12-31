@@ -108,6 +108,12 @@ describe('Banner', () => {
       expect(() => render(<BannerTitle>Title</BannerTitle>)).toThrow(
         'BannerTitle must be used within Banner',
       );
+      expect(() =>
+        render(<BannerDescription>Message</BannerDescription>),
+      ).toThrow('BannerDescription must be used within Banner');
+      expect(() => render(<BannerActions>Actions</BannerActions>)).toThrow(
+        'BannerActions must be used within Banner',
+      );
       error.mockRestore();
     });
   });
