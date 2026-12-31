@@ -362,7 +362,7 @@ export function TabBar<T extends TabBarValue = TabBarValue>({
             <BlurView
               style={styles.blur}
               blurAmount={BLUR_INTENSITY}
-              blurType={colorScheme === 'dark' ? 'dark' : 'light'}
+              blurType={colorScheme}
               overlayColor={
                 colorScheme === 'dark'
                   ? 'rgba(0,0,0,0.15)'

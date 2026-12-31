@@ -3,6 +3,7 @@ export * from './lib/priority';
 export * from './lib/string/string';
 export * from './lib/inputFormatter';
 export * from './lib/colors';
+export * from './lib/colorScheme';
 export * from './lib/context';
 export * from './lib/isTextChildren';
 export * from './lib/useMergeRef';

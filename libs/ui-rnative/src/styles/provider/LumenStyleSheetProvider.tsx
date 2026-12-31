@@ -1,4 +1,7 @@
-import { createSafeContext } from '@ledgerhq/lumen-utils-shared';
+import {
+  type ColorScheme,
+  createSafeContext,
+} from '@ledgerhq/lumen-utils-shared';
 import { useMemo } from 'react';
 import type { ColorSchemeName } from 'react-native';
 import { useColorScheme as useReactNativeColorScheme } from 'react-native';
@@ -11,6 +14,24 @@ import {
 import { COLOR_SCHEMES, type LumenStyleSheetProviderProps } from './types';
 
 const DEFAULT_COLOR_SCHEME = COLOR_SCHEMES.dark;
+
+const isColorScheme = (
+  scheme: ColorSchemeName | null | undefined,
+): scheme is ColorScheme =>
+  scheme === COLOR_SCHEMES.light || scheme === COLOR_SCHEMES.dark;
+
+/**
+ * The prop wins, then the device setting; React Native can report
+ * `unspecified` (or nothing), which falls back to dark.
+ */
+const resolveColorScheme = (
+  colorScheme: ColorSchemeName | undefined,
+  nativeColorScheme: ColorSchemeName | null | undefined,
+): ColorScheme => {
+  if (isColorScheme(colorScheme)) return colorScheme;
+  if (isColorScheme(nativeColorScheme)) return nativeColorScheme;
+  return DEFAULT_COLOR_SCHEME;
+};
 
 // Every ScopedColorScheme mounts its own provider: share one resolved theme
 // per theme object instead of rebuilding it for each scope.
@@ -27,7 +48,7 @@ export const getStylesheetTheme = (theme: LumenTheme): LumenStyleSheetTheme => {
 
 export type LumenStyleSheetContextValue = {
   theme: LumenStyleSheetTheme;
-  colorScheme: ColorSchemeName;
+  colorScheme: ColorScheme;
 };
 
 /**
@@ -55,18 +76,16 @@ export function LumenStyleSheetProvider({
   children,
 }: LumenStyleSheetProviderProps) {
   const nativeColorScheme = useReactNativeColorScheme();
-  const currentColorScheme =
-    colorScheme ?? nativeColorScheme ?? DEFAULT_COLOR_SCHEME;
+  const currentColorScheme = resolveColorScheme(colorScheme, nativeColorScheme);
 
-  const contextValue = useMemo(() => {
-    const currentTheme =
-      themes[currentColorScheme as keyof typeof COLOR_SCHEMES];
-    return {
-      theme: getStylesheetTheme(currentTheme),
+  const contextValue = useMemo(
+    () => ({
+      theme: getStylesheetTheme(themes[currentColorScheme]),
       colorScheme: currentColorScheme,
       themes,
-    };
-  }, [themes, currentColorScheme]);
+    }),
+    [themes, currentColorScheme],
+  );
 
   return (
     <LumenStyleSheetContextProvider value={contextValue}>

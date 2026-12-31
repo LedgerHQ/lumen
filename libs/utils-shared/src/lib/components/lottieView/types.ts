@@ -1,6 +1,8 @@
+import type { ColorScheme } from '../../colorScheme';
+
 export type LottieAsset = { readonly __brand: 'LottieAsset' };
 
-export type LottieColorScheme = 'light' | 'dark';
+export type LottieColorScheme = ColorScheme;
 
 export type LottieAnimation<TSource> = Record<LottieColorScheme, TSource>;
 

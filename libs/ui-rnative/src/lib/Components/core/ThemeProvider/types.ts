@@ -1,3 +1,4 @@
+import type { ColorScheme } from '@ledgerhq/lumen-utils-shared';
 import type { PropsWithChildren } from 'react';
 import type { ColorSchemeName } from 'react-native';
 import type { LumenThemes } from '../../../../styles';
@@ -24,5 +25,5 @@ export type ScopedColorSchemeProps = PropsWithChildren & {
   /**
    * The color scheme forced on everything inside, whatever the app's scheme.
    */
-  colorScheme: 'light' | 'dark';
+  colorScheme: ColorScheme;
 };
