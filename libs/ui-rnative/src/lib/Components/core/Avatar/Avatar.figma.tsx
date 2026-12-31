@@ -11,6 +11,7 @@ figma.connect(
     ],
     props: {
       size: figma.enum('size', {
+        '2xs': '2xs',
         xs: 'xs',
         sm: 'sm',
         md: 'md',

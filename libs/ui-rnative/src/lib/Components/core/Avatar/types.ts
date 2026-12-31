@@ -1,6 +1,6 @@
 import type { StyledViewProps } from '../../../../styles';
 
-export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+export type AvatarSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 export type AvatarProps = {
   /**

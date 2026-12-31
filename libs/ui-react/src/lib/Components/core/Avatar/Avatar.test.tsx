@@ -49,10 +49,16 @@ describe('Avatar Component', () => {
     expect(wrapper).toHaveClass('size-48');
   });
 
+  it('should render with 2xs size when specified', () => {
+    const { container } = render(<Avatar src={validSrc} size='2xs' />);
+
+    expect(container.firstChild).toHaveClass('size-24');
+  });
+
   it('should render with xs size when specified', () => {
     const { container } = render(<Avatar src={validSrc} size='xs' />);
 
-    expect(container.firstChild).toHaveClass('size-24');
+    expect(container.firstChild).toHaveClass('size-32');
   });
 
   it('should render with 2xl size when specified', () => {

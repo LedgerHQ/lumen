@@ -16,7 +16,8 @@ import type { AvatarProps } from './types';
 type Size = NonNullable<AvatarProps['size']>;
 
 const fallbackIconSizes: Record<Size, IconSize> = {
-  xs: 12,
+  '2xs': 12,
+  xs: 16,
   sm: 16,
   md: 24,
   lg: 32,
@@ -52,7 +53,8 @@ const useStyles = ({
   return useStyleSheet(
     (t) => {
       const sizeMap: Record<Size, { size: number }> = {
-        xs: { size: t.sizes.s24 },
+        '2xs': { size: t.sizes.s24 },
+        xs: { size: t.sizes.s32 },
         sm: { size: t.sizes.s40 },
         md: { size: t.sizes.s48 },
         lg: { size: t.sizes.s56 },
@@ -61,7 +63,8 @@ const useStyles = ({
       };
 
       const fallbackTextTypography: Record<Size, TypographyDefinition> = {
-        xs: t.typographies.body4SemiBold,
+        '2xs': t.typographies.body4SemiBold,
+        xs: t.typographies.body3SemiBold,
         sm: t.typographies.body1SemiBold,
         md: t.typographies.heading5SemiBold,
         lg: t.typographies.heading4SemiBold,
