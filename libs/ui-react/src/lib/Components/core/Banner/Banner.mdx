@@ -15,7 +15,7 @@ import {
 
 ## Introduction
 
-A banner shows a message about the page or the app: a status, a warning, an announcement. It comes in two layouts, a `card` that sits in the content and a `bar` that spans the page, and in six colors. It can hold an icon, actions, trailing content and a close button.
+A banner shows a message about the page or the app: a status, a warning, an announcement. It comes in two layouts, `inline` in the content and `global` across the page, and in five colors. It can hold an icon, actions, trailing content and a close button.
 
 > View in [Figma](https://www.figma.com/design/JxaLVMTWirCpU0rsbZ30k7/2.-Components-Library?node-id=85-227&p=f&m=dev).
 
@@ -24,8 +24,8 @@ A banner shows a message about the page or the app: a status, a warning, an anno
 ## Anatomy
 
 - **Banner**: The root. Sets the layout, the color, the icon and the close button.
-- **BannerContent**: Holds the icon, the title, the description and the actions. On the bar, it is the centered part.
-- **BannerTitle**: The title of a card, inside `BannerContent`. Renders an `h3`; use `render` to change the heading level.
+- **BannerContent**: Holds the icon, the title, the description and the actions. On the global banner, it is the centered part.
+- **BannerTitle**: The title of an inline banner, inside `BannerContent`. Renders an `h3`; use `render` to change the heading level.
 - **BannerDescription**: The message, inside `BannerContent`.
 - **BannerActions**: Up to two buttons, primary first, inside `BannerContent`.
 - **BannerTrailing**: A sibling of `BannerContent`, placed at the end, before the close button. Use it for a link or for the carousel controls.
@@ -38,20 +38,20 @@ A banner shows a message about the page or the app: a status, a warning, an anno
 
 ### Layout
 
-- **`card`** (default): Sits in the content, next to what it is about. It has rounded corners.
-- **`bar`**: Spans the full width of the page, above it. `BannerContent` is centered, and `BannerTrailing` and the close button sit at the end. A long message next to `BannerTrailing` shifts toward the start. It has no title.
+- **`inline`** (default): Sits in the content, next to what it is about. It has rounded corners.
+- **`global`**: Spans the full width of the page, above it. `BannerContent` is centered, and `BannerTrailing` and the close button sit at the end. A long message next to `BannerTrailing` shifts toward the start. It has no title.
 
 <Canvas of={BannerStories.LayoutShowcase} />
 
 ### Appearance
 
-`appearance` sets the fill and the color of the icon, on the card and the bar: `gray` (default), `accent`, `red`, `green` and `yellow`. Pick the color from the meaning of the message: `red` for an error, `yellow` for a warning, `green` for a success, `gray` for neutral information, `accent` for an announcement.
+`appearance` sets the fill and the color of the icon, on both layouts: `gray` (default), `accent`, `red`, `green` and `yellow`. Pick the color from the meaning of the message: `red` for an error, `yellow` for a warning, `green` for a success, `gray` for neutral information, `accent` for an announcement.
 
 <Canvas of={BannerStories.AppearanceShowcase} />
 
-On the bar, an action is an underlined link or a button:
+On the global banner, an action is an underlined link or a button:
 
-<Canvas of={BannerStories.BarAppearanceShowcase} />
+<Canvas of={BannerStories.GlobalAppearanceShowcase} />
 
 ### Icon
 
@@ -68,13 +68,13 @@ Any other icon works too, such as a gift for a referral announcement.
 
 ### Actions
 
-`BannerActions` holds up to two buttons, primary first. On the card they sit under the message; on the bar they follow it on the same line.
+`BannerActions` holds up to two buttons, primary first. On the inline banner they sit under the message; on the global banner they follow it on the same line.
 
 <Canvas of={BannerStories.WithActions} />
 
 ### Trailing content
 
-`BannerTrailing` sits after `BannerContent` and is placed before the close button on both layouts. Use it for a link, or for the controls of a bar that rotates through several messages.
+`BannerTrailing` sits after `BannerContent` and is placed before the close button on both layouts. Use it for a link, or for the controls of a global banner that rotates through several messages.
 
 <Canvas of={BannerStories.WithTrailing} />
 
@@ -84,20 +84,20 @@ Any other icon works too, such as a gift for a referral announcement.
 
 ## Responsiveness
 
-The banner fills the width of its container. The title is cut after two lines, and the description after five on the card and two on the bar. Set `numberOfLines` on either one to change the limit, or `0` to remove it. On the bar, the text starts next to the icon, or is centered when there is none. Set the width on the container, not on the banner.
+The banner fills the width of its container. The title is cut after two lines, and the description after five on an inline banner and two on a global one. Set `numberOfLines` on either one to change the limit, or `0` to remove it. On the global banner, the text starts next to the icon, or is centered when there is none. Set the width on the container, not on the banner.
 
 <Canvas of={BannerStories.ResponsivenessShowcase} />
 
 ## When to use
 
-- Use a **card** for a message about a part of the page, such as a form or a list, and place it next to that part.
-- Use a **bar** for a message about the whole page or the app, such as an announcement or a maintenance notice, and place it at the top of the page. Show one bar at a time; to show several messages, rotate them with controls in `BannerTrailing`.
+- Use **`inline`** for a message about a part of the page, such as a form or a list, and place it next to that part.
+- Use **`global`** for a message about the whole page or the app, such as an announcement or a maintenance notice, and place it at the top of the page. Show one global banner at a time; to show several messages, rotate them with controls in `BannerTrailing`.
 - Use a toast instead for short feedback on an action the user just took.
 
 ## Accessibility
 
-- The bar renders a `section`, a region landmark, so `aria-label` is required when `layout='bar'`. Name it after its purpose, such as `'Announcement'`.
-- The card renders a `div`: it is part of the content around it, not a landmark. Pick the `BannerTitle` heading level that fits the page outline with `render`, such as `render={<h2 />}`.
+- The global banner renders a `section`, a region landmark, so `aria-label` is required when `layout='global'`. Name it after its purpose, such as `'Announcement'`.
+- The inline banner renders a `div`: it is part of the content around it, not a landmark. Pick the `BannerTitle` heading level that fits the page outline with `render`, such as `render={<h2 />}`.
 - Color alone doesn't convey meaning. On `red`, `green` and `yellow`, pass a status icon and state the status in the text, such as "Transaction failed".
 - The close button is named by `closeAriaLabel`, which defaults to a translated "Close". Name what it closes when the page shows several banners.
 
@@ -128,11 +128,11 @@ import { WarningFill } from '@ledgerhq/lumen-ui-react/symbols';
 
 <Source of={BannerStories.Base} />
 
-## Bar
+## Global
 
 ```tsx
 <Banner
-  layout='bar'
+  layout='global'
   appearance='accent'
   aria-label='Announcement'
   onClose={hide}

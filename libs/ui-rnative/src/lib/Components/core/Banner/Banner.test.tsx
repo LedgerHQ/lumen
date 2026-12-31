@@ -71,26 +71,26 @@ describe('Banner', () => {
               <BannerDescription>Message</BannerDescription>
             </BannerContent>
             <BannerTrailing>
-              <Button size='sm'>Card trailing</Button>
+              <Button size='sm'>Inline trailing</Button>
             </BannerTrailing>
           </Banner>
         </TestWrapper>,
       );
-      screen.getByText('Card trailing');
+      screen.getByText('Inline trailing');
 
       rerender(
         <TestWrapper>
-          <Banner layout='bar'>
+          <Banner layout='global'>
             <BannerContent>
               <BannerDescription>Message</BannerDescription>
             </BannerContent>
             <BannerTrailing>
-              <Button size='sm'>Bar trailing</Button>
+              <Button size='sm'>Global trailing</Button>
             </BannerTrailing>
           </Banner>
         </TestWrapper>,
       );
-      screen.getByText('Bar trailing');
+      screen.getByText('Global trailing');
     });
 
     it('should give the title the header role', () => {
@@ -131,7 +131,7 @@ describe('Banner', () => {
 
       rerender(
         <TestWrapper>
-          <Banner testID='banner' appearance={appearance} layout='bar'>
+          <Banner testID='banner' appearance={appearance} layout='global'>
             <BannerContent>
               <BannerDescription>Message</BannerDescription>
             </BannerContent>
@@ -161,7 +161,7 @@ describe('Banner', () => {
   });
 
   describe('Icon', () => {
-    it.each(['card', 'bar'] as const)(
+    it.each(['inline', 'global'] as const)(
       'should show no icon on the %s by default',
       (layout) => {
         render(
@@ -179,7 +179,7 @@ describe('Banner', () => {
       },
     );
 
-    it.each(['card', 'bar'] as const)(
+    it.each(['inline', 'global'] as const)(
       'should render the icon on the %s',
       (layout) => {
         render(
@@ -234,7 +234,7 @@ describe('Banner', () => {
       expect(screen.queryByTestId('banner-close-button')).toBeNull();
     });
 
-    it.each(['card', 'bar'] as const)(
+    it.each(['inline', 'global'] as const)(
       'should call onClose when pressed on the %s',
       (layout) => {
         const onClose = jest.fn();
@@ -288,9 +288,9 @@ describe('Banner', () => {
   });
 
   describe('Description', () => {
-    it.each<['card' | 'bar', number]>([
-      ['card', 5],
-      ['bar', 2],
+    it.each<['inline' | 'global', number]>([
+      ['inline', 5],
+      ['global', 2],
     ])(
       'should limit the text on the %s to %s lines by default',
       (layout, lines) => {
@@ -332,10 +332,10 @@ describe('Banner', () => {
       },
     );
 
-    it('should center the bar text only without an icon', () => {
+    it('should center the global text only without an icon', () => {
       const { rerender } = render(
         <TestWrapper>
-          <Banner layout='bar'>
+          <Banner layout='global'>
             <BannerContent>
               <BannerDescription>Message</BannerDescription>
             </BannerContent>
@@ -346,7 +346,7 @@ describe('Banner', () => {
 
       rerender(
         <TestWrapper>
-          <Banner layout='bar' icon={InformationFill}>
+          <Banner layout='global' icon={InformationFill}>
             <BannerContent>
               <BannerDescription>Message</BannerDescription>
             </BannerContent>

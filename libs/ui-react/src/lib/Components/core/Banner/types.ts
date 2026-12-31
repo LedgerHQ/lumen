@@ -5,7 +5,7 @@ import type { IconSize } from '../../symbols/Icon';
 
 export type BannerAppearance = 'gray' | 'accent' | 'red' | 'green' | 'yellow';
 
-export type BannerLayout = 'card' | 'bar';
+export type BannerLayout = 'inline' | 'global';
 
 type BannerSharedProps = {
   /**
@@ -34,25 +34,25 @@ type BannerSharedProps = {
   children: ReactNode;
 } & Omit<ComponentPropsWithRef<'section'>, 'children' | 'title'>;
 
-type BannerCardProps = {
+type BannerInlineProps = {
   /**
-   * A card sits in the content; a bar spans the page with its content centered.
-   * @default card
+   * `inline` sits in the content; `global` spans the page with its content centered.
+   * @default inline
    */
-  layout?: 'card';
+  layout?: 'inline';
 };
 
-type BannerBarProps = {
-  layout: 'bar';
+type BannerGlobalProps = {
+  layout: 'global';
   /**
-   * Names the bar, which renders a region landmark.
+   * Names the global banner, which renders a region landmark.
    * @required
    */
   'aria-label': string;
 };
 
 export type BannerProps = BannerSharedProps &
-  (BannerCardProps | BannerBarProps);
+  (BannerInlineProps | BannerGlobalProps);
 
 export type BannerContentProps = {
   /**
@@ -86,7 +86,7 @@ export type BannerDescriptionProps = {
   /**
    * Maximum number of lines before the text is cut with an ellipsis.
    * `0` means no limit: the text wraps fully.
-   * @default 5 on the card, 2 on the bar
+   * @default 5 on `inline`, 2 on `global`
    */
   numberOfLines?: NumberOfLines;
 } & Omit<ComponentPropsWithRef<'div'>, 'children'>;

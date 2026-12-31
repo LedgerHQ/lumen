@@ -77,7 +77,7 @@ export const Base: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   args: {
     appearance: 'gray',
-    layout: 'card',
+    layout: 'inline',
     onClose: () => {},
   },
   render: (args) => (
@@ -96,11 +96,11 @@ export const Base: Story = {
   ),
 };
 
-export const BarAppearanceShowcase: Story = {
+export const GlobalAppearanceShowcase: Story = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <Box lx={{ gap: 's24', paddingVertical: 's24' }}>
-      <Banner layout='bar'>
+      <Banner layout='global'>
         <BannerContent>
           <BannerDescription>Label</BannerDescription>
           <BannerActions>
@@ -110,7 +110,7 @@ export const BarAppearanceShowcase: Story = {
           </BannerActions>
         </BannerContent>
       </Banner>
-      <Banner layout='bar'>
+      <Banner layout='global'>
         <BannerContent>
           <BannerDescription>Label</BannerDescription>
           <BannerActions>
@@ -135,7 +135,7 @@ export const AppearanceShowcase: Story = {
           onClose={() => {}}
         >
           <BannerContent>
-            <BannerTitle>Card title</BannerTitle>
+            <BannerTitle>Inline title</BannerTitle>
             <BannerDescription>The {appearance} appearance.</BannerDescription>
           </BannerContent>
         </Banner>
@@ -143,7 +143,7 @@ export const AppearanceShowcase: Story = {
       {appearances.map(({ appearance, icon }) => (
         <Banner
           key={appearance}
-          layout='bar'
+          layout='global'
           appearance={appearance}
           icon={icon}
           onClose={() => {}}
@@ -170,7 +170,7 @@ export const LayoutShowcase: Story = {
       </Banner>
       <Banner
         icon={InformationFill}
-        layout='bar'
+        layout='global'
         appearance='accent'
         onClose={() => {}}
       >
@@ -212,7 +212,7 @@ export const WithTrailing: Story = {
   parameters: { docs: { source: { type: 'dynamic' } } },
   render: () => (
     <Box lx={{ flexDirection: 'column', gap: 's16' }}>
-      <Banner layout='bar' appearance='accent' onClose={() => {}}>
+      <Banner layout='global' appearance='accent' onClose={() => {}}>
         <BannerContent>
           <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
         </BannerContent>
@@ -256,7 +256,7 @@ export const WithIcon: Story = {
           </BannerDescription>
         </BannerContent>
       </Banner>
-      <Banner layout='bar' appearance='green' icon={CheckmarkCircleFill}>
+      <Banner layout='global' appearance='green' icon={CheckmarkCircleFill}>
         <BannerContent>
           <BannerDescription>Your device is up to date.</BannerDescription>
         </BannerContent>

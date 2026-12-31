@@ -220,7 +220,7 @@ figma.connect(
     },
     example: (props) => (
       <Banner
-        layout='bar'
+        layout='global'
         appearance={props.appearance}
         icon={props.icon}
         onClose={props.onClose}
@@ -289,7 +289,7 @@ figma.connect(
     },
     example: (props) => (
       <Banner
-        layout='bar'
+        layout='global'
         appearance={props.appearance}
         icon={props.icon}
         onClose={props.onClose}

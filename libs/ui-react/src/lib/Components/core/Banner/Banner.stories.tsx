@@ -92,7 +92,7 @@ export const Base: Story = {
   },
   args: {
     appearance: 'yellow',
-    layout: 'card',
+    layout: 'inline',
     icon: WarningFill,
     onClose: () => undefined,
   },
@@ -108,11 +108,11 @@ export const Base: Story = {
   ),
 };
 
-export const BarAppearanceShowcase: Story = {
+export const GlobalAppearanceShowcase: Story = {
   parameters: { layout: 'fullscreen' },
   render: () => (
     <div className='flex flex-col gap-24 py-24'>
-      <Banner layout='bar' aria-label='Announcement'>
+      <Banner layout='global' aria-label='Announcement'>
         <BannerContent>
           <BannerDescription>Label</BannerDescription>
           <BannerActions>
@@ -122,7 +122,7 @@ export const BarAppearanceShowcase: Story = {
           </BannerActions>
         </BannerContent>
       </Banner>
-      <Banner layout='bar' aria-label='Announcement'>
+      <Banner layout='global' aria-label='Announcement'>
         <BannerContent>
           <BannerDescription>Label</BannerDescription>
           <BannerActions>
@@ -150,7 +150,7 @@ export const AppearanceShowcase: Story = {
             <BannerContent>
               <BannerTitle>Title</BannerTitle>
               <BannerDescription>
-                Description of the {appearance} card.
+                Description of the {appearance} inline banner.
               </BannerDescription>
             </BannerContent>
           </Banner>
@@ -160,14 +160,14 @@ export const AppearanceShowcase: Story = {
         {appearances.map(({ appearance }) => (
           <Banner
             key={appearance}
-            layout='bar'
+            layout='global'
             appearance={appearance}
             aria-label='Announcement'
             onClose={() => undefined}
           >
             <BannerContent>
               <BannerDescription>
-                Description of the {appearance} bar.
+                Description of the {appearance} global banner.
               </BannerDescription>
             </BannerContent>
           </Banner>
@@ -194,7 +194,7 @@ export const LayoutShowcase: Story = {
         </BannerContent>
       </Banner>
       <Banner
-        layout='bar'
+        layout='global'
         appearance='accent'
         aria-label='Announcement'
         onClose={() => undefined}
@@ -229,7 +229,7 @@ export const WithIcon: Story = {
         </BannerContent>
       </Banner>
       <Banner
-        layout='bar'
+        layout='global'
         appearance='green'
         aria-label='Sync status'
         icon={CheckmarkCircleFill}
@@ -262,7 +262,7 @@ export const WithActions: Story = {
         </BannerContent>
       </Banner>
       <Banner
-        layout='bar'
+        layout='global'
         appearance='yellow'
         aria-label='Email verification'
         icon={WarningFill}
@@ -295,7 +295,7 @@ export const WithTrailing: Story = {
     return (
       <div className='flex flex-col gap-32'>
         <Banner
-          layout='bar'
+          layout='global'
           appearance='accent'
           aria-label='Announcements'
           onClose={() => undefined}
@@ -399,7 +399,7 @@ export const ResponsivenessShowcase: Story = {
         </Banner>
       </div>
       <Banner
-        layout='bar'
+        layout='global'
         appearance='gray'
         aria-label='Maintenance'
         onClose={() => undefined}

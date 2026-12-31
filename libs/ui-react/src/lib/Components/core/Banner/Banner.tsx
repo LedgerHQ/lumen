@@ -23,8 +23,9 @@ const bannerVariants = {
   root: cva('w-full text-base', {
     variants: {
       layout: {
-        card: 'flex items-start gap-8 rounded-md p-12',
-        bar: 'relative grid grid-cols-[1fr_auto_1fr] items-center gap-8 px-16 py-12',
+        inline: 'flex items-start gap-8 rounded-md p-12',
+        global:
+          'relative grid grid-cols-[1fr_auto_1fr] items-center gap-8 px-16 py-12',
       },
       appearance: {
         gray: 'bg-surface',
@@ -40,22 +41,22 @@ const bannerVariants = {
     },
     compoundVariants: [
       // 56 = 16 inset + 32 close button + 8 gap.
-      { layout: 'bar', closable: true, className: 'px-56' },
+      { layout: 'global', closable: true, className: 'px-56' },
     ],
   }),
   close: cva('', {
     variants: {
       layout: {
-        card: '',
-        bar: 'absolute end-16 top-1/2 -translate-y-1/2',
+        inline: '',
+        global: 'absolute end-16 top-1/2 -translate-y-1/2',
       },
     },
   }),
   content: cva('flex min-w-0 gap-8', {
     variants: {
       layout: {
-        card: 'flex-1 items-start',
-        bar: 'col-start-2 mx-auto w-fit max-w-full items-center',
+        inline: 'flex-1 items-start',
+        global: 'col-start-2 mx-auto w-fit max-w-full items-center',
       },
       hasIcon: {
         true: '',
@@ -63,7 +64,7 @@ const bannerVariants = {
       },
     },
     compoundVariants: [
-      { layout: 'bar', hasIcon: false, className: 'text-center' },
+      { layout: 'global', hasIcon: false, className: 'text-center' },
     ],
   }),
   icon: cva('', {
@@ -81,24 +82,24 @@ const bannerVariants = {
   description: cva('body-2', {
     variants: {
       layout: {
-        card: 'first:mt-2',
-        bar: 'max-w-256 sm:max-w-lg xl:max-w-3xl 2xl:max-w-5xl',
+        inline: 'first:mt-2',
+        global: 'max-w-256 sm:max-w-lg xl:max-w-3xl 2xl:max-w-5xl',
       },
     },
   }),
   actions: cva('flex gap-4', {
     variants: {
       layout: {
-        card: 'mt-4 flex-wrap',
-        bar: 'shrink-0',
+        inline: 'mt-4 flex-wrap',
+        global: 'shrink-0',
       },
     },
   }),
   trailing: cva('flex items-center gap-8', {
     variants: {
       layout: {
-        card: 'shrink-0',
-        bar: 'col-start-3 justify-self-end',
+        inline: 'shrink-0',
+        global: 'col-start-3 justify-self-end',
       },
     },
   }),
@@ -107,7 +108,7 @@ const bannerVariants = {
 /**
  * A message about the page or the app, with an optional icon, title, actions and close button.
  *
- * The `card` layout sits in the content. The `bar` layout spans the page above it,
+ * The `inline` layout sits in the content. The `global` layout spans the page above it,
  * with its content centered and `BannerTrailing` and the close button at the end.
  *
  * @see {@link https://lumen-storybook-react.ledger.com/?path=/docs/react-banner--docs Guidelines}
@@ -135,7 +136,7 @@ const bannerVariants = {
  *   </BannerContent>
  * </Banner>
  *
- * <Banner layout='bar' appearance='accent' aria-label='Announcement' onClose={hide}>
+ * <Banner layout='global' appearance='accent' aria-label='Announcement' onClose={hide}>
  *   <BannerContent>
  *     <BannerDescription>Ledger Live 3.0 is out.</BannerDescription>
  *   </BannerContent>
@@ -143,7 +144,7 @@ const bannerVariants = {
  */
 export function Banner({
   appearance = 'gray',
-  layout = 'card',
+  layout = 'inline',
   icon,
   onClose,
   closeAriaLabel,
@@ -152,7 +153,7 @@ export function Banner({
   ...props
 }: BannerProps) {
   const { t } = useCommonTranslation();
-  const Root = (layout === 'bar' ? 'section' : 'div') as 'section';
+  const Root = (layout === 'global' ? 'section' : 'div') as 'section';
 
   return (
     <BannerProvider value={{ layout, appearance, icon }}>
@@ -180,7 +181,7 @@ export function Banner({
 }
 
 /**
- * Holds the icon, title, description and actions. On the bar, it is the centered part.
+ * Holds the icon, title, description and actions. On the global banner, it is the centered part.
  */
 export function BannerContent({
   className,
@@ -208,7 +209,7 @@ export function BannerContent({
       )}
       {...props}
     >
-      {layout === 'card' ? (
+      {layout === 'inline' ? (
         <>
           {iconElement && (
             <div className='flex shrink-0 items-start py-4'>{iconElement}</div>
@@ -228,7 +229,7 @@ export function BannerContent({
 }
 
 /**
- * The title of a card. Renders an `h3`; use `render` to change the heading level.
+ * The title of an inline banner. Renders an `h3`; use `render` to change the heading level.
  */
 export function BannerTitle({
   render,
@@ -273,7 +274,7 @@ export function BannerDescription({
   return (
     <div
       className={cn(
-        getNumberOfLinesClass(numberOfLines ?? (layout === 'bar' ? 2 : 5)),
+        getNumberOfLinesClass(numberOfLines ?? (layout === 'global' ? 2 : 5)),
         bannerVariants.description({ layout }),
         className,
       )}
